@@ -451,7 +451,7 @@ var sh192 = rt.Shaper{Elems: true, K: 5, Mode: 2, Tuple: true, Shared: false}
 type ruleSpec struct {
 	Name  string
 	Value *rt.Shaper
-	Flags uint8
+	Flags uint16
 	Seen  int32
 	Scope uint16
 	Vars  uint16
@@ -33755,4 +33755,4 @@ func v185(p *rt.TParser) (any, bool) {
 
 const _ = types.SXIRSchema_42ab4583770a8b8f
 
-const _ = rt.Protocol39
+const _ = rt.Protocol40

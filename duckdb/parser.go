@@ -3415,7 +3415,7 @@ var sh1203 = rt.Shaper{Elems: true, K: 19, Mode: 2, Tuple: true, Shared: false}
 type ruleSpec struct {
 	Name  string
 	Value *rt.Shaper
-	Flags uint8
+	Flags uint16
 	Seen  int32
 	Scope uint16
 	Vars  uint16
@@ -88249,4 +88249,4 @@ fail:
 
 const _ = types.SXIRSchema_a106a9aa744a09e6
 
-const _ = rt.Protocol39
+const _ = rt.Protocol40

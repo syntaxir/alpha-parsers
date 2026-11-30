@@ -1005,7 +1005,7 @@ var lit459 = []rune("10")
 type ruleSpec struct {
 	Name  string
 	Value *rt.Shaper
-	Flags uint8
+	Flags uint16
 	Seen  int32
 	Scope uint16
 	Vars  uint16
@@ -32472,4 +32472,4 @@ fail:
 
 const _ = types.SXIRSchema_82e0f73620a8c5e3
 
-const _ = rt.Protocol39
+const _ = rt.Protocol40
