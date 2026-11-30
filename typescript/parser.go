@@ -3738,6 +3738,184 @@ var rulesExtras = [...]ruleExtra{
 	{461, "", "RegularExpressionLiteral", "", 0},
 }
 
+var sxirStructs = [][]string{
+	{"ArrayBindingPattern", "Elements", "l"},
+	{"ArrayLiteralExpression", "Elements", "l"},
+	{"ArrayType", "ElementType", "-"},
+	{"ArrowFunction", "Modifiers", "l", "TypeParameters", "l", "Parameters", "l", "Type", "n", "EqualsGreaterThanToken", "-", "Body", "-"},
+	{"AsExpression", "Expression", "-", "Type", "-"},
+	{"AwaitExpression", "Expression", "-"},
+	{"BinaryExpression", "Left", "-", "OperatorToken", "-", "Right", "-"},
+	{"BindingElement", "DotDotDotToken", "n", "PropertyName", "n", "Name", "-", "Initializer", "n"},
+	{"Block", "Statements", "l"},
+	{"BreakStatement", "Label", "n"},
+	{"CallExpression", "Expression", "-", "QuestionDotToken", "n", "TypeArguments", "l", "Arguments", "l"},
+	{"CallSignature", "TypeParameters", "l", "Parameters", "l", "Type", "n"},
+	{"CaseBlock", "Clauses", "l"},
+	{"CaseClause", "Expression", "-", "Statements", "l"},
+	{"CatchClause", "VariableDeclaration", "n", "Block", "{Block}"},
+	{"ClassDeclaration", "Modifiers", "l", "Name", "n", "TypeParameters", "l", "HeritageClauses", "l", "Members", "l"},
+	{"ClassExpression", "Modifiers", "l", "Name", "n", "TypeParameters", "l", "HeritageClauses", "l", "Members", "l"},
+	{"ClassStaticBlockDeclaration", "Modifiers", "l", "Body", "{Block}"},
+	{"ComputedPropertyName", "Expression", "-"},
+	{"ConditionalExpression", "Condition", "-", "QuestionToken", "-", "WhenTrue", "-", "ColonToken", "-", "WhenFalse", "-"},
+	{"ConditionalType", "CheckType", "-", "ExtendsType", "-", "TrueType", "-", "FalseType", "-"},
+	{"ConstructSignature", "TypeParameters", "l", "Parameters", "l", "Type", "n"},
+	{"Constructor", "Modifiers", "l", "TypeParameters", "l", "Parameters", "l", "Type", "n", "Body", "n"},
+	{"ConstructorType", "Modifiers", "l", "TypeParameters", "l", "Parameters", "l", "Type", "-"},
+	{"ContinueStatement", "Label", "n"},
+	{"Decorator", "Expression", "-"},
+	{"DefaultClause", "Statements", "l"},
+	{"DeleteExpression", "Expression", "-"},
+	{"DoStatement", "Statement", "-", "Expression", "-"},
+	{"ElementAccessExpression", "Expression", "-", "QuestionDotToken", "n", "ArgumentExpression", "-"},
+	{"EnumDeclaration", "Modifiers", "l", "Name", "-", "Members", "l"},
+	{"EnumMember", "Name", "-", "Initializer", "n"},
+	{"ExportAssignment", "Modifiers", "l", "Expression", "-", "IsExportEquals", "b"},
+	{"ExportDeclaration", "Modifiers", "l", "ExportClause", "n", "ModuleSpecifier", "n", "Attributes", "n", "IsTypeOnly", "b"},
+	{"ExportSpecifier", "PropertyName", "n", "Name", "-", "IsTypeOnly", "b"},
+	{"ExpressionStatement", "Expression", "-"},
+	{"ExpressionWithTypeArguments", "Expression", "-", "TypeArguments", "l"},
+	{"ExternalModuleReference", "Expression", "-"},
+	{"ForInStatement", "Initializer", "-", "Expression", "-", "Statement", "-"},
+	{"ForOfStatement", "AwaitModifier", "n", "Initializer", "-", "Expression", "-", "Statement", "-"},
+	{"ForStatement", "Initializer", "n", "Condition", "n", "Incrementor", "n", "Statement", "-"},
+	{"FunctionDeclaration", "Modifiers", "l", "AsteriskToken", "n", "Name", "n", "TypeParameters", "l", "Parameters", "l", "Type", "n", "Body", "n"},
+	{"FunctionExpression", "Modifiers", "l", "AsteriskToken", "n", "Name", "n", "TypeParameters", "l", "Parameters", "l", "Type", "n", "Body", "{Block}"},
+	{"FunctionType", "TypeParameters", "l", "Parameters", "l", "Type", "-"},
+	{"GetAccessor", "Modifiers", "l", "Name", "-", "TypeParameters", "l", "Parameters", "l", "Type", "n", "Body", "n"},
+	{"HeritageClause", "Token", "s", "Types", "l"},
+	{"IfStatement", "Expression", "-", "ThenStatement", "-", "ElseStatement", "n"},
+	{"ImportAttribute", "Name", "-", "Value", "-"},
+	{"ImportAttributes", "Elements", "l", "Token", "s"},
+	{"ImportClause", "Name", "n", "NamedBindings", "n", "PhaseModifier", "s"},
+	{"ImportDeclaration", "Modifiers", "l", "ImportClause", "n", "ModuleSpecifier", "-", "Attributes", "n"},
+	{"ImportEqualsDeclaration", "Modifiers", "l", "Name", "-", "ModuleReference", "-", "IsTypeOnly", "b"},
+	{"ImportSpecifier", "PropertyName", "n", "Name", "-", "IsTypeOnly", "b"},
+	{"ImportType", "Argument", "-", "Attributes", "n", "Qualifier", "n", "TypeArguments", "l", "IsTypeOf", "b"},
+	{"IndexSignature", "Modifiers", "l", "Parameters", "l", "Type", "n"},
+	{"IndexedAccessType", "ObjectType", "-", "IndexType", "-"},
+	{"InferType", "TypeParameter", "-"},
+	{"InterfaceDeclaration", "Modifiers", "l", "Name", "-", "TypeParameters", "l", "HeritageClauses", "l", "Members", "l"},
+	{"IntersectionType", "Types", "l"},
+	{"JSDocFunctionType", "Parameters", "l", "Type", "n"},
+	{"JSDocNonNullableType", "Type", "-", "Postfix", "b"},
+	{"JSDocNullableType", "Type", "-", "Postfix", "b"},
+	{"JsxAttribute", "Name", "-", "Initializer", "n"},
+	{"JsxAttributes", "Properties", "l"},
+	{"JsxClosingElement", "TagName", "-"},
+	{"JsxElement", "OpeningElement", "-", "Children", "l", "ClosingElement", "-"},
+	{"JsxExpression", "DotDotDotToken", "n", "Expression", "n"},
+	{"JsxFragment", "OpeningFragment", "-", "Children", "l", "ClosingFragment", "-"},
+	{"JsxNamespacedName", "Namespace", "-", "Name", "-"},
+	{"JsxOpeningElement", "TagName", "-", "TypeArguments", "l", "Attributes", "{JsxAttributes}"},
+	{"JsxSelfClosingElement", "TagName", "-", "TypeArguments", "l", "Attributes", "{JsxAttributes}"},
+	{"JsxSpreadAttribute", "Expression", "-"},
+	{"LabeledStatement", "Label", "-", "Statement", "-"},
+	{"LiteralType", "Literal", "-"},
+	{"MappedType", "ReadonlyToken", "n", "TypeParameter", "-", "NameType", "n", "QuestionToken", "n", "Type", "n", "Members", "l"},
+	{"MetaProperty", "KeywordToken", "s", "Name", "-"},
+	{"MethodDeclaration", "Modifiers", "l", "AsteriskToken", "n", "Name", "-", "QuestionToken", "n", "ExclamationToken", "n", "TypeParameters", "l", "Parameters", "l", "Type", "n", "Body", "n"},
+	{"MethodSignature", "Modifiers", "l", "Name", "-", "QuestionToken", "n", "TypeParameters", "l", "Parameters", "l", "Type", "n"},
+	{"ModuleBlock", "Statements", "l"},
+	{"ModuleDeclaration", "Modifiers", "l", "Name", "-", "Body", "n"},
+	{"NamedExports", "Elements", "l"},
+	{"NamedImports", "Elements", "l"},
+	{"NamedTupleMember", "DotDotDotToken", "n", "Name", "-", "QuestionToken", "n", "Type", "-"},
+	{"NamespaceExport", "Name", "-"},
+	{"NamespaceExportDeclaration", "Modifiers", "l", "Name", "-"},
+	{"NamespaceImport", "Name", "-"},
+	{"NewExpression", "Expression", "-", "TypeArguments", "l", "Arguments", "n"},
+	{"NonNullExpression", "Expression", "-"},
+	{"ObjectBindingPattern", "Elements", "l"},
+	{"ObjectLiteralExpression", "Properties", "l"},
+	{"OptionalType", "Type", "-"},
+	{"Parameter", "Modifiers", "l", "DotDotDotToken", "n", "Name", "n", "QuestionToken", "n", "Type", "n", "Initializer", "n"},
+	{"ParenthesizedExpression", "Expression", "-"},
+	{"ParenthesizedType", "Type", "-"},
+	{"PostfixUnaryExpression", "Operand", "-", "Operator", "s"},
+	{"PrefixUnaryExpression", "Operator", "s", "Operand", "-"},
+	{"PropertyAccessExpression", "Expression", "-", "QuestionDotToken", "n", "Name", "-"},
+	{"PropertyAssignment", "Modifiers", "l", "Name", "-", "QuestionToken", "n", "ExclamationToken", "n", "Initializer", "-"},
+	{"PropertyDeclaration", "Modifiers", "l", "Name", "-", "QuestionToken", "n", "ExclamationToken", "n", "Type", "n", "Initializer", "n"},
+	{"PropertySignature", "Modifiers", "l", "Name", "-", "QuestionToken", "n", "Type", "n", "Initializer", "n"},
+	{"QualifiedName", "Left", "-", "Right", "-"},
+	{"RestType", "Type", "-"},
+	{"ReturnStatement", "Expression", "n"},
+	{"SatisfiesExpression", "Expression", "-", "Type", "-"},
+	{"SetAccessor", "Modifiers", "l", "Name", "-", "TypeParameters", "l", "Parameters", "l", "Type", "n", "Body", "n"},
+	{"ShorthandPropertyAssignment", "Modifiers", "l", "Name", "-", "QuestionToken", "n", "ExclamationToken", "n", "EqualsToken", "n", "ObjectAssignmentInitializer", "n"},
+	{"SourceFile", "Statements", "l", "EndOfFileToken", "-"},
+	{"SpreadAssignment", "Expression", "-"},
+	{"SpreadElement", "Expression", "-"},
+	{"SwitchStatement", "Expression", "-", "CaseBlock", "{CaseBlock}"},
+	{"TaggedTemplateExpression", "Tag", "-", "QuestionDotToken", "n", "TypeArguments", "l", "Template", "-"},
+	{"TemplateExpression", "Head", "-", "TemplateSpans", "l"},
+	{"TemplateLiteralType", "Head", "-", "TemplateSpans", "l"},
+	{"TemplateLiteralTypeSpan", "Type", "-", "Literal", "-"},
+	{"TemplateSpan", "Expression", "-", "Literal", "-"},
+	{"ThrowStatement", "Expression", "-"},
+	{"TryStatement", "TryBlock", "{Block}", "CatchClause", "n", "FinallyBlock", "n"},
+	{"TupleType", "Elements", "l"},
+	{"TypeAliasDeclaration", "Modifiers", "l", "Name", "-", "TypeParameters", "l", "Type", "-"},
+	{"TypeAssertionExpression", "Type", "-", "Expression", "-"},
+	{"TypeLiteral", "Members", "l"},
+	{"TypeOfExpression", "Expression", "-"},
+	{"TypeOperator", "Operator", "s", "Type", "-"},
+	{"TypeParameter", "Modifiers", "l", "Name", "-", "Constraint", "n", "Default", "n", "Expression", "n"},
+	{"TypePredicate", "AssertsModifier", "n", "ParameterName", "-", "Type", "n"},
+	{"TypeQuery", "ExprName", "-", "TypeArguments", "l"},
+	{"TypeReference", "TypeName", "-", "TypeArguments", "l"},
+	{"UnionType", "Types", "l"},
+	{"VariableDeclaration", "Name", "-", "ExclamationToken", "n", "Type", "n", "Initializer", "n"},
+	{"VariableDeclarationList", "Keyword", "s", "Declarations", "l"},
+	{"VariableStatement", "Modifiers", "l", "DeclarationList", "{VariableDeclarationList}"},
+	{"VoidExpression", "Expression", "-"},
+	{"WhileStatement", "Expression", "-", "Statement", "-"},
+	{"WithStatement", "Expression", "-", "Statement", "-"},
+	{"YieldExpression", "AsteriskToken", "n", "Expression", "n"},
+}
+
+var sxirNodeTypeNames = [][2]string{
+	{"BigIntLiteral", "BigIntLiteral"},
+	{"BooleanLiteral", "BooleanLiteral"},
+	{"DebuggerStatement", "DebuggerStatement"},
+	{"EmptyStatement", "EmptyStatement"},
+	{"EndOfFileToken", "EndOfFileToken"},
+	{"Identifier", "Identifier"},
+	{"ImportExpression", "ImportExpression"},
+	{"JSDocAllType", "JSDocAllType"},
+	{"JSDocUnknownType", "JSDocUnknownType"},
+	{"JsxClosingFragment", "JsxClosingFragment"},
+	{"JsxOpeningFragment", "JsxOpeningFragment"},
+	{"JsxText", "JsxText"},
+	{"KeywordTypeNode", "KeywordTypeNode"},
+	{"Modifier", "Modifier"},
+	{"NoSubstitutionTemplateLiteral", "NoSubstitutionTemplateLiteral"},
+	{"NullLiteral", "NullLiteral"},
+	{"NumericLiteral", "NumericLiteral"},
+	{"OmittedExpression", "OmittedExpression"},
+	{"PrivateIdentifier", "PrivateIdentifier"},
+	{"RegularExpressionLiteral", "RegularExpressionLiteral"},
+	{"SemicolonClassElement", "SemicolonClassElement"},
+	{"StringLiteral", "StringLiteral"},
+	{"SuperExpression", "SuperExpression"},
+	{"TemplateHead", "TemplateHead"},
+	{"TemplateMiddle", "TemplateMiddle"},
+	{"TemplateTail", "TemplateTail"},
+	{"ThisExpression", "ThisExpression"},
+	{"ThisTypeNode", "ThisTypeNode"},
+	{"Token", "Token"},
+}
+
+var sxirGrammarRunKeys = []struct {
+	site       int
+	vars, bind []int
+}{
+	{13, []int{0}, nil},
+	{41, []int{0}, nil},
+}
+
 var scope775 = []string{"s"}
 var scope776 = []string{"s"}
 var scope777 = []string{"s"}
@@ -3825,311 +4003,20 @@ var terminal851 = terminal851Data.Prepare()
 func init() {
 	rules = rt.NewRules(rulesSpec[:], rulesStrs[:], rulesExtras[:])
 	sxirGrammar.SetRules(rules, 231)
-	sxirGrammar.DeclareStruct("ArrayBindingPattern", "Elements", "l")
-	sxirGrammar.TypeKinds["ArrayBindingPattern"] = rt.KindOf("ArrayBindingPattern", "")
-	sxirGrammar.DeclareStruct("ArrayLiteralExpression", "Elements", "l")
-	sxirGrammar.TypeKinds["ArrayLiteralExpression"] = rt.KindOf("ArrayLiteralExpression", "")
-	sxirGrammar.DeclareStruct("ArrayType", "ElementType", "-")
-	sxirGrammar.TypeKinds["ArrayType"] = rt.KindOf("ArrayType", "")
-	sxirGrammar.DeclareStruct("ArrowFunction", "Modifiers", "l", "TypeParameters", "l", "Parameters", "l", "Type", "n", "EqualsGreaterThanToken", "-", "Body", "-")
-	sxirGrammar.TypeKinds["ArrowFunction"] = rt.KindOf("ArrowFunction", "")
-	sxirGrammar.DeclareStruct("AsExpression", "Expression", "-", "Type", "-")
-	sxirGrammar.TypeKinds["AsExpression"] = rt.KindOf("AsExpression", "")
-	sxirGrammar.DeclareStruct("AwaitExpression", "Expression", "-")
-	sxirGrammar.TypeKinds["AwaitExpression"] = rt.KindOf("AwaitExpression", "")
-	sxirGrammar.DeclareStruct("BinaryExpression", "Left", "-", "OperatorToken", "-", "Right", "-")
-	sxirGrammar.TypeKinds["BinaryExpression"] = rt.KindOf("BinaryExpression", "")
-	sxirGrammar.DeclareStruct("BindingElement", "DotDotDotToken", "n", "PropertyName", "n", "Name", "-", "Initializer", "n")
-	sxirGrammar.TypeKinds["BindingElement"] = rt.KindOf("BindingElement", "")
-	sxirGrammar.DeclareStruct("Block", "Statements", "l")
-	sxirGrammar.TypeKinds["Block"] = rt.KindOf("Block", "")
-	sxirGrammar.DeclareStruct("BreakStatement", "Label", "n")
-	sxirGrammar.TypeKinds["BreakStatement"] = rt.KindOf("BreakStatement", "")
-	sxirGrammar.DeclareStruct("CallExpression", "Expression", "-", "QuestionDotToken", "n", "TypeArguments", "l", "Arguments", "l")
-	sxirGrammar.TypeKinds["CallExpression"] = rt.KindOf("CallExpression", "")
-	sxirGrammar.DeclareStruct("CallSignature", "TypeParameters", "l", "Parameters", "l", "Type", "n")
-	sxirGrammar.TypeKinds["CallSignature"] = rt.KindOf("CallSignature", "")
-	sxirGrammar.DeclareStruct("CaseBlock", "Clauses", "l")
-	sxirGrammar.TypeKinds["CaseBlock"] = rt.KindOf("CaseBlock", "")
-	sxirGrammar.DeclareStruct("CaseClause", "Expression", "-", "Statements", "l")
-	sxirGrammar.TypeKinds["CaseClause"] = rt.KindOf("CaseClause", "")
-	sxirGrammar.DeclareStruct("CatchClause", "VariableDeclaration", "n", "Block", "{Block}")
-	sxirGrammar.TypeKinds["CatchClause"] = rt.KindOf("CatchClause", "")
-	sxirGrammar.DeclareStruct("ClassDeclaration", "Modifiers", "l", "Name", "n", "TypeParameters", "l", "HeritageClauses", "l", "Members", "l")
-	sxirGrammar.TypeKinds["ClassDeclaration"] = rt.KindOf("ClassDeclaration", "")
-	sxirGrammar.DeclareStruct("ClassExpression", "Modifiers", "l", "Name", "n", "TypeParameters", "l", "HeritageClauses", "l", "Members", "l")
-	sxirGrammar.TypeKinds["ClassExpression"] = rt.KindOf("ClassExpression", "")
-	sxirGrammar.DeclareStruct("ClassStaticBlockDeclaration", "Modifiers", "l", "Body", "{Block}")
-	sxirGrammar.TypeKinds["ClassStaticBlockDeclaration"] = rt.KindOf("ClassStaticBlockDeclaration", "")
-	sxirGrammar.DeclareStruct("ComputedPropertyName", "Expression", "-")
-	sxirGrammar.TypeKinds["ComputedPropertyName"] = rt.KindOf("ComputedPropertyName", "")
-	sxirGrammar.DeclareStruct("ConditionalExpression", "Condition", "-", "QuestionToken", "-", "WhenTrue", "-", "ColonToken", "-", "WhenFalse", "-")
-	sxirGrammar.TypeKinds["ConditionalExpression"] = rt.KindOf("ConditionalExpression", "")
-	sxirGrammar.DeclareStruct("ConditionalType", "CheckType", "-", "ExtendsType", "-", "TrueType", "-", "FalseType", "-")
-	sxirGrammar.TypeKinds["ConditionalType"] = rt.KindOf("ConditionalType", "")
-	sxirGrammar.DeclareStruct("ConstructSignature", "TypeParameters", "l", "Parameters", "l", "Type", "n")
-	sxirGrammar.TypeKinds["ConstructSignature"] = rt.KindOf("ConstructSignature", "")
-	sxirGrammar.DeclareStruct("Constructor", "Modifiers", "l", "TypeParameters", "l", "Parameters", "l", "Type", "n", "Body", "n")
-	sxirGrammar.TypeKinds["Constructor"] = rt.KindOf("Constructor", "")
-	sxirGrammar.DeclareStruct("ConstructorType", "Modifiers", "l", "TypeParameters", "l", "Parameters", "l", "Type", "-")
-	sxirGrammar.TypeKinds["ConstructorType"] = rt.KindOf("ConstructorType", "")
-	sxirGrammar.DeclareStruct("ContinueStatement", "Label", "n")
-	sxirGrammar.TypeKinds["ContinueStatement"] = rt.KindOf("ContinueStatement", "")
-	sxirGrammar.DeclareStruct("Decorator", "Expression", "-")
-	sxirGrammar.TypeKinds["Decorator"] = rt.KindOf("Decorator", "")
-	sxirGrammar.DeclareStruct("DefaultClause", "Statements", "l")
-	sxirGrammar.TypeKinds["DefaultClause"] = rt.KindOf("DefaultClause", "")
-	sxirGrammar.DeclareStruct("DeleteExpression", "Expression", "-")
-	sxirGrammar.TypeKinds["DeleteExpression"] = rt.KindOf("DeleteExpression", "")
-	sxirGrammar.DeclareStruct("DoStatement", "Statement", "-", "Expression", "-")
-	sxirGrammar.TypeKinds["DoStatement"] = rt.KindOf("DoStatement", "")
-	sxirGrammar.DeclareStruct("ElementAccessExpression", "Expression", "-", "QuestionDotToken", "n", "ArgumentExpression", "-")
-	sxirGrammar.TypeKinds["ElementAccessExpression"] = rt.KindOf("ElementAccessExpression", "")
-	sxirGrammar.DeclareStruct("EnumDeclaration", "Modifiers", "l", "Name", "-", "Members", "l")
-	sxirGrammar.TypeKinds["EnumDeclaration"] = rt.KindOf("EnumDeclaration", "")
-	sxirGrammar.DeclareStruct("EnumMember", "Name", "-", "Initializer", "n")
-	sxirGrammar.TypeKinds["EnumMember"] = rt.KindOf("EnumMember", "")
-	sxirGrammar.DeclareStruct("ExportAssignment", "Modifiers", "l", "Expression", "-", "IsExportEquals", "b")
-	sxirGrammar.TypeKinds["ExportAssignment"] = rt.KindOf("ExportAssignment", "")
-	sxirGrammar.DeclareStruct("ExportDeclaration", "Modifiers", "l", "ExportClause", "n", "ModuleSpecifier", "n", "Attributes", "n", "IsTypeOnly", "b")
-	sxirGrammar.TypeKinds["ExportDeclaration"] = rt.KindOf("ExportDeclaration", "")
-	sxirGrammar.DeclareStruct("ExportSpecifier", "PropertyName", "n", "Name", "-", "IsTypeOnly", "b")
-	sxirGrammar.TypeKinds["ExportSpecifier"] = rt.KindOf("ExportSpecifier", "")
-	sxirGrammar.DeclareStruct("ExpressionStatement", "Expression", "-")
-	sxirGrammar.TypeKinds["ExpressionStatement"] = rt.KindOf("ExpressionStatement", "")
-	sxirGrammar.DeclareStruct("ExpressionWithTypeArguments", "Expression", "-", "TypeArguments", "l")
-	sxirGrammar.TypeKinds["ExpressionWithTypeArguments"] = rt.KindOf("ExpressionWithTypeArguments", "")
-	sxirGrammar.DeclareStruct("ExternalModuleReference", "Expression", "-")
-	sxirGrammar.TypeKinds["ExternalModuleReference"] = rt.KindOf("ExternalModuleReference", "")
-	sxirGrammar.DeclareStruct("ForInStatement", "Initializer", "-", "Expression", "-", "Statement", "-")
-	sxirGrammar.TypeKinds["ForInStatement"] = rt.KindOf("ForInStatement", "")
-	sxirGrammar.DeclareStruct("ForOfStatement", "AwaitModifier", "n", "Initializer", "-", "Expression", "-", "Statement", "-")
-	sxirGrammar.TypeKinds["ForOfStatement"] = rt.KindOf("ForOfStatement", "")
-	sxirGrammar.DeclareStruct("ForStatement", "Initializer", "n", "Condition", "n", "Incrementor", "n", "Statement", "-")
-	sxirGrammar.TypeKinds["ForStatement"] = rt.KindOf("ForStatement", "")
-	sxirGrammar.DeclareStruct("FunctionDeclaration", "Modifiers", "l", "AsteriskToken", "n", "Name", "n", "TypeParameters", "l", "Parameters", "l", "Type", "n", "Body", "n")
-	sxirGrammar.TypeKinds["FunctionDeclaration"] = rt.KindOf("FunctionDeclaration", "")
-	sxirGrammar.DeclareStruct("FunctionExpression", "Modifiers", "l", "AsteriskToken", "n", "Name", "n", "TypeParameters", "l", "Parameters", "l", "Type", "n", "Body", "{Block}")
-	sxirGrammar.TypeKinds["FunctionExpression"] = rt.KindOf("FunctionExpression", "")
-	sxirGrammar.DeclareStruct("FunctionType", "TypeParameters", "l", "Parameters", "l", "Type", "-")
-	sxirGrammar.TypeKinds["FunctionType"] = rt.KindOf("FunctionType", "")
-	sxirGrammar.DeclareStruct("GetAccessor", "Modifiers", "l", "Name", "-", "TypeParameters", "l", "Parameters", "l", "Type", "n", "Body", "n")
-	sxirGrammar.TypeKinds["GetAccessor"] = rt.KindOf("GetAccessor", "")
-	sxirGrammar.DeclareStruct("HeritageClause", "Token", "s", "Types", "l")
-	sxirGrammar.TypeKinds["HeritageClause"] = rt.KindOf("HeritageClause", "")
-	sxirGrammar.DeclareStruct("IfStatement", "Expression", "-", "ThenStatement", "-", "ElseStatement", "n")
-	sxirGrammar.TypeKinds["IfStatement"] = rt.KindOf("IfStatement", "")
-	sxirGrammar.DeclareStruct("ImportAttribute", "Name", "-", "Value", "-")
-	sxirGrammar.TypeKinds["ImportAttribute"] = rt.KindOf("ImportAttribute", "")
-	sxirGrammar.DeclareStruct("ImportAttributes", "Elements", "l", "Token", "s")
-	sxirGrammar.TypeKinds["ImportAttributes"] = rt.KindOf("ImportAttributes", "")
-	sxirGrammar.DeclareStruct("ImportClause", "Name", "n", "NamedBindings", "n", "PhaseModifier", "s")
-	sxirGrammar.TypeKinds["ImportClause"] = rt.KindOf("ImportClause", "")
-	sxirGrammar.DeclareStruct("ImportDeclaration", "Modifiers", "l", "ImportClause", "n", "ModuleSpecifier", "-", "Attributes", "n")
-	sxirGrammar.TypeKinds["ImportDeclaration"] = rt.KindOf("ImportDeclaration", "")
-	sxirGrammar.DeclareStruct("ImportEqualsDeclaration", "Modifiers", "l", "Name", "-", "ModuleReference", "-", "IsTypeOnly", "b")
-	sxirGrammar.TypeKinds["ImportEqualsDeclaration"] = rt.KindOf("ImportEqualsDeclaration", "")
-	sxirGrammar.DeclareStruct("ImportSpecifier", "PropertyName", "n", "Name", "-", "IsTypeOnly", "b")
-	sxirGrammar.TypeKinds["ImportSpecifier"] = rt.KindOf("ImportSpecifier", "")
-	sxirGrammar.DeclareStruct("ImportType", "Argument", "-", "Attributes", "n", "Qualifier", "n", "TypeArguments", "l", "IsTypeOf", "b")
-	sxirGrammar.TypeKinds["ImportType"] = rt.KindOf("ImportType", "")
-	sxirGrammar.DeclareStruct("IndexSignature", "Modifiers", "l", "Parameters", "l", "Type", "n")
-	sxirGrammar.TypeKinds["IndexSignature"] = rt.KindOf("IndexSignature", "")
-	sxirGrammar.DeclareStruct("IndexedAccessType", "ObjectType", "-", "IndexType", "-")
-	sxirGrammar.TypeKinds["IndexedAccessType"] = rt.KindOf("IndexedAccessType", "")
-	sxirGrammar.DeclareStruct("InferType", "TypeParameter", "-")
-	sxirGrammar.TypeKinds["InferType"] = rt.KindOf("InferType", "")
-	sxirGrammar.DeclareStruct("InterfaceDeclaration", "Modifiers", "l", "Name", "-", "TypeParameters", "l", "HeritageClauses", "l", "Members", "l")
-	sxirGrammar.TypeKinds["InterfaceDeclaration"] = rt.KindOf("InterfaceDeclaration", "")
-	sxirGrammar.DeclareStruct("IntersectionType", "Types", "l")
-	sxirGrammar.TypeKinds["IntersectionType"] = rt.KindOf("IntersectionType", "")
-	sxirGrammar.DeclareStruct("JSDocFunctionType", "Parameters", "l", "Type", "n")
-	sxirGrammar.TypeKinds["JSDocFunctionType"] = rt.KindOf("JSDocFunctionType", "")
-	sxirGrammar.DeclareStruct("JSDocNonNullableType", "Type", "-", "Postfix", "b")
-	sxirGrammar.TypeKinds["JSDocNonNullableType"] = rt.KindOf("JSDocNonNullableType", "")
-	sxirGrammar.DeclareStruct("JSDocNullableType", "Type", "-", "Postfix", "b")
-	sxirGrammar.TypeKinds["JSDocNullableType"] = rt.KindOf("JSDocNullableType", "")
-	sxirGrammar.DeclareStruct("JsxAttribute", "Name", "-", "Initializer", "n")
-	sxirGrammar.TypeKinds["JsxAttribute"] = rt.KindOf("JsxAttribute", "")
-	sxirGrammar.DeclareStruct("JsxAttributes", "Properties", "l")
-	sxirGrammar.TypeKinds["JsxAttributes"] = rt.KindOf("JsxAttributes", "")
-	sxirGrammar.DeclareStruct("JsxClosingElement", "TagName", "-")
-	sxirGrammar.TypeKinds["JsxClosingElement"] = rt.KindOf("JsxClosingElement", "")
-	sxirGrammar.DeclareStruct("JsxElement", "OpeningElement", "-", "Children", "l", "ClosingElement", "-")
-	sxirGrammar.TypeKinds["JsxElement"] = rt.KindOf("JsxElement", "")
-	sxirGrammar.DeclareStruct("JsxExpression", "DotDotDotToken", "n", "Expression", "n")
-	sxirGrammar.TypeKinds["JsxExpression"] = rt.KindOf("JsxExpression", "")
-	sxirGrammar.DeclareStruct("JsxFragment", "OpeningFragment", "-", "Children", "l", "ClosingFragment", "-")
-	sxirGrammar.TypeKinds["JsxFragment"] = rt.KindOf("JsxFragment", "")
-	sxirGrammar.DeclareStruct("JsxNamespacedName", "Namespace", "-", "Name", "-")
-	sxirGrammar.TypeKinds["JsxNamespacedName"] = rt.KindOf("JsxNamespacedName", "")
-	sxirGrammar.DeclareStruct("JsxOpeningElement", "TagName", "-", "TypeArguments", "l", "Attributes", "{JsxAttributes}")
-	sxirGrammar.TypeKinds["JsxOpeningElement"] = rt.KindOf("JsxOpeningElement", "")
-	sxirGrammar.DeclareStruct("JsxSelfClosingElement", "TagName", "-", "TypeArguments", "l", "Attributes", "{JsxAttributes}")
-	sxirGrammar.TypeKinds["JsxSelfClosingElement"] = rt.KindOf("JsxSelfClosingElement", "")
-	sxirGrammar.DeclareStruct("JsxSpreadAttribute", "Expression", "-")
-	sxirGrammar.TypeKinds["JsxSpreadAttribute"] = rt.KindOf("JsxSpreadAttribute", "")
-	sxirGrammar.DeclareStruct("LabeledStatement", "Label", "-", "Statement", "-")
-	sxirGrammar.TypeKinds["LabeledStatement"] = rt.KindOf("LabeledStatement", "")
-	sxirGrammar.DeclareStruct("LiteralType", "Literal", "-")
-	sxirGrammar.TypeKinds["LiteralType"] = rt.KindOf("LiteralType", "")
-	sxirGrammar.DeclareStruct("MappedType", "ReadonlyToken", "n", "TypeParameter", "-", "NameType", "n", "QuestionToken", "n", "Type", "n", "Members", "l")
-	sxirGrammar.TypeKinds["MappedType"] = rt.KindOf("MappedType", "")
-	sxirGrammar.DeclareStruct("MetaProperty", "KeywordToken", "s", "Name", "-")
-	sxirGrammar.TypeKinds["MetaProperty"] = rt.KindOf("MetaProperty", "")
-	sxirGrammar.DeclareStruct("MethodDeclaration", "Modifiers", "l", "AsteriskToken", "n", "Name", "-", "QuestionToken", "n", "ExclamationToken", "n", "TypeParameters", "l", "Parameters", "l", "Type", "n", "Body", "n")
-	sxirGrammar.TypeKinds["MethodDeclaration"] = rt.KindOf("MethodDeclaration", "")
-	sxirGrammar.DeclareStruct("MethodSignature", "Modifiers", "l", "Name", "-", "QuestionToken", "n", "TypeParameters", "l", "Parameters", "l", "Type", "n")
-	sxirGrammar.TypeKinds["MethodSignature"] = rt.KindOf("MethodSignature", "")
-	sxirGrammar.DeclareStruct("ModuleBlock", "Statements", "l")
-	sxirGrammar.TypeKinds["ModuleBlock"] = rt.KindOf("ModuleBlock", "")
-	sxirGrammar.DeclareStruct("ModuleDeclaration", "Modifiers", "l", "Name", "-", "Body", "n")
-	sxirGrammar.TypeKinds["ModuleDeclaration"] = rt.KindOf("ModuleDeclaration", "")
-	sxirGrammar.DeclareStruct("NamedExports", "Elements", "l")
-	sxirGrammar.TypeKinds["NamedExports"] = rt.KindOf("NamedExports", "")
-	sxirGrammar.DeclareStruct("NamedImports", "Elements", "l")
-	sxirGrammar.TypeKinds["NamedImports"] = rt.KindOf("NamedImports", "")
-	sxirGrammar.DeclareStruct("NamedTupleMember", "DotDotDotToken", "n", "Name", "-", "QuestionToken", "n", "Type", "-")
-	sxirGrammar.TypeKinds["NamedTupleMember"] = rt.KindOf("NamedTupleMember", "")
-	sxirGrammar.DeclareStruct("NamespaceExport", "Name", "-")
-	sxirGrammar.TypeKinds["NamespaceExport"] = rt.KindOf("NamespaceExport", "")
-	sxirGrammar.DeclareStruct("NamespaceExportDeclaration", "Modifiers", "l", "Name", "-")
-	sxirGrammar.TypeKinds["NamespaceExportDeclaration"] = rt.KindOf("NamespaceExportDeclaration", "")
-	sxirGrammar.DeclareStruct("NamespaceImport", "Name", "-")
-	sxirGrammar.TypeKinds["NamespaceImport"] = rt.KindOf("NamespaceImport", "")
-	sxirGrammar.DeclareStruct("NewExpression", "Expression", "-", "TypeArguments", "l", "Arguments", "n")
-	sxirGrammar.TypeKinds["NewExpression"] = rt.KindOf("NewExpression", "")
-	sxirGrammar.DeclareStruct("NonNullExpression", "Expression", "-")
-	sxirGrammar.TypeKinds["NonNullExpression"] = rt.KindOf("NonNullExpression", "")
-	sxirGrammar.DeclareStruct("ObjectBindingPattern", "Elements", "l")
-	sxirGrammar.TypeKinds["ObjectBindingPattern"] = rt.KindOf("ObjectBindingPattern", "")
-	sxirGrammar.DeclareStruct("ObjectLiteralExpression", "Properties", "l")
-	sxirGrammar.TypeKinds["ObjectLiteralExpression"] = rt.KindOf("ObjectLiteralExpression", "")
-	sxirGrammar.DeclareStruct("OptionalType", "Type", "-")
-	sxirGrammar.TypeKinds["OptionalType"] = rt.KindOf("OptionalType", "")
-	sxirGrammar.DeclareStruct("Parameter", "Modifiers", "l", "DotDotDotToken", "n", "Name", "n", "QuestionToken", "n", "Type", "n", "Initializer", "n")
-	sxirGrammar.TypeKinds["Parameter"] = rt.KindOf("Parameter", "")
-	sxirGrammar.DeclareStruct("ParenthesizedExpression", "Expression", "-")
-	sxirGrammar.TypeKinds["ParenthesizedExpression"] = rt.KindOf("ParenthesizedExpression", "")
-	sxirGrammar.DeclareStruct("ParenthesizedType", "Type", "-")
-	sxirGrammar.TypeKinds["ParenthesizedType"] = rt.KindOf("ParenthesizedType", "")
-	sxirGrammar.DeclareStruct("PostfixUnaryExpression", "Operand", "-", "Operator", "s")
-	sxirGrammar.TypeKinds["PostfixUnaryExpression"] = rt.KindOf("PostfixUnaryExpression", "")
-	sxirGrammar.DeclareStruct("PrefixUnaryExpression", "Operator", "s", "Operand", "-")
-	sxirGrammar.TypeKinds["PrefixUnaryExpression"] = rt.KindOf("PrefixUnaryExpression", "")
-	sxirGrammar.DeclareStruct("PropertyAccessExpression", "Expression", "-", "QuestionDotToken", "n", "Name", "-")
-	sxirGrammar.TypeKinds["PropertyAccessExpression"] = rt.KindOf("PropertyAccessExpression", "")
-	sxirGrammar.DeclareStruct("PropertyAssignment", "Modifiers", "l", "Name", "-", "QuestionToken", "n", "ExclamationToken", "n", "Initializer", "-")
-	sxirGrammar.TypeKinds["PropertyAssignment"] = rt.KindOf("PropertyAssignment", "")
-	sxirGrammar.DeclareStruct("PropertyDeclaration", "Modifiers", "l", "Name", "-", "QuestionToken", "n", "ExclamationToken", "n", "Type", "n", "Initializer", "n")
-	sxirGrammar.TypeKinds["PropertyDeclaration"] = rt.KindOf("PropertyDeclaration", "")
-	sxirGrammar.DeclareStruct("PropertySignature", "Modifiers", "l", "Name", "-", "QuestionToken", "n", "Type", "n", "Initializer", "n")
-	sxirGrammar.TypeKinds["PropertySignature"] = rt.KindOf("PropertySignature", "")
-	sxirGrammar.DeclareStruct("QualifiedName", "Left", "-", "Right", "-")
-	sxirGrammar.TypeKinds["QualifiedName"] = rt.KindOf("QualifiedName", "")
-	sxirGrammar.DeclareStruct("RestType", "Type", "-")
-	sxirGrammar.TypeKinds["RestType"] = rt.KindOf("RestType", "")
-	sxirGrammar.DeclareStruct("ReturnStatement", "Expression", "n")
-	sxirGrammar.TypeKinds["ReturnStatement"] = rt.KindOf("ReturnStatement", "")
-	sxirGrammar.DeclareStruct("SatisfiesExpression", "Expression", "-", "Type", "-")
-	sxirGrammar.TypeKinds["SatisfiesExpression"] = rt.KindOf("SatisfiesExpression", "")
-	sxirGrammar.DeclareStruct("SetAccessor", "Modifiers", "l", "Name", "-", "TypeParameters", "l", "Parameters", "l", "Type", "n", "Body", "n")
-	sxirGrammar.TypeKinds["SetAccessor"] = rt.KindOf("SetAccessor", "")
-	sxirGrammar.DeclareStruct("ShorthandPropertyAssignment", "Modifiers", "l", "Name", "-", "QuestionToken", "n", "ExclamationToken", "n", "EqualsToken", "n", "ObjectAssignmentInitializer", "n")
-	sxirGrammar.TypeKinds["ShorthandPropertyAssignment"] = rt.KindOf("ShorthandPropertyAssignment", "")
-	sxirGrammar.DeclareStruct("SourceFile", "Statements", "l", "EndOfFileToken", "-")
-	sxirGrammar.TypeKinds["SourceFile"] = rt.KindOf("SourceFile", "")
-	sxirGrammar.DeclareStruct("SpreadAssignment", "Expression", "-")
-	sxirGrammar.TypeKinds["SpreadAssignment"] = rt.KindOf("SpreadAssignment", "")
-	sxirGrammar.DeclareStruct("SpreadElement", "Expression", "-")
-	sxirGrammar.TypeKinds["SpreadElement"] = rt.KindOf("SpreadElement", "")
-	sxirGrammar.DeclareStruct("SwitchStatement", "Expression", "-", "CaseBlock", "{CaseBlock}")
-	sxirGrammar.TypeKinds["SwitchStatement"] = rt.KindOf("SwitchStatement", "")
-	sxirGrammar.DeclareStruct("TaggedTemplateExpression", "Tag", "-", "QuestionDotToken", "n", "TypeArguments", "l", "Template", "-")
-	sxirGrammar.TypeKinds["TaggedTemplateExpression"] = rt.KindOf("TaggedTemplateExpression", "")
-	sxirGrammar.DeclareStruct("TemplateExpression", "Head", "-", "TemplateSpans", "l")
-	sxirGrammar.TypeKinds["TemplateExpression"] = rt.KindOf("TemplateExpression", "")
-	sxirGrammar.DeclareStruct("TemplateLiteralType", "Head", "-", "TemplateSpans", "l")
-	sxirGrammar.TypeKinds["TemplateLiteralType"] = rt.KindOf("TemplateLiteralType", "")
-	sxirGrammar.DeclareStruct("TemplateLiteralTypeSpan", "Type", "-", "Literal", "-")
-	sxirGrammar.TypeKinds["TemplateLiteralTypeSpan"] = rt.KindOf("TemplateLiteralTypeSpan", "")
-	sxirGrammar.DeclareStruct("TemplateSpan", "Expression", "-", "Literal", "-")
-	sxirGrammar.TypeKinds["TemplateSpan"] = rt.KindOf("TemplateSpan", "")
-	sxirGrammar.DeclareStruct("ThrowStatement", "Expression", "-")
-	sxirGrammar.TypeKinds["ThrowStatement"] = rt.KindOf("ThrowStatement", "")
-	sxirGrammar.DeclareStruct("TryStatement", "TryBlock", "{Block}", "CatchClause", "n", "FinallyBlock", "n")
-	sxirGrammar.TypeKinds["TryStatement"] = rt.KindOf("TryStatement", "")
-	sxirGrammar.DeclareStruct("TupleType", "Elements", "l")
-	sxirGrammar.TypeKinds["TupleType"] = rt.KindOf("TupleType", "")
-	sxirGrammar.DeclareStruct("TypeAliasDeclaration", "Modifiers", "l", "Name", "-", "TypeParameters", "l", "Type", "-")
-	sxirGrammar.TypeKinds["TypeAliasDeclaration"] = rt.KindOf("TypeAliasDeclaration", "")
-	sxirGrammar.DeclareStruct("TypeAssertionExpression", "Type", "-", "Expression", "-")
-	sxirGrammar.TypeKinds["TypeAssertionExpression"] = rt.KindOf("TypeAssertionExpression", "")
-	sxirGrammar.DeclareStruct("TypeLiteral", "Members", "l")
-	sxirGrammar.TypeKinds["TypeLiteral"] = rt.KindOf("TypeLiteral", "")
-	sxirGrammar.DeclareStruct("TypeOfExpression", "Expression", "-")
-	sxirGrammar.TypeKinds["TypeOfExpression"] = rt.KindOf("TypeOfExpression", "")
-	sxirGrammar.DeclareStruct("TypeOperator", "Operator", "s", "Type", "-")
-	sxirGrammar.TypeKinds["TypeOperator"] = rt.KindOf("TypeOperator", "")
-	sxirGrammar.DeclareStruct("TypeParameter", "Modifiers", "l", "Name", "-", "Constraint", "n", "Default", "n", "Expression", "n")
-	sxirGrammar.TypeKinds["TypeParameter"] = rt.KindOf("TypeParameter", "")
-	sxirGrammar.DeclareStruct("TypePredicate", "AssertsModifier", "n", "ParameterName", "-", "Type", "n")
-	sxirGrammar.TypeKinds["TypePredicate"] = rt.KindOf("TypePredicate", "")
-	sxirGrammar.DeclareStruct("TypeQuery", "ExprName", "-", "TypeArguments", "l")
-	sxirGrammar.TypeKinds["TypeQuery"] = rt.KindOf("TypeQuery", "")
-	sxirGrammar.DeclareStruct("TypeReference", "TypeName", "-", "TypeArguments", "l")
-	sxirGrammar.TypeKinds["TypeReference"] = rt.KindOf("TypeReference", "")
-	sxirGrammar.DeclareStruct("UnionType", "Types", "l")
-	sxirGrammar.TypeKinds["UnionType"] = rt.KindOf("UnionType", "")
-	sxirGrammar.DeclareStruct("VariableDeclaration", "Name", "-", "ExclamationToken", "n", "Type", "n", "Initializer", "n")
-	sxirGrammar.TypeKinds["VariableDeclaration"] = rt.KindOf("VariableDeclaration", "")
-	sxirGrammar.DeclareStruct("VariableDeclarationList", "Keyword", "s", "Declarations", "l")
-	sxirGrammar.TypeKinds["VariableDeclarationList"] = rt.KindOf("VariableDeclarationList", "")
-	sxirGrammar.DeclareStruct("VariableStatement", "Modifiers", "l", "DeclarationList", "{VariableDeclarationList}")
-	sxirGrammar.TypeKinds["VariableStatement"] = rt.KindOf("VariableStatement", "")
-	sxirGrammar.DeclareStruct("VoidExpression", "Expression", "-")
-	sxirGrammar.TypeKinds["VoidExpression"] = rt.KindOf("VoidExpression", "")
-	sxirGrammar.DeclareStruct("WhileStatement", "Expression", "-", "Statement", "-")
-	sxirGrammar.TypeKinds["WhileStatement"] = rt.KindOf("WhileStatement", "")
-	sxirGrammar.DeclareStruct("WithStatement", "Expression", "-", "Statement", "-")
-	sxirGrammar.TypeKinds["WithStatement"] = rt.KindOf("WithStatement", "")
-	sxirGrammar.DeclareStruct("YieldExpression", "AsteriskToken", "n", "Expression", "n")
-	sxirGrammar.TypeKinds["YieldExpression"] = rt.KindOf("YieldExpression", "")
-	sxirGrammar.NodeTypes["BigIntLiteral"] = rt.NewNodeTypeKinds("BigIntLiteral")
-	sxirGrammar.NodeTypes["BooleanLiteral"] = rt.NewNodeTypeKinds("BooleanLiteral")
-	sxirGrammar.NodeTypes["DebuggerStatement"] = rt.NewNodeTypeKinds("DebuggerStatement")
-	sxirGrammar.NodeTypes["EmptyStatement"] = rt.NewNodeTypeKinds("EmptyStatement")
-	sxirGrammar.NodeTypes["EndOfFileToken"] = rt.NewNodeTypeKinds("EndOfFileToken")
-	sxirGrammar.NodeTypes["Identifier"] = rt.NewNodeTypeKinds("Identifier")
-	sxirGrammar.NodeTypes["ImportExpression"] = rt.NewNodeTypeKinds("ImportExpression")
-	sxirGrammar.NodeTypes["JSDocAllType"] = rt.NewNodeTypeKinds("JSDocAllType")
-	sxirGrammar.NodeTypes["JSDocUnknownType"] = rt.NewNodeTypeKinds("JSDocUnknownType")
-	sxirGrammar.NodeTypes["JsxClosingFragment"] = rt.NewNodeTypeKinds("JsxClosingFragment")
-	sxirGrammar.NodeTypes["JsxOpeningFragment"] = rt.NewNodeTypeKinds("JsxOpeningFragment")
-	sxirGrammar.NodeTypes["JsxText"] = rt.NewNodeTypeKinds("JsxText")
-	sxirGrammar.NodeTypes["KeywordTypeNode"] = rt.NewNodeTypeKinds("KeywordTypeNode")
-	sxirGrammar.NodeTypes["Modifier"] = rt.NewNodeTypeKinds("Modifier")
-	sxirGrammar.NodeTypes["NoSubstitutionTemplateLiteral"] = rt.NewNodeTypeKinds("NoSubstitutionTemplateLiteral")
-	sxirGrammar.NodeTypes["NullLiteral"] = rt.NewNodeTypeKinds("NullLiteral")
-	sxirGrammar.NodeTypes["NumericLiteral"] = rt.NewNodeTypeKinds("NumericLiteral")
-	sxirGrammar.NodeTypes["OmittedExpression"] = rt.NewNodeTypeKinds("OmittedExpression")
-	sxirGrammar.NodeTypes["PrivateIdentifier"] = rt.NewNodeTypeKinds("PrivateIdentifier")
-	sxirGrammar.NodeTypes["RegularExpressionLiteral"] = rt.NewNodeTypeKinds("RegularExpressionLiteral")
-	sxirGrammar.NodeTypes["SemicolonClassElement"] = rt.NewNodeTypeKinds("SemicolonClassElement")
-	sxirGrammar.NodeTypes["StringLiteral"] = rt.NewNodeTypeKinds("StringLiteral")
-	sxirGrammar.NodeTypes["SuperExpression"] = rt.NewNodeTypeKinds("SuperExpression")
-	sxirGrammar.NodeTypes["TemplateHead"] = rt.NewNodeTypeKinds("TemplateHead")
-	sxirGrammar.NodeTypes["TemplateMiddle"] = rt.NewNodeTypeKinds("TemplateMiddle")
-	sxirGrammar.NodeTypes["TemplateTail"] = rt.NewNodeTypeKinds("TemplateTail")
-	sxirGrammar.NodeTypes["ThisExpression"] = rt.NewNodeTypeKinds("ThisExpression")
-	sxirGrammar.NodeTypes["ThisTypeNode"] = rt.NewNodeTypeKinds("ThisTypeNode")
-	sxirGrammar.NodeTypes["Token"] = rt.NewNodeTypeKinds("Token")
+	for _, s := range sxirStructs {
+		sxirGrammar.DeclareStruct(s[0], s[1:]...)
+		sxirGrammar.TypeKinds[s[0]] = rt.KindOf(s[0], "")
+	}
+	for _, t := range sxirNodeTypeNames {
+		sxirGrammar.NodeTypes[t[0]] = rt.NewNodeTypeKinds(t[1])
+	}
 	sxirGrammar.Starts = []string{"main"}
 	sxirGrammar.DefaultStart = "main"
 	sxirGrammar.NoBudgetControls = true
 	sxirGrammar.SetVars([]string{"ctx"}, []any{0})
-	sxirGrammar.SetRunKey(13, []int{0}, nil)
-	sxirGrammar.SetRunKey(41, []int{0}, nil)
+	for _, k := range sxirGrammarRunKeys {
+		sxirGrammar.SetRunKey(k.site, k.vars, k.bind)
+	}
 	trules = rt.NewTRules(rules)
 	defer tinit()
 	trules[0].Entry = u0

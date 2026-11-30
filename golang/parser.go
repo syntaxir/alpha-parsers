@@ -1491,6 +1491,66 @@ var rulesExtras = [...]ruleExtra{
 	{297, "", "StringLit", "", 0},
 }
 
+var sxirStructs = [][]string{
+	{"ArrayType", "Len", "n", "Elt", "-"},
+	{"AssignStmt", "Lhs", "l", "Tok", "s", "Rhs", "l"},
+	{"BinaryExpr", "X", "-", "Op", "s", "Y", "-"},
+	{"BlockStmt", "List", "l"},
+	{"BranchStmt", "Tok", "s", "Label", "n"},
+	{"CallExpr", "Fun", "-", "Args", "l", "Ellipsis", "n"},
+	{"CaseClause", "List", "l", "Body", "l"},
+	{"ChanType", "Dir", "i", "Value", "-"},
+	{"CommClause", "Comm", "n", "Body", "l"},
+	{"CompositeLit", "Type", "n", "Elts", "l"},
+	{"DeclStmt", "Decl", "{GenDecl}"},
+	{"DeferStmt", "Call", "-"},
+	{"Ellipsis", "Elt", "n"},
+	{"EmptyStmt"},
+	{"ExprStmt", "X", "-"},
+	{"Field", "Names", "l", "Type", "-", "Tag", "n"},
+	{"FieldList", "List", "l"},
+	{"File", "Name", "-", "Decls", "l"},
+	{"ForStmt", "Init", "n", "Cond", "n", "Post", "n", "Body", "{BlockStmt}"},
+	{"FuncDecl", "Recv", "n", "Name", "-", "Type", "{FuncType}", "Body", "n"},
+	{"FuncLit", "Type", "{FuncType}", "Body", "{BlockStmt}"},
+	{"FuncType", "TypeParams", "n", "Params", "{FieldList}", "Results", "n"},
+	{"GenDecl", "Tok", "s", "Specs", "l"},
+	{"GoStmt", "Call", "-"},
+	{"IfStmt", "Init", "n", "Cond", "-", "Body", "{BlockStmt}", "Else", "n"},
+	{"ImportSpec", "Name", "n", "Path", "-"},
+	{"IncDecStmt", "X", "-", "Tok", "s"},
+	{"IndexExpr", "X", "-", "Index", "-"},
+	{"IndexListExpr", "X", "-", "Indices", "l"},
+	{"InterfaceType", "Methods", "{FieldList}"},
+	{"KeyValueExpr", "Key", "-", "Value", "-"},
+	{"LabeledStmt", "Label", "-", "Stmt", "-"},
+	{"MapType", "Key", "-", "Value", "-"},
+	{"ParenExpr", "X", "-"},
+	{"RangeStmt", "Key", "n", "Value", "n", "Tok", "s", "X", "-", "Body", "{BlockStmt}"},
+	{"ReturnStmt", "Results", "l"},
+	{"SelectStmt", "Body", "{BlockStmt}"},
+	{"SelectorExpr", "X", "-", "Sel", "-"},
+	{"SendStmt", "Chan", "-", "Value", "-"},
+	{"SliceExpr", "X", "-", "Low", "n", "High", "n", "Max", "n"},
+	{"StarExpr", "X", "-"},
+	{"StructType", "Fields", "{FieldList}"},
+	{"SwitchStmt", "Init", "n", "Tag", "n", "Body", "{BlockStmt}"},
+	{"TypeAssertExpr", "X", "-", "Type", "n"},
+	{"TypeSpec", "Name", "-", "TypeParams", "n", "Assign", "n", "Type", "-"},
+	{"TypeSwitchStmt", "Init", "n", "Assign", "-", "Body", "{BlockStmt}"},
+	{"UnaryExpr", "Op", "s", "X", "-"},
+	{"ValueSpec", "Names", "l", "Type", "n", "Values", "l"},
+}
+
+var sxirNodeTypeNames = [][2]string{
+	{"CharLit", "CharLit"},
+	{"FloatLit", "FloatLit"},
+	{"Ident", "Ident"},
+	{"ImagLit", "ImagLit"},
+	{"IntLit", "IntLit"},
+	{"StringLit", "StringLit"},
+}
+
 var scope522 = []string{"d"}
 var scope523 = []string{"d"}
 var scope524 = []string{"t"}
@@ -1541,108 +1601,13 @@ var steps566 = []rt.ClassStep{{C: &cls564, ID: 151}, {C: &cls565, ID: 152}}
 func init() {
 	rules = rt.NewRules(rulesSpec[:], rulesStrs[:], rulesExtras[:])
 	sxirGrammar.SetRules(rules, 148)
-	sxirGrammar.DeclareStruct("ArrayType", "Len", "n", "Elt", "-")
-	sxirGrammar.TypeKinds["ArrayType"] = rt.KindOf("ArrayType", "")
-	sxirGrammar.DeclareStruct("AssignStmt", "Lhs", "l", "Tok", "s", "Rhs", "l")
-	sxirGrammar.TypeKinds["AssignStmt"] = rt.KindOf("AssignStmt", "")
-	sxirGrammar.DeclareStruct("BinaryExpr", "X", "-", "Op", "s", "Y", "-")
-	sxirGrammar.TypeKinds["BinaryExpr"] = rt.KindOf("BinaryExpr", "")
-	sxirGrammar.DeclareStruct("BlockStmt", "List", "l")
-	sxirGrammar.TypeKinds["BlockStmt"] = rt.KindOf("BlockStmt", "")
-	sxirGrammar.DeclareStruct("BranchStmt", "Tok", "s", "Label", "n")
-	sxirGrammar.TypeKinds["BranchStmt"] = rt.KindOf("BranchStmt", "")
-	sxirGrammar.DeclareStruct("CallExpr", "Fun", "-", "Args", "l", "Ellipsis", "n")
-	sxirGrammar.TypeKinds["CallExpr"] = rt.KindOf("CallExpr", "")
-	sxirGrammar.DeclareStruct("CaseClause", "List", "l", "Body", "l")
-	sxirGrammar.TypeKinds["CaseClause"] = rt.KindOf("CaseClause", "")
-	sxirGrammar.DeclareStruct("ChanType", "Dir", "i", "Value", "-")
-	sxirGrammar.TypeKinds["ChanType"] = rt.KindOf("ChanType", "")
-	sxirGrammar.DeclareStruct("CommClause", "Comm", "n", "Body", "l")
-	sxirGrammar.TypeKinds["CommClause"] = rt.KindOf("CommClause", "")
-	sxirGrammar.DeclareStruct("CompositeLit", "Type", "n", "Elts", "l")
-	sxirGrammar.TypeKinds["CompositeLit"] = rt.KindOf("CompositeLit", "")
-	sxirGrammar.DeclareStruct("DeclStmt", "Decl", "{GenDecl}")
-	sxirGrammar.TypeKinds["DeclStmt"] = rt.KindOf("DeclStmt", "")
-	sxirGrammar.DeclareStruct("DeferStmt", "Call", "-")
-	sxirGrammar.TypeKinds["DeferStmt"] = rt.KindOf("DeferStmt", "")
-	sxirGrammar.DeclareStruct("Ellipsis", "Elt", "n")
-	sxirGrammar.TypeKinds["Ellipsis"] = rt.KindOf("Ellipsis", "")
-	sxirGrammar.DeclareStruct("EmptyStmt")
-	sxirGrammar.TypeKinds["EmptyStmt"] = rt.KindOf("EmptyStmt", "")
-	sxirGrammar.DeclareStruct("ExprStmt", "X", "-")
-	sxirGrammar.TypeKinds["ExprStmt"] = rt.KindOf("ExprStmt", "")
-	sxirGrammar.DeclareStruct("Field", "Names", "l", "Type", "-", "Tag", "n")
-	sxirGrammar.TypeKinds["Field"] = rt.KindOf("Field", "")
-	sxirGrammar.DeclareStruct("FieldList", "List", "l")
-	sxirGrammar.TypeKinds["FieldList"] = rt.KindOf("FieldList", "")
-	sxirGrammar.DeclareStruct("File", "Name", "-", "Decls", "l")
-	sxirGrammar.TypeKinds["File"] = rt.KindOf("File", "")
-	sxirGrammar.DeclareStruct("ForStmt", "Init", "n", "Cond", "n", "Post", "n", "Body", "{BlockStmt}")
-	sxirGrammar.TypeKinds["ForStmt"] = rt.KindOf("ForStmt", "")
-	sxirGrammar.DeclareStruct("FuncDecl", "Recv", "n", "Name", "-", "Type", "{FuncType}", "Body", "n")
-	sxirGrammar.TypeKinds["FuncDecl"] = rt.KindOf("FuncDecl", "")
-	sxirGrammar.DeclareStruct("FuncLit", "Type", "{FuncType}", "Body", "{BlockStmt}")
-	sxirGrammar.TypeKinds["FuncLit"] = rt.KindOf("FuncLit", "")
-	sxirGrammar.DeclareStruct("FuncType", "TypeParams", "n", "Params", "{FieldList}", "Results", "n")
-	sxirGrammar.TypeKinds["FuncType"] = rt.KindOf("FuncType", "")
-	sxirGrammar.DeclareStruct("GenDecl", "Tok", "s", "Specs", "l")
-	sxirGrammar.TypeKinds["GenDecl"] = rt.KindOf("GenDecl", "")
-	sxirGrammar.DeclareStruct("GoStmt", "Call", "-")
-	sxirGrammar.TypeKinds["GoStmt"] = rt.KindOf("GoStmt", "")
-	sxirGrammar.DeclareStruct("IfStmt", "Init", "n", "Cond", "-", "Body", "{BlockStmt}", "Else", "n")
-	sxirGrammar.TypeKinds["IfStmt"] = rt.KindOf("IfStmt", "")
-	sxirGrammar.DeclareStruct("ImportSpec", "Name", "n", "Path", "-")
-	sxirGrammar.TypeKinds["ImportSpec"] = rt.KindOf("ImportSpec", "")
-	sxirGrammar.DeclareStruct("IncDecStmt", "X", "-", "Tok", "s")
-	sxirGrammar.TypeKinds["IncDecStmt"] = rt.KindOf("IncDecStmt", "")
-	sxirGrammar.DeclareStruct("IndexExpr", "X", "-", "Index", "-")
-	sxirGrammar.TypeKinds["IndexExpr"] = rt.KindOf("IndexExpr", "")
-	sxirGrammar.DeclareStruct("IndexListExpr", "X", "-", "Indices", "l")
-	sxirGrammar.TypeKinds["IndexListExpr"] = rt.KindOf("IndexListExpr", "")
-	sxirGrammar.DeclareStruct("InterfaceType", "Methods", "{FieldList}")
-	sxirGrammar.TypeKinds["InterfaceType"] = rt.KindOf("InterfaceType", "")
-	sxirGrammar.DeclareStruct("KeyValueExpr", "Key", "-", "Value", "-")
-	sxirGrammar.TypeKinds["KeyValueExpr"] = rt.KindOf("KeyValueExpr", "")
-	sxirGrammar.DeclareStruct("LabeledStmt", "Label", "-", "Stmt", "-")
-	sxirGrammar.TypeKinds["LabeledStmt"] = rt.KindOf("LabeledStmt", "")
-	sxirGrammar.DeclareStruct("MapType", "Key", "-", "Value", "-")
-	sxirGrammar.TypeKinds["MapType"] = rt.KindOf("MapType", "")
-	sxirGrammar.DeclareStruct("ParenExpr", "X", "-")
-	sxirGrammar.TypeKinds["ParenExpr"] = rt.KindOf("ParenExpr", "")
-	sxirGrammar.DeclareStruct("RangeStmt", "Key", "n", "Value", "n", "Tok", "s", "X", "-", "Body", "{BlockStmt}")
-	sxirGrammar.TypeKinds["RangeStmt"] = rt.KindOf("RangeStmt", "")
-	sxirGrammar.DeclareStruct("ReturnStmt", "Results", "l")
-	sxirGrammar.TypeKinds["ReturnStmt"] = rt.KindOf("ReturnStmt", "")
-	sxirGrammar.DeclareStruct("SelectStmt", "Body", "{BlockStmt}")
-	sxirGrammar.TypeKinds["SelectStmt"] = rt.KindOf("SelectStmt", "")
-	sxirGrammar.DeclareStruct("SelectorExpr", "X", "-", "Sel", "-")
-	sxirGrammar.TypeKinds["SelectorExpr"] = rt.KindOf("SelectorExpr", "")
-	sxirGrammar.DeclareStruct("SendStmt", "Chan", "-", "Value", "-")
-	sxirGrammar.TypeKinds["SendStmt"] = rt.KindOf("SendStmt", "")
-	sxirGrammar.DeclareStruct("SliceExpr", "X", "-", "Low", "n", "High", "n", "Max", "n")
-	sxirGrammar.TypeKinds["SliceExpr"] = rt.KindOf("SliceExpr", "")
-	sxirGrammar.DeclareStruct("StarExpr", "X", "-")
-	sxirGrammar.TypeKinds["StarExpr"] = rt.KindOf("StarExpr", "")
-	sxirGrammar.DeclareStruct("StructType", "Fields", "{FieldList}")
-	sxirGrammar.TypeKinds["StructType"] = rt.KindOf("StructType", "")
-	sxirGrammar.DeclareStruct("SwitchStmt", "Init", "n", "Tag", "n", "Body", "{BlockStmt}")
-	sxirGrammar.TypeKinds["SwitchStmt"] = rt.KindOf("SwitchStmt", "")
-	sxirGrammar.DeclareStruct("TypeAssertExpr", "X", "-", "Type", "n")
-	sxirGrammar.TypeKinds["TypeAssertExpr"] = rt.KindOf("TypeAssertExpr", "")
-	sxirGrammar.DeclareStruct("TypeSpec", "Name", "-", "TypeParams", "n", "Assign", "n", "Type", "-")
-	sxirGrammar.TypeKinds["TypeSpec"] = rt.KindOf("TypeSpec", "")
-	sxirGrammar.DeclareStruct("TypeSwitchStmt", "Init", "n", "Assign", "-", "Body", "{BlockStmt}")
-	sxirGrammar.TypeKinds["TypeSwitchStmt"] = rt.KindOf("TypeSwitchStmt", "")
-	sxirGrammar.DeclareStruct("UnaryExpr", "Op", "s", "X", "-")
-	sxirGrammar.TypeKinds["UnaryExpr"] = rt.KindOf("UnaryExpr", "")
-	sxirGrammar.DeclareStruct("ValueSpec", "Names", "l", "Type", "n", "Values", "l")
-	sxirGrammar.TypeKinds["ValueSpec"] = rt.KindOf("ValueSpec", "")
-	sxirGrammar.NodeTypes["CharLit"] = rt.NewNodeTypeKinds("CharLit")
-	sxirGrammar.NodeTypes["FloatLit"] = rt.NewNodeTypeKinds("FloatLit")
-	sxirGrammar.NodeTypes["Ident"] = rt.NewNodeTypeKinds("Ident")
-	sxirGrammar.NodeTypes["ImagLit"] = rt.NewNodeTypeKinds("ImagLit")
-	sxirGrammar.NodeTypes["IntLit"] = rt.NewNodeTypeKinds("IntLit")
-	sxirGrammar.NodeTypes["StringLit"] = rt.NewNodeTypeKinds("StringLit")
+	for _, s := range sxirStructs {
+		sxirGrammar.DeclareStruct(s[0], s[1:]...)
+		sxirGrammar.TypeKinds[s[0]] = rt.KindOf(s[0], "")
+	}
+	for _, t := range sxirNodeTypeNames {
+		sxirGrammar.NodeTypes[t[0]] = rt.NewNodeTypeKinds(t[1])
+	}
 	sxirGrammar.Starts = []string{"main"}
 	sxirGrammar.DefaultStart = "main"
 	sxirGrammar.NoBudgetControls = true

@@ -1075,6 +1075,63 @@ var rulesExtras = [...]ruleExtra{
 	{155, "", "Int", "", 0},
 }
 
+var sxirStructs = [][]string{
+	{"Alias", "Ident", "-", "Expr", "-"},
+	{"BinaryExpr", "X", "-", "Op", "-", "Y", "-"},
+	{"CallExpr", "Fun", "-", "Args", "l"},
+	{"Comprehension", "Clauses", "l", "Value", "{StructLit}", "Fallback", "n"},
+	{"Ellipsis", "Type", "n"},
+	{"EmbedDecl", "Expr", "-", "Alias", "n"},
+	{"FallbackClause", "Body", "{StructLit}"},
+	{"Field", "Label", "-", "Alias", "n", "Constraint", "n", "Value", "-", "Attrs", "l"},
+	{"File", "Decls", "l"},
+	{"ForClause", "Key", "n", "Value", "-", "Source", "-"},
+	{"IfClause", "Condition", "-"},
+	{"ImportDecl", "Lparen", "n", "Specs", "l"},
+	{"ImportSpec", "Name", "n", "Path", "{String}"},
+	{"IndexExpr", "X", "-", "Index", "-", "Rbrack", "-"},
+	{"Interpolation", "Elts", "l"},
+	{"LetClause", "Ident", "-", "Expr", "-"},
+	{"ListLit", "Elts", "l"},
+	{"Package", "Name", "-"},
+	{"ParenExpr", "X", "-"},
+	{"PostfixAlias", "Label", "n", "Field", "-"},
+	{"PostfixExpr", "X", "-", "Op", "-"},
+	{"SelectorExpr", "X", "-", "Sel", "-"},
+	{"SliceExpr", "X", "-", "Low", "n", "High", "n"},
+	{"String", "Text", "s"},
+	{"StructLit", "Elts", "l"},
+	{"TryClause", "Ident", "n", "Expr", "n"},
+	{"UnaryExpr", "Op", "-", "X", "-"},
+}
+
+var sxirNodeTypeNames = [][2]string{
+	{"Attribute", "Attribute"},
+	{"Bool", "Bool"},
+	{"Bottom", "Bottom"},
+	{"Float", "Float"},
+	{"Ident", "Ident"},
+	{"Int", "Int"},
+	{"Null", "Null"},
+}
+
+var sxirGrammarRunKeys = []struct {
+	site       int
+	vars, bind []int
+}{
+	{1, []int{0}, nil},
+	{3, []int{0}, nil},
+	{4, []int{0}, nil},
+	{5, []int{0}, nil},
+	{6, []int{0}, nil},
+	{7, []int{0}, nil},
+	{8, []int{0}, nil},
+	{25, []int{0}, nil},
+	{32, []int{0}, nil},
+	{34, []int{0}, nil},
+	{35, []int{0}, nil},
+}
+
 var scope335 = []string{"a"}
 var scope336 = []string{"p"}
 var scope337 = []string{"a"}
@@ -1108,82 +1165,20 @@ var scope378 = []string{"a"}
 func init() {
 	rules = rt.NewRules(rulesSpec[:], rulesStrs[:], rulesExtras[:])
 	sxirGrammar.SetRules(rules, 109)
-	sxirGrammar.DeclareStruct("Alias", "Ident", "-", "Expr", "-")
-	sxirGrammar.TypeKinds["Alias"] = rt.KindOf("Alias", "")
-	sxirGrammar.DeclareStruct("BinaryExpr", "X", "-", "Op", "-", "Y", "-")
-	sxirGrammar.TypeKinds["BinaryExpr"] = rt.KindOf("BinaryExpr", "")
-	sxirGrammar.DeclareStruct("CallExpr", "Fun", "-", "Args", "l")
-	sxirGrammar.TypeKinds["CallExpr"] = rt.KindOf("CallExpr", "")
-	sxirGrammar.DeclareStruct("Comprehension", "Clauses", "l", "Value", "{StructLit}", "Fallback", "n")
-	sxirGrammar.TypeKinds["Comprehension"] = rt.KindOf("Comprehension", "")
-	sxirGrammar.DeclareStruct("Ellipsis", "Type", "n")
-	sxirGrammar.TypeKinds["Ellipsis"] = rt.KindOf("Ellipsis", "")
-	sxirGrammar.DeclareStruct("EmbedDecl", "Expr", "-", "Alias", "n")
-	sxirGrammar.TypeKinds["EmbedDecl"] = rt.KindOf("EmbedDecl", "")
-	sxirGrammar.DeclareStruct("FallbackClause", "Body", "{StructLit}")
-	sxirGrammar.TypeKinds["FallbackClause"] = rt.KindOf("FallbackClause", "")
-	sxirGrammar.DeclareStruct("Field", "Label", "-", "Alias", "n", "Constraint", "n", "Value", "-", "Attrs", "l")
-	sxirGrammar.TypeKinds["Field"] = rt.KindOf("Field", "")
-	sxirGrammar.DeclareStruct("File", "Decls", "l")
-	sxirGrammar.TypeKinds["File"] = rt.KindOf("File", "")
-	sxirGrammar.DeclareStruct("ForClause", "Key", "n", "Value", "-", "Source", "-")
-	sxirGrammar.TypeKinds["ForClause"] = rt.KindOf("ForClause", "")
-	sxirGrammar.DeclareStruct("IfClause", "Condition", "-")
-	sxirGrammar.TypeKinds["IfClause"] = rt.KindOf("IfClause", "")
-	sxirGrammar.DeclareStruct("ImportDecl", "Lparen", "n", "Specs", "l")
-	sxirGrammar.TypeKinds["ImportDecl"] = rt.KindOf("ImportDecl", "")
-	sxirGrammar.DeclareStruct("ImportSpec", "Name", "n", "Path", "{String}")
-	sxirGrammar.TypeKinds["ImportSpec"] = rt.KindOf("ImportSpec", "")
-	sxirGrammar.DeclareStruct("IndexExpr", "X", "-", "Index", "-", "Rbrack", "-")
-	sxirGrammar.TypeKinds["IndexExpr"] = rt.KindOf("IndexExpr", "")
-	sxirGrammar.DeclareStruct("Interpolation", "Elts", "l")
-	sxirGrammar.TypeKinds["Interpolation"] = rt.KindOf("Interpolation", "")
-	sxirGrammar.DeclareStruct("LetClause", "Ident", "-", "Expr", "-")
-	sxirGrammar.TypeKinds["LetClause"] = rt.KindOf("LetClause", "")
-	sxirGrammar.DeclareStruct("ListLit", "Elts", "l")
-	sxirGrammar.TypeKinds["ListLit"] = rt.KindOf("ListLit", "")
-	sxirGrammar.DeclareStruct("Package", "Name", "-")
-	sxirGrammar.TypeKinds["Package"] = rt.KindOf("Package", "")
-	sxirGrammar.DeclareStruct("ParenExpr", "X", "-")
-	sxirGrammar.TypeKinds["ParenExpr"] = rt.KindOf("ParenExpr", "")
-	sxirGrammar.DeclareStruct("PostfixAlias", "Label", "n", "Field", "-")
-	sxirGrammar.TypeKinds["PostfixAlias"] = rt.KindOf("PostfixAlias", "")
-	sxirGrammar.DeclareStruct("PostfixExpr", "X", "-", "Op", "-")
-	sxirGrammar.TypeKinds["PostfixExpr"] = rt.KindOf("PostfixExpr", "")
-	sxirGrammar.DeclareStruct("SelectorExpr", "X", "-", "Sel", "-")
-	sxirGrammar.TypeKinds["SelectorExpr"] = rt.KindOf("SelectorExpr", "")
-	sxirGrammar.DeclareStruct("SliceExpr", "X", "-", "Low", "n", "High", "n")
-	sxirGrammar.TypeKinds["SliceExpr"] = rt.KindOf("SliceExpr", "")
-	sxirGrammar.DeclareStruct("String", "Text", "s")
-	sxirGrammar.TypeKinds["String"] = rt.KindOf("String", "")
-	sxirGrammar.DeclareStruct("StructLit", "Elts", "l")
-	sxirGrammar.TypeKinds["StructLit"] = rt.KindOf("StructLit", "")
-	sxirGrammar.DeclareStruct("TryClause", "Ident", "n", "Expr", "n")
-	sxirGrammar.TypeKinds["TryClause"] = rt.KindOf("TryClause", "")
-	sxirGrammar.DeclareStruct("UnaryExpr", "Op", "-", "X", "-")
-	sxirGrammar.TypeKinds["UnaryExpr"] = rt.KindOf("UnaryExpr", "")
-	sxirGrammar.NodeTypes["Attribute"] = rt.NewNodeTypeKinds("Attribute")
-	sxirGrammar.NodeTypes["Bool"] = rt.NewNodeTypeKinds("Bool")
-	sxirGrammar.NodeTypes["Bottom"] = rt.NewNodeTypeKinds("Bottom")
-	sxirGrammar.NodeTypes["Float"] = rt.NewNodeTypeKinds("Float")
-	sxirGrammar.NodeTypes["Ident"] = rt.NewNodeTypeKinds("Ident")
-	sxirGrammar.NodeTypes["Int"] = rt.NewNodeTypeKinds("Int")
-	sxirGrammar.NodeTypes["Null"] = rt.NewNodeTypeKinds("Null")
+	for _, s := range sxirStructs {
+		sxirGrammar.DeclareStruct(s[0], s[1:]...)
+		sxirGrammar.TypeKinds[s[0]] = rt.KindOf(s[0], "")
+	}
+	for _, t := range sxirNodeTypeNames {
+		sxirGrammar.NodeTypes[t[0]] = rt.NewNodeTypeKinds(t[1])
+	}
 	sxirGrammar.Starts = []string{"main"}
 	sxirGrammar.DefaultStart = "main"
 	sxirGrammar.NoBudgetControls = true
 	sxirGrammar.SetVars([]string{"sv"}, []any{0})
-	sxirGrammar.SetRunKey(1, []int{0}, nil)
-	sxirGrammar.SetRunKey(3, []int{0}, nil)
-	sxirGrammar.SetRunKey(4, []int{0}, nil)
-	sxirGrammar.SetRunKey(5, []int{0}, nil)
-	sxirGrammar.SetRunKey(6, []int{0}, nil)
-	sxirGrammar.SetRunKey(7, []int{0}, nil)
-	sxirGrammar.SetRunKey(8, []int{0}, nil)
-	sxirGrammar.SetRunKey(25, []int{0}, nil)
-	sxirGrammar.SetRunKey(32, []int{0}, nil)
-	sxirGrammar.SetRunKey(34, []int{0}, nil)
-	sxirGrammar.SetRunKey(35, []int{0}, nil)
+	for _, k := range sxirGrammarRunKeys {
+		sxirGrammar.SetRunKey(k.site, k.vars, k.bind)
+	}
 	trules = rt.NewTRules(rules)
 	defer tinit()
 	trules[0].Entry = s0

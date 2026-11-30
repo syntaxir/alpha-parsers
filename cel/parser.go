@@ -590,6 +590,34 @@ var rulesExtras = [...]ruleExtra{
 	{47, "", "Name", "", 0},
 }
 
+var sxirStructs = [][]string{
+	{"Binary", "Left", "-", "Op", "-", "Right", "-"},
+	{"Call", "Target", "n", "Func", "-", "Args", "l"},
+	{"Conditional", "Cond", "-", "Then", "-", "Else", "-"},
+	{"Entry", "Key", "-", "Value", "-", "Optional", "b"},
+	{"Field", "Name", "-", "Value", "-", "Optional", "b"},
+	{"Index", "X", "-", "Index", "-", "Optional", "b"},
+	{"ListLit", "Elems", "l"},
+	{"MapLit", "Entries", "l"},
+	{"MessageLit", "Type", "-", "Fields", "l"},
+	{"Optional", "X", "-"},
+	{"Paren", "X", "-"},
+	{"Select", "X", "-", "Field", "-", "Optional", "b"},
+	{"Unary", "Op", "-", "X", "-"},
+}
+
+var sxirNodeTypeNames = [][2]string{
+	{"BoolLit", "BoolLit"},
+	{"BytesLit", "BytesLit"},
+	{"DoubleLit", "DoubleLit"},
+	{"Ident", "Ident"},
+	{"IntLit", "IntLit"},
+	{"Name", "Name"},
+	{"NullLit", "NullLit"},
+	{"StringLit", "StringLit"},
+	{"UintLit", "UintLit"},
+}
+
 var scope115 = []string{"o"}
 var scope116 = []string{"o"}
 var scope117 = []string{"x"}
@@ -631,41 +659,13 @@ var lit157 = []rune("%")
 func init() {
 	rules = rt.NewRules(rulesSpec[:], rulesStrs[:], rulesExtras[:])
 	sxirGrammar.SetRules(rules, 19)
-	sxirGrammar.DeclareStruct("Binary", "Left", "-", "Op", "-", "Right", "-")
-	sxirGrammar.TypeKinds["Binary"] = rt.KindOf("Binary", "")
-	sxirGrammar.DeclareStruct("Call", "Target", "n", "Func", "-", "Args", "l")
-	sxirGrammar.TypeKinds["Call"] = rt.KindOf("Call", "")
-	sxirGrammar.DeclareStruct("Conditional", "Cond", "-", "Then", "-", "Else", "-")
-	sxirGrammar.TypeKinds["Conditional"] = rt.KindOf("Conditional", "")
-	sxirGrammar.DeclareStruct("Entry", "Key", "-", "Value", "-", "Optional", "b")
-	sxirGrammar.TypeKinds["Entry"] = rt.KindOf("Entry", "")
-	sxirGrammar.DeclareStruct("Field", "Name", "-", "Value", "-", "Optional", "b")
-	sxirGrammar.TypeKinds["Field"] = rt.KindOf("Field", "")
-	sxirGrammar.DeclareStruct("Index", "X", "-", "Index", "-", "Optional", "b")
-	sxirGrammar.TypeKinds["Index"] = rt.KindOf("Index", "")
-	sxirGrammar.DeclareStruct("ListLit", "Elems", "l")
-	sxirGrammar.TypeKinds["ListLit"] = rt.KindOf("ListLit", "")
-	sxirGrammar.DeclareStruct("MapLit", "Entries", "l")
-	sxirGrammar.TypeKinds["MapLit"] = rt.KindOf("MapLit", "")
-	sxirGrammar.DeclareStruct("MessageLit", "Type", "-", "Fields", "l")
-	sxirGrammar.TypeKinds["MessageLit"] = rt.KindOf("MessageLit", "")
-	sxirGrammar.DeclareStruct("Optional", "X", "-")
-	sxirGrammar.TypeKinds["Optional"] = rt.KindOf("Optional", "")
-	sxirGrammar.DeclareStruct("Paren", "X", "-")
-	sxirGrammar.TypeKinds["Paren"] = rt.KindOf("Paren", "")
-	sxirGrammar.DeclareStruct("Select", "X", "-", "Field", "-", "Optional", "b")
-	sxirGrammar.TypeKinds["Select"] = rt.KindOf("Select", "")
-	sxirGrammar.DeclareStruct("Unary", "Op", "-", "X", "-")
-	sxirGrammar.TypeKinds["Unary"] = rt.KindOf("Unary", "")
-	sxirGrammar.NodeTypes["BoolLit"] = rt.NewNodeTypeKinds("BoolLit")
-	sxirGrammar.NodeTypes["BytesLit"] = rt.NewNodeTypeKinds("BytesLit")
-	sxirGrammar.NodeTypes["DoubleLit"] = rt.NewNodeTypeKinds("DoubleLit")
-	sxirGrammar.NodeTypes["Ident"] = rt.NewNodeTypeKinds("Ident")
-	sxirGrammar.NodeTypes["IntLit"] = rt.NewNodeTypeKinds("IntLit")
-	sxirGrammar.NodeTypes["Name"] = rt.NewNodeTypeKinds("Name")
-	sxirGrammar.NodeTypes["NullLit"] = rt.NewNodeTypeKinds("NullLit")
-	sxirGrammar.NodeTypes["StringLit"] = rt.NewNodeTypeKinds("StringLit")
-	sxirGrammar.NodeTypes["UintLit"] = rt.NewNodeTypeKinds("UintLit")
+	for _, s := range sxirStructs {
+		sxirGrammar.DeclareStruct(s[0], s[1:]...)
+		sxirGrammar.TypeKinds[s[0]] = rt.KindOf(s[0], "")
+	}
+	for _, t := range sxirNodeTypeNames {
+		sxirGrammar.NodeTypes[t[0]] = rt.NewNodeTypeKinds(t[1])
+	}
 	sxirGrammar.Starts = []string{"main"}
 	sxirGrammar.DefaultStart = "main"
 	sxirGrammar.NoBudgetControls = true

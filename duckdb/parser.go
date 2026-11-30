@@ -5096,6 +5096,250 @@ var rulesExtras = [...]ruleExtra{
 	{649, "", "StringLit", "", 0},
 }
 
+var sxirStructs = [][]string{
+	{"AlterCmd", "Kind", "s", "IfExists", "b", "IfNotExists", "b", "Column", "n", "Type", "n", "Generated", "n", "Constraints", "l", "Constraint", "n", "Name", "n", "Expr", "n", "Exprs", "l", "SortBy", "l", "Collate", "n", "Using", "n", "Value", "s", "Options", "l", "Identity", "l", "When", "s", "Behavior", "s", "Generic", "l"},
+	{"AlterDatabaseStmt", "IfExists", "b", "Name", "-", "Setting", "-", "Value", "-"},
+	{"AlterObjectSchemaStmt", "Object", "s", "IfExists", "b", "Name", "{Name}", "Schema", "-"},
+	{"AlterSequenceStmt", "IfExists", "b", "Name", "{Name}", "Options", "l"},
+	{"AlterTableStmt", "Object", "s", "IfExists", "b", "Name", "{Name}", "Only", "b", "Star", "b", "Commands", "l"},
+	{"AnalyzeStmt", "Verbose", "b", "Table", "n", "Columns", "l"},
+	{"AnyAll", "X", "-", "Op", "s", "Quantifier", "s", "Source", "-"},
+	{"ArrayDim", "Size", "n"},
+	{"ArrayLit", "Items", "l"},
+	{"ArraySubquery", "Query", "-"},
+	{"AtClause", "Unit", "s", "Value", "-"},
+	{"AtTimeZone", "X", "-", "Zone", "-"},
+	{"AttachStmt", "OrReplace", "b", "IfNotExists", "b", "Database", "b", "Path", "-", "Alias", "n", "Options", "l"},
+	{"BaseTable", "Prefix", "n", "Name", "{Name}", "Only", "b", "Star", "b", "Alias", "n", "At", "n", "Sample", "n"},
+	{"Between", "X", "-", "Lo", "-", "Hi", "-", "Negated", "b", "Symmetric", "b"},
+	{"Binary", "Left", "-", "Op", "-", "Right", "-"},
+	{"CTE", "Name", "-", "Columns", "l", "UsingKey", "l", "Materialized", "n", "Query", "-"},
+	{"CallStmt", "Func", "{FuncCall}"},
+	{"Case", "Arg", "n", "Whens", "l", "Else", "n"},
+	{"Cast", "X", "-", "Type", "{Type}", "Try", "b", "Shorthand", "b"},
+	{"CheckpointStmt", "Force", "b", "Database", "n"},
+	{"ColDef", "Name", "-", "Type", "{Type}", "Collate", "n"},
+	{"Collate", "X", "-", "Collation", "{Name}"},
+	{"ColumnConstraint", "Name", "n", "Kind", "s", "Expr", "n", "Reference", "n", "Collation", "n", "Compression", "n", "Options", "l"},
+	{"ColumnDef", "Name", "-", "Type", "n", "Generated", "n", "Constraints", "l"},
+	{"ColumnRef", "Parts", "l"},
+	{"ColumnsExpr", "Arg", "-", "Star", "b"},
+	{"CommentStmt", "Object", "s", "Name", "n", "Column", "n", "Comment", "n"},
+	{"CopyDatabaseStmt", "From", "-", "To", "-", "Flag", "s"},
+	{"CopyOption", "Name", "s", "Value", "s", "Columns", "l"},
+	{"CopyStmt", "Binary", "b", "Table", "n", "Columns", "l", "Query", "n", "Direction", "s", "Program", "b", "File", "n", "Std", "s", "Delimiters", "n", "Legacy", "l", "Options", "l"},
+	{"CreateIndexStmt", "Unique", "b", "Concurrently", "b", "IfNotExists", "b", "Name", "n", "Table", "{Name}", "Method", "n", "Params", "l", "Options", "l", "Where", "n"},
+	{"CreateMacroStmt", "OrReplace", "b", "Temp", "s", "Function", "b", "IfNotExists", "b", "Name", "{Name}", "Definitions", "l"},
+	{"CreateSchemaStmt", "OrReplace", "b", "IfNotExists", "b", "Name", "{Name}", "Elements", "l"},
+	{"CreateSecretStmt", "OrReplace", "b", "Persist", "s", "IfNotExists", "b", "Name", "n", "Storage", "n", "Options", "l"},
+	{"CreateSequenceStmt", "OrReplace", "b", "Temp", "s", "IfNotExists", "b", "Name", "{Name}", "Options", "l"},
+	{"CreateTableAsStmt", "OrReplace", "b", "Temp", "s", "IfNotExists", "b", "Name", "{Name}", "Columns", "l", "PartitionSorted", "l", "With", "l", "OnCommit", "s", "Source", "-", "WithData", "s"},
+	{"CreateTableStmt", "OrReplace", "b", "Temp", "s", "IfNotExists", "b", "Name", "{Name}", "Elements", "l", "PartitionSorted", "l", "With", "l", "OnCommit", "s"},
+	{"CreateTypeStmt", "OrReplace", "b", "Temp", "s", "IfNotExists", "b", "Name", "{Name}", "Enum", "b", "Values", "l", "Query", "n", "Type", "n"},
+	{"CreateViewStmt", "OrReplace", "b", "Temp", "s", "Recursive", "b", "IfNotExists", "b", "Name", "{Name}", "Columns", "l", "Options", "l", "Query", "-", "CheckOption", "s"},
+	{"DeallocateStmt", "Name", "n", "All", "b"},
+	{"DefElem", "Name", "-", "Value", "s"},
+	{"DeleteStmt", "With", "n", "Table", "{TargetTable}", "Using", "l", "Where", "n", "Returning", "l", "Truncate", "b"},
+	{"DetachStmt", "Database", "b", "IfExists", "b", "Name", "-"},
+	{"DistinctClause", "On", "l"},
+	{"DistinctFrom", "Left", "-", "Right", "-", "Negated", "b"},
+	{"DropSecretStmt", "Persist", "s", "IfExists", "b", "Name", "-", "Storage", "n"},
+	{"DropStmt", "Type", "s", "IfExists", "b", "Names", "l", "On", "n", "Behavior", "s"},
+	{"ExecuteStmt", "Name", "-", "Params", "l"},
+	{"Exists", "Query", "-"},
+	{"ExplainOption", "Name", "s", "Value", "s"},
+	{"ExplainStmt", "Analyze", "s", "Verbose", "b", "Options", "l", "Stmt", "-"},
+	{"ExportStmt", "Database", "n", "Path", "-", "Legacy", "l", "Options", "l"},
+	{"FieldStep", "Name", "-", "Call", "b", "Args", "l"},
+	{"Frame", "Unit", "s", "Start", "{FrameBound}", "End", "n", "Exclude", "s"},
+	{"FrameBound", "Kind", "s", "Expr", "n"},
+	{"FuncCall", "Name", "{Name}", "Quantifier", "s", "Args", "l", "Variadic", "n", "OrderBy", "n", "Nulls", "s", "WithinGroup", "n", "Filter", "n", "ExportState", "b", "Over", "n"},
+	{"FuncTable", "Prefix", "n", "Func", "n", "RowsFrom", "l", "Lateral", "b", "Ordinality", "b", "Alias", "n", "Sample", "n"},
+	{"GeneratedColumn", "When", "s", "Identity", "b", "SeqOptions", "l", "Expr", "n", "Storage", "s"},
+	{"GenericAlterOption", "Action", "s", "Name", "-", "Value", "n"},
+	{"GenericOption", "Name", "-", "Value", "n"},
+	{"GroupBy", "All", "b", "Items", "l"},
+	{"Grouping", "Name", "s", "Args", "l"},
+	{"GroupingSet", "Kind", "s", "Items", "l"},
+	{"ImportStmt", "Path", "-"},
+	{"In", "X", "-", "Negated", "b", "Query", "n", "Items", "l", "Source", "n"},
+	{"IndexElem", "Expr", "-", "Collate", "n", "Class", "n", "Direction", "s", "Nulls", "s"},
+	{"IndexStep", "Index", "-"},
+	{"Indirection", "X", "-", "Step", "-"},
+	{"InsertStmt", "With", "n", "OrAction", "s", "Table", "{Name}", "Alias", "n", "By", "s", "Columns", "l", "Overriding", "s", "Query", "n", "DefaultValues", "b", "OnConflict", "n", "Returning", "l"},
+	{"IntervalLit", "Value", "-", "Unit", "n"},
+	{"IntoClause", "Temp", "s", "Table", "{Name}"},
+	{"IsExpr", "X", "-", "Negated", "b", "Test", "s"},
+	{"IsOf", "X", "-", "Types", "l", "Negated", "b"},
+	{"Join", "Left", "-", "Kind", "s", "Right", "-", "On", "n", "Using", "l"},
+	{"Lambda", "Params", "l", "Body", "-", "Keyword", "b"},
+	{"Like", "X", "-", "Negated", "b", "Op", "s", "Pattern", "-", "Escape", "n"},
+	{"LimitClause", "Keyword", "s", "All", "b", "Value", "n", "Percent", "s", "Offset", "n"},
+	{"ListComp", "Expr", "-", "Vars", "l", "Source", "-", "Cond", "n"},
+	{"ListLit", "Items", "l"},
+	{"LoadStmt", "Install", "b", "Force", "b", "Name", "-", "Source", "n", "Version", "n"},
+	{"LockClause", "Strength", "s", "Of", "l", "Wait", "s"},
+	{"MacroDef", "Params", "l", "Expr", "n", "Query", "n"},
+	{"MacroParam", "Name", "-", "Type", "n", "Default", "n", "Arrow", "b"},
+	{"MapEntry", "Key", "-", "Value", "-"},
+	{"MapLit", "Entries", "l"},
+	{"MergeAction", "Kind", "s", "Set", "l", "ByName", "s", "Star", "b", "Columns", "l", "Values", "l", "DefaultValues", "b", "Message", "n"},
+	{"MergeStmt", "With", "n", "Target", "{TargetTable}", "Source", "-", "On", "n", "Using", "l", "Whens", "l", "Returning", "l"},
+	{"MergeWhen", "Not", "b", "By", "s", "Cond", "n", "Action", "{MergeAction}"},
+	{"Name", "Parts", "l"},
+	{"NamedArg", "Name", "-", "Value", "-", "Arrow", "b"},
+	{"Not", "X", "-"},
+	{"Number", "Text", "s"},
+	{"OffsetClause", "Value", "-", "Rows", "s"},
+	{"OnConflict", "Target", "l", "TargetWhere", "n", "Constraint", "n", "Nothing", "b", "Set", "l", "Where", "n"},
+	{"OrderBy", "Items", "l", "All", "b", "Direction", "s", "Nulls", "s"},
+	{"Paren", "X", "-"},
+	{"ParenQuery", "Query", "-"},
+	{"ParenTable", "Prefix", "n", "Table", "-", "Alias", "n"},
+	{"PartitionSorted", "Kind", "-", "Exprs", "l"},
+	{"PivotColumn", "Expr", "-", "In", "l", "Query", "n", "Enum", "n"},
+	{"PivotQuery", "Source", "-", "On", "l", "Using", "l", "GroupBy", "l"},
+	{"PivotRef", "Source", "-", "Aggregates", "l", "Values", "l", "GroupBy", "l", "Alias", "n"},
+	{"PivotValue", "Header", "l", "Items", "l", "Enum", "n"},
+	{"PositionalRef", "Index", "{Number}"},
+	{"PostfixOp", "X", "-", "Op", "-"},
+	{"PragmaStmt", "Name", "-", "Values", "l", "Args", "l", "Call", "b"},
+	{"PrepareStmt", "Name", "-", "Types", "l", "Stmt", "-"},
+	{"Reference", "Table", "{Name}", "Columns", "l", "Match", "n", "OnUpdate", "n", "OnDelete", "n"},
+	{"Reloption", "Name", "{Name}", "Value", "n", "Arg", "n"},
+	{"RenameItem", "From", "{Name}", "To", "-"},
+	{"RenameStmt", "Object", "s", "IfExists", "b", "Name", "{Name}", "Column", "n", "Constraint", "n", "NewName", "-"},
+	{"ReplaceItem", "Expr", "-", "Name", "-"},
+	{"ResetStmt", "Scope", "s", "Name", "n", "All", "b", "Special", "s"},
+	{"Row", "Items", "l", "Keyword", "b"},
+	{"RowsFromItem", "Func", "-", "ColDefs", "l"},
+	{"SampleClause", "Method", "n", "Value", "-", "Unit", "s", "Repeatable", "n", "Seed", "n"},
+	{"Script", "Statements", "l"},
+	{"SecretOption", "Name", "-", "Value", "-"},
+	{"Select", "With", "n", "Body", "-", "OrderBy", "n", "Limit", "n", "Offset", "n", "Locking", "l"},
+	{"SelectCore", "FromFirst", "b", "Distinct", "n", "Items", "l", "Into", "n", "From", "l", "Where", "n", "GroupBy", "n", "Having", "n", "Windows", "l", "Qualify", "n", "Sample", "n"},
+	{"SelectItem", "Expr", "-", "Alias", "n", "As", "b", "Prefix", "b"},
+	{"SeqOption", "Kind", "s", "Type", "n", "Value", "s", "Owner", "n"},
+	{"SetClause", "Targets", "l", "Value", "-", "Paren", "b"},
+	{"SetOp", "Left", "-", "Op", "s", "Quantifier", "s", "ByName", "b", "Right", "-"},
+	{"SetStmt", "Scope", "s", "Name", "n", "Values", "l", "TimeZone", "s", "FromCurrent", "b", "Schema", "n"},
+	{"ShowStmt", "Kind", "s", "Query", "n", "Name", "n", "Tables", "b", "From", "n", "Special", "s", "All", "b"},
+	{"SliceStep", "Lo", "n", "Hi", "n", "Stride", "n", "Dash", "b"},
+	{"SortItem", "Expr", "-", "Using", "s", "Direction", "s", "Nulls", "s"},
+	{"SpecialCall", "Name", "s", "Spec", "s", "Args", "l", "From", "l", "For", "n", "Placing", "n", "Chars", "n", "Type", "n"},
+	{"Star", "Qualifier", "n", "Exclude", "l", "Replace", "l", "Rename", "l"},
+	{"StructField", "Name", "-", "Value", "-"},
+	{"StructLit", "Fields", "l"},
+	{"Subquery", "Query", "-"},
+	{"SubqueryRef", "Prefix", "n", "Query", "-", "Lateral", "b", "Alias", "n", "Sample", "n"},
+	{"TableAlias", "Name", "n", "Columns", "l", "ColDefs", "l", "As", "b"},
+	{"TableConstraint", "Name", "n", "Kind", "s", "Columns", "l", "Expr", "n", "Reference", "n", "Index", "n", "Options", "l", "Attributes", "l"},
+	{"TableLike", "Table", "{Name}", "Options", "l"},
+	{"TableQuery", "Table", "{Name}"},
+	{"TargetTable", "Name", "{Name}", "Only", "b", "Star", "b", "Alias", "n", "As", "b"},
+	{"TransactionStmt", "Kind", "s", "Work", "s", "Mode", "s"},
+	{"Type", "Name", "s", "Mods", "l", "Fields", "l", "Elems", "l", "Dims", "l", "Zone", "s"},
+	{"TypeField", "Name", "-", "Type", "{Type}"},
+	{"TypedLit", "Type", "{Type}", "Value", "-"},
+	{"Unary", "Op", "-", "X", "-"},
+	{"UnpackExpr", "Arg", "-"},
+	{"UnpivotQuery", "Source", "-", "On", "l", "Name", "n", "Values", "l"},
+	{"UnpivotRef", "Source", "-", "IncludeNulls", "n", "Header", "l", "Values", "l", "Alias", "n"},
+	{"UnpivotValue", "Header", "l", "Items", "l"},
+	{"UpdateExtensionsStmt", "With", "n", "Names", "l"},
+	{"UpdateStmt", "With", "n", "Table", "{TargetTable}", "Set", "l", "From", "l", "Where", "n", "Returning", "l"},
+	{"UseStmt", "Name", "{Name}"},
+	{"VacuumStmt", "Full", "b", "Freeze", "b", "Verbose", "b", "Options", "l", "Analyze", "n", "Table", "n", "Columns", "l"},
+	{"ValuesClause", "Rows", "l"},
+	{"ValuesRef", "Prefix", "n", "Values", "{ValuesClause}", "Alias", "{TableAlias}", "Sample", "n"},
+	{"ValuesRow", "Items", "l"},
+	{"When", "Cond", "-", "Then", "-"},
+	{"WindowDef", "Name", "-", "Spec", "{WindowSpec}"},
+	{"WindowOver", "Name", "n", "Spec", "n"},
+	{"WindowSpec", "Base", "n", "PartitionBy", "l", "OrderBy", "n", "Frame", "n"},
+	{"With", "Recursive", "b", "CTEs", "l"},
+}
+
+var sxirNodeTypeNames = [][2]string{
+	{"BitLit", "BitLit"},
+	{"BoolLit", "BoolLit"},
+	{"DefaultExpr", "DefaultExpr"},
+	{"Ident", "Ident"},
+	{"IntervalUnit", "IntervalUnit"},
+	{"NullLit", "NullLit"},
+	{"Param", "Param"},
+	{"StringLit", "StringLit"},
+}
+
+var sxirGrammarRunKeys = []struct {
+	site       int
+	vars, bind []int
+}{
+	{13, []int{0}, nil},
+	{23, []int{0}, nil},
+	{28, []int{0}, nil},
+	{29, []int{0}, nil},
+	{30, []int{0}, nil},
+	{31, []int{0}, nil},
+	{32, []int{0}, nil},
+	{33, []int{0}, nil},
+	{34, []int{0}, nil},
+	{35, []int{0}, nil},
+	{36, []int{0}, nil},
+	{37, []int{0}, nil},
+	{38, []int{0}, nil},
+	{41, []int{0}, nil},
+	{43, []int{0}, nil},
+	{44, []int{0}, nil},
+	{45, []int{0}, nil},
+	{46, []int{0}, nil},
+	{47, []int{0}, nil},
+	{48, []int{0}, nil},
+	{49, []int{0}, nil},
+	{50, []int{0}, nil},
+	{51, []int{0}, nil},
+	{52, []int{0}, nil},
+	{53, []int{0}, nil},
+	{54, []int{0}, nil},
+	{55, []int{0}, nil},
+	{56, []int{0}, nil},
+	{57, []int{0}, nil},
+	{58, []int{0}, nil},
+	{59, []int{0}, nil},
+	{60, []int{0}, nil},
+	{61, []int{0}, nil},
+	{63, []int{0}, nil},
+	{64, []int{0}, nil},
+	{66, []int{0}, nil},
+	{68, []int{0}, nil},
+	{69, []int{0}, nil},
+	{70, []int{0}, nil},
+	{71, []int{0}, nil},
+	{72, []int{0}, nil},
+	{73, []int{0}, nil},
+	{76, []int{0}, nil},
+	{77, []int{0}, nil},
+	{78, []int{0}, nil},
+	{79, []int{0}, nil},
+	{80, []int{0}, nil},
+	{81, []int{0}, nil},
+	{82, []int{0}, nil},
+	{83, []int{0}, nil},
+	{84, []int{0}, nil},
+	{85, []int{0}, nil},
+	{86, []int{0}, nil},
+	{87, []int{0}, nil},
+	{88, []int{0}, nil},
+	{89, []int{0}, nil},
+	{91, []int{0}, nil},
+	{92, []int{0}, nil},
+	{93, []int{0}, nil},
+	{94, []int{0}, nil},
+	{95, []int{0}, nil},
+	{97, []int{0}, nil},
+	{98, []int{0}, nil},
+}
+
 var scope1204 = []string{"i"}
 var scope1205 = []string{"t"}
 var scope1206 = []string{"n"}
@@ -5458,403 +5702,20 @@ var lit1581 = []rune("::")
 func init() {
 	rules = rt.NewRules(rulesSpec[:], rulesStrs[:], rulesExtras[:])
 	sxirGrammar.SetRules(rules, 293)
-	sxirGrammar.DeclareStruct("AlterCmd", "Kind", "s", "IfExists", "b", "IfNotExists", "b", "Column", "n", "Type", "n", "Generated", "n", "Constraints", "l", "Constraint", "n", "Name", "n", "Expr", "n", "Exprs", "l", "SortBy", "l", "Collate", "n", "Using", "n", "Value", "s", "Options", "l", "Identity", "l", "When", "s", "Behavior", "s", "Generic", "l")
-	sxirGrammar.TypeKinds["AlterCmd"] = rt.KindOf("AlterCmd", "")
-	sxirGrammar.DeclareStruct("AlterDatabaseStmt", "IfExists", "b", "Name", "-", "Setting", "-", "Value", "-")
-	sxirGrammar.TypeKinds["AlterDatabaseStmt"] = rt.KindOf("AlterDatabaseStmt", "")
-	sxirGrammar.DeclareStruct("AlterObjectSchemaStmt", "Object", "s", "IfExists", "b", "Name", "{Name}", "Schema", "-")
-	sxirGrammar.TypeKinds["AlterObjectSchemaStmt"] = rt.KindOf("AlterObjectSchemaStmt", "")
-	sxirGrammar.DeclareStruct("AlterSequenceStmt", "IfExists", "b", "Name", "{Name}", "Options", "l")
-	sxirGrammar.TypeKinds["AlterSequenceStmt"] = rt.KindOf("AlterSequenceStmt", "")
-	sxirGrammar.DeclareStruct("AlterTableStmt", "Object", "s", "IfExists", "b", "Name", "{Name}", "Only", "b", "Star", "b", "Commands", "l")
-	sxirGrammar.TypeKinds["AlterTableStmt"] = rt.KindOf("AlterTableStmt", "")
-	sxirGrammar.DeclareStruct("AnalyzeStmt", "Verbose", "b", "Table", "n", "Columns", "l")
-	sxirGrammar.TypeKinds["AnalyzeStmt"] = rt.KindOf("AnalyzeStmt", "")
-	sxirGrammar.DeclareStruct("AnyAll", "X", "-", "Op", "s", "Quantifier", "s", "Source", "-")
-	sxirGrammar.TypeKinds["AnyAll"] = rt.KindOf("AnyAll", "")
-	sxirGrammar.DeclareStruct("ArrayDim", "Size", "n")
-	sxirGrammar.TypeKinds["ArrayDim"] = rt.KindOf("ArrayDim", "")
-	sxirGrammar.DeclareStruct("ArrayLit", "Items", "l")
-	sxirGrammar.TypeKinds["ArrayLit"] = rt.KindOf("ArrayLit", "")
-	sxirGrammar.DeclareStruct("ArraySubquery", "Query", "-")
-	sxirGrammar.TypeKinds["ArraySubquery"] = rt.KindOf("ArraySubquery", "")
-	sxirGrammar.DeclareStruct("AtClause", "Unit", "s", "Value", "-")
-	sxirGrammar.TypeKinds["AtClause"] = rt.KindOf("AtClause", "")
-	sxirGrammar.DeclareStruct("AtTimeZone", "X", "-", "Zone", "-")
-	sxirGrammar.TypeKinds["AtTimeZone"] = rt.KindOf("AtTimeZone", "")
-	sxirGrammar.DeclareStruct("AttachStmt", "OrReplace", "b", "IfNotExists", "b", "Database", "b", "Path", "-", "Alias", "n", "Options", "l")
-	sxirGrammar.TypeKinds["AttachStmt"] = rt.KindOf("AttachStmt", "")
-	sxirGrammar.DeclareStruct("BaseTable", "Prefix", "n", "Name", "{Name}", "Only", "b", "Star", "b", "Alias", "n", "At", "n", "Sample", "n")
-	sxirGrammar.TypeKinds["BaseTable"] = rt.KindOf("BaseTable", "")
-	sxirGrammar.DeclareStruct("Between", "X", "-", "Lo", "-", "Hi", "-", "Negated", "b", "Symmetric", "b")
-	sxirGrammar.TypeKinds["Between"] = rt.KindOf("Between", "")
-	sxirGrammar.DeclareStruct("Binary", "Left", "-", "Op", "-", "Right", "-")
-	sxirGrammar.TypeKinds["Binary"] = rt.KindOf("Binary", "")
-	sxirGrammar.DeclareStruct("CTE", "Name", "-", "Columns", "l", "UsingKey", "l", "Materialized", "n", "Query", "-")
-	sxirGrammar.TypeKinds["CTE"] = rt.KindOf("CTE", "")
-	sxirGrammar.DeclareStruct("CallStmt", "Func", "{FuncCall}")
-	sxirGrammar.TypeKinds["CallStmt"] = rt.KindOf("CallStmt", "")
-	sxirGrammar.DeclareStruct("Case", "Arg", "n", "Whens", "l", "Else", "n")
-	sxirGrammar.TypeKinds["Case"] = rt.KindOf("Case", "")
-	sxirGrammar.DeclareStruct("Cast", "X", "-", "Type", "{Type}", "Try", "b", "Shorthand", "b")
-	sxirGrammar.TypeKinds["Cast"] = rt.KindOf("Cast", "")
-	sxirGrammar.DeclareStruct("CheckpointStmt", "Force", "b", "Database", "n")
-	sxirGrammar.TypeKinds["CheckpointStmt"] = rt.KindOf("CheckpointStmt", "")
-	sxirGrammar.DeclareStruct("ColDef", "Name", "-", "Type", "{Type}", "Collate", "n")
-	sxirGrammar.TypeKinds["ColDef"] = rt.KindOf("ColDef", "")
-	sxirGrammar.DeclareStruct("Collate", "X", "-", "Collation", "{Name}")
-	sxirGrammar.TypeKinds["Collate"] = rt.KindOf("Collate", "")
-	sxirGrammar.DeclareStruct("ColumnConstraint", "Name", "n", "Kind", "s", "Expr", "n", "Reference", "n", "Collation", "n", "Compression", "n", "Options", "l")
-	sxirGrammar.TypeKinds["ColumnConstraint"] = rt.KindOf("ColumnConstraint", "")
-	sxirGrammar.DeclareStruct("ColumnDef", "Name", "-", "Type", "n", "Generated", "n", "Constraints", "l")
-	sxirGrammar.TypeKinds["ColumnDef"] = rt.KindOf("ColumnDef", "")
-	sxirGrammar.DeclareStruct("ColumnRef", "Parts", "l")
-	sxirGrammar.TypeKinds["ColumnRef"] = rt.KindOf("ColumnRef", "")
-	sxirGrammar.DeclareStruct("ColumnsExpr", "Arg", "-", "Star", "b")
-	sxirGrammar.TypeKinds["ColumnsExpr"] = rt.KindOf("ColumnsExpr", "")
-	sxirGrammar.DeclareStruct("CommentStmt", "Object", "s", "Name", "n", "Column", "n", "Comment", "n")
-	sxirGrammar.TypeKinds["CommentStmt"] = rt.KindOf("CommentStmt", "")
-	sxirGrammar.DeclareStruct("CopyDatabaseStmt", "From", "-", "To", "-", "Flag", "s")
-	sxirGrammar.TypeKinds["CopyDatabaseStmt"] = rt.KindOf("CopyDatabaseStmt", "")
-	sxirGrammar.DeclareStruct("CopyOption", "Name", "s", "Value", "s", "Columns", "l")
-	sxirGrammar.TypeKinds["CopyOption"] = rt.KindOf("CopyOption", "")
-	sxirGrammar.DeclareStruct("CopyStmt", "Binary", "b", "Table", "n", "Columns", "l", "Query", "n", "Direction", "s", "Program", "b", "File", "n", "Std", "s", "Delimiters", "n", "Legacy", "l", "Options", "l")
-	sxirGrammar.TypeKinds["CopyStmt"] = rt.KindOf("CopyStmt", "")
-	sxirGrammar.DeclareStruct("CreateIndexStmt", "Unique", "b", "Concurrently", "b", "IfNotExists", "b", "Name", "n", "Table", "{Name}", "Method", "n", "Params", "l", "Options", "l", "Where", "n")
-	sxirGrammar.TypeKinds["CreateIndexStmt"] = rt.KindOf("CreateIndexStmt", "")
-	sxirGrammar.DeclareStruct("CreateMacroStmt", "OrReplace", "b", "Temp", "s", "Function", "b", "IfNotExists", "b", "Name", "{Name}", "Definitions", "l")
-	sxirGrammar.TypeKinds["CreateMacroStmt"] = rt.KindOf("CreateMacroStmt", "")
-	sxirGrammar.DeclareStruct("CreateSchemaStmt", "OrReplace", "b", "IfNotExists", "b", "Name", "{Name}", "Elements", "l")
-	sxirGrammar.TypeKinds["CreateSchemaStmt"] = rt.KindOf("CreateSchemaStmt", "")
-	sxirGrammar.DeclareStruct("CreateSecretStmt", "OrReplace", "b", "Persist", "s", "IfNotExists", "b", "Name", "n", "Storage", "n", "Options", "l")
-	sxirGrammar.TypeKinds["CreateSecretStmt"] = rt.KindOf("CreateSecretStmt", "")
-	sxirGrammar.DeclareStruct("CreateSequenceStmt", "OrReplace", "b", "Temp", "s", "IfNotExists", "b", "Name", "{Name}", "Options", "l")
-	sxirGrammar.TypeKinds["CreateSequenceStmt"] = rt.KindOf("CreateSequenceStmt", "")
-	sxirGrammar.DeclareStruct("CreateTableAsStmt", "OrReplace", "b", "Temp", "s", "IfNotExists", "b", "Name", "{Name}", "Columns", "l", "PartitionSorted", "l", "With", "l", "OnCommit", "s", "Source", "-", "WithData", "s")
-	sxirGrammar.TypeKinds["CreateTableAsStmt"] = rt.KindOf("CreateTableAsStmt", "")
-	sxirGrammar.DeclareStruct("CreateTableStmt", "OrReplace", "b", "Temp", "s", "IfNotExists", "b", "Name", "{Name}", "Elements", "l", "PartitionSorted", "l", "With", "l", "OnCommit", "s")
-	sxirGrammar.TypeKinds["CreateTableStmt"] = rt.KindOf("CreateTableStmt", "")
-	sxirGrammar.DeclareStruct("CreateTypeStmt", "OrReplace", "b", "Temp", "s", "IfNotExists", "b", "Name", "{Name}", "Enum", "b", "Values", "l", "Query", "n", "Type", "n")
-	sxirGrammar.TypeKinds["CreateTypeStmt"] = rt.KindOf("CreateTypeStmt", "")
-	sxirGrammar.DeclareStruct("CreateViewStmt", "OrReplace", "b", "Temp", "s", "Recursive", "b", "IfNotExists", "b", "Name", "{Name}", "Columns", "l", "Options", "l", "Query", "-", "CheckOption", "s")
-	sxirGrammar.TypeKinds["CreateViewStmt"] = rt.KindOf("CreateViewStmt", "")
-	sxirGrammar.DeclareStruct("DeallocateStmt", "Name", "n", "All", "b")
-	sxirGrammar.TypeKinds["DeallocateStmt"] = rt.KindOf("DeallocateStmt", "")
-	sxirGrammar.DeclareStruct("DefElem", "Name", "-", "Value", "s")
-	sxirGrammar.TypeKinds["DefElem"] = rt.KindOf("DefElem", "")
-	sxirGrammar.DeclareStruct("DeleteStmt", "With", "n", "Table", "{TargetTable}", "Using", "l", "Where", "n", "Returning", "l", "Truncate", "b")
-	sxirGrammar.TypeKinds["DeleteStmt"] = rt.KindOf("DeleteStmt", "")
-	sxirGrammar.DeclareStruct("DetachStmt", "Database", "b", "IfExists", "b", "Name", "-")
-	sxirGrammar.TypeKinds["DetachStmt"] = rt.KindOf("DetachStmt", "")
-	sxirGrammar.DeclareStruct("DistinctClause", "On", "l")
-	sxirGrammar.TypeKinds["DistinctClause"] = rt.KindOf("DistinctClause", "")
-	sxirGrammar.DeclareStruct("DistinctFrom", "Left", "-", "Right", "-", "Negated", "b")
-	sxirGrammar.TypeKinds["DistinctFrom"] = rt.KindOf("DistinctFrom", "")
-	sxirGrammar.DeclareStruct("DropSecretStmt", "Persist", "s", "IfExists", "b", "Name", "-", "Storage", "n")
-	sxirGrammar.TypeKinds["DropSecretStmt"] = rt.KindOf("DropSecretStmt", "")
-	sxirGrammar.DeclareStruct("DropStmt", "Type", "s", "IfExists", "b", "Names", "l", "On", "n", "Behavior", "s")
-	sxirGrammar.TypeKinds["DropStmt"] = rt.KindOf("DropStmt", "")
-	sxirGrammar.DeclareStruct("ExecuteStmt", "Name", "-", "Params", "l")
-	sxirGrammar.TypeKinds["ExecuteStmt"] = rt.KindOf("ExecuteStmt", "")
-	sxirGrammar.DeclareStruct("Exists", "Query", "-")
-	sxirGrammar.TypeKinds["Exists"] = rt.KindOf("Exists", "")
-	sxirGrammar.DeclareStruct("ExplainOption", "Name", "s", "Value", "s")
-	sxirGrammar.TypeKinds["ExplainOption"] = rt.KindOf("ExplainOption", "")
-	sxirGrammar.DeclareStruct("ExplainStmt", "Analyze", "s", "Verbose", "b", "Options", "l", "Stmt", "-")
-	sxirGrammar.TypeKinds["ExplainStmt"] = rt.KindOf("ExplainStmt", "")
-	sxirGrammar.DeclareStruct("ExportStmt", "Database", "n", "Path", "-", "Legacy", "l", "Options", "l")
-	sxirGrammar.TypeKinds["ExportStmt"] = rt.KindOf("ExportStmt", "")
-	sxirGrammar.DeclareStruct("FieldStep", "Name", "-", "Call", "b", "Args", "l")
-	sxirGrammar.TypeKinds["FieldStep"] = rt.KindOf("FieldStep", "")
-	sxirGrammar.DeclareStruct("Frame", "Unit", "s", "Start", "{FrameBound}", "End", "n", "Exclude", "s")
-	sxirGrammar.TypeKinds["Frame"] = rt.KindOf("Frame", "")
-	sxirGrammar.DeclareStruct("FrameBound", "Kind", "s", "Expr", "n")
-	sxirGrammar.TypeKinds["FrameBound"] = rt.KindOf("FrameBound", "")
-	sxirGrammar.DeclareStruct("FuncCall", "Name", "{Name}", "Quantifier", "s", "Args", "l", "Variadic", "n", "OrderBy", "n", "Nulls", "s", "WithinGroup", "n", "Filter", "n", "ExportState", "b", "Over", "n")
-	sxirGrammar.TypeKinds["FuncCall"] = rt.KindOf("FuncCall", "")
-	sxirGrammar.DeclareStruct("FuncTable", "Prefix", "n", "Func", "n", "RowsFrom", "l", "Lateral", "b", "Ordinality", "b", "Alias", "n", "Sample", "n")
-	sxirGrammar.TypeKinds["FuncTable"] = rt.KindOf("FuncTable", "")
-	sxirGrammar.DeclareStruct("GeneratedColumn", "When", "s", "Identity", "b", "SeqOptions", "l", "Expr", "n", "Storage", "s")
-	sxirGrammar.TypeKinds["GeneratedColumn"] = rt.KindOf("GeneratedColumn", "")
-	sxirGrammar.DeclareStruct("GenericAlterOption", "Action", "s", "Name", "-", "Value", "n")
-	sxirGrammar.TypeKinds["GenericAlterOption"] = rt.KindOf("GenericAlterOption", "")
-	sxirGrammar.DeclareStruct("GenericOption", "Name", "-", "Value", "n")
-	sxirGrammar.TypeKinds["GenericOption"] = rt.KindOf("GenericOption", "")
-	sxirGrammar.DeclareStruct("GroupBy", "All", "b", "Items", "l")
-	sxirGrammar.TypeKinds["GroupBy"] = rt.KindOf("GroupBy", "")
-	sxirGrammar.DeclareStruct("Grouping", "Name", "s", "Args", "l")
-	sxirGrammar.TypeKinds["Grouping"] = rt.KindOf("Grouping", "")
-	sxirGrammar.DeclareStruct("GroupingSet", "Kind", "s", "Items", "l")
-	sxirGrammar.TypeKinds["GroupingSet"] = rt.KindOf("GroupingSet", "")
-	sxirGrammar.DeclareStruct("ImportStmt", "Path", "-")
-	sxirGrammar.TypeKinds["ImportStmt"] = rt.KindOf("ImportStmt", "")
-	sxirGrammar.DeclareStruct("In", "X", "-", "Negated", "b", "Query", "n", "Items", "l", "Source", "n")
-	sxirGrammar.TypeKinds["In"] = rt.KindOf("In", "")
-	sxirGrammar.DeclareStruct("IndexElem", "Expr", "-", "Collate", "n", "Class", "n", "Direction", "s", "Nulls", "s")
-	sxirGrammar.TypeKinds["IndexElem"] = rt.KindOf("IndexElem", "")
-	sxirGrammar.DeclareStruct("IndexStep", "Index", "-")
-	sxirGrammar.TypeKinds["IndexStep"] = rt.KindOf("IndexStep", "")
-	sxirGrammar.DeclareStruct("Indirection", "X", "-", "Step", "-")
-	sxirGrammar.TypeKinds["Indirection"] = rt.KindOf("Indirection", "")
-	sxirGrammar.DeclareStruct("InsertStmt", "With", "n", "OrAction", "s", "Table", "{Name}", "Alias", "n", "By", "s", "Columns", "l", "Overriding", "s", "Query", "n", "DefaultValues", "b", "OnConflict", "n", "Returning", "l")
-	sxirGrammar.TypeKinds["InsertStmt"] = rt.KindOf("InsertStmt", "")
-	sxirGrammar.DeclareStruct("IntervalLit", "Value", "-", "Unit", "n")
-	sxirGrammar.TypeKinds["IntervalLit"] = rt.KindOf("IntervalLit", "")
-	sxirGrammar.DeclareStruct("IntoClause", "Temp", "s", "Table", "{Name}")
-	sxirGrammar.TypeKinds["IntoClause"] = rt.KindOf("IntoClause", "")
-	sxirGrammar.DeclareStruct("IsExpr", "X", "-", "Negated", "b", "Test", "s")
-	sxirGrammar.TypeKinds["IsExpr"] = rt.KindOf("IsExpr", "")
-	sxirGrammar.DeclareStruct("IsOf", "X", "-", "Types", "l", "Negated", "b")
-	sxirGrammar.TypeKinds["IsOf"] = rt.KindOf("IsOf", "")
-	sxirGrammar.DeclareStruct("Join", "Left", "-", "Kind", "s", "Right", "-", "On", "n", "Using", "l")
-	sxirGrammar.TypeKinds["Join"] = rt.KindOf("Join", "")
-	sxirGrammar.DeclareStruct("Lambda", "Params", "l", "Body", "-", "Keyword", "b")
-	sxirGrammar.TypeKinds["Lambda"] = rt.KindOf("Lambda", "")
-	sxirGrammar.DeclareStruct("Like", "X", "-", "Negated", "b", "Op", "s", "Pattern", "-", "Escape", "n")
-	sxirGrammar.TypeKinds["Like"] = rt.KindOf("Like", "")
-	sxirGrammar.DeclareStruct("LimitClause", "Keyword", "s", "All", "b", "Value", "n", "Percent", "s", "Offset", "n")
-	sxirGrammar.TypeKinds["LimitClause"] = rt.KindOf("LimitClause", "")
-	sxirGrammar.DeclareStruct("ListComp", "Expr", "-", "Vars", "l", "Source", "-", "Cond", "n")
-	sxirGrammar.TypeKinds["ListComp"] = rt.KindOf("ListComp", "")
-	sxirGrammar.DeclareStruct("ListLit", "Items", "l")
-	sxirGrammar.TypeKinds["ListLit"] = rt.KindOf("ListLit", "")
-	sxirGrammar.DeclareStruct("LoadStmt", "Install", "b", "Force", "b", "Name", "-", "Source", "n", "Version", "n")
-	sxirGrammar.TypeKinds["LoadStmt"] = rt.KindOf("LoadStmt", "")
-	sxirGrammar.DeclareStruct("LockClause", "Strength", "s", "Of", "l", "Wait", "s")
-	sxirGrammar.TypeKinds["LockClause"] = rt.KindOf("LockClause", "")
-	sxirGrammar.DeclareStruct("MacroDef", "Params", "l", "Expr", "n", "Query", "n")
-	sxirGrammar.TypeKinds["MacroDef"] = rt.KindOf("MacroDef", "")
-	sxirGrammar.DeclareStruct("MacroParam", "Name", "-", "Type", "n", "Default", "n", "Arrow", "b")
-	sxirGrammar.TypeKinds["MacroParam"] = rt.KindOf("MacroParam", "")
-	sxirGrammar.DeclareStruct("MapEntry", "Key", "-", "Value", "-")
-	sxirGrammar.TypeKinds["MapEntry"] = rt.KindOf("MapEntry", "")
-	sxirGrammar.DeclareStruct("MapLit", "Entries", "l")
-	sxirGrammar.TypeKinds["MapLit"] = rt.KindOf("MapLit", "")
-	sxirGrammar.DeclareStruct("MergeAction", "Kind", "s", "Set", "l", "ByName", "s", "Star", "b", "Columns", "l", "Values", "l", "DefaultValues", "b", "Message", "n")
-	sxirGrammar.TypeKinds["MergeAction"] = rt.KindOf("MergeAction", "")
-	sxirGrammar.DeclareStruct("MergeStmt", "With", "n", "Target", "{TargetTable}", "Source", "-", "On", "n", "Using", "l", "Whens", "l", "Returning", "l")
-	sxirGrammar.TypeKinds["MergeStmt"] = rt.KindOf("MergeStmt", "")
-	sxirGrammar.DeclareStruct("MergeWhen", "Not", "b", "By", "s", "Cond", "n", "Action", "{MergeAction}")
-	sxirGrammar.TypeKinds["MergeWhen"] = rt.KindOf("MergeWhen", "")
-	sxirGrammar.DeclareStruct("Name", "Parts", "l")
-	sxirGrammar.TypeKinds["Name"] = rt.KindOf("Name", "")
-	sxirGrammar.DeclareStruct("NamedArg", "Name", "-", "Value", "-", "Arrow", "b")
-	sxirGrammar.TypeKinds["NamedArg"] = rt.KindOf("NamedArg", "")
-	sxirGrammar.DeclareStruct("Not", "X", "-")
-	sxirGrammar.TypeKinds["Not"] = rt.KindOf("Not", "")
-	sxirGrammar.DeclareStruct("Number", "Text", "s")
-	sxirGrammar.TypeKinds["Number"] = rt.KindOf("Number", "")
-	sxirGrammar.DeclareStruct("OffsetClause", "Value", "-", "Rows", "s")
-	sxirGrammar.TypeKinds["OffsetClause"] = rt.KindOf("OffsetClause", "")
-	sxirGrammar.DeclareStruct("OnConflict", "Target", "l", "TargetWhere", "n", "Constraint", "n", "Nothing", "b", "Set", "l", "Where", "n")
-	sxirGrammar.TypeKinds["OnConflict"] = rt.KindOf("OnConflict", "")
-	sxirGrammar.DeclareStruct("OrderBy", "Items", "l", "All", "b", "Direction", "s", "Nulls", "s")
-	sxirGrammar.TypeKinds["OrderBy"] = rt.KindOf("OrderBy", "")
-	sxirGrammar.DeclareStruct("Paren", "X", "-")
-	sxirGrammar.TypeKinds["Paren"] = rt.KindOf("Paren", "")
-	sxirGrammar.DeclareStruct("ParenQuery", "Query", "-")
-	sxirGrammar.TypeKinds["ParenQuery"] = rt.KindOf("ParenQuery", "")
-	sxirGrammar.DeclareStruct("ParenTable", "Prefix", "n", "Table", "-", "Alias", "n")
-	sxirGrammar.TypeKinds["ParenTable"] = rt.KindOf("ParenTable", "")
-	sxirGrammar.DeclareStruct("PartitionSorted", "Kind", "-", "Exprs", "l")
-	sxirGrammar.TypeKinds["PartitionSorted"] = rt.KindOf("PartitionSorted", "")
-	sxirGrammar.DeclareStruct("PivotColumn", "Expr", "-", "In", "l", "Query", "n", "Enum", "n")
-	sxirGrammar.TypeKinds["PivotColumn"] = rt.KindOf("PivotColumn", "")
-	sxirGrammar.DeclareStruct("PivotQuery", "Source", "-", "On", "l", "Using", "l", "GroupBy", "l")
-	sxirGrammar.TypeKinds["PivotQuery"] = rt.KindOf("PivotQuery", "")
-	sxirGrammar.DeclareStruct("PivotRef", "Source", "-", "Aggregates", "l", "Values", "l", "GroupBy", "l", "Alias", "n")
-	sxirGrammar.TypeKinds["PivotRef"] = rt.KindOf("PivotRef", "")
-	sxirGrammar.DeclareStruct("PivotValue", "Header", "l", "Items", "l", "Enum", "n")
-	sxirGrammar.TypeKinds["PivotValue"] = rt.KindOf("PivotValue", "")
-	sxirGrammar.DeclareStruct("PositionalRef", "Index", "{Number}")
-	sxirGrammar.TypeKinds["PositionalRef"] = rt.KindOf("PositionalRef", "")
-	sxirGrammar.DeclareStruct("PostfixOp", "X", "-", "Op", "-")
-	sxirGrammar.TypeKinds["PostfixOp"] = rt.KindOf("PostfixOp", "")
-	sxirGrammar.DeclareStruct("PragmaStmt", "Name", "-", "Values", "l", "Args", "l", "Call", "b")
-	sxirGrammar.TypeKinds["PragmaStmt"] = rt.KindOf("PragmaStmt", "")
-	sxirGrammar.DeclareStruct("PrepareStmt", "Name", "-", "Types", "l", "Stmt", "-")
-	sxirGrammar.TypeKinds["PrepareStmt"] = rt.KindOf("PrepareStmt", "")
-	sxirGrammar.DeclareStruct("Reference", "Table", "{Name}", "Columns", "l", "Match", "n", "OnUpdate", "n", "OnDelete", "n")
-	sxirGrammar.TypeKinds["Reference"] = rt.KindOf("Reference", "")
-	sxirGrammar.DeclareStruct("Reloption", "Name", "{Name}", "Value", "n", "Arg", "n")
-	sxirGrammar.TypeKinds["Reloption"] = rt.KindOf("Reloption", "")
-	sxirGrammar.DeclareStruct("RenameItem", "From", "{Name}", "To", "-")
-	sxirGrammar.TypeKinds["RenameItem"] = rt.KindOf("RenameItem", "")
-	sxirGrammar.DeclareStruct("RenameStmt", "Object", "s", "IfExists", "b", "Name", "{Name}", "Column", "n", "Constraint", "n", "NewName", "-")
-	sxirGrammar.TypeKinds["RenameStmt"] = rt.KindOf("RenameStmt", "")
-	sxirGrammar.DeclareStruct("ReplaceItem", "Expr", "-", "Name", "-")
-	sxirGrammar.TypeKinds["ReplaceItem"] = rt.KindOf("ReplaceItem", "")
-	sxirGrammar.DeclareStruct("ResetStmt", "Scope", "s", "Name", "n", "All", "b", "Special", "s")
-	sxirGrammar.TypeKinds["ResetStmt"] = rt.KindOf("ResetStmt", "")
-	sxirGrammar.DeclareStruct("Row", "Items", "l", "Keyword", "b")
-	sxirGrammar.TypeKinds["Row"] = rt.KindOf("Row", "")
-	sxirGrammar.DeclareStruct("RowsFromItem", "Func", "-", "ColDefs", "l")
-	sxirGrammar.TypeKinds["RowsFromItem"] = rt.KindOf("RowsFromItem", "")
-	sxirGrammar.DeclareStruct("SampleClause", "Method", "n", "Value", "-", "Unit", "s", "Repeatable", "n", "Seed", "n")
-	sxirGrammar.TypeKinds["SampleClause"] = rt.KindOf("SampleClause", "")
-	sxirGrammar.DeclareStruct("Script", "Statements", "l")
-	sxirGrammar.TypeKinds["Script"] = rt.KindOf("Script", "")
-	sxirGrammar.DeclareStruct("SecretOption", "Name", "-", "Value", "-")
-	sxirGrammar.TypeKinds["SecretOption"] = rt.KindOf("SecretOption", "")
-	sxirGrammar.DeclareStruct("Select", "With", "n", "Body", "-", "OrderBy", "n", "Limit", "n", "Offset", "n", "Locking", "l")
-	sxirGrammar.TypeKinds["Select"] = rt.KindOf("Select", "")
-	sxirGrammar.DeclareStruct("SelectCore", "FromFirst", "b", "Distinct", "n", "Items", "l", "Into", "n", "From", "l", "Where", "n", "GroupBy", "n", "Having", "n", "Windows", "l", "Qualify", "n", "Sample", "n")
-	sxirGrammar.TypeKinds["SelectCore"] = rt.KindOf("SelectCore", "")
-	sxirGrammar.DeclareStruct("SelectItem", "Expr", "-", "Alias", "n", "As", "b", "Prefix", "b")
-	sxirGrammar.TypeKinds["SelectItem"] = rt.KindOf("SelectItem", "")
-	sxirGrammar.DeclareStruct("SeqOption", "Kind", "s", "Type", "n", "Value", "s", "Owner", "n")
-	sxirGrammar.TypeKinds["SeqOption"] = rt.KindOf("SeqOption", "")
-	sxirGrammar.DeclareStruct("SetClause", "Targets", "l", "Value", "-", "Paren", "b")
-	sxirGrammar.TypeKinds["SetClause"] = rt.KindOf("SetClause", "")
-	sxirGrammar.DeclareStruct("SetOp", "Left", "-", "Op", "s", "Quantifier", "s", "ByName", "b", "Right", "-")
-	sxirGrammar.TypeKinds["SetOp"] = rt.KindOf("SetOp", "")
-	sxirGrammar.DeclareStruct("SetStmt", "Scope", "s", "Name", "n", "Values", "l", "TimeZone", "s", "FromCurrent", "b", "Schema", "n")
-	sxirGrammar.TypeKinds["SetStmt"] = rt.KindOf("SetStmt", "")
-	sxirGrammar.DeclareStruct("ShowStmt", "Kind", "s", "Query", "n", "Name", "n", "Tables", "b", "From", "n", "Special", "s", "All", "b")
-	sxirGrammar.TypeKinds["ShowStmt"] = rt.KindOf("ShowStmt", "")
-	sxirGrammar.DeclareStruct("SliceStep", "Lo", "n", "Hi", "n", "Stride", "n", "Dash", "b")
-	sxirGrammar.TypeKinds["SliceStep"] = rt.KindOf("SliceStep", "")
-	sxirGrammar.DeclareStruct("SortItem", "Expr", "-", "Using", "s", "Direction", "s", "Nulls", "s")
-	sxirGrammar.TypeKinds["SortItem"] = rt.KindOf("SortItem", "")
-	sxirGrammar.DeclareStruct("SpecialCall", "Name", "s", "Spec", "s", "Args", "l", "From", "l", "For", "n", "Placing", "n", "Chars", "n", "Type", "n")
-	sxirGrammar.TypeKinds["SpecialCall"] = rt.KindOf("SpecialCall", "")
-	sxirGrammar.DeclareStruct("Star", "Qualifier", "n", "Exclude", "l", "Replace", "l", "Rename", "l")
-	sxirGrammar.TypeKinds["Star"] = rt.KindOf("Star", "")
-	sxirGrammar.DeclareStruct("StructField", "Name", "-", "Value", "-")
-	sxirGrammar.TypeKinds["StructField"] = rt.KindOf("StructField", "")
-	sxirGrammar.DeclareStruct("StructLit", "Fields", "l")
-	sxirGrammar.TypeKinds["StructLit"] = rt.KindOf("StructLit", "")
-	sxirGrammar.DeclareStruct("Subquery", "Query", "-")
-	sxirGrammar.TypeKinds["Subquery"] = rt.KindOf("Subquery", "")
-	sxirGrammar.DeclareStruct("SubqueryRef", "Prefix", "n", "Query", "-", "Lateral", "b", "Alias", "n", "Sample", "n")
-	sxirGrammar.TypeKinds["SubqueryRef"] = rt.KindOf("SubqueryRef", "")
-	sxirGrammar.DeclareStruct("TableAlias", "Name", "n", "Columns", "l", "ColDefs", "l", "As", "b")
-	sxirGrammar.TypeKinds["TableAlias"] = rt.KindOf("TableAlias", "")
-	sxirGrammar.DeclareStruct("TableConstraint", "Name", "n", "Kind", "s", "Columns", "l", "Expr", "n", "Reference", "n", "Index", "n", "Options", "l", "Attributes", "l")
-	sxirGrammar.TypeKinds["TableConstraint"] = rt.KindOf("TableConstraint", "")
-	sxirGrammar.DeclareStruct("TableLike", "Table", "{Name}", "Options", "l")
-	sxirGrammar.TypeKinds["TableLike"] = rt.KindOf("TableLike", "")
-	sxirGrammar.DeclareStruct("TableQuery", "Table", "{Name}")
-	sxirGrammar.TypeKinds["TableQuery"] = rt.KindOf("TableQuery", "")
-	sxirGrammar.DeclareStruct("TargetTable", "Name", "{Name}", "Only", "b", "Star", "b", "Alias", "n", "As", "b")
-	sxirGrammar.TypeKinds["TargetTable"] = rt.KindOf("TargetTable", "")
-	sxirGrammar.DeclareStruct("TransactionStmt", "Kind", "s", "Work", "s", "Mode", "s")
-	sxirGrammar.TypeKinds["TransactionStmt"] = rt.KindOf("TransactionStmt", "")
-	sxirGrammar.DeclareStruct("Type", "Name", "s", "Mods", "l", "Fields", "l", "Elems", "l", "Dims", "l", "Zone", "s")
-	sxirGrammar.TypeKinds["Type"] = rt.KindOf("Type", "")
-	sxirGrammar.DeclareStruct("TypeField", "Name", "-", "Type", "{Type}")
-	sxirGrammar.TypeKinds["TypeField"] = rt.KindOf("TypeField", "")
-	sxirGrammar.DeclareStruct("TypedLit", "Type", "{Type}", "Value", "-")
-	sxirGrammar.TypeKinds["TypedLit"] = rt.KindOf("TypedLit", "")
-	sxirGrammar.DeclareStruct("Unary", "Op", "-", "X", "-")
-	sxirGrammar.TypeKinds["Unary"] = rt.KindOf("Unary", "")
-	sxirGrammar.DeclareStruct("UnpackExpr", "Arg", "-")
-	sxirGrammar.TypeKinds["UnpackExpr"] = rt.KindOf("UnpackExpr", "")
-	sxirGrammar.DeclareStruct("UnpivotQuery", "Source", "-", "On", "l", "Name", "n", "Values", "l")
-	sxirGrammar.TypeKinds["UnpivotQuery"] = rt.KindOf("UnpivotQuery", "")
-	sxirGrammar.DeclareStruct("UnpivotRef", "Source", "-", "IncludeNulls", "n", "Header", "l", "Values", "l", "Alias", "n")
-	sxirGrammar.TypeKinds["UnpivotRef"] = rt.KindOf("UnpivotRef", "")
-	sxirGrammar.DeclareStruct("UnpivotValue", "Header", "l", "Items", "l")
-	sxirGrammar.TypeKinds["UnpivotValue"] = rt.KindOf("UnpivotValue", "")
-	sxirGrammar.DeclareStruct("UpdateExtensionsStmt", "With", "n", "Names", "l")
-	sxirGrammar.TypeKinds["UpdateExtensionsStmt"] = rt.KindOf("UpdateExtensionsStmt", "")
-	sxirGrammar.DeclareStruct("UpdateStmt", "With", "n", "Table", "{TargetTable}", "Set", "l", "From", "l", "Where", "n", "Returning", "l")
-	sxirGrammar.TypeKinds["UpdateStmt"] = rt.KindOf("UpdateStmt", "")
-	sxirGrammar.DeclareStruct("UseStmt", "Name", "{Name}")
-	sxirGrammar.TypeKinds["UseStmt"] = rt.KindOf("UseStmt", "")
-	sxirGrammar.DeclareStruct("VacuumStmt", "Full", "b", "Freeze", "b", "Verbose", "b", "Options", "l", "Analyze", "n", "Table", "n", "Columns", "l")
-	sxirGrammar.TypeKinds["VacuumStmt"] = rt.KindOf("VacuumStmt", "")
-	sxirGrammar.DeclareStruct("ValuesClause", "Rows", "l")
-	sxirGrammar.TypeKinds["ValuesClause"] = rt.KindOf("ValuesClause", "")
-	sxirGrammar.DeclareStruct("ValuesRef", "Prefix", "n", "Values", "{ValuesClause}", "Alias", "{TableAlias}", "Sample", "n")
-	sxirGrammar.TypeKinds["ValuesRef"] = rt.KindOf("ValuesRef", "")
-	sxirGrammar.DeclareStruct("ValuesRow", "Items", "l")
-	sxirGrammar.TypeKinds["ValuesRow"] = rt.KindOf("ValuesRow", "")
-	sxirGrammar.DeclareStruct("When", "Cond", "-", "Then", "-")
-	sxirGrammar.TypeKinds["When"] = rt.KindOf("When", "")
-	sxirGrammar.DeclareStruct("WindowDef", "Name", "-", "Spec", "{WindowSpec}")
-	sxirGrammar.TypeKinds["WindowDef"] = rt.KindOf("WindowDef", "")
-	sxirGrammar.DeclareStruct("WindowOver", "Name", "n", "Spec", "n")
-	sxirGrammar.TypeKinds["WindowOver"] = rt.KindOf("WindowOver", "")
-	sxirGrammar.DeclareStruct("WindowSpec", "Base", "n", "PartitionBy", "l", "OrderBy", "n", "Frame", "n")
-	sxirGrammar.TypeKinds["WindowSpec"] = rt.KindOf("WindowSpec", "")
-	sxirGrammar.DeclareStruct("With", "Recursive", "b", "CTEs", "l")
-	sxirGrammar.TypeKinds["With"] = rt.KindOf("With", "")
-	sxirGrammar.NodeTypes["BitLit"] = rt.NewNodeTypeKinds("BitLit")
-	sxirGrammar.NodeTypes["BoolLit"] = rt.NewNodeTypeKinds("BoolLit")
-	sxirGrammar.NodeTypes["DefaultExpr"] = rt.NewNodeTypeKinds("DefaultExpr")
-	sxirGrammar.NodeTypes["Ident"] = rt.NewNodeTypeKinds("Ident")
-	sxirGrammar.NodeTypes["IntervalUnit"] = rt.NewNodeTypeKinds("IntervalUnit")
-	sxirGrammar.NodeTypes["NullLit"] = rt.NewNodeTypeKinds("NullLit")
-	sxirGrammar.NodeTypes["Param"] = rt.NewNodeTypeKinds("Param")
-	sxirGrammar.NodeTypes["StringLit"] = rt.NewNodeTypeKinds("StringLit")
+	for _, s := range sxirStructs {
+		sxirGrammar.DeclareStruct(s[0], s[1:]...)
+		sxirGrammar.TypeKinds[s[0]] = rt.KindOf(s[0], "")
+	}
+	for _, t := range sxirNodeTypeNames {
+		sxirGrammar.NodeTypes[t[0]] = rt.NewNodeTypeKinds(t[1])
+	}
 	sxirGrammar.Starts = []string{"main"}
 	sxirGrammar.DefaultStart = "main"
 	sxirGrammar.NoBudgetControls = true
 	sxirGrammar.SetVars([]string{"tag"}, []any{""})
-	sxirGrammar.SetRunKey(13, []int{0}, nil)
-	sxirGrammar.SetRunKey(23, []int{0}, nil)
-	sxirGrammar.SetRunKey(28, []int{0}, nil)
-	sxirGrammar.SetRunKey(29, []int{0}, nil)
-	sxirGrammar.SetRunKey(30, []int{0}, nil)
-	sxirGrammar.SetRunKey(31, []int{0}, nil)
-	sxirGrammar.SetRunKey(32, []int{0}, nil)
-	sxirGrammar.SetRunKey(33, []int{0}, nil)
-	sxirGrammar.SetRunKey(34, []int{0}, nil)
-	sxirGrammar.SetRunKey(35, []int{0}, nil)
-	sxirGrammar.SetRunKey(36, []int{0}, nil)
-	sxirGrammar.SetRunKey(37, []int{0}, nil)
-	sxirGrammar.SetRunKey(38, []int{0}, nil)
-	sxirGrammar.SetRunKey(41, []int{0}, nil)
-	sxirGrammar.SetRunKey(43, []int{0}, nil)
-	sxirGrammar.SetRunKey(44, []int{0}, nil)
-	sxirGrammar.SetRunKey(45, []int{0}, nil)
-	sxirGrammar.SetRunKey(46, []int{0}, nil)
-	sxirGrammar.SetRunKey(47, []int{0}, nil)
-	sxirGrammar.SetRunKey(48, []int{0}, nil)
-	sxirGrammar.SetRunKey(49, []int{0}, nil)
-	sxirGrammar.SetRunKey(50, []int{0}, nil)
-	sxirGrammar.SetRunKey(51, []int{0}, nil)
-	sxirGrammar.SetRunKey(52, []int{0}, nil)
-	sxirGrammar.SetRunKey(53, []int{0}, nil)
-	sxirGrammar.SetRunKey(54, []int{0}, nil)
-	sxirGrammar.SetRunKey(55, []int{0}, nil)
-	sxirGrammar.SetRunKey(56, []int{0}, nil)
-	sxirGrammar.SetRunKey(57, []int{0}, nil)
-	sxirGrammar.SetRunKey(58, []int{0}, nil)
-	sxirGrammar.SetRunKey(59, []int{0}, nil)
-	sxirGrammar.SetRunKey(60, []int{0}, nil)
-	sxirGrammar.SetRunKey(61, []int{0}, nil)
-	sxirGrammar.SetRunKey(63, []int{0}, nil)
-	sxirGrammar.SetRunKey(64, []int{0}, nil)
-	sxirGrammar.SetRunKey(66, []int{0}, nil)
-	sxirGrammar.SetRunKey(68, []int{0}, nil)
-	sxirGrammar.SetRunKey(69, []int{0}, nil)
-	sxirGrammar.SetRunKey(70, []int{0}, nil)
-	sxirGrammar.SetRunKey(71, []int{0}, nil)
-	sxirGrammar.SetRunKey(72, []int{0}, nil)
-	sxirGrammar.SetRunKey(73, []int{0}, nil)
-	sxirGrammar.SetRunKey(76, []int{0}, nil)
-	sxirGrammar.SetRunKey(77, []int{0}, nil)
-	sxirGrammar.SetRunKey(78, []int{0}, nil)
-	sxirGrammar.SetRunKey(79, []int{0}, nil)
-	sxirGrammar.SetRunKey(80, []int{0}, nil)
-	sxirGrammar.SetRunKey(81, []int{0}, nil)
-	sxirGrammar.SetRunKey(82, []int{0}, nil)
-	sxirGrammar.SetRunKey(83, []int{0}, nil)
-	sxirGrammar.SetRunKey(84, []int{0}, nil)
-	sxirGrammar.SetRunKey(85, []int{0}, nil)
-	sxirGrammar.SetRunKey(86, []int{0}, nil)
-	sxirGrammar.SetRunKey(87, []int{0}, nil)
-	sxirGrammar.SetRunKey(88, []int{0}, nil)
-	sxirGrammar.SetRunKey(89, []int{0}, nil)
-	sxirGrammar.SetRunKey(91, []int{0}, nil)
-	sxirGrammar.SetRunKey(92, []int{0}, nil)
-	sxirGrammar.SetRunKey(93, []int{0}, nil)
-	sxirGrammar.SetRunKey(94, []int{0}, nil)
-	sxirGrammar.SetRunKey(95, []int{0}, nil)
-	sxirGrammar.SetRunKey(97, []int{0}, nil)
-	sxirGrammar.SetRunKey(98, []int{0}, nil)
+	for _, k := range sxirGrammarRunKeys {
+		sxirGrammar.SetRunKey(k.site, k.vars, k.bind)
+	}
 	trules = rt.NewTRules(rules)
 	defer tinit()
 	trules[72].OperatorsRule = &rt.TOperatorsRule{

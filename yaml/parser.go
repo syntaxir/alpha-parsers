@@ -703,6 +703,25 @@ var rulesExtras = [...]ruleExtra{
 	{29, "", "Alias", "", 0},
 }
 
+var sxirStructs = [][]string{
+	{"Directive", "Name", "-", "Params", "l"},
+	{"Document", "Directives", "l", "Start", "n", "Root", "-", "End", "n"},
+	{"Mapping", "Props", "n", "Flow", "b", "Pairs", "l"},
+	{"Pair", "Key", "-", "Value", "-"},
+	{"Properties", "Tag", "n", "Anchor", "n"},
+	{"Scalar", "Props", "n", "Style", "i", "Indent", "i", "Text", "s"},
+	{"Sequence", "Props", "n", "Flow", "b", "Items", "l"},
+	{"Stream", "Documents", "l"},
+}
+
+var sxirNodeTypeNames = [][2]string{
+	{"Alias", "Alias"},
+	{"Anchor", "Anchor"},
+	{"Marker", "Marker"},
+	{"Tag", "Tag"},
+	{"Word", "Word"},
+}
+
 var scope213 = []string{}
 var scope218 = []string{}
 var scope225 = []string{"e"}
@@ -862,6 +881,52 @@ var recRulesStrs = [...][]string{
 }
 
 var recRulesExtras = [...]ruleExtra{}
+
+var sxirGrammarRunKeys = []struct {
+	site       int
+	vars, bind []int
+}{
+	{19, []int{1, 0}, nil},
+	{21, []int{1, 0}, nil},
+	{23, []int{1, 0}, nil},
+	{24, []int{1, 0}, nil},
+	{28, []int{0}, nil},
+	{31, []int{0}, []int{0}},
+	{33, []int{0}, nil},
+	{34, []int{0}, nil},
+	{35, []int{0}, nil},
+	{41, []int{1, 0}, nil},
+	{42, []int{1, 0}, nil},
+	{44, []int{0}, nil},
+	{46, []int{0}, nil},
+	{48, []int{0}, nil},
+	{50, []int{0}, nil},
+	{52, []int{0}, nil},
+	{54, []int{0}, nil},
+}
+
+var sxirRecGrammarRunKeys = []struct {
+	site       int
+	vars, bind []int
+}{
+	{19, []int{1, 0}, nil},
+	{21, []int{1, 0}, nil},
+	{23, []int{1, 0}, nil},
+	{24, []int{1, 0}, nil},
+	{28, []int{0}, nil},
+	{31, []int{0}, []int{0}},
+	{33, []int{0}, nil},
+	{34, []int{0}, nil},
+	{35, []int{0}, nil},
+	{41, []int{1, 0}, nil},
+	{42, []int{1, 0}, nil},
+	{44, []int{0}, nil},
+	{46, []int{0}, nil},
+	{48, []int{0}, nil},
+	{50, []int{0}, nil},
+	{52, []int{0}, nil},
+	{54, []int{0}, nil},
+}
 
 var scope269 = []string{"d"}
 var scope270 = []string{"e"}
@@ -1701,27 +1766,13 @@ func init() {
 	rules[182].Body = e188
 	rules[183].Body = e189
 	rules[185].Body = e190
-	sxirGrammar.DeclareStruct("Directive", "Name", "-", "Params", "l")
-	sxirGrammar.TypeKinds["Directive"] = rt.KindOf("Directive", "")
-	sxirGrammar.DeclareStruct("Document", "Directives", "l", "Start", "n", "Root", "-", "End", "n")
-	sxirGrammar.TypeKinds["Document"] = rt.KindOf("Document", "")
-	sxirGrammar.DeclareStruct("Mapping", "Props", "n", "Flow", "b", "Pairs", "l")
-	sxirGrammar.TypeKinds["Mapping"] = rt.KindOf("Mapping", "")
-	sxirGrammar.DeclareStruct("Pair", "Key", "-", "Value", "-")
-	sxirGrammar.TypeKinds["Pair"] = rt.KindOf("Pair", "")
-	sxirGrammar.DeclareStruct("Properties", "Tag", "n", "Anchor", "n")
-	sxirGrammar.TypeKinds["Properties"] = rt.KindOf("Properties", "")
-	sxirGrammar.DeclareStruct("Scalar", "Props", "n", "Style", "i", "Indent", "i", "Text", "s")
-	sxirGrammar.TypeKinds["Scalar"] = rt.KindOf("Scalar", "")
-	sxirGrammar.DeclareStruct("Sequence", "Props", "n", "Flow", "b", "Items", "l")
-	sxirGrammar.TypeKinds["Sequence"] = rt.KindOf("Sequence", "")
-	sxirGrammar.DeclareStruct("Stream", "Documents", "l")
-	sxirGrammar.TypeKinds["Stream"] = rt.KindOf("Stream", "")
-	sxirGrammar.NodeTypes["Alias"] = rt.NewNodeTypeKinds("Alias")
-	sxirGrammar.NodeTypes["Anchor"] = rt.NewNodeTypeKinds("Anchor")
-	sxirGrammar.NodeTypes["Marker"] = rt.NewNodeTypeKinds("Marker")
-	sxirGrammar.NodeTypes["Tag"] = rt.NewNodeTypeKinds("Tag")
-	sxirGrammar.NodeTypes["Word"] = rt.NewNodeTypeKinds("Word")
+	for _, s := range sxirStructs {
+		sxirGrammar.DeclareStruct(s[0], s[1:]...)
+		sxirGrammar.TypeKinds[s[0]] = rt.KindOf(s[0], "")
+	}
+	for _, t := range sxirNodeTypeNames {
+		sxirGrammar.NodeTypes[t[0]] = rt.NewNodeTypeKinds(t[1])
+	}
 	recRules = rt.NewRules(recRulesSpec[:], recRulesStrs[:], recRulesExtras[:])
 	sxirRecGrammar.SetRules(recRules, 51)
 	recRules[0].Body = e193
@@ -1785,41 +1836,13 @@ func init() {
 	sxirGrammar.Starts = []string{"main"}
 	sxirGrammar.DefaultStart = "main"
 	sxirGrammar.SetVars([]string{"n", "c"}, []any{0, ""})
-	sxirGrammar.SetRunKey(19, []int{1, 0}, nil)
-	sxirGrammar.SetRunKey(21, []int{1, 0}, nil)
-	sxirGrammar.SetRunKey(23, []int{1, 0}, nil)
-	sxirGrammar.SetRunKey(24, []int{1, 0}, nil)
-	sxirGrammar.SetRunKey(28, []int{0}, nil)
-	sxirGrammar.SetRunKey(31, []int{0}, []int{0})
-	sxirGrammar.SetRunKey(33, []int{0}, nil)
-	sxirGrammar.SetRunKey(34, []int{0}, nil)
-	sxirGrammar.SetRunKey(35, []int{0}, nil)
-	sxirGrammar.SetRunKey(41, []int{1, 0}, nil)
-	sxirGrammar.SetRunKey(42, []int{1, 0}, nil)
-	sxirGrammar.SetRunKey(44, []int{0}, nil)
-	sxirGrammar.SetRunKey(46, []int{0}, nil)
-	sxirGrammar.SetRunKey(48, []int{0}, nil)
-	sxirGrammar.SetRunKey(50, []int{0}, nil)
-	sxirGrammar.SetRunKey(52, []int{0}, nil)
-	sxirGrammar.SetRunKey(54, []int{0}, nil)
+	for _, k := range sxirGrammarRunKeys {
+		sxirGrammar.SetRunKey(k.site, k.vars, k.bind)
+	}
 	sxirRecGrammar.Share(sxirGrammar)
-	sxirRecGrammar.SetRunKey(19, []int{1, 0}, nil)
-	sxirRecGrammar.SetRunKey(21, []int{1, 0}, nil)
-	sxirRecGrammar.SetRunKey(23, []int{1, 0}, nil)
-	sxirRecGrammar.SetRunKey(24, []int{1, 0}, nil)
-	sxirRecGrammar.SetRunKey(28, []int{0}, nil)
-	sxirRecGrammar.SetRunKey(31, []int{0}, []int{0})
-	sxirRecGrammar.SetRunKey(33, []int{0}, nil)
-	sxirRecGrammar.SetRunKey(34, []int{0}, nil)
-	sxirRecGrammar.SetRunKey(35, []int{0}, nil)
-	sxirRecGrammar.SetRunKey(41, []int{1, 0}, nil)
-	sxirRecGrammar.SetRunKey(42, []int{1, 0}, nil)
-	sxirRecGrammar.SetRunKey(44, []int{0}, nil)
-	sxirRecGrammar.SetRunKey(46, []int{0}, nil)
-	sxirRecGrammar.SetRunKey(48, []int{0}, nil)
-	sxirRecGrammar.SetRunKey(50, []int{0}, nil)
-	sxirRecGrammar.SetRunKey(52, []int{0}, nil)
-	sxirRecGrammar.SetRunKey(54, []int{0}, nil)
+	for _, k := range sxirRecGrammarRunKeys {
+		sxirRecGrammar.SetRunKey(k.site, k.vars, k.bind)
+	}
 	trules = rt.NewTRules(rules)
 	defer tinit()
 	trules[0].Entry = s0
