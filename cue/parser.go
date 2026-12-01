@@ -15817,36 +15817,117 @@ fail:
 }
 
 func s222(p *rt.TParser) (any, bool) {
-	var start, x1 int
+	var start, x1, x8, x9, x11, x16, x17, x19 int
 	var v any
-	var ok bool
+	var ok, x12, x20 bool
+	var x10, x18 rune
 	start = p.Pos
 	x1 = p.Pos
-	if _, ok = s220(p); !ok {
+	x8 = p.Pos
+	x9 = 0
+	for {
+		x10, x11, x12 = p.NextOrdinary()
+		if !x12 || !(x10 == 32 || x10 == 9 || x10 == 13) {
+			break
+		}
+		p.Pos = p.Pos + x11
+		x9++
+	}
+	if !(!p.HasCharOrdinary(63, false) && p.Depth <= p.MaxDepth) {
+		p.Pos = x8
+		goto L7
+	}
+	if x9 >= 16 {
+		p.Pos = x8
+		x9 = 0
+		for {
+			x10, x11, x12 = p.NextOrdinary()
+			if !x12 || !(x10 == 32 || x10 == 9 || x10 == 13) {
+				p.Expect(p.Pos, 13)
+				break
+			}
+			p.Pos += x11
+			x9++
+			if x9 == 16 {
+				x9 = p.ScanReach(39, x8, x9)
+			}
+		}
+		p.ScanEnd(39, x8, x9)
+		p.Expect(p.Pos, 21)
+		p.Pos = x8
 		goto L3
+	}
+	p.Expect(p.Pos, 13)
+	p.Expect(p.Pos, 21)
+	p.Pos = x8
+	goto L3
+L7:
+	if _, ok = s220(p); !ok {
+		goto L4
 	}
 	if p.Pos < len(p.In) && p.In[p.Pos] == 63 {
 		p.Pos++
 	} else if _, ok = p.Parser.MatchLiteral(lit52, "?", 21, false); !ok {
-		goto L3
-	}
-	goto L2
-L3:
-	p.Pos = x1
-	if _, ok = s220(p); !ok {
-		goto L4
-	}
-	if p.Pos < len(p.In) && p.In[p.Pos] == 33 {
-		p.Pos++
-	} else if _, ok = p.Parser.MatchLiteral(lit54, "!", 22, false); !ok {
-		goto L4
-	}
-	if _, ok = u217(p); !ok {
 		goto L4
 	}
 	goto L2
 L4:
 	p.Pos = x1
+L3:
+	x16 = p.Pos
+	x17 = 0
+	for {
+		x18, x19, x20 = p.NextOrdinary()
+		if !x20 || !(x18 == 32 || x18 == 9 || x18 == 13) {
+			break
+		}
+		p.Pos = p.Pos + x19
+		x17++
+	}
+	if !(!p.HasCharOrdinary(33, false) && p.Depth <= p.MaxDepth) {
+		p.Pos = x16
+		goto L15
+	}
+	if x17 >= 16 {
+		p.Pos = x16
+		x17 = 0
+		for {
+			x18, x19, x20 = p.NextOrdinary()
+			if !x20 || !(x18 == 32 || x18 == 9 || x18 == 13) {
+				p.Expect(p.Pos, 13)
+				break
+			}
+			p.Pos += x19
+			x17++
+			if x17 == 16 {
+				x17 = p.ScanReach(39, x16, x17)
+			}
+		}
+		p.ScanEnd(39, x16, x17)
+		p.Expect(p.Pos, 22)
+		p.Pos = x16
+		goto L5
+	}
+	p.Expect(p.Pos, 13)
+	p.Expect(p.Pos, 22)
+	p.Pos = x16
+	goto L5
+L15:
+	if _, ok = s220(p); !ok {
+		goto L6
+	}
+	if p.Pos < len(p.In) && p.In[p.Pos] == 33 {
+		p.Pos++
+	} else if _, ok = p.Parser.MatchLiteral(lit54, "!", 22, false); !ok {
+		goto L6
+	}
+	if _, ok = u217(p); !ok {
+		goto L6
+	}
+	goto L2
+L6:
+	p.Pos = x1
+L5:
 	goto fail
 L2:
 	v = nil
@@ -15857,44 +15938,125 @@ fail:
 }
 
 func s223(p *rt.TParser) (any, bool) {
-	var start, x1 int
+	var start, x1, x9, x10, x12, x17, x18, x20 int
 	var v any
-	var ok bool
+	var ok, x13, x21 bool
+	var x11, x19 rune
 	start = p.Pos
 	x1 = p.Pos
-	if _, ok = s220(p); !ok {
+	x9 = p.Pos
+	x10 = 0
+	for {
+		x11, x12, x13 = p.NextOrdinary()
+		if !x13 || !(x11 == 32 || x11 == 9 || x11 == 13) {
+			break
+		}
+		p.Pos = p.Pos + x12
+		x10++
+	}
+	if !(!p.HasCharOrdinary(63, false) && p.Depth <= p.MaxDepth) {
+		p.Pos = x9
+		goto L8
+	}
+	if x10 >= 16 {
+		p.Pos = x9
+		x10 = 0
+		for {
+			x11, x12, x13 = p.NextOrdinary()
+			if !x13 || !(x11 == 32 || x11 == 9 || x11 == 13) {
+				p.Expect(p.Pos, 13)
+				break
+			}
+			p.Pos += x12
+			x10++
+			if x10 == 16 {
+				x10 = p.ScanReach(39, x9, x10)
+			}
+		}
+		p.ScanEnd(39, x9, x10)
+		p.Expect(p.Pos, 21)
+		p.Pos = x9
 		goto L3
+	}
+	p.Expect(p.Pos, 13)
+	p.Expect(p.Pos, 21)
+	p.Pos = x9
+	goto L3
+L8:
+	if _, ok = s220(p); !ok {
+		goto L4
 	}
 	if p.Pos < len(p.In) && p.In[p.Pos] == 63 {
 		p.Pos++
 	} else if _, ok = p.Parser.MatchLiteral(lit52, "?", 21, false); !ok {
-		goto L3
+		goto L4
 	}
 	if _, ok = u271(p); !ok {
-		goto L3
-	}
-	goto L2
-L3:
-	p.Pos = x1
-	if _, ok = s220(p); !ok {
-		goto L4
-	}
-	if p.Pos < len(p.In) && p.In[p.Pos] == 33 {
-		p.Pos++
-	} else if _, ok = p.Parser.MatchLiteral(lit54, "!", 22, false); !ok {
-		goto L4
-	}
-	if _, ok = u272(p); !ok {
 		goto L4
 	}
 	goto L2
 L4:
 	p.Pos = x1
-	if _, ok = u271(p); !ok {
+L3:
+	x17 = p.Pos
+	x18 = 0
+	for {
+		x19, x20, x21 = p.NextOrdinary()
+		if !x21 || !(x19 == 32 || x19 == 9 || x19 == 13) {
+			break
+		}
+		p.Pos = p.Pos + x20
+		x18++
+	}
+	if !(!p.HasCharOrdinary(33, false) && p.Depth <= p.MaxDepth) {
+		p.Pos = x17
+		goto L16
+	}
+	if x18 >= 16 {
+		p.Pos = x17
+		x18 = 0
+		for {
+			x19, x20, x21 = p.NextOrdinary()
+			if !x21 || !(x19 == 32 || x19 == 9 || x19 == 13) {
+				p.Expect(p.Pos, 13)
+				break
+			}
+			p.Pos += x20
+			x18++
+			if x18 == 16 {
+				x18 = p.ScanReach(39, x17, x18)
+			}
+		}
+		p.ScanEnd(39, x17, x18)
+		p.Expect(p.Pos, 22)
+		p.Pos = x17
 		goto L5
 	}
+	p.Expect(p.Pos, 13)
+	p.Expect(p.Pos, 22)
+	p.Pos = x17
+	goto L5
+L16:
+	if _, ok = s220(p); !ok {
+		goto L6
+	}
+	if p.Pos < len(p.In) && p.In[p.Pos] == 33 {
+		p.Pos++
+	} else if _, ok = p.Parser.MatchLiteral(lit54, "!", 22, false); !ok {
+		goto L6
+	}
+	if _, ok = u272(p); !ok {
+		goto L6
+	}
 	goto L2
+L6:
+	p.Pos = x1
 L5:
+	if _, ok = u271(p); !ok {
+		goto L7
+	}
+	goto L2
+L7:
 	p.Pos = x1
 	goto fail
 L2:
@@ -15906,39 +16068,120 @@ fail:
 }
 
 func s224(p *rt.TParser) (any, bool) {
-	var start, x1 int
+	var start, x1, x8, x9, x11, x16, x17, x19 int
 	var v any
-	var ok bool
+	var ok, x12, x20 bool
+	var x10, x18 rune
 	start = p.Pos
 	x1 = p.Pos
-	if _, ok = s220(p); !ok {
+	x8 = p.Pos
+	x9 = 0
+	for {
+		x10, x11, x12 = p.NextOrdinary()
+		if !x12 || !(x10 == 32 || x10 == 9 || x10 == 13) {
+			break
+		}
+		p.Pos = p.Pos + x11
+		x9++
+	}
+	if !(!p.HasCharOrdinary(63, false) && p.Depth <= p.MaxDepth) {
+		p.Pos = x8
+		goto L7
+	}
+	if x9 >= 16 {
+		p.Pos = x8
+		x9 = 0
+		for {
+			x10, x11, x12 = p.NextOrdinary()
+			if !x12 || !(x10 == 32 || x10 == 9 || x10 == 13) {
+				p.Expect(p.Pos, 13)
+				break
+			}
+			p.Pos += x11
+			x9++
+			if x9 == 16 {
+				x9 = p.ScanReach(39, x8, x9)
+			}
+		}
+		p.ScanEnd(39, x8, x9)
+		p.Expect(p.Pos, 21)
+		p.Pos = x8
 		goto L3
+	}
+	p.Expect(p.Pos, 13)
+	p.Expect(p.Pos, 21)
+	p.Pos = x8
+	goto L3
+L7:
+	if _, ok = s220(p); !ok {
+		goto L4
 	}
 	if p.Pos < len(p.In) && p.In[p.Pos] == 63 {
 		p.Pos++
 	} else if _, ok = p.Parser.MatchLiteral(lit52, "?", 21, false); !ok {
-		goto L3
+		goto L4
 	}
 	if _, ok = u271(p); !ok {
-		goto L3
-	}
-	goto L2
-L3:
-	p.Pos = x1
-	if _, ok = s220(p); !ok {
-		goto L4
-	}
-	if p.Pos < len(p.In) && p.In[p.Pos] == 33 {
-		p.Pos++
-	} else if _, ok = p.Parser.MatchLiteral(lit54, "!", 22, false); !ok {
-		goto L4
-	}
-	if _, ok = u272(p); !ok {
 		goto L4
 	}
 	goto L2
 L4:
 	p.Pos = x1
+L3:
+	x16 = p.Pos
+	x17 = 0
+	for {
+		x18, x19, x20 = p.NextOrdinary()
+		if !x20 || !(x18 == 32 || x18 == 9 || x18 == 13) {
+			break
+		}
+		p.Pos = p.Pos + x19
+		x17++
+	}
+	if !(!p.HasCharOrdinary(33, false) && p.Depth <= p.MaxDepth) {
+		p.Pos = x16
+		goto L15
+	}
+	if x17 >= 16 {
+		p.Pos = x16
+		x17 = 0
+		for {
+			x18, x19, x20 = p.NextOrdinary()
+			if !x20 || !(x18 == 32 || x18 == 9 || x18 == 13) {
+				p.Expect(p.Pos, 13)
+				break
+			}
+			p.Pos += x19
+			x17++
+			if x17 == 16 {
+				x17 = p.ScanReach(39, x16, x17)
+			}
+		}
+		p.ScanEnd(39, x16, x17)
+		p.Expect(p.Pos, 22)
+		p.Pos = x16
+		goto L5
+	}
+	p.Expect(p.Pos, 13)
+	p.Expect(p.Pos, 22)
+	p.Pos = x16
+	goto L5
+L15:
+	if _, ok = s220(p); !ok {
+		goto L6
+	}
+	if p.Pos < len(p.In) && p.In[p.Pos] == 33 {
+		p.Pos++
+	} else if _, ok = p.Parser.MatchLiteral(lit54, "!", 22, false); !ok {
+		goto L6
+	}
+	if _, ok = u272(p); !ok {
+		goto L6
+	}
+	goto L2
+L6:
+	p.Pos = x1
+L5:
 	goto fail
 L2:
 	v = nil
@@ -21793,4 +22036,4 @@ fail:
 
 const _ = types.SXIRSchema_da58cd4d1f8ea40a
 
-const _ = rt.Protocol40
+const _ = rt.Protocol41
