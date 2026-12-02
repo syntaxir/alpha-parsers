@@ -1,13 +1,16 @@
 #!/bin/sh
 # Regenerates the recorded reference data of the tests (testdata/cpython-*.jsonl.gz) with CPython
-# 3.14.0:
+# 3.14.10, the release the tests compare with (referencePython in cpython_test.go):
 #
 #   SXIR_PYTHON=python3.14 internal/refgen/generate.sh /path/to/cpython-checkout
 #
-# The checkout is of the tag v3.14.0 (commit ebf955df7a89ed0c7968f79faec1de49f61ed7cb). Run it from
-# the root of the module.
+# The checkout gives the sources: Lib/test of the tag v3.14.0 (commit
+# ebf955df7a89ed0c7968f79faec1de49f61ed7cb), as in the fetched corpus "cpython". Run it from the
+# root of the module.
 set -e
 py=${SXIR_PYTHON:-python3.14}
+v=$("$py" -I -c 'import platform; print(platform.python_implementation(), platform.python_version())')
+test "$v" = "CPython 3.14.10" || { echo "$py is $v, not CPython 3.14.10" >&2; exit 1; }
 src=${1:?usage: generate.sh CPYTHON_CHECKOUT}
 test -f "$src/Lib/test/test_grammar.py" || { echo "no Lib/test in $src" >&2; exit 1; }
 cd "$(dirname "$0")/../.."

@@ -43,7 +43,7 @@ func TestGolden(t *testing.T) {
 	}
 }
 
-// TestAcceptance checks inputs at the border of the language against what CPython 3.14.0 does (accept
+// TestAcceptance checks inputs at the border of the language against what CPython 3.14.10 does (accept
 // or reject), which differential testing found: the end of the input after a line continuation.
 func TestAcceptance(t *testing.T) {
 	for src, ok := range map[string]bool{

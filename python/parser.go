@@ -1858,8 +1858,8 @@ var rulesSpec = [...]ruleSpec{
 	{"frawesc", &sh5, 0, 0, 0, 0},
 	{"ffield", &sh406, rt.RuleMemo | rt.RuleRec, 94, 74, 8},
 	{"tfield", &sh406, rt.RuleRec, 0, 74, 8},
-	{"fdebug", &sh7, rt.RuleMemo, 95, 0, 4},
-	{"fconv", &sh5, rt.RuleMemo, 96, 73, 4},
+	{"fdebug", &sh5, rt.RuleMemo, 95, 0, 4},
+	{"fconv", &sh5, rt.RuleMemo, 96, 73, 0},
 	{"fspec", &sh5, rt.RuleMemo | rt.RuleRec, 97, 46, 8},
 	{"fspec_part", &sh4, rt.RuleRec, 0, 0, 8},
 	{"fspec_text", &sh4, 0, 0, 0, 4},
@@ -27859,6 +27859,9 @@ L5:
 	k11 = v13
 	k8 = v13
 	x10 = append(x10, v13)
+	if _, ok = s339(p); !ok {
+		goto fail
+	}
 	v14 = p.NewNodeOrdinary("tuple", x9, p.Pos, x10)
 	v15 = p.ShapeCapture(sh10, v14, x7)
 	v16 = p.AttachCaptures(v15, scope628, []any{k8}, x7, p.Pos)
@@ -28038,6 +28041,9 @@ L5:
 	k11 = v13
 	k8 = v13
 	x10 = append(x10, v13)
+	if _, ok = s339(p); !ok {
+		goto fail
+	}
 	v14 = p.NewNodeOrdinary("tuple", x9, p.Pos, x10)
 	v15 = p.ShapeCapture(sh10, v14, x7)
 	v16 = p.AttachCaptures(v15, scope629, []any{k8}, x7, p.Pos)
@@ -28131,31 +28137,27 @@ func u279(p *rt.TParser) (any, bool) {
 }
 
 func v279(p *rt.TParser) (any, bool) {
-	var start, x1, x4 int
-	var v, v3, v5, v6, v7 any
+	var start, x1, x3 int
+	var v, v4, v5, v6 any
 	var x2 []any
 	var ok bool
 	start = p.Pos
 	x1 = p.Pos
-	x2 = p.NewVals(3)[:0]
-	if v3, ok = s14(p); !ok {
-		goto fail
-	}
-	x2 = append(x2, v3)
-	x4 = p.Pos
+	x2 = p.NewVals(2)[:0]
+	x3 = p.Pos
 	if p.Pos < len(p.In) && p.In[p.Pos] == 61 {
 		p.Pos++
 	} else if _, ok = p.Parser.MatchLiteral(lit34, "=", 33, false); !ok {
 		goto fail
 	}
-	v5 = p.NewMatchOrdinary(x4, p.Pos, "=", true)
-	x2 = append(x2, v5)
-	if v6, ok = s14(p); !ok {
+	v4 = p.NewMatchOrdinary(x3, p.Pos, "=", true)
+	x2 = append(x2, v4)
+	if v5, ok = s14(p); !ok {
 		goto fail
 	}
-	x2 = append(x2, v6)
-	v7 = p.NewNodeOrdinary("tuple", x1, p.Pos, x2)
-	v = p.ScopeValue(sh7, v7, start)
+	x2 = append(x2, v5)
+	v6 = p.NewNodeOrdinary("tuple", x1, p.Pos, x2)
+	v = p.ScopeValue(sh5, v6, start)
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -28185,9 +28187,6 @@ func i280(p *rt.TParser) (any, bool) {
 	var ok bool
 	var ch rune
 	start = p.Pos
-	if _, ok = s339(p); !ok {
-		goto fail
-	}
 	if p.Pos < len(p.In) && p.In[p.Pos] == 33 {
 		p.Pos++
 	} else if _, ok = p.Parser.MatchLiteral(lit431, "!", 154, false); !ok {

@@ -3,8 +3,9 @@
 The golden files (`*.txt` with `*.golden`) are written by the engine (`go test . -update` from the root of
 the repository) and show the shape of the trees; the module's `TestGolden` checks the generated parser against them.
 
-The rest of the data is about [CPython](https://github.com/python/cpython) 3.14.0 (tag `v3.14.0`, commit
-`ebf955df7a89ed0c7968f79faec1de49f61ed7cb`, PSF License). The text it is about is not stored here: the corpus `cpython`
+The rest of the data is the result of CPython 3.14.10's `ast.parse` on text of [CPython](https://github.com/python/cpython)
+3.14.0 (tag `v3.14.0`, commit `ebf955df7a89ed0c7968f79faec1de49f61ed7cb`, PSF License), written by
+`internal/refgen/generate.sh`. The text it is about is not stored here: the corpus `cpython`
 (`go run ./hack/corpora fetch cpython`) holds `Lib/test`, and each line says where its text is in it.
 
 - `cpython-snippets.jsonl.gz`: the 61,540 distinct snippets of Python code (at most 5,000 characters) in the string

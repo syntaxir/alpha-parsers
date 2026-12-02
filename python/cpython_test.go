@@ -22,11 +22,18 @@ import (
 	"syntaxir.dev/alpha-parsers/python"
 )
 
-// The tests in this file compare the parser with CPython 3.14, which they run as a subprocess:
-// the interpreter named by SXIR_PYTHON, or python3.14 on PATH. They are skipped without it.
-// SXIR_CPYTHON_SRC names a checkout of CPython 3.14.0 whose Lib/test is used as a corpus too.
+// The tests in this file compare the parser with CPython 3.14.10, the version of the reference data,
+// which they run as a subprocess: the interpreter named by SXIR_PYTHON, or python3.14 on PATH. They
+// are skipped without a CPython 3.14, and fail with another 3.14 release: the trees of the releases
+// differ (3.14.0 drops the whitespace after the expression of a t-string interpolation from its
+// str), so a comparison with another release could not tell its differences from the parser's.
+// SXIR_CPYTHON_SRC names a checkout of CPython whose Lib/test is used as a corpus too.
 
-// python returns the path of CPython 3.14, or skips the test.
+// referencePython is the CPython release whose ast.parse the parser follows.
+const referencePython = "3.14.10"
+
+// findPython returns the path of CPython 3.14.10; it skips the test without a CPython 3.14 and
+// fails with another 3.14 release.
 func findPython(t testing.TB) string {
 	t.Helper()
 	py := os.Getenv("SXIR_PYTHON")
@@ -36,9 +43,13 @@ func findPython(t testing.TB) string {
 			t.Skip("CPython 3.14 not found (set SXIR_PYTHON)")
 		}
 	}
-	out, err := exec.Command(py, "-I", "-c", "import sys; print(sys.version_info[:2] == (3, 14))").Output()
-	if err != nil || strings.TrimSpace(string(out)) != "True" {
+	out, err := exec.Command(py, "-I", "-c", "import platform; print(platform.python_implementation(), platform.python_version())").Output()
+	impl, version, _ := strings.Cut(strings.TrimSpace(string(out)), " ")
+	if err != nil || impl != "CPython" || !strings.HasPrefix(version, "3.14.") {
 		t.Skipf("%s is not CPython 3.14 (%v)", py, err)
+	}
+	if version != referencePython {
+		t.Fatalf("%s is CPython %s; the tests compare with CPython %s (set SXIR_PYTHON)", py, version, referencePython)
 	}
 	return py
 }

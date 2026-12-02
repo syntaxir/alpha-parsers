@@ -15,11 +15,11 @@ import (
 	"syntaxir.dev/alpha-parsers/python"
 )
 
-// The reference data, generated with CPython 3.14.0 by internal/refgen/generate.sh: the snippets of code in the
-// strings and doctests of CPython's Lib/test, and some of its test files that exercise the grammar. For each, whether
-// ast.parse accepts it, and the short SHA-256 of the dump of its tree (ast.dump) without and with the positions. These
-// tests need Go alone, and the fetched corpus "cpython": the data says where each text is in Lib/test (see
-// corpora.Place) and has the first 8 digits of its hash, which is checked.
+// The reference data, generated with CPython 3.14.10 by internal/refgen/generate.sh from the Lib/test of the fetched
+// corpus "cpython" (tag v3.14.0): the snippets of code in the strings and doctests of Lib/test, and some of its test
+// files that exercise the grammar. For each, whether ast.parse accepts it, and the short SHA-256 of the dump of its
+// tree (ast.dump) without and with the positions. These tests need Go alone, and the fetched corpus "cpython": the data
+// says where each text is in Lib/test (see corpora.Place) and has the first 8 digits of its hash, which is checked.
 
 type reference struct {
 	corpora.Place
