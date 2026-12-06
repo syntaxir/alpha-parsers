@@ -489,7 +489,7 @@ func tv0(a *tslabs, v any) *types.AttValue {
 	if x == nil || x.Nt != types.SXIRNodeTypes[1] {
 		return nil
 	}
-	return rt.TMatchAs[types.AttValue](x)
+	return rt.TMatchAs[types.AttValue](a, x)
 }
 
 func tv1(a *tslabs, v any) *types.CDSect {
@@ -498,7 +498,7 @@ func tv1(a *tslabs, v any) *types.CDSect {
 	if x == nil || x.Nt != types.SXIRNodeTypes[2] {
 		return nil
 	}
-	return rt.TMatchAs[types.CDSect](x)
+	return rt.TMatchAs[types.CDSect](a, x)
 }
 
 func tv2(a *tslabs, v any) *types.CharData {
@@ -507,7 +507,7 @@ func tv2(a *tslabs, v any) *types.CharData {
 	if x == nil || x.Nt != types.SXIRNodeTypes[3] {
 		return nil
 	}
-	return rt.TMatchAs[types.CharData](x)
+	return rt.TMatchAs[types.CharData](a, x)
 }
 
 func tv3(a *tslabs, v any) *types.CharRef {
@@ -516,7 +516,7 @@ func tv3(a *tslabs, v any) *types.CharRef {
 	if x == nil || x.Nt != types.SXIRNodeTypes[4] {
 		return nil
 	}
-	return rt.TMatchAs[types.CharRef](x)
+	return rt.TMatchAs[types.CharRef](a, x)
 }
 
 func tv4(a *tslabs, v any) *types.Comment {
@@ -525,7 +525,7 @@ func tv4(a *tslabs, v any) *types.Comment {
 	if x == nil || x.Nt != types.SXIRNodeTypes[5] {
 		return nil
 	}
-	return rt.TMatchAs[types.Comment](x)
+	return rt.TMatchAs[types.Comment](a, x)
 }
 
 func tv5(a *tslabs, v any) *types.EncName {
@@ -534,7 +534,7 @@ func tv5(a *tslabs, v any) *types.EncName {
 	if x == nil || x.Nt != types.SXIRNodeTypes[6] {
 		return nil
 	}
-	return rt.TMatchAs[types.EncName](x)
+	return rt.TMatchAs[types.EncName](a, x)
 }
 
 func tv6(a *tslabs, v any) *types.EntityRef {
@@ -543,7 +543,7 @@ func tv6(a *tslabs, v any) *types.EntityRef {
 	if x == nil || x.Nt != types.SXIRNodeTypes[7] {
 		return nil
 	}
-	return rt.TMatchAs[types.EntityRef](x)
+	return rt.TMatchAs[types.EntityRef](a, x)
 }
 
 func tv7(a *tslabs, v any) *types.EntityValue {
@@ -552,7 +552,7 @@ func tv7(a *tslabs, v any) *types.EntityValue {
 	if x == nil || x.Nt != types.SXIRNodeTypes[8] {
 		return nil
 	}
-	return rt.TMatchAs[types.EntityValue](x)
+	return rt.TMatchAs[types.EntityValue](a, x)
 }
 
 func tv8(a *tslabs, v any) *types.Keyword {
@@ -561,7 +561,7 @@ func tv8(a *tslabs, v any) *types.Keyword {
 	if x == nil || x.Nt != types.SXIRNodeTypes[9] {
 		return nil
 	}
-	return rt.TMatchAs[types.Keyword](x)
+	return rt.TMatchAs[types.Keyword](a, x)
 }
 
 func tv9(a *tslabs, v any) *types.Name {
@@ -570,7 +570,7 @@ func tv9(a *tslabs, v any) *types.Name {
 	if x == nil || x.Nt != types.SXIRNodeTypes[10] {
 		return nil
 	}
-	return rt.TMatchAs[types.Name](x)
+	return rt.TMatchAs[types.Name](a, x)
 }
 
 func tv10(a *tslabs, v any) *types.Nmtoken {
@@ -579,7 +579,7 @@ func tv10(a *tslabs, v any) *types.Nmtoken {
 	if x == nil || x.Nt != types.SXIRNodeTypes[11] {
 		return nil
 	}
-	return rt.TMatchAs[types.Nmtoken](x)
+	return rt.TMatchAs[types.Nmtoken](a, x)
 }
 
 func tv11(a *tslabs, v any) *types.Occurrence {
@@ -588,7 +588,7 @@ func tv11(a *tslabs, v any) *types.Occurrence {
 	if x == nil || x.Nt != types.SXIRNodeTypes[12] {
 		return nil
 	}
-	return rt.TMatchAs[types.Occurrence](x)
+	return rt.TMatchAs[types.Occurrence](a, x)
 }
 
 func tv12(a *tslabs, v any) *types.PERef {
@@ -597,7 +597,7 @@ func tv12(a *tslabs, v any) *types.PERef {
 	if x == nil || x.Nt != types.SXIRNodeTypes[13] {
 		return nil
 	}
-	return rt.TMatchAs[types.PERef](x)
+	return rt.TMatchAs[types.PERef](a, x)
 }
 
 func tv13(a *tslabs, v any) *types.PIData {
@@ -606,7 +606,7 @@ func tv13(a *tslabs, v any) *types.PIData {
 	if x == nil || x.Nt != types.SXIRNodeTypes[14] {
 		return nil
 	}
-	return rt.TMatchAs[types.PIData](x)
+	return rt.TMatchAs[types.PIData](a, x)
 }
 
 func tv14(a *tslabs, v any) *types.PubidLiteral {
@@ -615,7 +615,7 @@ func tv14(a *tslabs, v any) *types.PubidLiteral {
 	if x == nil || x.Nt != types.SXIRNodeTypes[15] {
 		return nil
 	}
-	return rt.TMatchAs[types.PubidLiteral](x)
+	return rt.TMatchAs[types.PubidLiteral](a, x)
 }
 
 func tv15(a *tslabs, v any) *types.SystemLiteral {
@@ -624,7 +624,7 @@ func tv15(a *tslabs, v any) *types.SystemLiteral {
 	if x == nil || x.Nt != types.SXIRNodeTypes[16] {
 		return nil
 	}
-	return rt.TMatchAs[types.SystemLiteral](x)
+	return rt.TMatchAs[types.SystemLiteral](a, x)
 }
 
 func tv16(a *tslabs, v any) *types.Version {
@@ -633,7 +633,7 @@ func tv16(a *tslabs, v any) *types.Version {
 	if x == nil || x.Nt != types.SXIRNodeTypes[17] {
 		return nil
 	}
-	return rt.TMatchAs[types.Version](x)
+	return rt.TMatchAs[types.Version](a, x)
 }
 
 func tv17(a *tslabs, v any) *types.YesNo {
@@ -642,7 +642,7 @@ func tv17(a *tslabs, v any) *types.YesNo {
 	if x == nil || x.Nt != types.SXIRNodeTypes[18] {
 		return nil
 	}
-	return rt.TMatchAs[types.YesNo](x)
+	return rt.TMatchAs[types.YesNo](a, x)
 }
 
 type tslabs struct {
@@ -667,6 +667,8 @@ type tslabs struct {
 	tPI           rt.Chunk[types.PI]
 	tSequence     rt.Chunk[types.Sequence]
 	tXMLDecl      rt.Chunk[types.XMLDecl]
+	pubMatch      rt.Chunk[rt.TNode[string]]
+	pubMatchV     rt.Chunk[rt.TValue[string]]
 	tl0Chunk      rt.Chunk[*types.AttDef]
 	tl1Chunk      rt.Chunk[types.Particle]
 	tl2Chunk      rt.Chunk[types.Decl]
@@ -679,6 +681,22 @@ type tslabs struct {
 
 func (a *tslabs) SetBudgetControl(c *rt.BudgetControl) { a.control = c }
 
+var _ rt.TPubStore = (*tslabs)(nil)
+
+func (a *tslabs) TAllocMatch() *rt.TNode[string] {
+	if a == nil {
+		return new(rt.TNode[string])
+	}
+	return rt.Alloc(&a.pubMatch)
+}
+
+func (a *tslabs) TAllocMatchValue() *rt.TValue[string] {
+	if a == nil {
+		return new(rt.TValue[string])
+	}
+	return rt.Alloc(&a.pubMatchV)
+}
+
 func (a *tslabs) spend() {
 	if a.control == nil || !a.result {
 		return
@@ -690,7 +708,7 @@ func (a *tslabs) spend() {
 }
 
 func (a *tslabs) MemoryBytes() uint64 {
-	return a.tAttDef.MemoryBytes() + a.tAttlistDecl.MemoryBytes() + a.tAttribute.MemoryBytes() + a.tChoice.MemoryBytes() + a.tDoctype.MemoryBytes() + a.tDocument.MemoryBytes() + a.tElement.MemoryBytes() + a.tElementDecl.MemoryBytes() + a.tEntityDecl.MemoryBytes() + a.tEnumeration.MemoryBytes() + a.tExternalID.MemoryBytes() + a.tMixed.MemoryBytes() + a.tNameParticle.MemoryBytes() + a.tNotationDecl.MemoryBytes() + a.tNotationType.MemoryBytes() + a.tPI.MemoryBytes() + a.tSequence.MemoryBytes() + a.tXMLDecl.MemoryBytes() + a.tl0Chunk.MemoryBytes() + a.tl1Chunk.MemoryBytes() + a.tl2Chunk.MemoryBytes() + a.tl3Chunk.MemoryBytes() + a.tl4Chunk.MemoryBytes() + a.tl5Chunk.MemoryBytes() + a.tl6Chunk.MemoryBytes() + a.tl7Chunk.MemoryBytes()
+	return a.pubMatch.MemoryBytes() + a.pubMatchV.MemoryBytes() + a.tAttDef.MemoryBytes() + a.tAttlistDecl.MemoryBytes() + a.tAttribute.MemoryBytes() + a.tChoice.MemoryBytes() + a.tDoctype.MemoryBytes() + a.tDocument.MemoryBytes() + a.tElement.MemoryBytes() + a.tElementDecl.MemoryBytes() + a.tEntityDecl.MemoryBytes() + a.tEnumeration.MemoryBytes() + a.tExternalID.MemoryBytes() + a.tMixed.MemoryBytes() + a.tNameParticle.MemoryBytes() + a.tNotationDecl.MemoryBytes() + a.tNotationType.MemoryBytes() + a.tPI.MemoryBytes() + a.tSequence.MemoryBytes() + a.tXMLDecl.MemoryBytes() + a.tl0Chunk.MemoryBytes() + a.tl1Chunk.MemoryBytes() + a.tl2Chunk.MemoryBytes() + a.tl3Chunk.MemoryBytes() + a.tl4Chunk.MemoryBytes() + a.tl5Chunk.MemoryBytes() + a.tl6Chunk.MemoryBytes() + a.tl7Chunk.MemoryBytes()
 }
 
 // ParseValue parses the input like Parse and returns the result as typed values. If the parse recovered
@@ -16200,6 +16218,6 @@ fail:
 	return nil, false
 }
 
-const _ = types.SXIRSchema_cfc3c49431d16ac3
+const _ = types.SXIRSchema_8991903df37dceea
 
-const _ = rt.Protocol43
+const _ = rt.Protocol50

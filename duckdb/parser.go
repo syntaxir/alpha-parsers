@@ -293,7 +293,7 @@ func tmk_Binary(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tBinary)
 	v.Left = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Op = (*types.TNode[string])(rt.TPubMatch(f1))
+	v.Op = (*types.TNode[string])(rt.TPubMatch(a, f1))
 	v.Right = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f2))
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -308,7 +308,7 @@ func tmk_CTE(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any) 
 	v.Name = tv3(a, f0)
 	v.Columns = tl7(a, f1)
 	v.UsingKey = tl7(a, f2)
-	v.Materialized = (*types.TNode[string])(rt.TPubMatch(f3))
+	v.Materialized = (*types.TNode[string])(rt.TPubMatch(a, f3))
 	v.Query = rt.TAs[types.Statement](rt.TPubIn(types.SXIRHooks, a, f4))
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -1454,7 +1454,7 @@ func tmk_ParenTable(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_PartitionSorted(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tPartitionSorted)
-	v.Kind = (*types.TNode[string])(rt.TPubMatch(f0))
+	v.Kind = (*types.TNode[string])(rt.TPubMatch(a, f0))
 	v.Exprs = tl1(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -1534,7 +1534,7 @@ func tmk_PostfixOp(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tPostfixOp)
 	v.X = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Op = (*types.TNode[string])(rt.TPubMatch(f1))
+	v.Op = (*types.TNode[string])(rt.TPubMatch(a, f1))
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1574,9 +1574,9 @@ func tmk_Reference(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4
 	v := rt.Alloc(&a.tReference)
 	v.Table = rt.TAs[*types.Name](f0)
 	v.Columns = tl7(a, f1)
-	v.Match = (*types.TNode[string])(rt.TPubMatch(f2))
-	v.OnUpdate = (*types.TNode[string])(rt.TPubMatch(f3))
-	v.OnDelete = (*types.TNode[string])(rt.TPubMatch(f4))
+	v.Match = (*types.TNode[string])(rt.TPubMatch(a, f2))
+	v.OnUpdate = (*types.TNode[string])(rt.TPubMatch(a, f3))
+	v.OnDelete = (*types.TNode[string])(rt.TPubMatch(a, f4))
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1589,7 +1589,7 @@ func tmk_Reloption(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	v := rt.Alloc(&a.tReloption)
 	v.Name = rt.TAs[*types.Name](f0)
 	v.Value = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f1))
-	v.Arg = (*types.TNode[string])(rt.TPubMatch(f2))
+	v.Arg = (*types.TNode[string])(rt.TPubMatch(a, f2))
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -2074,7 +2074,7 @@ func tmk_TypedLit(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_Unary(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tUnary)
-	v.Op = (*types.TNode[string])(rt.TPubMatch(f0))
+	v.Op = (*types.TNode[string])(rt.TPubMatch(a, f0))
 	v.X = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f1))
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -2112,7 +2112,7 @@ func tmk_UnpivotRef(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tUnpivotRef)
 	v.Source = rt.TAs[types.TableRef](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.IncludeNulls = (*types.TNode[string])(rt.TPubMatch(f1))
+	v.IncludeNulls = (*types.TNode[string])(rt.TPubMatch(a, f1))
 	v.Header = tl7(a, f2)
 	v.Values = tl40(a, f3)
 	v.Alias = rt.TAs[*types.TableAlias](f4)
@@ -2930,7 +2930,7 @@ func tl37(a *tslabs, v any) []*types.TNode[string] {
 	out := rt.AllocSlice(&a.tl37Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = (*types.TNode[string])(rt.TPubMatch(c))
+		out[i] = (*types.TNode[string])(rt.TPubMatch(a, c))
 	}
 	return out
 }
@@ -3026,7 +3026,7 @@ func tv0(a *tslabs, v any) *types.BitLit {
 	if x == nil || x.Nt != types.SXIRNodeTypes[1] {
 		return nil
 	}
-	return rt.TMatchAs[types.BitLit](x)
+	return rt.TMatchAs[types.BitLit](a, x)
 }
 
 func tv1(a *tslabs, v any) *types.BoolLit {
@@ -3035,7 +3035,7 @@ func tv1(a *tslabs, v any) *types.BoolLit {
 	if x == nil || x.Nt != types.SXIRNodeTypes[2] {
 		return nil
 	}
-	return rt.TMatchAs[types.BoolLit](x)
+	return rt.TMatchAs[types.BoolLit](a, x)
 }
 
 func tv2(a *tslabs, v any) *types.DefaultExpr {
@@ -3044,7 +3044,7 @@ func tv2(a *tslabs, v any) *types.DefaultExpr {
 	if x == nil || x.Nt != types.SXIRNodeTypes[3] {
 		return nil
 	}
-	return rt.TMatchAs[types.DefaultExpr](x)
+	return rt.TMatchAs[types.DefaultExpr](a, x)
 }
 
 func tv3(a *tslabs, v any) *types.Ident {
@@ -3053,7 +3053,7 @@ func tv3(a *tslabs, v any) *types.Ident {
 	if x == nil || x.Nt != types.SXIRNodeTypes[4] {
 		return nil
 	}
-	return rt.TMatchAs[types.Ident](x)
+	return rt.TMatchAs[types.Ident](a, x)
 }
 
 func tv4(a *tslabs, v any) *types.IntervalUnit {
@@ -3062,7 +3062,7 @@ func tv4(a *tslabs, v any) *types.IntervalUnit {
 	if x == nil || x.Nt != types.SXIRNodeTypes[5] {
 		return nil
 	}
-	return rt.TMatchAs[types.IntervalUnit](x)
+	return rt.TMatchAs[types.IntervalUnit](a, x)
 }
 
 func tv5(a *tslabs, v any) *types.NullLit {
@@ -3071,7 +3071,7 @@ func tv5(a *tslabs, v any) *types.NullLit {
 	if x == nil || x.Nt != types.SXIRNodeTypes[6] {
 		return nil
 	}
-	return rt.TMatchAs[types.NullLit](x)
+	return rt.TMatchAs[types.NullLit](a, x)
 }
 
 func tv6(a *tslabs, v any) *types.Param {
@@ -3080,7 +3080,7 @@ func tv6(a *tslabs, v any) *types.Param {
 	if x == nil || x.Nt != types.SXIRNodeTypes[7] {
 		return nil
 	}
-	return rt.TMatchAs[types.Param](x)
+	return rt.TMatchAs[types.Param](a, x)
 }
 
 func tv7(a *tslabs, v any) *types.StringLit {
@@ -3089,7 +3089,7 @@ func tv7(a *tslabs, v any) *types.StringLit {
 	if x == nil || x.Nt != types.SXIRNodeTypes[8] {
 		return nil
 	}
-	return rt.TMatchAs[types.StringLit](x)
+	return rt.TMatchAs[types.StringLit](a, x)
 }
 
 type tslabs struct {
@@ -3257,6 +3257,8 @@ type tslabs struct {
 	tWindowOver            rt.Chunk[types.WindowOver]
 	tWindowSpec            rt.Chunk[types.WindowSpec]
 	tWith                  rt.Chunk[types.With]
+	pubMatch               rt.Chunk[rt.TNode[string]]
+	pubMatchV              rt.Chunk[rt.TValue[string]]
 	tl0Chunk               rt.Chunk[*types.ColumnConstraint]
 	tl1Chunk               rt.Chunk[types.Expr]
 	tl2Chunk               rt.Chunk[*types.SortItem]
@@ -3304,6 +3306,22 @@ type tslabs struct {
 
 func (a *tslabs) SetBudgetControl(c *rt.BudgetControl) { a.control = c }
 
+var _ rt.TPubStore = (*tslabs)(nil)
+
+func (a *tslabs) TAllocMatch() *rt.TNode[string] {
+	if a == nil {
+		return new(rt.TNode[string])
+	}
+	return rt.Alloc(&a.pubMatch)
+}
+
+func (a *tslabs) TAllocMatchValue() *rt.TValue[string] {
+	if a == nil {
+		return new(rt.TValue[string])
+	}
+	return rt.Alloc(&a.pubMatchV)
+}
+
 func (a *tslabs) spend() {
 	if a.control == nil || !a.result {
 		return
@@ -3315,7 +3333,7 @@ func (a *tslabs) spend() {
 }
 
 func (a *tslabs) MemoryBytes() uint64 {
-	return a.tAlterCmd.MemoryBytes() + a.tAlterDatabaseStmt.MemoryBytes() + a.tAlterObjectSchemaStmt.MemoryBytes() + a.tAlterSequenceStmt.MemoryBytes() + a.tAlterTableStmt.MemoryBytes() + a.tAnalyzeStmt.MemoryBytes() + a.tAnyAll.MemoryBytes() + a.tArrayDim.MemoryBytes() + a.tArrayLit.MemoryBytes() + a.tArraySubquery.MemoryBytes() + a.tAtClause.MemoryBytes() + a.tAtTimeZone.MemoryBytes() + a.tAttachStmt.MemoryBytes() + a.tBaseTable.MemoryBytes() + a.tBetween.MemoryBytes() + a.tBinary.MemoryBytes() + a.tCTE.MemoryBytes() + a.tCallStmt.MemoryBytes() + a.tCase.MemoryBytes() + a.tCast.MemoryBytes() + a.tCheckpointStmt.MemoryBytes() + a.tColDef.MemoryBytes() + a.tCollate.MemoryBytes() + a.tColumnConstraint.MemoryBytes() + a.tColumnDef.MemoryBytes() + a.tColumnRef.MemoryBytes() + a.tColumnsExpr.MemoryBytes() + a.tCommentStmt.MemoryBytes() + a.tCopyDatabaseStmt.MemoryBytes() + a.tCopyOption.MemoryBytes() + a.tCopyStmt.MemoryBytes() + a.tCreateIndexStmt.MemoryBytes() + a.tCreateMacroStmt.MemoryBytes() + a.tCreateSchemaStmt.MemoryBytes() + a.tCreateSecretStmt.MemoryBytes() + a.tCreateSequenceStmt.MemoryBytes() + a.tCreateTableAsStmt.MemoryBytes() + a.tCreateTableStmt.MemoryBytes() + a.tCreateTypeStmt.MemoryBytes() + a.tCreateViewStmt.MemoryBytes() + a.tDeallocateStmt.MemoryBytes() + a.tDefElem.MemoryBytes() + a.tDeleteStmt.MemoryBytes() + a.tDetachStmt.MemoryBytes() + a.tDistinctClause.MemoryBytes() + a.tDistinctFrom.MemoryBytes() + a.tDropSecretStmt.MemoryBytes() + a.tDropStmt.MemoryBytes() + a.tExecuteStmt.MemoryBytes() + a.tExists.MemoryBytes() + a.tExplainOption.MemoryBytes() + a.tExplainStmt.MemoryBytes() + a.tExportStmt.MemoryBytes() + a.tFieldStep.MemoryBytes() + a.tFrame.MemoryBytes() + a.tFrameBound.MemoryBytes() + a.tFuncCall.MemoryBytes() + a.tFuncTable.MemoryBytes() + a.tGeneratedColumn.MemoryBytes() + a.tGenericAlterOption.MemoryBytes() + a.tGenericOption.MemoryBytes() + a.tGroupBy.MemoryBytes() + a.tGrouping.MemoryBytes() + a.tGroupingSet.MemoryBytes() + a.tImportStmt.MemoryBytes() + a.tIn.MemoryBytes() + a.tIndexElem.MemoryBytes() + a.tIndexStep.MemoryBytes() + a.tIndirection.MemoryBytes() + a.tInsertStmt.MemoryBytes() + a.tIntervalLit.MemoryBytes() + a.tIntoClause.MemoryBytes() + a.tIsExpr.MemoryBytes() + a.tIsOf.MemoryBytes() + a.tJoin.MemoryBytes() + a.tLambda.MemoryBytes() + a.tLike.MemoryBytes() + a.tLimitClause.MemoryBytes() + a.tListComp.MemoryBytes() + a.tListLit.MemoryBytes() + a.tLoadStmt.MemoryBytes() + a.tLockClause.MemoryBytes() + a.tMacroDef.MemoryBytes() + a.tMacroParam.MemoryBytes() + a.tMapEntry.MemoryBytes() + a.tMapLit.MemoryBytes() + a.tMergeAction.MemoryBytes() + a.tMergeStmt.MemoryBytes() + a.tMergeWhen.MemoryBytes() + a.tName.MemoryBytes() + a.tNamedArg.MemoryBytes() + a.tNot.MemoryBytes() + a.tNumber.MemoryBytes() + a.tOffsetClause.MemoryBytes() + a.tOnConflict.MemoryBytes() + a.tOrderBy.MemoryBytes() + a.tParen.MemoryBytes() + a.tParenQuery.MemoryBytes() + a.tParenTable.MemoryBytes() + a.tPartitionSorted.MemoryBytes() + a.tPivotColumn.MemoryBytes() + a.tPivotQuery.MemoryBytes() + a.tPivotRef.MemoryBytes() + a.tPivotValue.MemoryBytes() + a.tPositionalRef.MemoryBytes() + a.tPostfixOp.MemoryBytes() + a.tPragmaStmt.MemoryBytes() + a.tPrepareStmt.MemoryBytes() + a.tReference.MemoryBytes() + a.tReloption.MemoryBytes() + a.tRenameItem.MemoryBytes() + a.tRenameStmt.MemoryBytes() + a.tReplaceItem.MemoryBytes() + a.tResetStmt.MemoryBytes() + a.tRow.MemoryBytes() + a.tRowsFromItem.MemoryBytes() + a.tSampleClause.MemoryBytes() + a.tScript.MemoryBytes() + a.tSecretOption.MemoryBytes() + a.tSelect.MemoryBytes() + a.tSelectCore.MemoryBytes() + a.tSelectItem.MemoryBytes() + a.tSeqOption.MemoryBytes() + a.tSetClause.MemoryBytes() + a.tSetOp.MemoryBytes() + a.tSetStmt.MemoryBytes() + a.tShowStmt.MemoryBytes() + a.tSliceStep.MemoryBytes() + a.tSortItem.MemoryBytes() + a.tSpecialCall.MemoryBytes() + a.tStar.MemoryBytes() + a.tStructField.MemoryBytes() + a.tStructLit.MemoryBytes() + a.tSubquery.MemoryBytes() + a.tSubqueryRef.MemoryBytes() + a.tTableAlias.MemoryBytes() + a.tTableConstraint.MemoryBytes() + a.tTableLike.MemoryBytes() + a.tTableQuery.MemoryBytes() + a.tTargetTable.MemoryBytes() + a.tTransactionStmt.MemoryBytes() + a.tType.MemoryBytes() + a.tTypeField.MemoryBytes() + a.tTypedLit.MemoryBytes() + a.tUnary.MemoryBytes() + a.tUnpackExpr.MemoryBytes() + a.tUnpivotQuery.MemoryBytes() + a.tUnpivotRef.MemoryBytes() + a.tUnpivotValue.MemoryBytes() + a.tUpdateExtensionsStmt.MemoryBytes() + a.tUpdateStmt.MemoryBytes() + a.tUseStmt.MemoryBytes() + a.tVacuumStmt.MemoryBytes() + a.tValuesClause.MemoryBytes() + a.tValuesRef.MemoryBytes() + a.tValuesRow.MemoryBytes() + a.tWhen.MemoryBytes() + a.tWindowDef.MemoryBytes() + a.tWindowOver.MemoryBytes() + a.tWindowSpec.MemoryBytes() + a.tWith.MemoryBytes() + a.tl0Chunk.MemoryBytes() + a.tl1Chunk.MemoryBytes() + a.tl2Chunk.MemoryBytes() + a.tl3Chunk.MemoryBytes() + a.tl4Chunk.MemoryBytes() + a.tl5Chunk.MemoryBytes() + a.tl6Chunk.MemoryBytes() + a.tl7Chunk.MemoryBytes() + a.tl8Chunk.MemoryBytes() + a.tl9Chunk.MemoryBytes() + a.tl10Chunk.MemoryBytes() + a.tl11Chunk.MemoryBytes() + a.tl12Chunk.MemoryBytes() + a.tl13Chunk.MemoryBytes() + a.tl14Chunk.MemoryBytes() + a.tl15Chunk.MemoryBytes() + a.tl16Chunk.MemoryBytes() + a.tl17Chunk.MemoryBytes() + a.tl18Chunk.MemoryBytes() + a.tl19Chunk.MemoryBytes() + a.tl20Chunk.MemoryBytes() + a.tl21Chunk.MemoryBytes() + a.tl22Chunk.MemoryBytes() + a.tl23Chunk.MemoryBytes() + a.tl24Chunk.MemoryBytes() + a.tl25Chunk.MemoryBytes() + a.tl26Chunk.MemoryBytes() + a.tl27Chunk.MemoryBytes() + a.tl28Chunk.MemoryBytes() + a.tl29Chunk.MemoryBytes() + a.tl30Chunk.MemoryBytes() + a.tl31Chunk.MemoryBytes() + a.tl32Chunk.MemoryBytes() + a.tl33Chunk.MemoryBytes() + a.tl34Chunk.MemoryBytes() + a.tl35Chunk.MemoryBytes() + a.tl36Chunk.MemoryBytes() + a.tl37Chunk.MemoryBytes() + a.tl38Chunk.MemoryBytes() + a.tl39Chunk.MemoryBytes() + a.tl40Chunk.MemoryBytes() + a.tl41Chunk.MemoryBytes() + a.tl42Chunk.MemoryBytes()
+	return a.pubMatch.MemoryBytes() + a.pubMatchV.MemoryBytes() + a.tAlterCmd.MemoryBytes() + a.tAlterDatabaseStmt.MemoryBytes() + a.tAlterObjectSchemaStmt.MemoryBytes() + a.tAlterSequenceStmt.MemoryBytes() + a.tAlterTableStmt.MemoryBytes() + a.tAnalyzeStmt.MemoryBytes() + a.tAnyAll.MemoryBytes() + a.tArrayDim.MemoryBytes() + a.tArrayLit.MemoryBytes() + a.tArraySubquery.MemoryBytes() + a.tAtClause.MemoryBytes() + a.tAtTimeZone.MemoryBytes() + a.tAttachStmt.MemoryBytes() + a.tBaseTable.MemoryBytes() + a.tBetween.MemoryBytes() + a.tBinary.MemoryBytes() + a.tCTE.MemoryBytes() + a.tCallStmt.MemoryBytes() + a.tCase.MemoryBytes() + a.tCast.MemoryBytes() + a.tCheckpointStmt.MemoryBytes() + a.tColDef.MemoryBytes() + a.tCollate.MemoryBytes() + a.tColumnConstraint.MemoryBytes() + a.tColumnDef.MemoryBytes() + a.tColumnRef.MemoryBytes() + a.tColumnsExpr.MemoryBytes() + a.tCommentStmt.MemoryBytes() + a.tCopyDatabaseStmt.MemoryBytes() + a.tCopyOption.MemoryBytes() + a.tCopyStmt.MemoryBytes() + a.tCreateIndexStmt.MemoryBytes() + a.tCreateMacroStmt.MemoryBytes() + a.tCreateSchemaStmt.MemoryBytes() + a.tCreateSecretStmt.MemoryBytes() + a.tCreateSequenceStmt.MemoryBytes() + a.tCreateTableAsStmt.MemoryBytes() + a.tCreateTableStmt.MemoryBytes() + a.tCreateTypeStmt.MemoryBytes() + a.tCreateViewStmt.MemoryBytes() + a.tDeallocateStmt.MemoryBytes() + a.tDefElem.MemoryBytes() + a.tDeleteStmt.MemoryBytes() + a.tDetachStmt.MemoryBytes() + a.tDistinctClause.MemoryBytes() + a.tDistinctFrom.MemoryBytes() + a.tDropSecretStmt.MemoryBytes() + a.tDropStmt.MemoryBytes() + a.tExecuteStmt.MemoryBytes() + a.tExists.MemoryBytes() + a.tExplainOption.MemoryBytes() + a.tExplainStmt.MemoryBytes() + a.tExportStmt.MemoryBytes() + a.tFieldStep.MemoryBytes() + a.tFrame.MemoryBytes() + a.tFrameBound.MemoryBytes() + a.tFuncCall.MemoryBytes() + a.tFuncTable.MemoryBytes() + a.tGeneratedColumn.MemoryBytes() + a.tGenericAlterOption.MemoryBytes() + a.tGenericOption.MemoryBytes() + a.tGroupBy.MemoryBytes() + a.tGrouping.MemoryBytes() + a.tGroupingSet.MemoryBytes() + a.tImportStmt.MemoryBytes() + a.tIn.MemoryBytes() + a.tIndexElem.MemoryBytes() + a.tIndexStep.MemoryBytes() + a.tIndirection.MemoryBytes() + a.tInsertStmt.MemoryBytes() + a.tIntervalLit.MemoryBytes() + a.tIntoClause.MemoryBytes() + a.tIsExpr.MemoryBytes() + a.tIsOf.MemoryBytes() + a.tJoin.MemoryBytes() + a.tLambda.MemoryBytes() + a.tLike.MemoryBytes() + a.tLimitClause.MemoryBytes() + a.tListComp.MemoryBytes() + a.tListLit.MemoryBytes() + a.tLoadStmt.MemoryBytes() + a.tLockClause.MemoryBytes() + a.tMacroDef.MemoryBytes() + a.tMacroParam.MemoryBytes() + a.tMapEntry.MemoryBytes() + a.tMapLit.MemoryBytes() + a.tMergeAction.MemoryBytes() + a.tMergeStmt.MemoryBytes() + a.tMergeWhen.MemoryBytes() + a.tName.MemoryBytes() + a.tNamedArg.MemoryBytes() + a.tNot.MemoryBytes() + a.tNumber.MemoryBytes() + a.tOffsetClause.MemoryBytes() + a.tOnConflict.MemoryBytes() + a.tOrderBy.MemoryBytes() + a.tParen.MemoryBytes() + a.tParenQuery.MemoryBytes() + a.tParenTable.MemoryBytes() + a.tPartitionSorted.MemoryBytes() + a.tPivotColumn.MemoryBytes() + a.tPivotQuery.MemoryBytes() + a.tPivotRef.MemoryBytes() + a.tPivotValue.MemoryBytes() + a.tPositionalRef.MemoryBytes() + a.tPostfixOp.MemoryBytes() + a.tPragmaStmt.MemoryBytes() + a.tPrepareStmt.MemoryBytes() + a.tReference.MemoryBytes() + a.tReloption.MemoryBytes() + a.tRenameItem.MemoryBytes() + a.tRenameStmt.MemoryBytes() + a.tReplaceItem.MemoryBytes() + a.tResetStmt.MemoryBytes() + a.tRow.MemoryBytes() + a.tRowsFromItem.MemoryBytes() + a.tSampleClause.MemoryBytes() + a.tScript.MemoryBytes() + a.tSecretOption.MemoryBytes() + a.tSelect.MemoryBytes() + a.tSelectCore.MemoryBytes() + a.tSelectItem.MemoryBytes() + a.tSeqOption.MemoryBytes() + a.tSetClause.MemoryBytes() + a.tSetOp.MemoryBytes() + a.tSetStmt.MemoryBytes() + a.tShowStmt.MemoryBytes() + a.tSliceStep.MemoryBytes() + a.tSortItem.MemoryBytes() + a.tSpecialCall.MemoryBytes() + a.tStar.MemoryBytes() + a.tStructField.MemoryBytes() + a.tStructLit.MemoryBytes() + a.tSubquery.MemoryBytes() + a.tSubqueryRef.MemoryBytes() + a.tTableAlias.MemoryBytes() + a.tTableConstraint.MemoryBytes() + a.tTableLike.MemoryBytes() + a.tTableQuery.MemoryBytes() + a.tTargetTable.MemoryBytes() + a.tTransactionStmt.MemoryBytes() + a.tType.MemoryBytes() + a.tTypeField.MemoryBytes() + a.tTypedLit.MemoryBytes() + a.tUnary.MemoryBytes() + a.tUnpackExpr.MemoryBytes() + a.tUnpivotQuery.MemoryBytes() + a.tUnpivotRef.MemoryBytes() + a.tUnpivotValue.MemoryBytes() + a.tUpdateExtensionsStmt.MemoryBytes() + a.tUpdateStmt.MemoryBytes() + a.tUseStmt.MemoryBytes() + a.tVacuumStmt.MemoryBytes() + a.tValuesClause.MemoryBytes() + a.tValuesRef.MemoryBytes() + a.tValuesRow.MemoryBytes() + a.tWhen.MemoryBytes() + a.tWindowDef.MemoryBytes() + a.tWindowOver.MemoryBytes() + a.tWindowSpec.MemoryBytes() + a.tWith.MemoryBytes() + a.tl0Chunk.MemoryBytes() + a.tl1Chunk.MemoryBytes() + a.tl2Chunk.MemoryBytes() + a.tl3Chunk.MemoryBytes() + a.tl4Chunk.MemoryBytes() + a.tl5Chunk.MemoryBytes() + a.tl6Chunk.MemoryBytes() + a.tl7Chunk.MemoryBytes() + a.tl8Chunk.MemoryBytes() + a.tl9Chunk.MemoryBytes() + a.tl10Chunk.MemoryBytes() + a.tl11Chunk.MemoryBytes() + a.tl12Chunk.MemoryBytes() + a.tl13Chunk.MemoryBytes() + a.tl14Chunk.MemoryBytes() + a.tl15Chunk.MemoryBytes() + a.tl16Chunk.MemoryBytes() + a.tl17Chunk.MemoryBytes() + a.tl18Chunk.MemoryBytes() + a.tl19Chunk.MemoryBytes() + a.tl20Chunk.MemoryBytes() + a.tl21Chunk.MemoryBytes() + a.tl22Chunk.MemoryBytes() + a.tl23Chunk.MemoryBytes() + a.tl24Chunk.MemoryBytes() + a.tl25Chunk.MemoryBytes() + a.tl26Chunk.MemoryBytes() + a.tl27Chunk.MemoryBytes() + a.tl28Chunk.MemoryBytes() + a.tl29Chunk.MemoryBytes() + a.tl30Chunk.MemoryBytes() + a.tl31Chunk.MemoryBytes() + a.tl32Chunk.MemoryBytes() + a.tl33Chunk.MemoryBytes() + a.tl34Chunk.MemoryBytes() + a.tl35Chunk.MemoryBytes() + a.tl36Chunk.MemoryBytes() + a.tl37Chunk.MemoryBytes() + a.tl38Chunk.MemoryBytes() + a.tl39Chunk.MemoryBytes() + a.tl40Chunk.MemoryBytes() + a.tl41Chunk.MemoryBytes() + a.tl42Chunk.MemoryBytes()
 }
 
 // ParseValue parses the input like Parse and returns the result as typed values. If the parse recovered
@@ -88247,6 +88265,6 @@ fail:
 	return nil, false
 }
 
-const _ = types.SXIRSchema_a106a9aa744a09e6
+const _ = types.SXIRSchema_b2197e83ff5d5e37
 
-const _ = rt.Protocol43
+const _ = rt.Protocol50

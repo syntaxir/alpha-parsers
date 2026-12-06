@@ -1258,7 +1258,7 @@ func tv0(a *tslabs, v any) *types.Constant {
 	if x == nil || x.Nt != types.SXIRNodeTypes[1] {
 		return nil
 	}
-	return rt.TMatchAs[types.Constant](x)
+	return rt.TMatchAs[types.Constant](a, x)
 }
 
 func tv1(a *tslabs, v any) *types.FStringMiddle {
@@ -1267,7 +1267,7 @@ func tv1(a *tslabs, v any) *types.FStringMiddle {
 	if x == nil || x.Nt != types.SXIRNodeTypes[2] {
 		return nil
 	}
-	return rt.TMatchAs[types.FStringMiddle](x)
+	return rt.TMatchAs[types.FStringMiddle](a, x)
 }
 
 func tv2(a *tslabs, v any) *types.FStringRawMiddle {
@@ -1276,7 +1276,7 @@ func tv2(a *tslabs, v any) *types.FStringRawMiddle {
 	if x == nil || x.Nt != types.SXIRNodeTypes[3] {
 		return nil
 	}
-	return rt.TMatchAs[types.FStringRawMiddle](x)
+	return rt.TMatchAs[types.FStringRawMiddle](a, x)
 }
 
 func tv3(a *tslabs, v any) *types.Identifier {
@@ -1285,7 +1285,7 @@ func tv3(a *tslabs, v any) *types.Identifier {
 	if x == nil || x.Nt != types.SXIRNodeTypes[4] {
 		return nil
 	}
-	return rt.TMatchAs[types.Identifier](x)
+	return rt.TMatchAs[types.Identifier](a, x)
 }
 
 func tv4(a *tslabs, v any) *types.Op {
@@ -1294,7 +1294,7 @@ func tv4(a *tslabs, v any) *types.Op {
 	if x == nil || x.Nt != types.SXIRNodeTypes[5] {
 		return nil
 	}
-	return rt.TMatchAs[types.Op](x)
+	return rt.TMatchAs[types.Op](a, x)
 }
 
 type tslabs struct {
@@ -1377,6 +1377,8 @@ type tslabs struct {
 	tWithItem         rt.Chunk[types.WithItem]
 	tYield            rt.Chunk[types.Yield]
 	tYieldFrom        rt.Chunk[types.YieldFrom]
+	pubMatch          rt.Chunk[rt.TNode[string]]
+	pubMatchV         rt.Chunk[rt.TValue[string]]
 	tl0Chunk          rt.Chunk[*types.Arg]
 	tl1Chunk          rt.Chunk[types.Expr]
 	tl2Chunk          rt.Chunk[types.Stmt]
@@ -1395,6 +1397,22 @@ type tslabs struct {
 
 func (a *tslabs) SetBudgetControl(c *rt.BudgetControl) { a.control = c }
 
+var _ rt.TPubStore = (*tslabs)(nil)
+
+func (a *tslabs) TAllocMatch() *rt.TNode[string] {
+	if a == nil {
+		return new(rt.TNode[string])
+	}
+	return rt.Alloc(&a.pubMatch)
+}
+
+func (a *tslabs) TAllocMatchValue() *rt.TValue[string] {
+	if a == nil {
+		return new(rt.TValue[string])
+	}
+	return rt.Alloc(&a.pubMatchV)
+}
+
 func (a *tslabs) spend() {
 	if a.control == nil || !a.result {
 		return
@@ -1406,7 +1424,7 @@ func (a *tslabs) spend() {
 }
 
 func (a *tslabs) MemoryBytes() uint64 {
-	return a.tAlias.MemoryBytes() + a.tAnnAssign.MemoryBytes() + a.tArg.MemoryBytes() + a.tArguments.MemoryBytes() + a.tAssert.MemoryBytes() + a.tAssign.MemoryBytes() + a.tAsyncFor.MemoryBytes() + a.tAsyncFunctionDef.MemoryBytes() + a.tAsyncWith.MemoryBytes() + a.tAttribute.MemoryBytes() + a.tAugAssign.MemoryBytes() + a.tAwait.MemoryBytes() + a.tBinOp.MemoryBytes() + a.tBoolOp.MemoryBytes() + a.tBreak.MemoryBytes() + a.tCall.MemoryBytes() + a.tClassDef.MemoryBytes() + a.tCompare.MemoryBytes() + a.tComprehension.MemoryBytes() + a.tContinue.MemoryBytes() + a.tDelete.MemoryBytes() + a.tDict.MemoryBytes() + a.tDictComp.MemoryBytes() + a.tExceptHandler.MemoryBytes() + a.tExprStmt.MemoryBytes() + a.tFor.MemoryBytes() + a.tFormattedValue.MemoryBytes() + a.tFunctionDef.MemoryBytes() + a.tGeneratorExp.MemoryBytes() + a.tGlobal.MemoryBytes() + a.tIf.MemoryBytes() + a.tIfExp.MemoryBytes() + a.tImport.MemoryBytes() + a.tImportFrom.MemoryBytes() + a.tInterpolation.MemoryBytes() + a.tJoinedStr.MemoryBytes() + a.tKeyword.MemoryBytes() + a.tLambda.MemoryBytes() + a.tListComp.MemoryBytes() + a.tListExpr.MemoryBytes() + a.tMatchAs.MemoryBytes() + a.tMatchCase.MemoryBytes() + a.tMatchClass.MemoryBytes() + a.tMatchMapping.MemoryBytes() + a.tMatchOr.MemoryBytes() + a.tMatchSequence.MemoryBytes() + a.tMatchSingleton.MemoryBytes() + a.tMatchStar.MemoryBytes() + a.tMatchStmt.MemoryBytes() + a.tMatchValue.MemoryBytes() + a.tModule.MemoryBytes() + a.tName.MemoryBytes() + a.tNamedExpr.MemoryBytes() + a.tNonlocal.MemoryBytes() + a.tParamSpec.MemoryBytes() + a.tPass.MemoryBytes() + a.tRaise.MemoryBytes() + a.tReturn.MemoryBytes() + a.tSet.MemoryBytes() + a.tSetComp.MemoryBytes() + a.tSlice.MemoryBytes() + a.tStarred.MemoryBytes() + a.tSubscript.MemoryBytes() + a.tTemplateStr.MemoryBytes() + a.tTry.MemoryBytes() + a.tTryStar.MemoryBytes() + a.tTuple.MemoryBytes() + a.tTypeAlias.MemoryBytes() + a.tTypeVar.MemoryBytes() + a.tTypeVarTuple.MemoryBytes() + a.tUnaryOp.MemoryBytes() + a.tWhile.MemoryBytes() + a.tWith.MemoryBytes() + a.tWithItem.MemoryBytes() + a.tYield.MemoryBytes() + a.tYieldFrom.MemoryBytes() + a.tl0Chunk.MemoryBytes() + a.tl1Chunk.MemoryBytes() + a.tl2Chunk.MemoryBytes() + a.tl3Chunk.MemoryBytes() + a.tl4Chunk.MemoryBytes() + a.tl5Chunk.MemoryBytes() + a.tl6Chunk.MemoryBytes() + a.tl7Chunk.MemoryBytes() + a.tl8Chunk.MemoryBytes() + a.tl9Chunk.MemoryBytes() + a.tl10Chunk.MemoryBytes() + a.tl11Chunk.MemoryBytes() + a.tl12Chunk.MemoryBytes() + a.tl13Chunk.MemoryBytes()
+	return a.pubMatch.MemoryBytes() + a.pubMatchV.MemoryBytes() + a.tAlias.MemoryBytes() + a.tAnnAssign.MemoryBytes() + a.tArg.MemoryBytes() + a.tArguments.MemoryBytes() + a.tAssert.MemoryBytes() + a.tAssign.MemoryBytes() + a.tAsyncFor.MemoryBytes() + a.tAsyncFunctionDef.MemoryBytes() + a.tAsyncWith.MemoryBytes() + a.tAttribute.MemoryBytes() + a.tAugAssign.MemoryBytes() + a.tAwait.MemoryBytes() + a.tBinOp.MemoryBytes() + a.tBoolOp.MemoryBytes() + a.tBreak.MemoryBytes() + a.tCall.MemoryBytes() + a.tClassDef.MemoryBytes() + a.tCompare.MemoryBytes() + a.tComprehension.MemoryBytes() + a.tContinue.MemoryBytes() + a.tDelete.MemoryBytes() + a.tDict.MemoryBytes() + a.tDictComp.MemoryBytes() + a.tExceptHandler.MemoryBytes() + a.tExprStmt.MemoryBytes() + a.tFor.MemoryBytes() + a.tFormattedValue.MemoryBytes() + a.tFunctionDef.MemoryBytes() + a.tGeneratorExp.MemoryBytes() + a.tGlobal.MemoryBytes() + a.tIf.MemoryBytes() + a.tIfExp.MemoryBytes() + a.tImport.MemoryBytes() + a.tImportFrom.MemoryBytes() + a.tInterpolation.MemoryBytes() + a.tJoinedStr.MemoryBytes() + a.tKeyword.MemoryBytes() + a.tLambda.MemoryBytes() + a.tListComp.MemoryBytes() + a.tListExpr.MemoryBytes() + a.tMatchAs.MemoryBytes() + a.tMatchCase.MemoryBytes() + a.tMatchClass.MemoryBytes() + a.tMatchMapping.MemoryBytes() + a.tMatchOr.MemoryBytes() + a.tMatchSequence.MemoryBytes() + a.tMatchSingleton.MemoryBytes() + a.tMatchStar.MemoryBytes() + a.tMatchStmt.MemoryBytes() + a.tMatchValue.MemoryBytes() + a.tModule.MemoryBytes() + a.tName.MemoryBytes() + a.tNamedExpr.MemoryBytes() + a.tNonlocal.MemoryBytes() + a.tParamSpec.MemoryBytes() + a.tPass.MemoryBytes() + a.tRaise.MemoryBytes() + a.tReturn.MemoryBytes() + a.tSet.MemoryBytes() + a.tSetComp.MemoryBytes() + a.tSlice.MemoryBytes() + a.tStarred.MemoryBytes() + a.tSubscript.MemoryBytes() + a.tTemplateStr.MemoryBytes() + a.tTry.MemoryBytes() + a.tTryStar.MemoryBytes() + a.tTuple.MemoryBytes() + a.tTypeAlias.MemoryBytes() + a.tTypeVar.MemoryBytes() + a.tTypeVarTuple.MemoryBytes() + a.tUnaryOp.MemoryBytes() + a.tWhile.MemoryBytes() + a.tWith.MemoryBytes() + a.tWithItem.MemoryBytes() + a.tYield.MemoryBytes() + a.tYieldFrom.MemoryBytes() + a.tl0Chunk.MemoryBytes() + a.tl1Chunk.MemoryBytes() + a.tl2Chunk.MemoryBytes() + a.tl3Chunk.MemoryBytes() + a.tl4Chunk.MemoryBytes() + a.tl5Chunk.MemoryBytes() + a.tl6Chunk.MemoryBytes() + a.tl7Chunk.MemoryBytes() + a.tl8Chunk.MemoryBytes() + a.tl9Chunk.MemoryBytes() + a.tl10Chunk.MemoryBytes() + a.tl11Chunk.MemoryBytes() + a.tl12Chunk.MemoryBytes() + a.tl13Chunk.MemoryBytes()
 }
 
 // ParseValue parses the input like Parse and returns the result as typed values. If the parse recovered
@@ -35572,6 +35590,6 @@ fail:
 	return nil, false
 }
 
-const _ = types.SXIRSchema_0a6f3be0b0d96894
+const _ = types.SXIRSchema_ca17935be20dfa21
 
-const _ = rt.Protocol43
+const _ = rt.Protocol50

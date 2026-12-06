@@ -280,7 +280,7 @@ func tv0(a *tslabs, v any) *types.Alias {
 	if x == nil || x.Nt != types.SXIRNodeTypes[1] {
 		return nil
 	}
-	return rt.TMatchAs[types.Alias](x)
+	return rt.TMatchAs[types.Alias](a, x)
 }
 
 func tv1(a *tslabs, v any) *types.Anchor {
@@ -289,7 +289,7 @@ func tv1(a *tslabs, v any) *types.Anchor {
 	if x == nil || x.Nt != types.SXIRNodeTypes[2] {
 		return nil
 	}
-	return rt.TMatchAs[types.Anchor](x)
+	return rt.TMatchAs[types.Anchor](a, x)
 }
 
 func tv2(a *tslabs, v any) *types.Marker {
@@ -298,7 +298,7 @@ func tv2(a *tslabs, v any) *types.Marker {
 	if x == nil || x.Nt != types.SXIRNodeTypes[3] {
 		return nil
 	}
-	return rt.TMatchAs[types.Marker](x)
+	return rt.TMatchAs[types.Marker](a, x)
 }
 
 func tv3(a *tslabs, v any) *types.Tag {
@@ -307,7 +307,7 @@ func tv3(a *tslabs, v any) *types.Tag {
 	if x == nil || x.Nt != types.SXIRNodeTypes[4] {
 		return nil
 	}
-	return rt.TMatchAs[types.Tag](x)
+	return rt.TMatchAs[types.Tag](a, x)
 }
 
 func tv4(a *tslabs, v any) *types.Word {
@@ -316,7 +316,7 @@ func tv4(a *tslabs, v any) *types.Word {
 	if x == nil || x.Nt != types.SXIRNodeTypes[5] {
 		return nil
 	}
-	return rt.TMatchAs[types.Word](x)
+	return rt.TMatchAs[types.Word](a, x)
 }
 
 type tslabs struct {
@@ -331,6 +331,8 @@ type tslabs struct {
 	tScalar     rt.Chunk[types.Scalar]
 	tSequence   rt.Chunk[types.Sequence]
 	tStream     rt.Chunk[types.Stream]
+	pubMatch    rt.Chunk[rt.TNode[string]]
+	pubMatchV   rt.Chunk[rt.TValue[string]]
 	tl0Chunk    rt.Chunk[*types.Word]
 	tl1Chunk    rt.Chunk[*types.Directive]
 	tl2Chunk    rt.Chunk[*types.Pair]
@@ -339,6 +341,22 @@ type tslabs struct {
 }
 
 func (a *tslabs) SetBudgetControl(c *rt.BudgetControl) { a.control = c }
+
+var _ rt.TPubStore = (*tslabs)(nil)
+
+func (a *tslabs) TAllocMatch() *rt.TNode[string] {
+	if a == nil {
+		return new(rt.TNode[string])
+	}
+	return rt.Alloc(&a.pubMatch)
+}
+
+func (a *tslabs) TAllocMatchValue() *rt.TValue[string] {
+	if a == nil {
+		return new(rt.TValue[string])
+	}
+	return rt.Alloc(&a.pubMatchV)
+}
 
 func (a *tslabs) spend() {
 	if a.control == nil || !a.result {
@@ -351,7 +369,7 @@ func (a *tslabs) spend() {
 }
 
 func (a *tslabs) MemoryBytes() uint64 {
-	return a.tDirective.MemoryBytes() + a.tDocument.MemoryBytes() + a.tMapping.MemoryBytes() + a.tPair.MemoryBytes() + a.tProperties.MemoryBytes() + a.tScalar.MemoryBytes() + a.tSequence.MemoryBytes() + a.tStream.MemoryBytes() + a.tl0Chunk.MemoryBytes() + a.tl1Chunk.MemoryBytes() + a.tl2Chunk.MemoryBytes() + a.tl3Chunk.MemoryBytes() + a.tl4Chunk.MemoryBytes()
+	return a.pubMatch.MemoryBytes() + a.pubMatchV.MemoryBytes() + a.tDirective.MemoryBytes() + a.tDocument.MemoryBytes() + a.tMapping.MemoryBytes() + a.tPair.MemoryBytes() + a.tProperties.MemoryBytes() + a.tScalar.MemoryBytes() + a.tSequence.MemoryBytes() + a.tStream.MemoryBytes() + a.tl0Chunk.MemoryBytes() + a.tl1Chunk.MemoryBytes() + a.tl2Chunk.MemoryBytes() + a.tl3Chunk.MemoryBytes() + a.tl4Chunk.MemoryBytes()
 }
 
 // ParseValue parses the input like Parse and returns the result as typed values. If the parse recovered
@@ -33753,6 +33771,6 @@ func v185(p *rt.TParser) (any, bool) {
 	return v, true
 }
 
-const _ = types.SXIRSchema_42ab4583770a8b8f
+const _ = types.SXIRSchema_25e3c4daf696f296
 
-const _ = rt.Protocol43
+const _ = rt.Protocol50

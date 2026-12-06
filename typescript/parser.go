@@ -2276,7 +2276,7 @@ func tv0(a *tslabs, v any) *types.BigIntLiteral {
 	if x == nil || x.Nt != types.SXIRNodeTypes[1] {
 		return nil
 	}
-	return rt.TMatchAs[types.BigIntLiteral](x)
+	return rt.TMatchAs[types.BigIntLiteral](a, x)
 }
 
 func tv1(a *tslabs, v any) *types.BooleanLiteral {
@@ -2285,7 +2285,7 @@ func tv1(a *tslabs, v any) *types.BooleanLiteral {
 	if x == nil || x.Nt != types.SXIRNodeTypes[2] {
 		return nil
 	}
-	return rt.TMatchAs[types.BooleanLiteral](x)
+	return rt.TMatchAs[types.BooleanLiteral](a, x)
 }
 
 func tv2(a *tslabs, v any) *types.DebuggerStatement {
@@ -2294,7 +2294,7 @@ func tv2(a *tslabs, v any) *types.DebuggerStatement {
 	if x == nil || x.Nt != types.SXIRNodeTypes[3] {
 		return nil
 	}
-	return rt.TMatchAs[types.DebuggerStatement](x)
+	return rt.TMatchAs[types.DebuggerStatement](a, x)
 }
 
 func tv3(a *tslabs, v any) *types.EmptyStatement {
@@ -2303,7 +2303,7 @@ func tv3(a *tslabs, v any) *types.EmptyStatement {
 	if x == nil || x.Nt != types.SXIRNodeTypes[4] {
 		return nil
 	}
-	return rt.TMatchAs[types.EmptyStatement](x)
+	return rt.TMatchAs[types.EmptyStatement](a, x)
 }
 
 func tv4(a *tslabs, v any) *types.EndOfFileToken {
@@ -2312,7 +2312,7 @@ func tv4(a *tslabs, v any) *types.EndOfFileToken {
 	if x == nil || x.Nt != types.SXIRNodeTypes[5] {
 		return nil
 	}
-	return rt.TMatchAs[types.EndOfFileToken](x)
+	return rt.TMatchAs[types.EndOfFileToken](a, x)
 }
 
 func tv5(a *tslabs, v any) *types.Identifier {
@@ -2321,7 +2321,7 @@ func tv5(a *tslabs, v any) *types.Identifier {
 	if x == nil || x.Nt != types.SXIRNodeTypes[6] {
 		return nil
 	}
-	return rt.TMatchAs[types.Identifier](x)
+	return rt.TMatchAs[types.Identifier](a, x)
 }
 
 func tv6(a *tslabs, v any) *types.ImportExpression {
@@ -2330,7 +2330,7 @@ func tv6(a *tslabs, v any) *types.ImportExpression {
 	if x == nil || x.Nt != types.SXIRNodeTypes[7] {
 		return nil
 	}
-	return rt.TMatchAs[types.ImportExpression](x)
+	return rt.TMatchAs[types.ImportExpression](a, x)
 }
 
 func tv7(a *tslabs, v any) *types.JSDocAllType {
@@ -2339,7 +2339,7 @@ func tv7(a *tslabs, v any) *types.JSDocAllType {
 	if x == nil || x.Nt != types.SXIRNodeTypes[8] {
 		return nil
 	}
-	return rt.TMatchAs[types.JSDocAllType](x)
+	return rt.TMatchAs[types.JSDocAllType](a, x)
 }
 
 func tv8(a *tslabs, v any) *types.JSDocUnknownType {
@@ -2348,7 +2348,7 @@ func tv8(a *tslabs, v any) *types.JSDocUnknownType {
 	if x == nil || x.Nt != types.SXIRNodeTypes[9] {
 		return nil
 	}
-	return rt.TMatchAs[types.JSDocUnknownType](x)
+	return rt.TMatchAs[types.JSDocUnknownType](a, x)
 }
 
 func tv9(a *tslabs, v any) *types.JsxClosingFragment {
@@ -2357,7 +2357,7 @@ func tv9(a *tslabs, v any) *types.JsxClosingFragment {
 	if x == nil || x.Nt != types.SXIRNodeTypes[10] {
 		return nil
 	}
-	return rt.TMatchAs[types.JsxClosingFragment](x)
+	return rt.TMatchAs[types.JsxClosingFragment](a, x)
 }
 
 func tv10(a *tslabs, v any) *types.JsxOpeningFragment {
@@ -2366,7 +2366,7 @@ func tv10(a *tslabs, v any) *types.JsxOpeningFragment {
 	if x == nil || x.Nt != types.SXIRNodeTypes[11] {
 		return nil
 	}
-	return rt.TMatchAs[types.JsxOpeningFragment](x)
+	return rt.TMatchAs[types.JsxOpeningFragment](a, x)
 }
 
 func tv11(a *tslabs, v any) *types.JsxText {
@@ -2375,7 +2375,7 @@ func tv11(a *tslabs, v any) *types.JsxText {
 	if x == nil || x.Nt != types.SXIRNodeTypes[12] {
 		return nil
 	}
-	return rt.TMatchAs[types.JsxText](x)
+	return rt.TMatchAs[types.JsxText](a, x)
 }
 
 func tv12(a *tslabs, v any) *types.KeywordTypeNode {
@@ -2384,7 +2384,7 @@ func tv12(a *tslabs, v any) *types.KeywordTypeNode {
 	if x == nil || x.Nt != types.SXIRNodeTypes[13] {
 		return nil
 	}
-	return rt.TMatchAs[types.KeywordTypeNode](x)
+	return rt.TMatchAs[types.KeywordTypeNode](a, x)
 }
 
 func tv13(a *tslabs, v any) *types.Modifier {
@@ -2393,7 +2393,7 @@ func tv13(a *tslabs, v any) *types.Modifier {
 	if x == nil || x.Nt != types.SXIRNodeTypes[14] {
 		return nil
 	}
-	return rt.TMatchAs[types.Modifier](x)
+	return rt.TMatchAs[types.Modifier](a, x)
 }
 
 func tv14(a *tslabs, v any) *types.NoSubstitutionTemplateLiteral {
@@ -2402,7 +2402,7 @@ func tv14(a *tslabs, v any) *types.NoSubstitutionTemplateLiteral {
 	if x == nil || x.Nt != types.SXIRNodeTypes[15] {
 		return nil
 	}
-	return rt.TMatchAs[types.NoSubstitutionTemplateLiteral](x)
+	return rt.TMatchAs[types.NoSubstitutionTemplateLiteral](a, x)
 }
 
 func tv15(a *tslabs, v any) *types.NullLiteral {
@@ -2411,7 +2411,7 @@ func tv15(a *tslabs, v any) *types.NullLiteral {
 	if x == nil || x.Nt != types.SXIRNodeTypes[16] {
 		return nil
 	}
-	return rt.TMatchAs[types.NullLiteral](x)
+	return rt.TMatchAs[types.NullLiteral](a, x)
 }
 
 func tv16(a *tslabs, v any) *types.NumericLiteral {
@@ -2420,7 +2420,7 @@ func tv16(a *tslabs, v any) *types.NumericLiteral {
 	if x == nil || x.Nt != types.SXIRNodeTypes[17] {
 		return nil
 	}
-	return rt.TMatchAs[types.NumericLiteral](x)
+	return rt.TMatchAs[types.NumericLiteral](a, x)
 }
 
 func tv17(a *tslabs, v any) *types.OmittedExpression {
@@ -2429,7 +2429,7 @@ func tv17(a *tslabs, v any) *types.OmittedExpression {
 	if x == nil || x.Nt != types.SXIRNodeTypes[18] {
 		return nil
 	}
-	return rt.TMatchAs[types.OmittedExpression](x)
+	return rt.TMatchAs[types.OmittedExpression](a, x)
 }
 
 func tv18(a *tslabs, v any) *types.PrivateIdentifier {
@@ -2438,7 +2438,7 @@ func tv18(a *tslabs, v any) *types.PrivateIdentifier {
 	if x == nil || x.Nt != types.SXIRNodeTypes[19] {
 		return nil
 	}
-	return rt.TMatchAs[types.PrivateIdentifier](x)
+	return rt.TMatchAs[types.PrivateIdentifier](a, x)
 }
 
 func tv19(a *tslabs, v any) *types.RegularExpressionLiteral {
@@ -2447,7 +2447,7 @@ func tv19(a *tslabs, v any) *types.RegularExpressionLiteral {
 	if x == nil || x.Nt != types.SXIRNodeTypes[20] {
 		return nil
 	}
-	return rt.TMatchAs[types.RegularExpressionLiteral](x)
+	return rt.TMatchAs[types.RegularExpressionLiteral](a, x)
 }
 
 func tv20(a *tslabs, v any) *types.SemicolonClassElement {
@@ -2456,7 +2456,7 @@ func tv20(a *tslabs, v any) *types.SemicolonClassElement {
 	if x == nil || x.Nt != types.SXIRNodeTypes[21] {
 		return nil
 	}
-	return rt.TMatchAs[types.SemicolonClassElement](x)
+	return rt.TMatchAs[types.SemicolonClassElement](a, x)
 }
 
 func tv21(a *tslabs, v any) *types.StringLiteral {
@@ -2465,7 +2465,7 @@ func tv21(a *tslabs, v any) *types.StringLiteral {
 	if x == nil || x.Nt != types.SXIRNodeTypes[22] {
 		return nil
 	}
-	return rt.TMatchAs[types.StringLiteral](x)
+	return rt.TMatchAs[types.StringLiteral](a, x)
 }
 
 func tv22(a *tslabs, v any) *types.SuperExpression {
@@ -2474,7 +2474,7 @@ func tv22(a *tslabs, v any) *types.SuperExpression {
 	if x == nil || x.Nt != types.SXIRNodeTypes[23] {
 		return nil
 	}
-	return rt.TMatchAs[types.SuperExpression](x)
+	return rt.TMatchAs[types.SuperExpression](a, x)
 }
 
 func tv23(a *tslabs, v any) *types.TemplateHead {
@@ -2483,7 +2483,7 @@ func tv23(a *tslabs, v any) *types.TemplateHead {
 	if x == nil || x.Nt != types.SXIRNodeTypes[24] {
 		return nil
 	}
-	return rt.TMatchAs[types.TemplateHead](x)
+	return rt.TMatchAs[types.TemplateHead](a, x)
 }
 
 func tv24(a *tslabs, v any) *types.TemplateMiddle {
@@ -2492,7 +2492,7 @@ func tv24(a *tslabs, v any) *types.TemplateMiddle {
 	if x == nil || x.Nt != types.SXIRNodeTypes[25] {
 		return nil
 	}
-	return rt.TMatchAs[types.TemplateMiddle](x)
+	return rt.TMatchAs[types.TemplateMiddle](a, x)
 }
 
 func tv25(a *tslabs, v any) *types.TemplateTail {
@@ -2501,7 +2501,7 @@ func tv25(a *tslabs, v any) *types.TemplateTail {
 	if x == nil || x.Nt != types.SXIRNodeTypes[26] {
 		return nil
 	}
-	return rt.TMatchAs[types.TemplateTail](x)
+	return rt.TMatchAs[types.TemplateTail](a, x)
 }
 
 func tv26(a *tslabs, v any) *types.ThisExpression {
@@ -2510,7 +2510,7 @@ func tv26(a *tslabs, v any) *types.ThisExpression {
 	if x == nil || x.Nt != types.SXIRNodeTypes[27] {
 		return nil
 	}
-	return rt.TMatchAs[types.ThisExpression](x)
+	return rt.TMatchAs[types.ThisExpression](a, x)
 }
 
 func tv27(a *tslabs, v any) *types.ThisTypeNode {
@@ -2519,7 +2519,7 @@ func tv27(a *tslabs, v any) *types.ThisTypeNode {
 	if x == nil || x.Nt != types.SXIRNodeTypes[28] {
 		return nil
 	}
-	return rt.TMatchAs[types.ThisTypeNode](x)
+	return rt.TMatchAs[types.ThisTypeNode](a, x)
 }
 
 func tv28(a *tslabs, v any) *types.Token {
@@ -2528,7 +2528,7 @@ func tv28(a *tslabs, v any) *types.Token {
 	if x == nil || x.Nt != types.SXIRNodeTypes[29] {
 		return nil
 	}
-	return rt.TMatchAs[types.Token](x)
+	return rt.TMatchAs[types.Token](a, x)
 }
 
 type tslabs struct {
@@ -2670,6 +2670,8 @@ type tslabs struct {
 	tWhileStatement              rt.Chunk[types.WhileStatement]
 	tWithStatement               rt.Chunk[types.WithStatement]
 	tYieldExpression             rt.Chunk[types.YieldExpression]
+	pubMatch                     rt.Chunk[rt.TNode[string]]
+	pubMatchV                    rt.Chunk[rt.TValue[string]]
 	tl0Chunk                     rt.Chunk[types.ArrayBindingElement]
 	tl1Chunk                     rt.Chunk[types.Expression]
 	tl2Chunk                     rt.Chunk[types.ModifierLike]
@@ -2697,6 +2699,22 @@ type tslabs struct {
 
 func (a *tslabs) SetBudgetControl(c *rt.BudgetControl) { a.control = c }
 
+var _ rt.TPubStore = (*tslabs)(nil)
+
+func (a *tslabs) TAllocMatch() *rt.TNode[string] {
+	if a == nil {
+		return new(rt.TNode[string])
+	}
+	return rt.Alloc(&a.pubMatch)
+}
+
+func (a *tslabs) TAllocMatchValue() *rt.TValue[string] {
+	if a == nil {
+		return new(rt.TValue[string])
+	}
+	return rt.Alloc(&a.pubMatchV)
+}
+
 func (a *tslabs) spend() {
 	if a.control == nil || !a.result {
 		return
@@ -2708,7 +2726,7 @@ func (a *tslabs) spend() {
 }
 
 func (a *tslabs) MemoryBytes() uint64 {
-	return a.tArrayBindingPattern.MemoryBytes() + a.tArrayLiteralExpression.MemoryBytes() + a.tArrayType.MemoryBytes() + a.tArrowFunction.MemoryBytes() + a.tAsExpression.MemoryBytes() + a.tAwaitExpression.MemoryBytes() + a.tBinaryExpression.MemoryBytes() + a.tBindingElement.MemoryBytes() + a.tBlock.MemoryBytes() + a.tBreakStatement.MemoryBytes() + a.tCallExpression.MemoryBytes() + a.tCallSignature.MemoryBytes() + a.tCaseBlock.MemoryBytes() + a.tCaseClause.MemoryBytes() + a.tCatchClause.MemoryBytes() + a.tClassDeclaration.MemoryBytes() + a.tClassExpression.MemoryBytes() + a.tClassStaticBlockDeclaration.MemoryBytes() + a.tComputedPropertyName.MemoryBytes() + a.tConditionalExpression.MemoryBytes() + a.tConditionalType.MemoryBytes() + a.tConstructSignature.MemoryBytes() + a.tConstructor.MemoryBytes() + a.tConstructorType.MemoryBytes() + a.tContinueStatement.MemoryBytes() + a.tDecorator.MemoryBytes() + a.tDefaultClause.MemoryBytes() + a.tDeleteExpression.MemoryBytes() + a.tDoStatement.MemoryBytes() + a.tElementAccessExpression.MemoryBytes() + a.tEnumDeclaration.MemoryBytes() + a.tEnumMember.MemoryBytes() + a.tExportAssignment.MemoryBytes() + a.tExportDeclaration.MemoryBytes() + a.tExportSpecifier.MemoryBytes() + a.tExpressionStatement.MemoryBytes() + a.tExpressionWithTypeArguments.MemoryBytes() + a.tExternalModuleReference.MemoryBytes() + a.tForInStatement.MemoryBytes() + a.tForOfStatement.MemoryBytes() + a.tForStatement.MemoryBytes() + a.tFunctionDeclaration.MemoryBytes() + a.tFunctionExpression.MemoryBytes() + a.tFunctionType.MemoryBytes() + a.tGetAccessor.MemoryBytes() + a.tHeritageClause.MemoryBytes() + a.tIfStatement.MemoryBytes() + a.tImportAttribute.MemoryBytes() + a.tImportAttributes.MemoryBytes() + a.tImportClause.MemoryBytes() + a.tImportDeclaration.MemoryBytes() + a.tImportEqualsDeclaration.MemoryBytes() + a.tImportSpecifier.MemoryBytes() + a.tImportType.MemoryBytes() + a.tIndexSignature.MemoryBytes() + a.tIndexedAccessType.MemoryBytes() + a.tInferType.MemoryBytes() + a.tInterfaceDeclaration.MemoryBytes() + a.tIntersectionType.MemoryBytes() + a.tJSDocFunctionType.MemoryBytes() + a.tJSDocNonNullableType.MemoryBytes() + a.tJSDocNullableType.MemoryBytes() + a.tJsxAttribute.MemoryBytes() + a.tJsxAttributes.MemoryBytes() + a.tJsxClosingElement.MemoryBytes() + a.tJsxElement.MemoryBytes() + a.tJsxExpression.MemoryBytes() + a.tJsxFragment.MemoryBytes() + a.tJsxNamespacedName.MemoryBytes() + a.tJsxOpeningElement.MemoryBytes() + a.tJsxSelfClosingElement.MemoryBytes() + a.tJsxSpreadAttribute.MemoryBytes() + a.tLabeledStatement.MemoryBytes() + a.tLiteralType.MemoryBytes() + a.tMappedType.MemoryBytes() + a.tMetaProperty.MemoryBytes() + a.tMethodDeclaration.MemoryBytes() + a.tMethodSignature.MemoryBytes() + a.tModuleBlock.MemoryBytes() + a.tModuleDeclaration.MemoryBytes() + a.tNamedExports.MemoryBytes() + a.tNamedImports.MemoryBytes() + a.tNamedTupleMember.MemoryBytes() + a.tNamespaceExport.MemoryBytes() + a.tNamespaceExportDeclaration.MemoryBytes() + a.tNamespaceImport.MemoryBytes() + a.tNewExpression.MemoryBytes() + a.tNonNullExpression.MemoryBytes() + a.tObjectBindingPattern.MemoryBytes() + a.tObjectLiteralExpression.MemoryBytes() + a.tOptionalType.MemoryBytes() + a.tParameter.MemoryBytes() + a.tParenthesizedExpression.MemoryBytes() + a.tParenthesizedType.MemoryBytes() + a.tPostfixUnaryExpression.MemoryBytes() + a.tPrefixUnaryExpression.MemoryBytes() + a.tPropertyAccessExpression.MemoryBytes() + a.tPropertyAssignment.MemoryBytes() + a.tPropertyDeclaration.MemoryBytes() + a.tPropertySignature.MemoryBytes() + a.tQualifiedName.MemoryBytes() + a.tRestType.MemoryBytes() + a.tReturnStatement.MemoryBytes() + a.tSatisfiesExpression.MemoryBytes() + a.tSetAccessor.MemoryBytes() + a.tShorthandPropertyAssignment.MemoryBytes() + a.tSourceFile.MemoryBytes() + a.tSpreadAssignment.MemoryBytes() + a.tSpreadElement.MemoryBytes() + a.tSwitchStatement.MemoryBytes() + a.tTaggedTemplateExpression.MemoryBytes() + a.tTemplateExpression.MemoryBytes() + a.tTemplateLiteralType.MemoryBytes() + a.tTemplateLiteralTypeSpan.MemoryBytes() + a.tTemplateSpan.MemoryBytes() + a.tThrowStatement.MemoryBytes() + a.tTryStatement.MemoryBytes() + a.tTupleType.MemoryBytes() + a.tTypeAliasDeclaration.MemoryBytes() + a.tTypeAssertionExpression.MemoryBytes() + a.tTypeLiteral.MemoryBytes() + a.tTypeOfExpression.MemoryBytes() + a.tTypeOperator.MemoryBytes() + a.tTypeParameter.MemoryBytes() + a.tTypePredicate.MemoryBytes() + a.tTypeQuery.MemoryBytes() + a.tTypeReference.MemoryBytes() + a.tUnionType.MemoryBytes() + a.tVariableDeclaration.MemoryBytes() + a.tVariableDeclarationList.MemoryBytes() + a.tVariableStatement.MemoryBytes() + a.tVoidExpression.MemoryBytes() + a.tWhileStatement.MemoryBytes() + a.tWithStatement.MemoryBytes() + a.tYieldExpression.MemoryBytes() + a.tl0Chunk.MemoryBytes() + a.tl1Chunk.MemoryBytes() + a.tl2Chunk.MemoryBytes() + a.tl3Chunk.MemoryBytes() + a.tl4Chunk.MemoryBytes() + a.tl5Chunk.MemoryBytes() + a.tl6Chunk.MemoryBytes() + a.tl7Chunk.MemoryBytes() + a.tl8Chunk.MemoryBytes() + a.tl9Chunk.MemoryBytes() + a.tl10Chunk.MemoryBytes() + a.tl11Chunk.MemoryBytes() + a.tl12Chunk.MemoryBytes() + a.tl13Chunk.MemoryBytes() + a.tl14Chunk.MemoryBytes() + a.tl15Chunk.MemoryBytes() + a.tl16Chunk.MemoryBytes() + a.tl17Chunk.MemoryBytes() + a.tl18Chunk.MemoryBytes() + a.tl19Chunk.MemoryBytes() + a.tl20Chunk.MemoryBytes() + a.tl21Chunk.MemoryBytes() + a.tl22Chunk.MemoryBytes()
+	return a.pubMatch.MemoryBytes() + a.pubMatchV.MemoryBytes() + a.tArrayBindingPattern.MemoryBytes() + a.tArrayLiteralExpression.MemoryBytes() + a.tArrayType.MemoryBytes() + a.tArrowFunction.MemoryBytes() + a.tAsExpression.MemoryBytes() + a.tAwaitExpression.MemoryBytes() + a.tBinaryExpression.MemoryBytes() + a.tBindingElement.MemoryBytes() + a.tBlock.MemoryBytes() + a.tBreakStatement.MemoryBytes() + a.tCallExpression.MemoryBytes() + a.tCallSignature.MemoryBytes() + a.tCaseBlock.MemoryBytes() + a.tCaseClause.MemoryBytes() + a.tCatchClause.MemoryBytes() + a.tClassDeclaration.MemoryBytes() + a.tClassExpression.MemoryBytes() + a.tClassStaticBlockDeclaration.MemoryBytes() + a.tComputedPropertyName.MemoryBytes() + a.tConditionalExpression.MemoryBytes() + a.tConditionalType.MemoryBytes() + a.tConstructSignature.MemoryBytes() + a.tConstructor.MemoryBytes() + a.tConstructorType.MemoryBytes() + a.tContinueStatement.MemoryBytes() + a.tDecorator.MemoryBytes() + a.tDefaultClause.MemoryBytes() + a.tDeleteExpression.MemoryBytes() + a.tDoStatement.MemoryBytes() + a.tElementAccessExpression.MemoryBytes() + a.tEnumDeclaration.MemoryBytes() + a.tEnumMember.MemoryBytes() + a.tExportAssignment.MemoryBytes() + a.tExportDeclaration.MemoryBytes() + a.tExportSpecifier.MemoryBytes() + a.tExpressionStatement.MemoryBytes() + a.tExpressionWithTypeArguments.MemoryBytes() + a.tExternalModuleReference.MemoryBytes() + a.tForInStatement.MemoryBytes() + a.tForOfStatement.MemoryBytes() + a.tForStatement.MemoryBytes() + a.tFunctionDeclaration.MemoryBytes() + a.tFunctionExpression.MemoryBytes() + a.tFunctionType.MemoryBytes() + a.tGetAccessor.MemoryBytes() + a.tHeritageClause.MemoryBytes() + a.tIfStatement.MemoryBytes() + a.tImportAttribute.MemoryBytes() + a.tImportAttributes.MemoryBytes() + a.tImportClause.MemoryBytes() + a.tImportDeclaration.MemoryBytes() + a.tImportEqualsDeclaration.MemoryBytes() + a.tImportSpecifier.MemoryBytes() + a.tImportType.MemoryBytes() + a.tIndexSignature.MemoryBytes() + a.tIndexedAccessType.MemoryBytes() + a.tInferType.MemoryBytes() + a.tInterfaceDeclaration.MemoryBytes() + a.tIntersectionType.MemoryBytes() + a.tJSDocFunctionType.MemoryBytes() + a.tJSDocNonNullableType.MemoryBytes() + a.tJSDocNullableType.MemoryBytes() + a.tJsxAttribute.MemoryBytes() + a.tJsxAttributes.MemoryBytes() + a.tJsxClosingElement.MemoryBytes() + a.tJsxElement.MemoryBytes() + a.tJsxExpression.MemoryBytes() + a.tJsxFragment.MemoryBytes() + a.tJsxNamespacedName.MemoryBytes() + a.tJsxOpeningElement.MemoryBytes() + a.tJsxSelfClosingElement.MemoryBytes() + a.tJsxSpreadAttribute.MemoryBytes() + a.tLabeledStatement.MemoryBytes() + a.tLiteralType.MemoryBytes() + a.tMappedType.MemoryBytes() + a.tMetaProperty.MemoryBytes() + a.tMethodDeclaration.MemoryBytes() + a.tMethodSignature.MemoryBytes() + a.tModuleBlock.MemoryBytes() + a.tModuleDeclaration.MemoryBytes() + a.tNamedExports.MemoryBytes() + a.tNamedImports.MemoryBytes() + a.tNamedTupleMember.MemoryBytes() + a.tNamespaceExport.MemoryBytes() + a.tNamespaceExportDeclaration.MemoryBytes() + a.tNamespaceImport.MemoryBytes() + a.tNewExpression.MemoryBytes() + a.tNonNullExpression.MemoryBytes() + a.tObjectBindingPattern.MemoryBytes() + a.tObjectLiteralExpression.MemoryBytes() + a.tOptionalType.MemoryBytes() + a.tParameter.MemoryBytes() + a.tParenthesizedExpression.MemoryBytes() + a.tParenthesizedType.MemoryBytes() + a.tPostfixUnaryExpression.MemoryBytes() + a.tPrefixUnaryExpression.MemoryBytes() + a.tPropertyAccessExpression.MemoryBytes() + a.tPropertyAssignment.MemoryBytes() + a.tPropertyDeclaration.MemoryBytes() + a.tPropertySignature.MemoryBytes() + a.tQualifiedName.MemoryBytes() + a.tRestType.MemoryBytes() + a.tReturnStatement.MemoryBytes() + a.tSatisfiesExpression.MemoryBytes() + a.tSetAccessor.MemoryBytes() + a.tShorthandPropertyAssignment.MemoryBytes() + a.tSourceFile.MemoryBytes() + a.tSpreadAssignment.MemoryBytes() + a.tSpreadElement.MemoryBytes() + a.tSwitchStatement.MemoryBytes() + a.tTaggedTemplateExpression.MemoryBytes() + a.tTemplateExpression.MemoryBytes() + a.tTemplateLiteralType.MemoryBytes() + a.tTemplateLiteralTypeSpan.MemoryBytes() + a.tTemplateSpan.MemoryBytes() + a.tThrowStatement.MemoryBytes() + a.tTryStatement.MemoryBytes() + a.tTupleType.MemoryBytes() + a.tTypeAliasDeclaration.MemoryBytes() + a.tTypeAssertionExpression.MemoryBytes() + a.tTypeLiteral.MemoryBytes() + a.tTypeOfExpression.MemoryBytes() + a.tTypeOperator.MemoryBytes() + a.tTypeParameter.MemoryBytes() + a.tTypePredicate.MemoryBytes() + a.tTypeQuery.MemoryBytes() + a.tTypeReference.MemoryBytes() + a.tUnionType.MemoryBytes() + a.tVariableDeclaration.MemoryBytes() + a.tVariableDeclarationList.MemoryBytes() + a.tVariableStatement.MemoryBytes() + a.tVoidExpression.MemoryBytes() + a.tWhileStatement.MemoryBytes() + a.tWithStatement.MemoryBytes() + a.tYieldExpression.MemoryBytes() + a.tl0Chunk.MemoryBytes() + a.tl1Chunk.MemoryBytes() + a.tl2Chunk.MemoryBytes() + a.tl3Chunk.MemoryBytes() + a.tl4Chunk.MemoryBytes() + a.tl5Chunk.MemoryBytes() + a.tl6Chunk.MemoryBytes() + a.tl7Chunk.MemoryBytes() + a.tl8Chunk.MemoryBytes() + a.tl9Chunk.MemoryBytes() + a.tl10Chunk.MemoryBytes() + a.tl11Chunk.MemoryBytes() + a.tl12Chunk.MemoryBytes() + a.tl13Chunk.MemoryBytes() + a.tl14Chunk.MemoryBytes() + a.tl15Chunk.MemoryBytes() + a.tl16Chunk.MemoryBytes() + a.tl17Chunk.MemoryBytes() + a.tl18Chunk.MemoryBytes() + a.tl19Chunk.MemoryBytes() + a.tl20Chunk.MemoryBytes() + a.tl21Chunk.MemoryBytes() + a.tl22Chunk.MemoryBytes()
 }
 
 // ParseValue parses the input like Parse and returns the result as typed values. If the parse recovered
@@ -53679,6 +53697,6 @@ fail:
 	return nil, false
 }
 
-const _ = types.SXIRSchema_79069de9ec36dc3f
+const _ = types.SXIRSchema_d46d7499ab73c615
 
-const _ = rt.Protocol43
+const _ = rt.Protocol50
