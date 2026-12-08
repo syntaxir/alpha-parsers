@@ -200,7 +200,7 @@ func tmk_ArrayLiteralExpression(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_ArrayType(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tArrayType)
-	v.ElementType = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.ElementType = tv29(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -214,9 +214,9 @@ func tmk_ArrowFunction(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any
 	v.Modifiers = tl2(a, f0)
 	v.TypeParameters = tl3(a, f1)
 	v.Parameters = tl4(a, f2)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f3))
+	v.Type = tv29(a, f3)
 	v.EqualsGreaterThanToken = tv28(a, f4)
-	v.Body = rt.TAs[types.ConciseBody](rt.TPubIn(types.SXIRHooks, a, f5))
+	v.Body = tv30(a, f5)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -227,8 +227,8 @@ func tmk_ArrowFunction(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any
 func tmk_AsExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tAsExpression)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Expression = tv31(a, f0)
+	v.Type = tv29(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -239,7 +239,7 @@ func tmk_AsExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_AwaitExpression(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tAwaitExpression)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Expression = tv31(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -250,9 +250,9 @@ func tmk_AwaitExpression(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_BinaryExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tBinaryExpression)
-	v.Left = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Left = tv31(a, f0)
 	v.OperatorToken = tv28(a, f1)
-	v.Right = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.Right = tv31(a, f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -264,9 +264,9 @@ func tmk_BindingElement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 an
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tBindingElement)
 	v.DotDotDotToken = tv28(a, f0)
-	v.PropertyName = rt.TAs[types.PropertyName](rt.TPubIn(types.SXIRHooks, a, f1))
-	v.Name = rt.TAs[types.BindingName](rt.TPubIn(types.SXIRHooks, a, f2))
-	v.Initializer = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f3))
+	v.PropertyName = tv32(a, f1)
+	v.Name = tv33(a, f2)
+	v.Initializer = tv31(a, f3)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -299,7 +299,7 @@ func tmk_BreakStatement(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_CallExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tCallExpression)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Expression = tv31(a, f0)
 	v.QuestionDotToken = tv28(a, f1)
 	v.TypeArguments = tl6(a, f2)
 	v.Arguments = tl1(a, f3)
@@ -315,7 +315,7 @@ func tmk_CallSignature(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	v := rt.Alloc(&a.tCallSignature)
 	v.TypeParameters = tl3(a, f0)
 	v.Parameters = tl4(a, f1)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.Type = tv29(a, f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -337,7 +337,7 @@ func tmk_CaseBlock(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_CaseClause(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tCaseClause)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Expression = tv31(a, f0)
 	v.Statements = tl5(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -403,7 +403,7 @@ func tmk_ClassStaticBlockDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any) 
 func tmk_ComputedPropertyName(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tComputedPropertyName)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Expression = tv31(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -414,11 +414,11 @@ func tmk_ComputedPropertyName(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_ConditionalExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tConditionalExpression)
-	v.Condition = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Condition = tv31(a, f0)
 	v.QuestionToken = tv28(a, f1)
-	v.WhenTrue = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.WhenTrue = tv31(a, f2)
 	v.ColonToken = tv28(a, f3)
-	v.WhenFalse = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f4))
+	v.WhenFalse = tv31(a, f4)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -429,10 +429,10 @@ func tmk_ConditionalExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any
 func tmk_ConditionalType(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tConditionalType)
-	v.CheckType = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.ExtendsType = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f1))
-	v.TrueType = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f2))
-	v.FalseType = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f3))
+	v.CheckType = tv29(a, f0)
+	v.ExtendsType = tv29(a, f1)
+	v.TrueType = tv29(a, f2)
+	v.FalseType = tv29(a, f3)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -445,7 +445,7 @@ func tmk_ConstructSignature(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) a
 	v := rt.Alloc(&a.tConstructSignature)
 	v.TypeParameters = tl3(a, f0)
 	v.Parameters = tl4(a, f1)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.Type = tv29(a, f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -459,7 +459,7 @@ func tmk_Constructor(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, 
 	v.Modifiers = tl2(a, f0)
 	v.TypeParameters = tl3(a, f1)
 	v.Parameters = tl4(a, f2)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f3))
+	v.Type = tv29(a, f3)
 	v.Body = rt.TAs[*types.Block](f4)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -474,7 +474,7 @@ func tmk_ConstructorType(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 a
 	v.Modifiers = tl2(a, f0)
 	v.TypeParameters = tl3(a, f1)
 	v.Parameters = tl4(a, f2)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f3))
+	v.Type = tv29(a, f3)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -496,7 +496,7 @@ func tmk_ContinueStatement(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_Decorator(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tDecorator)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Expression = tv31(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -518,7 +518,7 @@ func tmk_DefaultClause(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_DeleteExpression(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tDeleteExpression)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Expression = tv31(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -529,8 +529,8 @@ func tmk_DeleteExpression(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_DoStatement(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tDoStatement)
-	v.Statement = rt.TAs[types.Statement](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Statement = tv34(a, f0)
+	v.Expression = tv31(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -541,9 +541,9 @@ func tmk_DoStatement(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_ElementAccessExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tElementAccessExpression)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Expression = tv31(a, f0)
 	v.QuestionDotToken = tv28(a, f1)
-	v.ArgumentExpression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.ArgumentExpression = tv31(a, f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -567,8 +567,8 @@ func tmk_EnumDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any 
 func tmk_EnumMember(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tEnumMember)
-	v.Name = rt.TAs[types.PropertyName](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Initializer = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Name = tv32(a, f0)
+	v.Initializer = tv31(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -580,7 +580,7 @@ func tmk_ExportAssignment(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tExportAssignment)
 	v.Modifiers = tl2(a, f0)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Expression = tv31(a, f1)
 	v.IsExportEquals = astBool(f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -593,8 +593,8 @@ func tmk_ExportDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tExportDeclaration)
 	v.Modifiers = tl2(a, f0)
-	v.ExportClause = rt.TAs[types.NamedExportBindings](rt.TPubIn(types.SXIRHooks, a, f1))
-	v.ModuleSpecifier = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.ExportClause = tv35(a, f1)
+	v.ModuleSpecifier = tv31(a, f2)
 	v.Attributes = rt.TAs[*types.ImportAttributes](f3)
 	v.IsTypeOnly = astBool(f4)
 	if final {
@@ -607,8 +607,8 @@ func tmk_ExportDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3
 func tmk_ExportSpecifier(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tExportSpecifier)
-	v.PropertyName = rt.TAs[types.ImportAttributeName](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Name = rt.TAs[types.ImportAttributeName](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.PropertyName = tv36(a, f0)
+	v.Name = tv36(a, f1)
 	v.IsTypeOnly = astBool(f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -620,7 +620,7 @@ func tmk_ExportSpecifier(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any 
 func tmk_ExpressionStatement(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tExpressionStatement)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Expression = tv31(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -631,7 +631,7 @@ func tmk_ExpressionStatement(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_ExpressionWithTypeArguments(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tExpressionWithTypeArguments)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Expression = tv31(a, f0)
 	v.TypeArguments = tl6(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -643,7 +643,7 @@ func tmk_ExpressionWithTypeArguments(c *rt.TActCtx, final bool, f0 any, f1 any) 
 func tmk_ExternalModuleReference(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tExternalModuleReference)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Expression = tv31(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -654,9 +654,9 @@ func tmk_ExternalModuleReference(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_ForInStatement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tForInStatement)
-	v.Initializer = rt.TAs[types.ForInitializer](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f1))
-	v.Statement = rt.TAs[types.Statement](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.Initializer = tv37(a, f0)
+	v.Expression = tv31(a, f1)
+	v.Statement = tv34(a, f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -668,9 +668,9 @@ func tmk_ForOfStatement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 an
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tForOfStatement)
 	v.AwaitModifier = tv28(a, f0)
-	v.Initializer = rt.TAs[types.ForInitializer](rt.TPubIn(types.SXIRHooks, a, f1))
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f2))
-	v.Statement = rt.TAs[types.Statement](rt.TPubIn(types.SXIRHooks, a, f3))
+	v.Initializer = tv37(a, f1)
+	v.Expression = tv31(a, f2)
+	v.Statement = tv34(a, f3)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -681,10 +681,10 @@ func tmk_ForOfStatement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 an
 func tmk_ForStatement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tForStatement)
-	v.Initializer = rt.TAs[types.ForInitializer](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Condition = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f1))
-	v.Incrementor = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f2))
-	v.Statement = rt.TAs[types.Statement](rt.TPubIn(types.SXIRHooks, a, f3))
+	v.Initializer = tv37(a, f0)
+	v.Condition = tv31(a, f1)
+	v.Incrementor = tv31(a, f2)
+	v.Statement = tv34(a, f3)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -700,7 +700,7 @@ func tmk_FunctionDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, 
 	v.Name = tv5(a, f2)
 	v.TypeParameters = tl3(a, f3)
 	v.Parameters = tl4(a, f4)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f5))
+	v.Type = tv29(a, f5)
 	v.Body = rt.TAs[*types.Block](f6)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -717,7 +717,7 @@ func tmk_FunctionExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f
 	v.Name = tv5(a, f2)
 	v.TypeParameters = tl3(a, f3)
 	v.Parameters = tl4(a, f4)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f5))
+	v.Type = tv29(a, f5)
 	v.Body = rt.TAs[*types.Block](f6)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -731,7 +731,7 @@ func tmk_FunctionType(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	v := rt.Alloc(&a.tFunctionType)
 	v.TypeParameters = tl3(a, f0)
 	v.Parameters = tl4(a, f1)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.Type = tv29(a, f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -743,10 +743,10 @@ func tmk_GetAccessor(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, 
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tGetAccessor)
 	v.Modifiers = tl2(a, f0)
-	v.Name = rt.TAs[types.PropertyName](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Name = tv32(a, f1)
 	v.TypeParameters = tl3(a, f2)
 	v.Parameters = tl4(a, f3)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f4))
+	v.Type = tv29(a, f4)
 	v.Body = rt.TAs[*types.Block](f5)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -770,9 +770,9 @@ func tmk_HeritageClause(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_IfStatement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tIfStatement)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.ThenStatement = rt.TAs[types.Statement](rt.TPubIn(types.SXIRHooks, a, f1))
-	v.ElseStatement = rt.TAs[types.Statement](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.Expression = tv31(a, f0)
+	v.ThenStatement = tv34(a, f1)
+	v.ElseStatement = tv34(a, f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -783,8 +783,8 @@ func tmk_IfStatement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_ImportAttribute(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tImportAttribute)
-	v.Name = rt.TAs[types.ImportAttributeName](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Value = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Name = tv36(a, f0)
+	v.Value = tv31(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -808,7 +808,7 @@ func tmk_ImportClause(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tImportClause)
 	v.Name = tv5(a, f0)
-	v.NamedBindings = rt.TAs[types.NamedImportBindings](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.NamedBindings = tv38(a, f1)
 	v.PhaseModifier = astString(f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -822,7 +822,7 @@ func tmk_ImportDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3
 	v := rt.Alloc(&a.tImportDeclaration)
 	v.Modifiers = tl2(a, f0)
 	v.ImportClause = rt.TAs[*types.ImportClause](f1)
-	v.ModuleSpecifier = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.ModuleSpecifier = tv31(a, f2)
 	v.Attributes = rt.TAs[*types.ImportAttributes](f3)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -836,7 +836,7 @@ func tmk_ImportEqualsDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 a
 	v := rt.Alloc(&a.tImportEqualsDeclaration)
 	v.Modifiers = tl2(a, f0)
 	v.Name = tv5(a, f1)
-	v.ModuleReference = rt.TAs[types.ModuleReference](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.ModuleReference = tv39(a, f2)
 	v.IsTypeOnly = astBool(f3)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -848,7 +848,7 @@ func tmk_ImportEqualsDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 a
 func tmk_ImportSpecifier(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tImportSpecifier)
-	v.PropertyName = rt.TAs[types.ImportAttributeName](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.PropertyName = tv36(a, f0)
 	v.Name = tv5(a, f1)
 	v.IsTypeOnly = astBool(f2)
 	if final {
@@ -861,9 +861,9 @@ func tmk_ImportSpecifier(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any 
 func tmk_ImportType(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tImportType)
-	v.Argument = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Argument = tv29(a, f0)
 	v.Attributes = rt.TAs[*types.ImportAttributes](f1)
-	v.Qualifier = rt.TAs[types.EntityName](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.Qualifier = tv40(a, f2)
 	v.TypeArguments = tl6(a, f3)
 	v.IsTypeOf = astBool(f4)
 	if final {
@@ -878,7 +878,7 @@ func tmk_IndexSignature(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	v := rt.Alloc(&a.tIndexSignature)
 	v.Modifiers = tl2(a, f0)
 	v.Parameters = tl4(a, f1)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.Type = tv29(a, f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -889,8 +889,8 @@ func tmk_IndexSignature(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_IndexedAccessType(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tIndexedAccessType)
-	v.ObjectType = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.IndexType = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.ObjectType = tv29(a, f0)
+	v.IndexType = tv29(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -939,7 +939,7 @@ func tmk_JSDocFunctionType(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJSDocFunctionType)
 	v.Parameters = tl4(a, f0)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Type = tv29(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -950,7 +950,7 @@ func tmk_JSDocFunctionType(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_JSDocNonNullableType(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJSDocNonNullableType)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Type = tv29(a, f0)
 	v.Postfix = astBool(f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -962,7 +962,7 @@ func tmk_JSDocNonNullableType(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_JSDocNullableType(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJSDocNullableType)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Type = tv29(a, f0)
 	v.Postfix = astBool(f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -974,8 +974,8 @@ func tmk_JSDocNullableType(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_JsxAttribute(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJsxAttribute)
-	v.Name = rt.TAs[types.JsxAttributeName](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Initializer = rt.TAs[types.JsxAttributeValue](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Name = tv41(a, f0)
+	v.Initializer = tv42(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -997,7 +997,7 @@ func tmk_JsxAttributes(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_JsxClosingElement(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJsxClosingElement)
-	v.TagName = rt.TAs[types.JsxTagName](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.TagName = tv43(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1022,7 +1022,7 @@ func tmk_JsxExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJsxExpression)
 	v.DotDotDotToken = tv28(a, f0)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Expression = tv31(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1058,7 +1058,7 @@ func tmk_JsxNamespacedName(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_JsxOpeningElement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJsxOpeningElement)
-	v.TagName = rt.TAs[types.JsxTagName](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.TagName = tv43(a, f0)
 	v.TypeArguments = tl6(a, f1)
 	v.Attributes = rt.TAs[*types.JsxAttributes](f2)
 	if final {
@@ -1071,7 +1071,7 @@ func tmk_JsxOpeningElement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) an
 func tmk_JsxSelfClosingElement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJsxSelfClosingElement)
-	v.TagName = rt.TAs[types.JsxTagName](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.TagName = tv43(a, f0)
 	v.TypeArguments = tl6(a, f1)
 	v.Attributes = rt.TAs[*types.JsxAttributes](f2)
 	if final {
@@ -1084,7 +1084,7 @@ func tmk_JsxSelfClosingElement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any
 func tmk_JsxSpreadAttribute(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJsxSpreadAttribute)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Expression = tv31(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1096,7 +1096,7 @@ func tmk_LabeledStatement(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tLabeledStatement)
 	v.Label = tv5(a, f0)
-	v.Statement = rt.TAs[types.Statement](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Statement = tv34(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1107,7 +1107,7 @@ func tmk_LabeledStatement(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_LiteralType(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tLiteralType)
-	v.Literal = rt.TAs[types.LiteralTypeLiteral](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Literal = tv44(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1120,9 +1120,9 @@ func tmk_MappedType(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f
 	v := rt.Alloc(&a.tMappedType)
 	v.ReadonlyToken = tv28(a, f0)
 	v.TypeParameter = rt.TAs[*types.TypeParameter](f1)
-	v.NameType = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.NameType = tv29(a, f2)
 	v.QuestionToken = tv28(a, f3)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f4))
+	v.Type = tv29(a, f4)
 	v.Members = tl13(a, f5)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -1148,12 +1148,12 @@ func tmk_MethodDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3
 	v := rt.Alloc(&a.tMethodDeclaration)
 	v.Modifiers = tl2(a, f0)
 	v.AsteriskToken = tv28(a, f1)
-	v.Name = rt.TAs[types.PropertyName](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.Name = tv32(a, f2)
 	v.QuestionToken = tv28(a, f3)
 	v.ExclamationToken = tv28(a, f4)
 	v.TypeParameters = tl3(a, f5)
 	v.Parameters = tl4(a, f6)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f7))
+	v.Type = tv29(a, f7)
 	v.Body = rt.TAs[*types.Block](f8)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -1166,11 +1166,11 @@ func tmk_MethodSignature(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 a
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tMethodSignature)
 	v.Modifiers = tl2(a, f0)
-	v.Name = rt.TAs[types.PropertyName](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Name = tv32(a, f1)
 	v.QuestionToken = tv28(a, f2)
 	v.TypeParameters = tl3(a, f3)
 	v.Parameters = tl4(a, f4)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f5))
+	v.Type = tv29(a, f5)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1193,8 +1193,8 @@ func tmk_ModuleDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) an
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tModuleDeclaration)
 	v.Modifiers = tl2(a, f0)
-	v.Name = rt.TAs[types.ImportAttributeName](rt.TPubIn(types.SXIRHooks, a, f1))
-	v.Body = rt.TAs[types.ModuleBody](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.Name = tv36(a, f1)
+	v.Body = tv45(a, f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1230,7 +1230,7 @@ func tmk_NamedTupleMember(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 
 	v.DotDotDotToken = tv28(a, f0)
 	v.Name = tv5(a, f1)
 	v.QuestionToken = tv28(a, f2)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f3))
+	v.Type = tv29(a, f3)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1241,7 +1241,7 @@ func tmk_NamedTupleMember(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 
 func tmk_NamespaceExport(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tNamespaceExport)
-	v.Name = rt.TAs[types.ImportAttributeName](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Name = tv36(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1275,7 +1275,7 @@ func tmk_NamespaceImport(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_NewExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tNewExpression)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Expression = tv31(a, f0)
 	v.TypeArguments = tl6(a, f1)
 	v.Arguments = tl1(a, f2)
 	if final {
@@ -1288,7 +1288,7 @@ func tmk_NewExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_NonNullExpression(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tNonNullExpression)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Expression = tv31(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1321,7 +1321,7 @@ func tmk_ObjectLiteralExpression(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_OptionalType(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tOptionalType)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Type = tv29(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1334,10 +1334,10 @@ func tmk_Parameter(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4
 	v := rt.Alloc(&a.tParameter)
 	v.Modifiers = tl2(a, f0)
 	v.DotDotDotToken = tv28(a, f1)
-	v.Name = rt.TAs[types.BindingName](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.Name = tv33(a, f2)
 	v.QuestionToken = tv28(a, f3)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f4))
-	v.Initializer = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f5))
+	v.Type = tv29(a, f4)
+	v.Initializer = tv31(a, f5)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1348,7 +1348,7 @@ func tmk_Parameter(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4
 func tmk_ParenthesizedExpression(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tParenthesizedExpression)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Expression = tv31(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1359,7 +1359,7 @@ func tmk_ParenthesizedExpression(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_ParenthesizedType(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tParenthesizedType)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Type = tv29(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1370,7 +1370,7 @@ func tmk_ParenthesizedType(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_PostfixUnaryExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tPostfixUnaryExpression)
-	v.Operand = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Operand = tv31(a, f0)
 	v.Operator = astString(f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -1383,7 +1383,7 @@ func tmk_PrefixUnaryExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tPrefixUnaryExpression)
 	v.Operator = astString(f0)
-	v.Operand = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Operand = tv31(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1394,9 +1394,9 @@ func tmk_PrefixUnaryExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_PropertyAccessExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tPropertyAccessExpression)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Expression = tv31(a, f0)
 	v.QuestionDotToken = tv28(a, f1)
-	v.Name = rt.TAs[types.MemberName](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.Name = tv46(a, f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1408,10 +1408,10 @@ func tmk_PropertyAssignment(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tPropertyAssignment)
 	v.Modifiers = tl2(a, f0)
-	v.Name = rt.TAs[types.PropertyName](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Name = tv32(a, f1)
 	v.QuestionToken = tv28(a, f2)
 	v.ExclamationToken = tv28(a, f3)
-	v.Initializer = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f4))
+	v.Initializer = tv31(a, f4)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1423,11 +1423,11 @@ func tmk_PropertyDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, 
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tPropertyDeclaration)
 	v.Modifiers = tl2(a, f0)
-	v.Name = rt.TAs[types.PropertyName](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Name = tv32(a, f1)
 	v.QuestionToken = tv28(a, f2)
 	v.ExclamationToken = tv28(a, f3)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f4))
-	v.Initializer = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f5))
+	v.Type = tv29(a, f4)
+	v.Initializer = tv31(a, f5)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1439,10 +1439,10 @@ func tmk_PropertySignature(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tPropertySignature)
 	v.Modifiers = tl2(a, f0)
-	v.Name = rt.TAs[types.PropertyName](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Name = tv32(a, f1)
 	v.QuestionToken = tv28(a, f2)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f3))
-	v.Initializer = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f4))
+	v.Type = tv29(a, f3)
+	v.Initializer = tv31(a, f4)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1453,7 +1453,7 @@ func tmk_PropertySignature(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3
 func tmk_QualifiedName(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tQualifiedName)
-	v.Left = rt.TAs[types.EntityName](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Left = tv40(a, f0)
 	v.Right = tv5(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -1465,7 +1465,7 @@ func tmk_QualifiedName(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_RestType(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tRestType)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Type = tv29(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1476,7 +1476,7 @@ func tmk_RestType(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_ReturnStatement(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tReturnStatement)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Expression = tv31(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1487,8 +1487,8 @@ func tmk_ReturnStatement(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_SatisfiesExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tSatisfiesExpression)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Expression = tv31(a, f0)
+	v.Type = tv29(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1500,10 +1500,10 @@ func tmk_SetAccessor(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, 
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tSetAccessor)
 	v.Modifiers = tl2(a, f0)
-	v.Name = rt.TAs[types.PropertyName](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Name = tv32(a, f1)
 	v.TypeParameters = tl3(a, f2)
 	v.Parameters = tl4(a, f3)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f4))
+	v.Type = tv29(a, f4)
 	v.Body = rt.TAs[*types.Block](f5)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -1520,7 +1520,7 @@ func tmk_ShorthandPropertyAssignment(c *rt.TActCtx, final bool, f0 any, f1 any, 
 	v.QuestionToken = tv28(a, f2)
 	v.ExclamationToken = tv28(a, f3)
 	v.EqualsToken = tv28(a, f4)
-	v.ObjectAssignmentInitializer = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f5))
+	v.ObjectAssignmentInitializer = tv31(a, f5)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1543,7 +1543,7 @@ func tmk_SourceFile(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_SpreadAssignment(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tSpreadAssignment)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Expression = tv31(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1554,7 +1554,7 @@ func tmk_SpreadAssignment(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_SpreadElement(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tSpreadElement)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Expression = tv31(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1565,7 +1565,7 @@ func tmk_SpreadElement(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_SwitchStatement(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tSwitchStatement)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Expression = tv31(a, f0)
 	v.CaseBlock = rt.TAs[*types.CaseBlock](f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -1577,10 +1577,10 @@ func tmk_SwitchStatement(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_TaggedTemplateExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTaggedTemplateExpression)
-	v.Tag = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Tag = tv31(a, f0)
 	v.QuestionDotToken = tv28(a, f1)
 	v.TypeArguments = tl6(a, f2)
-	v.Template = rt.TAs[types.TemplateLiteral](rt.TPubIn(types.SXIRHooks, a, f3))
+	v.Template = tv47(a, f3)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1615,8 +1615,8 @@ func tmk_TemplateLiteralType(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_TemplateLiteralTypeSpan(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTemplateLiteralTypeSpan)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Literal = rt.TAs[types.TemplateMiddleOrTail](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Type = tv29(a, f0)
+	v.Literal = tv48(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1627,8 +1627,8 @@ func tmk_TemplateLiteralTypeSpan(c *rt.TActCtx, final bool, f0 any, f1 any) any 
 func tmk_TemplateSpan(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTemplateSpan)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Literal = rt.TAs[types.TemplateMiddleOrTail](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Expression = tv31(a, f0)
+	v.Literal = tv48(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1639,7 +1639,7 @@ func tmk_TemplateSpan(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_ThrowStatement(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tThrowStatement)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Expression = tv31(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1677,7 +1677,7 @@ func tmk_TypeAliasDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any,
 	v.Modifiers = tl2(a, f0)
 	v.Name = tv5(a, f1)
 	v.TypeParameters = tl3(a, f2)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f3))
+	v.Type = tv29(a, f3)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1688,8 +1688,8 @@ func tmk_TypeAliasDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any,
 func tmk_TypeAssertionExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTypeAssertionExpression)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Type = tv29(a, f0)
+	v.Expression = tv31(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1711,7 +1711,7 @@ func tmk_TypeLiteral(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_TypeOfExpression(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTypeOfExpression)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Expression = tv31(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1723,7 +1723,7 @@ func tmk_TypeOperator(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTypeOperator)
 	v.Operator = astString(f0)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Type = tv29(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1736,9 +1736,9 @@ func tmk_TypeParameter(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any
 	v := rt.Alloc(&a.tTypeParameter)
 	v.Modifiers = tl2(a, f0)
 	v.Name = tv5(a, f1)
-	v.Constraint = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f2))
-	v.Default = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f3))
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f4))
+	v.Constraint = tv29(a, f2)
+	v.Default = tv29(a, f3)
+	v.Expression = tv31(a, f4)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1750,8 +1750,8 @@ func tmk_TypePredicate(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTypePredicate)
 	v.AssertsModifier = tv28(a, f0)
-	v.ParameterName = rt.TAs[types.TypePredicateParameterName](rt.TPubIn(types.SXIRHooks, a, f1))
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.ParameterName = tv49(a, f1)
+	v.Type = tv29(a, f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1762,7 +1762,7 @@ func tmk_TypePredicate(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_TypeQuery(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTypeQuery)
-	v.ExprName = rt.TAs[types.EntityName](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.ExprName = tv40(a, f0)
 	v.TypeArguments = tl6(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -1774,7 +1774,7 @@ func tmk_TypeQuery(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_TypeReference(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTypeReference)
-	v.TypeName = rt.TAs[types.EntityName](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.TypeName = tv40(a, f0)
 	v.TypeArguments = tl6(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -1797,10 +1797,10 @@ func tmk_UnionType(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_VariableDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tVariableDeclaration)
-	v.Name = rt.TAs[types.BindingName](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Name = tv33(a, f0)
 	v.ExclamationToken = tv28(a, f1)
-	v.Type = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, f2))
-	v.Initializer = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f3))
+	v.Type = tv29(a, f2)
+	v.Initializer = tv31(a, f3)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1835,7 +1835,7 @@ func tmk_VariableStatement(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_VoidExpression(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tVoidExpression)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Expression = tv31(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1846,8 +1846,8 @@ func tmk_VoidExpression(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_WhileStatement(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tWhileStatement)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Statement = rt.TAs[types.Statement](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Expression = tv31(a, f0)
+	v.Statement = tv34(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1858,8 +1858,8 @@ func tmk_WhileStatement(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_WithStatement(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tWithStatement)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Statement = rt.TAs[types.Statement](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Expression = tv31(a, f0)
+	v.Statement = tv34(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1871,7 +1871,7 @@ func tmk_YieldExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tYieldExpression)
 	v.AsteriskToken = tv28(a, f0)
-	v.Expression = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Expression = tv31(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -1891,7 +1891,7 @@ func tl0(a *tslabs, v any) []types.ArrayBindingElement {
 	out := rt.AllocSlice(&a.tl0Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = rt.TAs[types.ArrayBindingElement](rt.TPubIn(types.SXIRHooks, a, c))
+		out[i] = tv50(a, c)
 	}
 	return out
 }
@@ -1908,7 +1908,7 @@ func tl1(a *tslabs, v any) []types.Expression {
 	out := rt.AllocSlice(&a.tl1Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, c))
+		out[i] = tv31(a, c)
 	}
 	return out
 }
@@ -1925,7 +1925,7 @@ func tl2(a *tslabs, v any) []types.ModifierLike {
 	out := rt.AllocSlice(&a.tl2Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = rt.TAs[types.ModifierLike](rt.TPubIn(types.SXIRHooks, a, c))
+		out[i] = tv51(a, c)
 	}
 	return out
 }
@@ -1976,7 +1976,7 @@ func tl5(a *tslabs, v any) []types.Statement {
 	out := rt.AllocSlice(&a.tl5Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = rt.TAs[types.Statement](rt.TPubIn(types.SXIRHooks, a, c))
+		out[i] = tv34(a, c)
 	}
 	return out
 }
@@ -1993,7 +1993,7 @@ func tl6(a *tslabs, v any) []types.TypeNode {
 	out := rt.AllocSlice(&a.tl6Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, c))
+		out[i] = tv29(a, c)
 	}
 	return out
 }
@@ -2010,7 +2010,7 @@ func tl7(a *tslabs, v any) []types.CaseOrDefaultClause {
 	out := rt.AllocSlice(&a.tl7Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = rt.TAs[types.CaseOrDefaultClause](rt.TPubIn(types.SXIRHooks, a, c))
+		out[i] = tv52(a, c)
 	}
 	return out
 }
@@ -2044,7 +2044,7 @@ func tl9(a *tslabs, v any) []types.ClassElement {
 	out := rt.AllocSlice(&a.tl9Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = rt.TAs[types.ClassElement](rt.TPubIn(types.SXIRHooks, a, c))
+		out[i] = tv53(a, c)
 	}
 	return out
 }
@@ -2112,7 +2112,7 @@ func tl13(a *tslabs, v any) []types.TypeElement {
 	out := rt.AllocSlice(&a.tl13Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = rt.TAs[types.TypeElement](rt.TPubIn(types.SXIRHooks, a, c))
+		out[i] = tv54(a, c)
 	}
 	return out
 }
@@ -2129,7 +2129,7 @@ func tl14(a *tslabs, v any) []types.JsxAttributeLike {
 	out := rt.AllocSlice(&a.tl14Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = rt.TAs[types.JsxAttributeLike](rt.TPubIn(types.SXIRHooks, a, c))
+		out[i] = tv55(a, c)
 	}
 	return out
 }
@@ -2146,7 +2146,7 @@ func tl15(a *tslabs, v any) []types.JsxChild {
 	out := rt.AllocSlice(&a.tl15Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = rt.TAs[types.JsxChild](rt.TPubIn(types.SXIRHooks, a, c))
+		out[i] = tv56(a, c)
 	}
 	return out
 }
@@ -2214,7 +2214,7 @@ func tl19(a *tslabs, v any) []types.ObjectLiteralElement {
 	out := rt.AllocSlice(&a.tl19Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = rt.TAs[types.ObjectLiteralElement](rt.TPubIn(types.SXIRHooks, a, c))
+		out[i] = tv57(a, c)
 	}
 	return out
 }
@@ -2276,7 +2276,7 @@ func tv0(a *tslabs, v any) *types.BigIntLiteral {
 	if x == nil || x.Nt != types.SXIRNodeTypes[1] {
 		return nil
 	}
-	return rt.TMatchAs[types.BigIntLiteral](x)
+	return rt.TMatchAs[types.BigIntLiteral](a, x)
 }
 
 func tv1(a *tslabs, v any) *types.BooleanLiteral {
@@ -2285,7 +2285,7 @@ func tv1(a *tslabs, v any) *types.BooleanLiteral {
 	if x == nil || x.Nt != types.SXIRNodeTypes[2] {
 		return nil
 	}
-	return rt.TMatchAs[types.BooleanLiteral](x)
+	return rt.TMatchAs[types.BooleanLiteral](a, x)
 }
 
 func tv2(a *tslabs, v any) *types.DebuggerStatement {
@@ -2294,7 +2294,7 @@ func tv2(a *tslabs, v any) *types.DebuggerStatement {
 	if x == nil || x.Nt != types.SXIRNodeTypes[3] {
 		return nil
 	}
-	return rt.TMatchAs[types.DebuggerStatement](x)
+	return rt.TMatchAs[types.DebuggerStatement](a, x)
 }
 
 func tv3(a *tslabs, v any) *types.EmptyStatement {
@@ -2303,7 +2303,7 @@ func tv3(a *tslabs, v any) *types.EmptyStatement {
 	if x == nil || x.Nt != types.SXIRNodeTypes[4] {
 		return nil
 	}
-	return rt.TMatchAs[types.EmptyStatement](x)
+	return rt.TMatchAs[types.EmptyStatement](a, x)
 }
 
 func tv4(a *tslabs, v any) *types.EndOfFileToken {
@@ -2312,7 +2312,7 @@ func tv4(a *tslabs, v any) *types.EndOfFileToken {
 	if x == nil || x.Nt != types.SXIRNodeTypes[5] {
 		return nil
 	}
-	return rt.TMatchAs[types.EndOfFileToken](x)
+	return rt.TMatchAs[types.EndOfFileToken](a, x)
 }
 
 func tv5(a *tslabs, v any) *types.Identifier {
@@ -2321,7 +2321,7 @@ func tv5(a *tslabs, v any) *types.Identifier {
 	if x == nil || x.Nt != types.SXIRNodeTypes[6] {
 		return nil
 	}
-	return rt.TMatchAs[types.Identifier](x)
+	return rt.TMatchAs[types.Identifier](a, x)
 }
 
 func tv6(a *tslabs, v any) *types.ImportExpression {
@@ -2330,7 +2330,7 @@ func tv6(a *tslabs, v any) *types.ImportExpression {
 	if x == nil || x.Nt != types.SXIRNodeTypes[7] {
 		return nil
 	}
-	return rt.TMatchAs[types.ImportExpression](x)
+	return rt.TMatchAs[types.ImportExpression](a, x)
 }
 
 func tv7(a *tslabs, v any) *types.JSDocAllType {
@@ -2339,7 +2339,7 @@ func tv7(a *tslabs, v any) *types.JSDocAllType {
 	if x == nil || x.Nt != types.SXIRNodeTypes[8] {
 		return nil
 	}
-	return rt.TMatchAs[types.JSDocAllType](x)
+	return rt.TMatchAs[types.JSDocAllType](a, x)
 }
 
 func tv8(a *tslabs, v any) *types.JSDocUnknownType {
@@ -2348,7 +2348,7 @@ func tv8(a *tslabs, v any) *types.JSDocUnknownType {
 	if x == nil || x.Nt != types.SXIRNodeTypes[9] {
 		return nil
 	}
-	return rt.TMatchAs[types.JSDocUnknownType](x)
+	return rt.TMatchAs[types.JSDocUnknownType](a, x)
 }
 
 func tv9(a *tslabs, v any) *types.JsxClosingFragment {
@@ -2357,7 +2357,7 @@ func tv9(a *tslabs, v any) *types.JsxClosingFragment {
 	if x == nil || x.Nt != types.SXIRNodeTypes[10] {
 		return nil
 	}
-	return rt.TMatchAs[types.JsxClosingFragment](x)
+	return rt.TMatchAs[types.JsxClosingFragment](a, x)
 }
 
 func tv10(a *tslabs, v any) *types.JsxOpeningFragment {
@@ -2366,7 +2366,7 @@ func tv10(a *tslabs, v any) *types.JsxOpeningFragment {
 	if x == nil || x.Nt != types.SXIRNodeTypes[11] {
 		return nil
 	}
-	return rt.TMatchAs[types.JsxOpeningFragment](x)
+	return rt.TMatchAs[types.JsxOpeningFragment](a, x)
 }
 
 func tv11(a *tslabs, v any) *types.JsxText {
@@ -2375,7 +2375,7 @@ func tv11(a *tslabs, v any) *types.JsxText {
 	if x == nil || x.Nt != types.SXIRNodeTypes[12] {
 		return nil
 	}
-	return rt.TMatchAs[types.JsxText](x)
+	return rt.TMatchAs[types.JsxText](a, x)
 }
 
 func tv12(a *tslabs, v any) *types.KeywordTypeNode {
@@ -2384,7 +2384,7 @@ func tv12(a *tslabs, v any) *types.KeywordTypeNode {
 	if x == nil || x.Nt != types.SXIRNodeTypes[13] {
 		return nil
 	}
-	return rt.TMatchAs[types.KeywordTypeNode](x)
+	return rt.TMatchAs[types.KeywordTypeNode](a, x)
 }
 
 func tv13(a *tslabs, v any) *types.Modifier {
@@ -2393,7 +2393,7 @@ func tv13(a *tslabs, v any) *types.Modifier {
 	if x == nil || x.Nt != types.SXIRNodeTypes[14] {
 		return nil
 	}
-	return rt.TMatchAs[types.Modifier](x)
+	return rt.TMatchAs[types.Modifier](a, x)
 }
 
 func tv14(a *tslabs, v any) *types.NoSubstitutionTemplateLiteral {
@@ -2402,7 +2402,7 @@ func tv14(a *tslabs, v any) *types.NoSubstitutionTemplateLiteral {
 	if x == nil || x.Nt != types.SXIRNodeTypes[15] {
 		return nil
 	}
-	return rt.TMatchAs[types.NoSubstitutionTemplateLiteral](x)
+	return rt.TMatchAs[types.NoSubstitutionTemplateLiteral](a, x)
 }
 
 func tv15(a *tslabs, v any) *types.NullLiteral {
@@ -2411,7 +2411,7 @@ func tv15(a *tslabs, v any) *types.NullLiteral {
 	if x == nil || x.Nt != types.SXIRNodeTypes[16] {
 		return nil
 	}
-	return rt.TMatchAs[types.NullLiteral](x)
+	return rt.TMatchAs[types.NullLiteral](a, x)
 }
 
 func tv16(a *tslabs, v any) *types.NumericLiteral {
@@ -2420,7 +2420,7 @@ func tv16(a *tslabs, v any) *types.NumericLiteral {
 	if x == nil || x.Nt != types.SXIRNodeTypes[17] {
 		return nil
 	}
-	return rt.TMatchAs[types.NumericLiteral](x)
+	return rt.TMatchAs[types.NumericLiteral](a, x)
 }
 
 func tv17(a *tslabs, v any) *types.OmittedExpression {
@@ -2429,7 +2429,7 @@ func tv17(a *tslabs, v any) *types.OmittedExpression {
 	if x == nil || x.Nt != types.SXIRNodeTypes[18] {
 		return nil
 	}
-	return rt.TMatchAs[types.OmittedExpression](x)
+	return rt.TMatchAs[types.OmittedExpression](a, x)
 }
 
 func tv18(a *tslabs, v any) *types.PrivateIdentifier {
@@ -2438,7 +2438,7 @@ func tv18(a *tslabs, v any) *types.PrivateIdentifier {
 	if x == nil || x.Nt != types.SXIRNodeTypes[19] {
 		return nil
 	}
-	return rt.TMatchAs[types.PrivateIdentifier](x)
+	return rt.TMatchAs[types.PrivateIdentifier](a, x)
 }
 
 func tv19(a *tslabs, v any) *types.RegularExpressionLiteral {
@@ -2447,7 +2447,7 @@ func tv19(a *tslabs, v any) *types.RegularExpressionLiteral {
 	if x == nil || x.Nt != types.SXIRNodeTypes[20] {
 		return nil
 	}
-	return rt.TMatchAs[types.RegularExpressionLiteral](x)
+	return rt.TMatchAs[types.RegularExpressionLiteral](a, x)
 }
 
 func tv20(a *tslabs, v any) *types.SemicolonClassElement {
@@ -2456,7 +2456,7 @@ func tv20(a *tslabs, v any) *types.SemicolonClassElement {
 	if x == nil || x.Nt != types.SXIRNodeTypes[21] {
 		return nil
 	}
-	return rt.TMatchAs[types.SemicolonClassElement](x)
+	return rt.TMatchAs[types.SemicolonClassElement](a, x)
 }
 
 func tv21(a *tslabs, v any) *types.StringLiteral {
@@ -2465,7 +2465,7 @@ func tv21(a *tslabs, v any) *types.StringLiteral {
 	if x == nil || x.Nt != types.SXIRNodeTypes[22] {
 		return nil
 	}
-	return rt.TMatchAs[types.StringLiteral](x)
+	return rt.TMatchAs[types.StringLiteral](a, x)
 }
 
 func tv22(a *tslabs, v any) *types.SuperExpression {
@@ -2474,7 +2474,7 @@ func tv22(a *tslabs, v any) *types.SuperExpression {
 	if x == nil || x.Nt != types.SXIRNodeTypes[23] {
 		return nil
 	}
-	return rt.TMatchAs[types.SuperExpression](x)
+	return rt.TMatchAs[types.SuperExpression](a, x)
 }
 
 func tv23(a *tslabs, v any) *types.TemplateHead {
@@ -2483,7 +2483,7 @@ func tv23(a *tslabs, v any) *types.TemplateHead {
 	if x == nil || x.Nt != types.SXIRNodeTypes[24] {
 		return nil
 	}
-	return rt.TMatchAs[types.TemplateHead](x)
+	return rt.TMatchAs[types.TemplateHead](a, x)
 }
 
 func tv24(a *tslabs, v any) *types.TemplateMiddle {
@@ -2492,7 +2492,7 @@ func tv24(a *tslabs, v any) *types.TemplateMiddle {
 	if x == nil || x.Nt != types.SXIRNodeTypes[25] {
 		return nil
 	}
-	return rt.TMatchAs[types.TemplateMiddle](x)
+	return rt.TMatchAs[types.TemplateMiddle](a, x)
 }
 
 func tv25(a *tslabs, v any) *types.TemplateTail {
@@ -2501,7 +2501,7 @@ func tv25(a *tslabs, v any) *types.TemplateTail {
 	if x == nil || x.Nt != types.SXIRNodeTypes[26] {
 		return nil
 	}
-	return rt.TMatchAs[types.TemplateTail](x)
+	return rt.TMatchAs[types.TemplateTail](a, x)
 }
 
 func tv26(a *tslabs, v any) *types.ThisExpression {
@@ -2510,7 +2510,7 @@ func tv26(a *tslabs, v any) *types.ThisExpression {
 	if x == nil || x.Nt != types.SXIRNodeTypes[27] {
 		return nil
 	}
-	return rt.TMatchAs[types.ThisExpression](x)
+	return rt.TMatchAs[types.ThisExpression](a, x)
 }
 
 func tv27(a *tslabs, v any) *types.ThisTypeNode {
@@ -2519,7 +2519,7 @@ func tv27(a *tslabs, v any) *types.ThisTypeNode {
 	if x == nil || x.Nt != types.SXIRNodeTypes[28] {
 		return nil
 	}
-	return rt.TMatchAs[types.ThisTypeNode](x)
+	return rt.TMatchAs[types.ThisTypeNode](a, x)
 }
 
 func tv28(a *tslabs, v any) *types.Token {
@@ -2528,7 +2528,799 @@ func tv28(a *tslabs, v any) *types.Token {
 	if x == nil || x.Nt != types.SXIRNodeTypes[29] {
 		return nil
 	}
-	return rt.TMatchAs[types.Token](x)
+	return rt.TMatchAs[types.Token](a, x)
+}
+
+func tv29(a *tslabs, v any) types.TypeNode {
+	switch x := v.(type) {
+	case *types.TypePredicate:
+		return x
+	case *types.TypeReference:
+		return x
+	case *types.FunctionType:
+		return x
+	case *types.ConstructorType:
+		return x
+	case *types.TypeQuery:
+		return x
+	case *types.TypeLiteral:
+		return x
+	case *types.ArrayType:
+		return x
+	case *types.TupleType:
+		return x
+	case *types.OptionalType:
+		return x
+	case *types.RestType:
+		return x
+	case *types.UnionType:
+		return x
+	case *types.IntersectionType:
+		return x
+	case *types.ConditionalType:
+		return x
+	case *types.InferType:
+		return x
+	case *types.ParenthesizedType:
+		return x
+	case *types.TypeOperator:
+		return x
+	case *types.IndexedAccessType:
+		return x
+	case *types.MappedType:
+		return x
+	case *types.LiteralType:
+		return x
+	case *types.NamedTupleMember:
+		return x
+	case *types.TemplateLiteralType:
+		return x
+	case *types.ImportType:
+		return x
+	case *types.JSDocNullableType:
+		return x
+	case *types.JSDocNonNullableType:
+		return x
+	case *types.JSDocFunctionType:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[13]:
+			return tv12(a, v)
+		case types.SXIRNodeTypes[28]:
+			return tv27(a, v)
+		case types.SXIRNodeTypes[8]:
+			return tv7(a, v)
+		case types.SXIRNodeTypes[9]:
+			return tv8(a, v)
+		}
+	}
+	return rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv30(a *tslabs, v any) types.ConciseBody {
+	switch x := v.(type) {
+	case *types.Block:
+		return x
+	case *types.TemplateExpression:
+		return x
+	case *types.ArrayLiteralExpression:
+		return x
+	case *types.ObjectLiteralExpression:
+		return x
+	case *types.PropertyAccessExpression:
+		return x
+	case *types.ElementAccessExpression:
+		return x
+	case *types.CallExpression:
+		return x
+	case *types.NewExpression:
+		return x
+	case *types.TaggedTemplateExpression:
+		return x
+	case *types.TypeAssertionExpression:
+		return x
+	case *types.ParenthesizedExpression:
+		return x
+	case *types.FunctionExpression:
+		return x
+	case *types.ArrowFunction:
+		return x
+	case *types.DeleteExpression:
+		return x
+	case *types.TypeOfExpression:
+		return x
+	case *types.VoidExpression:
+		return x
+	case *types.AwaitExpression:
+		return x
+	case *types.PrefixUnaryExpression:
+		return x
+	case *types.PostfixUnaryExpression:
+		return x
+	case *types.BinaryExpression:
+		return x
+	case *types.ConditionalExpression:
+		return x
+	case *types.YieldExpression:
+		return x
+	case *types.SpreadElement:
+		return x
+	case *types.ClassExpression:
+		return x
+	case *types.ExpressionWithTypeArguments:
+		return x
+	case *types.AsExpression:
+		return x
+	case *types.SatisfiesExpression:
+		return x
+	case *types.NonNullExpression:
+		return x
+	case *types.MetaProperty:
+		return x
+	case *types.JsxElement:
+		return x
+	case *types.JsxSelfClosingElement:
+		return x
+	case *types.JsxFragment:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[6]:
+			return tv5(a, v)
+		case types.SXIRNodeTypes[19]:
+			return tv18(a, v)
+		case types.SXIRNodeTypes[17]:
+			return tv16(a, v)
+		case types.SXIRNodeTypes[1]:
+			return tv0(a, v)
+		case types.SXIRNodeTypes[22]:
+			return tv21(a, v)
+		case types.SXIRNodeTypes[20]:
+			return tv19(a, v)
+		case types.SXIRNodeTypes[15]:
+			return tv14(a, v)
+		case types.SXIRNodeTypes[27]:
+			return tv26(a, v)
+		case types.SXIRNodeTypes[23]:
+			return tv22(a, v)
+		case types.SXIRNodeTypes[16]:
+			return tv15(a, v)
+		case types.SXIRNodeTypes[2]:
+			return tv1(a, v)
+		case types.SXIRNodeTypes[7]:
+			return tv6(a, v)
+		case types.SXIRNodeTypes[18]:
+			return tv17(a, v)
+		}
+	}
+	return rt.TAs[types.ConciseBody](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv31(a *tslabs, v any) types.Expression {
+	switch x := v.(type) {
+	case *types.TemplateExpression:
+		return x
+	case *types.ArrayLiteralExpression:
+		return x
+	case *types.ObjectLiteralExpression:
+		return x
+	case *types.PropertyAccessExpression:
+		return x
+	case *types.ElementAccessExpression:
+		return x
+	case *types.CallExpression:
+		return x
+	case *types.NewExpression:
+		return x
+	case *types.TaggedTemplateExpression:
+		return x
+	case *types.TypeAssertionExpression:
+		return x
+	case *types.ParenthesizedExpression:
+		return x
+	case *types.FunctionExpression:
+		return x
+	case *types.ArrowFunction:
+		return x
+	case *types.DeleteExpression:
+		return x
+	case *types.TypeOfExpression:
+		return x
+	case *types.VoidExpression:
+		return x
+	case *types.AwaitExpression:
+		return x
+	case *types.PrefixUnaryExpression:
+		return x
+	case *types.PostfixUnaryExpression:
+		return x
+	case *types.BinaryExpression:
+		return x
+	case *types.ConditionalExpression:
+		return x
+	case *types.YieldExpression:
+		return x
+	case *types.SpreadElement:
+		return x
+	case *types.ClassExpression:
+		return x
+	case *types.ExpressionWithTypeArguments:
+		return x
+	case *types.AsExpression:
+		return x
+	case *types.SatisfiesExpression:
+		return x
+	case *types.NonNullExpression:
+		return x
+	case *types.MetaProperty:
+		return x
+	case *types.JsxElement:
+		return x
+	case *types.JsxSelfClosingElement:
+		return x
+	case *types.JsxFragment:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[6]:
+			return tv5(a, v)
+		case types.SXIRNodeTypes[19]:
+			return tv18(a, v)
+		case types.SXIRNodeTypes[17]:
+			return tv16(a, v)
+		case types.SXIRNodeTypes[1]:
+			return tv0(a, v)
+		case types.SXIRNodeTypes[22]:
+			return tv21(a, v)
+		case types.SXIRNodeTypes[20]:
+			return tv19(a, v)
+		case types.SXIRNodeTypes[15]:
+			return tv14(a, v)
+		case types.SXIRNodeTypes[27]:
+			return tv26(a, v)
+		case types.SXIRNodeTypes[23]:
+			return tv22(a, v)
+		case types.SXIRNodeTypes[16]:
+			return tv15(a, v)
+		case types.SXIRNodeTypes[2]:
+			return tv1(a, v)
+		case types.SXIRNodeTypes[7]:
+			return tv6(a, v)
+		case types.SXIRNodeTypes[18]:
+			return tv17(a, v)
+		}
+	}
+	return rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv32(a *tslabs, v any) types.PropertyName {
+	switch x := v.(type) {
+	case *types.ComputedPropertyName:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[6]:
+			return tv5(a, v)
+		case types.SXIRNodeTypes[22]:
+			return tv21(a, v)
+		case types.SXIRNodeTypes[17]:
+			return tv16(a, v)
+		case types.SXIRNodeTypes[1]:
+			return tv0(a, v)
+		case types.SXIRNodeTypes[19]:
+			return tv18(a, v)
+		case types.SXIRNodeTypes[15]:
+			return tv14(a, v)
+		}
+	}
+	return rt.TAs[types.PropertyName](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv33(a *tslabs, v any) types.BindingName {
+	switch x := v.(type) {
+	case *types.ObjectBindingPattern:
+		return x
+	case *types.ArrayBindingPattern:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[6]:
+			return tv5(a, v)
+		}
+	}
+	return rt.TAs[types.BindingName](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv34(a *tslabs, v any) types.Statement {
+	switch x := v.(type) {
+	case *types.Block:
+		return x
+	case *types.VariableStatement:
+		return x
+	case *types.ExpressionStatement:
+		return x
+	case *types.IfStatement:
+		return x
+	case *types.DoStatement:
+		return x
+	case *types.WhileStatement:
+		return x
+	case *types.ForStatement:
+		return x
+	case *types.ForInStatement:
+		return x
+	case *types.ForOfStatement:
+		return x
+	case *types.ContinueStatement:
+		return x
+	case *types.BreakStatement:
+		return x
+	case *types.ReturnStatement:
+		return x
+	case *types.WithStatement:
+		return x
+	case *types.SwitchStatement:
+		return x
+	case *types.LabeledStatement:
+		return x
+	case *types.ThrowStatement:
+		return x
+	case *types.TryStatement:
+		return x
+	case *types.FunctionDeclaration:
+		return x
+	case *types.ClassDeclaration:
+		return x
+	case *types.InterfaceDeclaration:
+		return x
+	case *types.TypeAliasDeclaration:
+		return x
+	case *types.EnumDeclaration:
+		return x
+	case *types.ModuleDeclaration:
+		return x
+	case *types.ImportEqualsDeclaration:
+		return x
+	case *types.ImportDeclaration:
+		return x
+	case *types.ExportAssignment:
+		return x
+	case *types.ExportDeclaration:
+		return x
+	case *types.NamespaceExportDeclaration:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[4]:
+			return tv3(a, v)
+		case types.SXIRNodeTypes[3]:
+			return tv2(a, v)
+		}
+	}
+	return rt.TAs[types.Statement](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv35(a *tslabs, v any) types.NamedExportBindings {
+	switch x := v.(type) {
+	case *types.NamedExports:
+		return x
+	case *types.NamespaceExport:
+		return x
+	}
+	return rt.TAs[types.NamedExportBindings](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv36(a *tslabs, v any) types.ImportAttributeName {
+	switch x := v.(type) {
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[6]:
+			return tv5(a, v)
+		case types.SXIRNodeTypes[22]:
+			return tv21(a, v)
+		}
+	}
+	return rt.TAs[types.ImportAttributeName](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv37(a *tslabs, v any) types.ForInitializer {
+	switch x := v.(type) {
+	case *types.VariableDeclarationList:
+		return x
+	case *types.TemplateExpression:
+		return x
+	case *types.ArrayLiteralExpression:
+		return x
+	case *types.ObjectLiteralExpression:
+		return x
+	case *types.PropertyAccessExpression:
+		return x
+	case *types.ElementAccessExpression:
+		return x
+	case *types.CallExpression:
+		return x
+	case *types.NewExpression:
+		return x
+	case *types.TaggedTemplateExpression:
+		return x
+	case *types.TypeAssertionExpression:
+		return x
+	case *types.ParenthesizedExpression:
+		return x
+	case *types.FunctionExpression:
+		return x
+	case *types.ArrowFunction:
+		return x
+	case *types.DeleteExpression:
+		return x
+	case *types.TypeOfExpression:
+		return x
+	case *types.VoidExpression:
+		return x
+	case *types.AwaitExpression:
+		return x
+	case *types.PrefixUnaryExpression:
+		return x
+	case *types.PostfixUnaryExpression:
+		return x
+	case *types.BinaryExpression:
+		return x
+	case *types.ConditionalExpression:
+		return x
+	case *types.YieldExpression:
+		return x
+	case *types.SpreadElement:
+		return x
+	case *types.ClassExpression:
+		return x
+	case *types.ExpressionWithTypeArguments:
+		return x
+	case *types.AsExpression:
+		return x
+	case *types.SatisfiesExpression:
+		return x
+	case *types.NonNullExpression:
+		return x
+	case *types.MetaProperty:
+		return x
+	case *types.JsxElement:
+		return x
+	case *types.JsxSelfClosingElement:
+		return x
+	case *types.JsxFragment:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[6]:
+			return tv5(a, v)
+		case types.SXIRNodeTypes[19]:
+			return tv18(a, v)
+		case types.SXIRNodeTypes[17]:
+			return tv16(a, v)
+		case types.SXIRNodeTypes[1]:
+			return tv0(a, v)
+		case types.SXIRNodeTypes[22]:
+			return tv21(a, v)
+		case types.SXIRNodeTypes[20]:
+			return tv19(a, v)
+		case types.SXIRNodeTypes[15]:
+			return tv14(a, v)
+		case types.SXIRNodeTypes[27]:
+			return tv26(a, v)
+		case types.SXIRNodeTypes[23]:
+			return tv22(a, v)
+		case types.SXIRNodeTypes[16]:
+			return tv15(a, v)
+		case types.SXIRNodeTypes[2]:
+			return tv1(a, v)
+		case types.SXIRNodeTypes[7]:
+			return tv6(a, v)
+		case types.SXIRNodeTypes[18]:
+			return tv17(a, v)
+		}
+	}
+	return rt.TAs[types.ForInitializer](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv38(a *tslabs, v any) types.NamedImportBindings {
+	switch x := v.(type) {
+	case *types.NamespaceImport:
+		return x
+	case *types.NamedImports:
+		return x
+	}
+	return rt.TAs[types.NamedImportBindings](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv39(a *tslabs, v any) types.ModuleReference {
+	switch x := v.(type) {
+	case *types.QualifiedName:
+		return x
+	case *types.ExternalModuleReference:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[6]:
+			return tv5(a, v)
+		}
+	}
+	return rt.TAs[types.ModuleReference](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv40(a *tslabs, v any) types.EntityName {
+	switch x := v.(type) {
+	case *types.QualifiedName:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[6]:
+			return tv5(a, v)
+		}
+	}
+	return rt.TAs[types.EntityName](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv41(a *tslabs, v any) types.JsxAttributeName {
+	switch x := v.(type) {
+	case *types.JsxNamespacedName:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[6]:
+			return tv5(a, v)
+		}
+	}
+	return rt.TAs[types.JsxAttributeName](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv42(a *tslabs, v any) types.JsxAttributeValue {
+	switch x := v.(type) {
+	case *types.JsxExpression:
+		return x
+	case *types.JsxElement:
+		return x
+	case *types.JsxSelfClosingElement:
+		return x
+	case *types.JsxFragment:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[22]:
+			return tv21(a, v)
+		}
+	}
+	return rt.TAs[types.JsxAttributeValue](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv43(a *tslabs, v any) types.JsxTagName {
+	switch x := v.(type) {
+	case *types.JsxNamespacedName:
+		return x
+	case *types.PropertyAccessExpression:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[6]:
+			return tv5(a, v)
+		case types.SXIRNodeTypes[27]:
+			return tv26(a, v)
+		}
+	}
+	return rt.TAs[types.JsxTagName](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv44(a *tslabs, v any) types.LiteralTypeLiteral {
+	switch x := v.(type) {
+	case *types.PrefixUnaryExpression:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[22]:
+			return tv21(a, v)
+		case types.SXIRNodeTypes[17]:
+			return tv16(a, v)
+		case types.SXIRNodeTypes[1]:
+			return tv0(a, v)
+		case types.SXIRNodeTypes[2]:
+			return tv1(a, v)
+		case types.SXIRNodeTypes[16]:
+			return tv15(a, v)
+		case types.SXIRNodeTypes[15]:
+			return tv14(a, v)
+		}
+	}
+	return rt.TAs[types.LiteralTypeLiteral](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv45(a *tslabs, v any) types.ModuleBody {
+	switch x := v.(type) {
+	case *types.ModuleBlock:
+		return x
+	case *types.ModuleDeclaration:
+		return x
+	}
+	return rt.TAs[types.ModuleBody](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv46(a *tslabs, v any) types.MemberName {
+	switch x := v.(type) {
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[6]:
+			return tv5(a, v)
+		case types.SXIRNodeTypes[19]:
+			return tv18(a, v)
+		}
+	}
+	return rt.TAs[types.MemberName](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv47(a *tslabs, v any) types.TemplateLiteral {
+	switch x := v.(type) {
+	case *types.TemplateExpression:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[15]:
+			return tv14(a, v)
+		}
+	}
+	return rt.TAs[types.TemplateLiteral](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv48(a *tslabs, v any) types.TemplateMiddleOrTail {
+	switch x := v.(type) {
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[25]:
+			return tv24(a, v)
+		case types.SXIRNodeTypes[26]:
+			return tv25(a, v)
+		}
+	}
+	return rt.TAs[types.TemplateMiddleOrTail](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv49(a *tslabs, v any) types.TypePredicateParameterName {
+	switch x := v.(type) {
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[6]:
+			return tv5(a, v)
+		case types.SXIRNodeTypes[28]:
+			return tv27(a, v)
+		}
+	}
+	return rt.TAs[types.TypePredicateParameterName](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv50(a *tslabs, v any) types.ArrayBindingElement {
+	switch x := v.(type) {
+	case *types.BindingElement:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[18]:
+			return tv17(a, v)
+		}
+	}
+	return rt.TAs[types.ArrayBindingElement](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv51(a *tslabs, v any) types.ModifierLike {
+	switch x := v.(type) {
+	case *types.Decorator:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[14]:
+			return tv13(a, v)
+		}
+	}
+	return rt.TAs[types.ModifierLike](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv52(a *tslabs, v any) types.CaseOrDefaultClause {
+	switch x := v.(type) {
+	case *types.CaseClause:
+		return x
+	case *types.DefaultClause:
+		return x
+	}
+	return rt.TAs[types.CaseOrDefaultClause](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv53(a *tslabs, v any) types.ClassElement {
+	switch x := v.(type) {
+	case *types.PropertyDeclaration:
+		return x
+	case *types.MethodDeclaration:
+		return x
+	case *types.Constructor:
+		return x
+	case *types.GetAccessor:
+		return x
+	case *types.SetAccessor:
+		return x
+	case *types.IndexSignature:
+		return x
+	case *types.ClassStaticBlockDeclaration:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[21]:
+			return tv20(a, v)
+		}
+	}
+	return rt.TAs[types.ClassElement](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv54(a *tslabs, v any) types.TypeElement {
+	switch x := v.(type) {
+	case *types.CallSignature:
+		return x
+	case *types.ConstructSignature:
+		return x
+	case *types.PropertySignature:
+		return x
+	case *types.MethodSignature:
+		return x
+	case *types.IndexSignature:
+		return x
+	case *types.GetAccessor:
+		return x
+	case *types.SetAccessor:
+		return x
+	}
+	return rt.TAs[types.TypeElement](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv55(a *tslabs, v any) types.JsxAttributeLike {
+	switch x := v.(type) {
+	case *types.JsxAttribute:
+		return x
+	case *types.JsxSpreadAttribute:
+		return x
+	}
+	return rt.TAs[types.JsxAttributeLike](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv56(a *tslabs, v any) types.JsxChild {
+	switch x := v.(type) {
+	case *types.JsxExpression:
+		return x
+	case *types.JsxElement:
+		return x
+	case *types.JsxSelfClosingElement:
+		return x
+	case *types.JsxFragment:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[12]:
+			return tv11(a, v)
+		}
+	}
+	return rt.TAs[types.JsxChild](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv57(a *tslabs, v any) types.ObjectLiteralElement {
+	switch x := v.(type) {
+	case *types.PropertyAssignment:
+		return x
+	case *types.ShorthandPropertyAssignment:
+		return x
+	case *types.SpreadAssignment:
+		return x
+	case *types.MethodDeclaration:
+		return x
+	case *types.GetAccessor:
+		return x
+	case *types.SetAccessor:
+		return x
+	}
+	return rt.TAs[types.ObjectLiteralElement](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
 type tslabs struct {
@@ -2670,6 +3462,8 @@ type tslabs struct {
 	tWhileStatement              rt.Chunk[types.WhileStatement]
 	tWithStatement               rt.Chunk[types.WithStatement]
 	tYieldExpression             rt.Chunk[types.YieldExpression]
+	pubMatch                     rt.Chunk[rt.TNode[string]]
+	pubMatchV                    rt.Chunk[rt.TValue[string]]
 	tl0Chunk                     rt.Chunk[types.ArrayBindingElement]
 	tl1Chunk                     rt.Chunk[types.Expression]
 	tl2Chunk                     rt.Chunk[types.ModifierLike]
@@ -2697,6 +3491,22 @@ type tslabs struct {
 
 func (a *tslabs) SetBudgetControl(c *rt.BudgetControl) { a.control = c }
 
+var _ rt.TPubStore = (*tslabs)(nil)
+
+func (a *tslabs) TAllocMatch() *rt.TNode[string] {
+	if a == nil {
+		return new(rt.TNode[string])
+	}
+	return rt.Alloc(&a.pubMatch)
+}
+
+func (a *tslabs) TAllocMatchValue() *rt.TValue[string] {
+	if a == nil {
+		return new(rt.TValue[string])
+	}
+	return rt.Alloc(&a.pubMatchV)
+}
+
 func (a *tslabs) spend() {
 	if a.control == nil || !a.result {
 		return
@@ -2708,7 +3518,7 @@ func (a *tslabs) spend() {
 }
 
 func (a *tslabs) MemoryBytes() uint64 {
-	return a.tArrayBindingPattern.MemoryBytes() + a.tArrayLiteralExpression.MemoryBytes() + a.tArrayType.MemoryBytes() + a.tArrowFunction.MemoryBytes() + a.tAsExpression.MemoryBytes() + a.tAwaitExpression.MemoryBytes() + a.tBinaryExpression.MemoryBytes() + a.tBindingElement.MemoryBytes() + a.tBlock.MemoryBytes() + a.tBreakStatement.MemoryBytes() + a.tCallExpression.MemoryBytes() + a.tCallSignature.MemoryBytes() + a.tCaseBlock.MemoryBytes() + a.tCaseClause.MemoryBytes() + a.tCatchClause.MemoryBytes() + a.tClassDeclaration.MemoryBytes() + a.tClassExpression.MemoryBytes() + a.tClassStaticBlockDeclaration.MemoryBytes() + a.tComputedPropertyName.MemoryBytes() + a.tConditionalExpression.MemoryBytes() + a.tConditionalType.MemoryBytes() + a.tConstructSignature.MemoryBytes() + a.tConstructor.MemoryBytes() + a.tConstructorType.MemoryBytes() + a.tContinueStatement.MemoryBytes() + a.tDecorator.MemoryBytes() + a.tDefaultClause.MemoryBytes() + a.tDeleteExpression.MemoryBytes() + a.tDoStatement.MemoryBytes() + a.tElementAccessExpression.MemoryBytes() + a.tEnumDeclaration.MemoryBytes() + a.tEnumMember.MemoryBytes() + a.tExportAssignment.MemoryBytes() + a.tExportDeclaration.MemoryBytes() + a.tExportSpecifier.MemoryBytes() + a.tExpressionStatement.MemoryBytes() + a.tExpressionWithTypeArguments.MemoryBytes() + a.tExternalModuleReference.MemoryBytes() + a.tForInStatement.MemoryBytes() + a.tForOfStatement.MemoryBytes() + a.tForStatement.MemoryBytes() + a.tFunctionDeclaration.MemoryBytes() + a.tFunctionExpression.MemoryBytes() + a.tFunctionType.MemoryBytes() + a.tGetAccessor.MemoryBytes() + a.tHeritageClause.MemoryBytes() + a.tIfStatement.MemoryBytes() + a.tImportAttribute.MemoryBytes() + a.tImportAttributes.MemoryBytes() + a.tImportClause.MemoryBytes() + a.tImportDeclaration.MemoryBytes() + a.tImportEqualsDeclaration.MemoryBytes() + a.tImportSpecifier.MemoryBytes() + a.tImportType.MemoryBytes() + a.tIndexSignature.MemoryBytes() + a.tIndexedAccessType.MemoryBytes() + a.tInferType.MemoryBytes() + a.tInterfaceDeclaration.MemoryBytes() + a.tIntersectionType.MemoryBytes() + a.tJSDocFunctionType.MemoryBytes() + a.tJSDocNonNullableType.MemoryBytes() + a.tJSDocNullableType.MemoryBytes() + a.tJsxAttribute.MemoryBytes() + a.tJsxAttributes.MemoryBytes() + a.tJsxClosingElement.MemoryBytes() + a.tJsxElement.MemoryBytes() + a.tJsxExpression.MemoryBytes() + a.tJsxFragment.MemoryBytes() + a.tJsxNamespacedName.MemoryBytes() + a.tJsxOpeningElement.MemoryBytes() + a.tJsxSelfClosingElement.MemoryBytes() + a.tJsxSpreadAttribute.MemoryBytes() + a.tLabeledStatement.MemoryBytes() + a.tLiteralType.MemoryBytes() + a.tMappedType.MemoryBytes() + a.tMetaProperty.MemoryBytes() + a.tMethodDeclaration.MemoryBytes() + a.tMethodSignature.MemoryBytes() + a.tModuleBlock.MemoryBytes() + a.tModuleDeclaration.MemoryBytes() + a.tNamedExports.MemoryBytes() + a.tNamedImports.MemoryBytes() + a.tNamedTupleMember.MemoryBytes() + a.tNamespaceExport.MemoryBytes() + a.tNamespaceExportDeclaration.MemoryBytes() + a.tNamespaceImport.MemoryBytes() + a.tNewExpression.MemoryBytes() + a.tNonNullExpression.MemoryBytes() + a.tObjectBindingPattern.MemoryBytes() + a.tObjectLiteralExpression.MemoryBytes() + a.tOptionalType.MemoryBytes() + a.tParameter.MemoryBytes() + a.tParenthesizedExpression.MemoryBytes() + a.tParenthesizedType.MemoryBytes() + a.tPostfixUnaryExpression.MemoryBytes() + a.tPrefixUnaryExpression.MemoryBytes() + a.tPropertyAccessExpression.MemoryBytes() + a.tPropertyAssignment.MemoryBytes() + a.tPropertyDeclaration.MemoryBytes() + a.tPropertySignature.MemoryBytes() + a.tQualifiedName.MemoryBytes() + a.tRestType.MemoryBytes() + a.tReturnStatement.MemoryBytes() + a.tSatisfiesExpression.MemoryBytes() + a.tSetAccessor.MemoryBytes() + a.tShorthandPropertyAssignment.MemoryBytes() + a.tSourceFile.MemoryBytes() + a.tSpreadAssignment.MemoryBytes() + a.tSpreadElement.MemoryBytes() + a.tSwitchStatement.MemoryBytes() + a.tTaggedTemplateExpression.MemoryBytes() + a.tTemplateExpression.MemoryBytes() + a.tTemplateLiteralType.MemoryBytes() + a.tTemplateLiteralTypeSpan.MemoryBytes() + a.tTemplateSpan.MemoryBytes() + a.tThrowStatement.MemoryBytes() + a.tTryStatement.MemoryBytes() + a.tTupleType.MemoryBytes() + a.tTypeAliasDeclaration.MemoryBytes() + a.tTypeAssertionExpression.MemoryBytes() + a.tTypeLiteral.MemoryBytes() + a.tTypeOfExpression.MemoryBytes() + a.tTypeOperator.MemoryBytes() + a.tTypeParameter.MemoryBytes() + a.tTypePredicate.MemoryBytes() + a.tTypeQuery.MemoryBytes() + a.tTypeReference.MemoryBytes() + a.tUnionType.MemoryBytes() + a.tVariableDeclaration.MemoryBytes() + a.tVariableDeclarationList.MemoryBytes() + a.tVariableStatement.MemoryBytes() + a.tVoidExpression.MemoryBytes() + a.tWhileStatement.MemoryBytes() + a.tWithStatement.MemoryBytes() + a.tYieldExpression.MemoryBytes() + a.tl0Chunk.MemoryBytes() + a.tl1Chunk.MemoryBytes() + a.tl2Chunk.MemoryBytes() + a.tl3Chunk.MemoryBytes() + a.tl4Chunk.MemoryBytes() + a.tl5Chunk.MemoryBytes() + a.tl6Chunk.MemoryBytes() + a.tl7Chunk.MemoryBytes() + a.tl8Chunk.MemoryBytes() + a.tl9Chunk.MemoryBytes() + a.tl10Chunk.MemoryBytes() + a.tl11Chunk.MemoryBytes() + a.tl12Chunk.MemoryBytes() + a.tl13Chunk.MemoryBytes() + a.tl14Chunk.MemoryBytes() + a.tl15Chunk.MemoryBytes() + a.tl16Chunk.MemoryBytes() + a.tl17Chunk.MemoryBytes() + a.tl18Chunk.MemoryBytes() + a.tl19Chunk.MemoryBytes() + a.tl20Chunk.MemoryBytes() + a.tl21Chunk.MemoryBytes() + a.tl22Chunk.MemoryBytes()
+	return a.pubMatch.MemoryBytes() + a.pubMatchV.MemoryBytes() + a.tArrayBindingPattern.MemoryBytes() + a.tArrayLiteralExpression.MemoryBytes() + a.tArrayType.MemoryBytes() + a.tArrowFunction.MemoryBytes() + a.tAsExpression.MemoryBytes() + a.tAwaitExpression.MemoryBytes() + a.tBinaryExpression.MemoryBytes() + a.tBindingElement.MemoryBytes() + a.tBlock.MemoryBytes() + a.tBreakStatement.MemoryBytes() + a.tCallExpression.MemoryBytes() + a.tCallSignature.MemoryBytes() + a.tCaseBlock.MemoryBytes() + a.tCaseClause.MemoryBytes() + a.tCatchClause.MemoryBytes() + a.tClassDeclaration.MemoryBytes() + a.tClassExpression.MemoryBytes() + a.tClassStaticBlockDeclaration.MemoryBytes() + a.tComputedPropertyName.MemoryBytes() + a.tConditionalExpression.MemoryBytes() + a.tConditionalType.MemoryBytes() + a.tConstructSignature.MemoryBytes() + a.tConstructor.MemoryBytes() + a.tConstructorType.MemoryBytes() + a.tContinueStatement.MemoryBytes() + a.tDecorator.MemoryBytes() + a.tDefaultClause.MemoryBytes() + a.tDeleteExpression.MemoryBytes() + a.tDoStatement.MemoryBytes() + a.tElementAccessExpression.MemoryBytes() + a.tEnumDeclaration.MemoryBytes() + a.tEnumMember.MemoryBytes() + a.tExportAssignment.MemoryBytes() + a.tExportDeclaration.MemoryBytes() + a.tExportSpecifier.MemoryBytes() + a.tExpressionStatement.MemoryBytes() + a.tExpressionWithTypeArguments.MemoryBytes() + a.tExternalModuleReference.MemoryBytes() + a.tForInStatement.MemoryBytes() + a.tForOfStatement.MemoryBytes() + a.tForStatement.MemoryBytes() + a.tFunctionDeclaration.MemoryBytes() + a.tFunctionExpression.MemoryBytes() + a.tFunctionType.MemoryBytes() + a.tGetAccessor.MemoryBytes() + a.tHeritageClause.MemoryBytes() + a.tIfStatement.MemoryBytes() + a.tImportAttribute.MemoryBytes() + a.tImportAttributes.MemoryBytes() + a.tImportClause.MemoryBytes() + a.tImportDeclaration.MemoryBytes() + a.tImportEqualsDeclaration.MemoryBytes() + a.tImportSpecifier.MemoryBytes() + a.tImportType.MemoryBytes() + a.tIndexSignature.MemoryBytes() + a.tIndexedAccessType.MemoryBytes() + a.tInferType.MemoryBytes() + a.tInterfaceDeclaration.MemoryBytes() + a.tIntersectionType.MemoryBytes() + a.tJSDocFunctionType.MemoryBytes() + a.tJSDocNonNullableType.MemoryBytes() + a.tJSDocNullableType.MemoryBytes() + a.tJsxAttribute.MemoryBytes() + a.tJsxAttributes.MemoryBytes() + a.tJsxClosingElement.MemoryBytes() + a.tJsxElement.MemoryBytes() + a.tJsxExpression.MemoryBytes() + a.tJsxFragment.MemoryBytes() + a.tJsxNamespacedName.MemoryBytes() + a.tJsxOpeningElement.MemoryBytes() + a.tJsxSelfClosingElement.MemoryBytes() + a.tJsxSpreadAttribute.MemoryBytes() + a.tLabeledStatement.MemoryBytes() + a.tLiteralType.MemoryBytes() + a.tMappedType.MemoryBytes() + a.tMetaProperty.MemoryBytes() + a.tMethodDeclaration.MemoryBytes() + a.tMethodSignature.MemoryBytes() + a.tModuleBlock.MemoryBytes() + a.tModuleDeclaration.MemoryBytes() + a.tNamedExports.MemoryBytes() + a.tNamedImports.MemoryBytes() + a.tNamedTupleMember.MemoryBytes() + a.tNamespaceExport.MemoryBytes() + a.tNamespaceExportDeclaration.MemoryBytes() + a.tNamespaceImport.MemoryBytes() + a.tNewExpression.MemoryBytes() + a.tNonNullExpression.MemoryBytes() + a.tObjectBindingPattern.MemoryBytes() + a.tObjectLiteralExpression.MemoryBytes() + a.tOptionalType.MemoryBytes() + a.tParameter.MemoryBytes() + a.tParenthesizedExpression.MemoryBytes() + a.tParenthesizedType.MemoryBytes() + a.tPostfixUnaryExpression.MemoryBytes() + a.tPrefixUnaryExpression.MemoryBytes() + a.tPropertyAccessExpression.MemoryBytes() + a.tPropertyAssignment.MemoryBytes() + a.tPropertyDeclaration.MemoryBytes() + a.tPropertySignature.MemoryBytes() + a.tQualifiedName.MemoryBytes() + a.tRestType.MemoryBytes() + a.tReturnStatement.MemoryBytes() + a.tSatisfiesExpression.MemoryBytes() + a.tSetAccessor.MemoryBytes() + a.tShorthandPropertyAssignment.MemoryBytes() + a.tSourceFile.MemoryBytes() + a.tSpreadAssignment.MemoryBytes() + a.tSpreadElement.MemoryBytes() + a.tSwitchStatement.MemoryBytes() + a.tTaggedTemplateExpression.MemoryBytes() + a.tTemplateExpression.MemoryBytes() + a.tTemplateLiteralType.MemoryBytes() + a.tTemplateLiteralTypeSpan.MemoryBytes() + a.tTemplateSpan.MemoryBytes() + a.tThrowStatement.MemoryBytes() + a.tTryStatement.MemoryBytes() + a.tTupleType.MemoryBytes() + a.tTypeAliasDeclaration.MemoryBytes() + a.tTypeAssertionExpression.MemoryBytes() + a.tTypeLiteral.MemoryBytes() + a.tTypeOfExpression.MemoryBytes() + a.tTypeOperator.MemoryBytes() + a.tTypeParameter.MemoryBytes() + a.tTypePredicate.MemoryBytes() + a.tTypeQuery.MemoryBytes() + a.tTypeReference.MemoryBytes() + a.tUnionType.MemoryBytes() + a.tVariableDeclaration.MemoryBytes() + a.tVariableDeclarationList.MemoryBytes() + a.tVariableStatement.MemoryBytes() + a.tVoidExpression.MemoryBytes() + a.tWhileStatement.MemoryBytes() + a.tWithStatement.MemoryBytes() + a.tYieldExpression.MemoryBytes() + a.tl0Chunk.MemoryBytes() + a.tl1Chunk.MemoryBytes() + a.tl2Chunk.MemoryBytes() + a.tl3Chunk.MemoryBytes() + a.tl4Chunk.MemoryBytes() + a.tl5Chunk.MemoryBytes() + a.tl6Chunk.MemoryBytes() + a.tl7Chunk.MemoryBytes() + a.tl8Chunk.MemoryBytes() + a.tl9Chunk.MemoryBytes() + a.tl10Chunk.MemoryBytes() + a.tl11Chunk.MemoryBytes() + a.tl12Chunk.MemoryBytes() + a.tl13Chunk.MemoryBytes() + a.tl14Chunk.MemoryBytes() + a.tl15Chunk.MemoryBytes() + a.tl16Chunk.MemoryBytes() + a.tl17Chunk.MemoryBytes() + a.tl18Chunk.MemoryBytes() + a.tl19Chunk.MemoryBytes() + a.tl20Chunk.MemoryBytes() + a.tl21Chunk.MemoryBytes() + a.tl22Chunk.MemoryBytes()
 }
 
 // ParseValue parses the input like Parse and returns the result as typed values. If the parse recovered
@@ -53681,4 +54491,4 @@ fail:
 
 const _ = types.SXIRSchema_d46d7499ab73c615
 
-const _ = rt.Protocol44
+const _ = rt.Protocol50

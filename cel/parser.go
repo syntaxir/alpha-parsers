@@ -22,23 +22,23 @@ func tinit() {
 		}
 		switch x.TName() {
 		case "BoolLit":
-			return tv0(s, x)
-		case "BytesLit":
 			return tv1(s, x)
-		case "DoubleLit":
+		case "BytesLit":
 			return tv2(s, x)
-		case "Ident":
+		case "DoubleLit":
 			return tv3(s, x)
-		case "IntLit":
+		case "Ident":
 			return tv4(s, x)
-		case "Name":
+		case "IntLit":
 			return tv5(s, x)
-		case "NullLit":
+		case "Name":
 			return tv6(s, x)
-		case "StringLit":
+		case "NullLit":
 			return tv7(s, x)
-		case "UintLit":
+		case "StringLit":
 			return tv8(s, x)
+		case "UintLit":
+			return tv9(s, x)
 		}
 		return nil
 	}
@@ -64,9 +64,9 @@ func tinit() {
 func tmk_Binary(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tBinary)
-	v.Left = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Op = (*types.TNode[string])(rt.TPubMatch(f1))
-	v.Right = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.Left = tv0(a, f0)
+	v.Op = (*types.TNode[string])(rt.TPubMatch(a, f1))
+	v.Right = tv0(a, f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -77,8 +77,8 @@ func tmk_Binary(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_Call(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tCall)
-	v.Target = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Func = tv3(a, f1)
+	v.Target = tv0(a, f0)
+	v.Func = tv4(a, f1)
 	v.Args = tl0(a, f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -90,9 +90,9 @@ func tmk_Call(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_Conditional(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tConditional)
-	v.Cond = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Then = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f1))
-	v.Else = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.Cond = tv0(a, f0)
+	v.Then = tv0(a, f1)
+	v.Else = tv0(a, f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -103,8 +103,8 @@ func tmk_Conditional(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_Entry(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tEntry)
-	v.Key = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Value = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Key = tv0(a, f0)
+	v.Value = tv0(a, f1)
 	v.Optional = astBool(f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -116,8 +116,8 @@ func tmk_Entry(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_Field(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tField)
-	v.Name = tv5(a, f0)
-	v.Value = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Name = tv6(a, f0)
+	v.Value = tv0(a, f1)
 	v.Optional = astBool(f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -129,8 +129,8 @@ func tmk_Field(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_Index(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tIndex)
-	v.X = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Index = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.X = tv0(a, f0)
+	v.Index = tv0(a, f1)
 	v.Optional = astBool(f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -164,7 +164,7 @@ func tmk_MapLit(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_MessageLit(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tMessageLit)
-	v.Type = tv3(a, f0)
+	v.Type = tv4(a, f0)
 	v.Fields = tl2(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -176,7 +176,7 @@ func tmk_MessageLit(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_Optional(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tOptional)
-	v.X = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.X = tv0(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -187,7 +187,7 @@ func tmk_Optional(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_Paren(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tParen)
-	v.X = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.X = tv0(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -198,8 +198,8 @@ func tmk_Paren(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_Select(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tSelect)
-	v.X = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Field = tv5(a, f1)
+	v.X = tv0(a, f0)
+	v.Field = tv6(a, f1)
 	v.Optional = astBool(f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -211,8 +211,8 @@ func tmk_Select(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_Unary(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tUnary)
-	v.Op = (*types.TNode[string])(rt.TPubMatch(f0))
-	v.X = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Op = (*types.TNode[string])(rt.TPubMatch(a, f0))
+	v.X = tv0(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -232,7 +232,7 @@ func tl0(a *tslabs, v any) []types.Expr {
 	out := rt.AllocSlice(&a.tl0Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, c))
+		out[i] = tv0(a, c)
 	}
 	return out
 }
@@ -271,85 +271,132 @@ func tl2(a *tslabs, v any) []*types.Field {
 	return out
 }
 
-func tv0(a *tslabs, v any) *types.BoolLit {
+func tv0(a *tslabs, v any) types.Expr {
+	switch x := v.(type) {
+	case *types.Paren:
+		return x
+	case *types.Select:
+		return x
+	case *types.Index:
+		return x
+	case *types.Call:
+		return x
+	case *types.Unary:
+		return x
+	case *types.Binary:
+		return x
+	case *types.Conditional:
+		return x
+	case *types.ListLit:
+		return x
+	case *types.MapLit:
+		return x
+	case *types.MessageLit:
+		return x
+	case *types.Optional:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[4]:
+			return tv4(a, v)
+		case types.SXIRNodeTypes[5]:
+			return tv5(a, v)
+		case types.SXIRNodeTypes[9]:
+			return tv9(a, v)
+		case types.SXIRNodeTypes[3]:
+			return tv3(a, v)
+		case types.SXIRNodeTypes[8]:
+			return tv8(a, v)
+		case types.SXIRNodeTypes[2]:
+			return tv2(a, v)
+		case types.SXIRNodeTypes[1]:
+			return tv1(a, v)
+		case types.SXIRNodeTypes[7]:
+			return tv7(a, v)
+		}
+	}
+	return rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv1(a *tslabs, v any) *types.BoolLit {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[1] {
 		return nil
 	}
-	return rt.TMatchAs[types.BoolLit](x)
+	return rt.TMatchAs[types.BoolLit](a, x)
 }
 
-func tv1(a *tslabs, v any) *types.BytesLit {
+func tv2(a *tslabs, v any) *types.BytesLit {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[2] {
 		return nil
 	}
-	return rt.TMatchAs[types.BytesLit](x)
+	return rt.TMatchAs[types.BytesLit](a, x)
 }
 
-func tv2(a *tslabs, v any) *types.DoubleLit {
+func tv3(a *tslabs, v any) *types.DoubleLit {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[3] {
 		return nil
 	}
-	return rt.TMatchAs[types.DoubleLit](x)
+	return rt.TMatchAs[types.DoubleLit](a, x)
 }
 
-func tv3(a *tslabs, v any) *types.Ident {
+func tv4(a *tslabs, v any) *types.Ident {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[4] {
 		return nil
 	}
-	return rt.TMatchAs[types.Ident](x)
+	return rt.TMatchAs[types.Ident](a, x)
 }
 
-func tv4(a *tslabs, v any) *types.IntLit {
+func tv5(a *tslabs, v any) *types.IntLit {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[5] {
 		return nil
 	}
-	return rt.TMatchAs[types.IntLit](x)
+	return rt.TMatchAs[types.IntLit](a, x)
 }
 
-func tv5(a *tslabs, v any) *types.Name {
+func tv6(a *tslabs, v any) *types.Name {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[6] {
 		return nil
 	}
-	return rt.TMatchAs[types.Name](x)
+	return rt.TMatchAs[types.Name](a, x)
 }
 
-func tv6(a *tslabs, v any) *types.NullLit {
+func tv7(a *tslabs, v any) *types.NullLit {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[7] {
 		return nil
 	}
-	return rt.TMatchAs[types.NullLit](x)
+	return rt.TMatchAs[types.NullLit](a, x)
 }
 
-func tv7(a *tslabs, v any) *types.StringLit {
+func tv8(a *tslabs, v any) *types.StringLit {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[8] {
 		return nil
 	}
-	return rt.TMatchAs[types.StringLit](x)
+	return rt.TMatchAs[types.StringLit](a, x)
 }
 
-func tv8(a *tslabs, v any) *types.UintLit {
+func tv9(a *tslabs, v any) *types.UintLit {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[9] {
 		return nil
 	}
-	return rt.TMatchAs[types.UintLit](x)
+	return rt.TMatchAs[types.UintLit](a, x)
 }
 
 type tslabs struct {
@@ -369,12 +416,30 @@ type tslabs struct {
 	tParen       rt.Chunk[types.Paren]
 	tSelect      rt.Chunk[types.Select]
 	tUnary       rt.Chunk[types.Unary]
+	pubMatch     rt.Chunk[rt.TNode[string]]
+	pubMatchV    rt.Chunk[rt.TValue[string]]
 	tl0Chunk     rt.Chunk[types.Expr]
 	tl1Chunk     rt.Chunk[*types.Entry]
 	tl2Chunk     rt.Chunk[*types.Field]
 }
 
 func (a *tslabs) SetBudgetControl(c *rt.BudgetControl) { a.control = c }
+
+var _ rt.TPubStore = (*tslabs)(nil)
+
+func (a *tslabs) TAllocMatch() *rt.TNode[string] {
+	if a == nil {
+		return new(rt.TNode[string])
+	}
+	return rt.Alloc(&a.pubMatch)
+}
+
+func (a *tslabs) TAllocMatchValue() *rt.TValue[string] {
+	if a == nil {
+		return new(rt.TValue[string])
+	}
+	return rt.Alloc(&a.pubMatchV)
+}
 
 func (a *tslabs) spend() {
 	if a.control == nil || !a.result {
@@ -387,7 +452,7 @@ func (a *tslabs) spend() {
 }
 
 func (a *tslabs) MemoryBytes() uint64 {
-	return a.tBinary.MemoryBytes() + a.tCall.MemoryBytes() + a.tConditional.MemoryBytes() + a.tEntry.MemoryBytes() + a.tField.MemoryBytes() + a.tIndex.MemoryBytes() + a.tListLit.MemoryBytes() + a.tMapLit.MemoryBytes() + a.tMessageLit.MemoryBytes() + a.tOptional.MemoryBytes() + a.tParen.MemoryBytes() + a.tSelect.MemoryBytes() + a.tUnary.MemoryBytes() + a.tl0Chunk.MemoryBytes() + a.tl1Chunk.MemoryBytes() + a.tl2Chunk.MemoryBytes()
+	return a.pubMatch.MemoryBytes() + a.pubMatchV.MemoryBytes() + a.tBinary.MemoryBytes() + a.tCall.MemoryBytes() + a.tConditional.MemoryBytes() + a.tEntry.MemoryBytes() + a.tField.MemoryBytes() + a.tIndex.MemoryBytes() + a.tListLit.MemoryBytes() + a.tMapLit.MemoryBytes() + a.tMessageLit.MemoryBytes() + a.tOptional.MemoryBytes() + a.tParen.MemoryBytes() + a.tSelect.MemoryBytes() + a.tUnary.MemoryBytes() + a.tl0Chunk.MemoryBytes() + a.tl1Chunk.MemoryBytes() + a.tl2Chunk.MemoryBytes()
 }
 
 // ParseValue parses the input like Parse and returns the result as typed values. If the parse recovered
@@ -396,7 +461,7 @@ func (a *tslabs) MemoryBytes() uint64 {
 // It builds the values directly, without the nodes Parse returns.
 func ParseValue(input string, opts ...sxirruntime.ParseOption) (types.Expr, error) {
 	a := &tslabs{}
-	return rt.TParse(trules[0], input, opts, a, func(v any) types.Expr { a.result = true; return rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, v)) })
+	return rt.TParse(trules[0], input, opts, a, func(v any) types.Expr { a.result = true; return tv0(a, v) })
 }
 
 // ParseRuleValue parses the whole input with the named start rule and returns its typed value; an empty
@@ -413,7 +478,7 @@ func ParseRuleValue(name, input string, opts ...sxirruntime.ParseOption) (any, e
 	switch name {
 	case "main", "":
 		a := &tslabs{}
-		return rt.TParseResolved(trules[0], input, o, a, func(v any) types.Expr { a.result = true; return rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, v)) })
+		return rt.TParseResolved(trules[0], input, o, a, func(v any) types.Expr { a.result = true; return tv0(a, v) })
 	default:
 		return nil, sxirGrammar.StartError(name)
 	}
@@ -6182,4 +6247,4 @@ fail:
 
 const _ = types.SXIRSchema_07f8e6e88897c9f9
 
-const _ = rt.Protocol44
+const _ = rt.Protocol50

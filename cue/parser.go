@@ -72,7 +72,7 @@ func tmk_Alias(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tAlias)
 	v.Ident = tv4(a, f0)
-	v.Expr = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Expr = tv7(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -83,9 +83,9 @@ func tmk_Alias(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_BinaryExpr(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tBinaryExpr)
-	v.X = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Op = (*types.TNode[string])(rt.TPubMatch(f1))
-	v.Y = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.X = tv7(a, f0)
+	v.Op = (*types.TNode[string])(rt.TPubMatch(a, f1))
+	v.Y = tv7(a, f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -96,7 +96,7 @@ func tmk_BinaryExpr(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_CallExpr(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tCallExpr)
-	v.Fun = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Fun = tv7(a, f0)
 	v.Args = tl0(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -121,7 +121,7 @@ func tmk_Comprehension(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_Ellipsis(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tEllipsis)
-	v.Type = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Type = tv7(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -132,7 +132,7 @@ func tmk_Ellipsis(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_EmbedDecl(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tEmbedDecl)
-	v.Expr = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Expr = tv7(a, f0)
 	v.Alias = rt.TAs[*types.PostfixAlias](f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -155,10 +155,10 @@ func tmk_FallbackClause(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_Field(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tField)
-	v.Label = rt.TAs[types.Label](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Label = tv8(a, f0)
 	v.Alias = rt.TAs[*types.PostfixAlias](f1)
-	v.Constraint = (*types.TNode[string])(rt.TPubMatch(f2))
-	v.Value = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f3))
+	v.Constraint = (*types.TNode[string])(rt.TPubMatch(a, f2))
+	v.Value = tv7(a, f3)
 	v.Attrs = tl2(a, f4)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -183,7 +183,7 @@ func tmk_ForClause(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	v := rt.Alloc(&a.tForClause)
 	v.Key = tv4(a, f0)
 	v.Value = tv4(a, f1)
-	v.Source = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.Source = tv7(a, f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -194,7 +194,7 @@ func tmk_ForClause(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_IfClause(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tIfClause)
-	v.Condition = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.Condition = tv7(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -205,7 +205,7 @@ func tmk_IfClause(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_ImportDecl(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tImportDecl)
-	v.Lparen = (*types.TNode[string])(rt.TPubMatch(f0))
+	v.Lparen = (*types.TNode[string])(rt.TPubMatch(a, f0))
 	v.Specs = tl4(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
@@ -229,9 +229,9 @@ func tmk_ImportSpec(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_IndexExpr(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tIndexExpr)
-	v.X = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Index = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f1))
-	v.Rbrack = (*types.TNode[string])(rt.TPubMatch(f2))
+	v.X = tv7(a, f0)
+	v.Index = tv7(a, f1)
+	v.Rbrack = (*types.TNode[string])(rt.TPubMatch(a, f2))
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -254,7 +254,7 @@ func tmk_LetClause(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tLetClause)
 	v.Ident = tv4(a, f0)
-	v.Expr = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Expr = tv7(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -287,7 +287,7 @@ func tmk_Package(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_ParenExpr(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tParenExpr)
-	v.X = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f0))
+	v.X = tv7(a, f0)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -310,8 +310,8 @@ func tmk_PostfixAlias(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_PostfixExpr(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tPostfixExpr)
-	v.X = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Op = (*types.TNode[string])(rt.TPubMatch(f1))
+	v.X = tv7(a, f0)
+	v.Op = (*types.TNode[string])(rt.TPubMatch(a, f1))
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -322,8 +322,8 @@ func tmk_PostfixExpr(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_SelectorExpr(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tSelectorExpr)
-	v.X = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Sel = rt.TAs[types.Selector](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.X = tv7(a, f0)
+	v.Sel = tv9(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -334,9 +334,9 @@ func tmk_SelectorExpr(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_SliceExpr(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tSliceExpr)
-	v.X = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f0))
-	v.Low = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f1))
-	v.High = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f2))
+	v.X = tv7(a, f0)
+	v.Low = tv7(a, f1)
+	v.High = tv7(a, f2)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -370,7 +370,7 @@ func tmk_TryClause(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTryClause)
 	v.Ident = tv4(a, f0)
-	v.Expr = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Expr = tv7(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -381,8 +381,8 @@ func tmk_TryClause(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_UnaryExpr(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tUnaryExpr)
-	v.Op = (*types.TNode[string])(rt.TPubMatch(f0))
-	v.X = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Op = (*types.TNode[string])(rt.TPubMatch(a, f0))
+	v.X = tv7(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -402,7 +402,7 @@ func tl0(a *tslabs, v any) []types.Expr {
 	out := rt.AllocSlice(&a.tl0Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, c))
+		out[i] = tv7(a, c)
 	}
 	return out
 }
@@ -419,7 +419,7 @@ func tl1(a *tslabs, v any) []types.Clause {
 	out := rt.AllocSlice(&a.tl1Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = rt.TAs[types.Clause](rt.TPubIn(types.SXIRHooks, a, c))
+		out[i] = tv10(a, c)
 	}
 	return out
 }
@@ -453,7 +453,7 @@ func tl3(a *tslabs, v any) []types.Decl {
 	out := rt.AllocSlice(&a.tl3Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = rt.TAs[types.Decl](rt.TPubIn(types.SXIRHooks, a, c))
+		out[i] = tv11(a, c)
 	}
 	return out
 }
@@ -481,7 +481,7 @@ func tv0(a *tslabs, v any) *types.Attribute {
 	if x == nil || x.Nt != types.SXIRNodeTypes[1] {
 		return nil
 	}
-	return rt.TMatchAs[types.Attribute](x)
+	return rt.TMatchAs[types.Attribute](a, x)
 }
 
 func tv1(a *tslabs, v any) *types.Bool {
@@ -490,7 +490,7 @@ func tv1(a *tslabs, v any) *types.Bool {
 	if x == nil || x.Nt != types.SXIRNodeTypes[2] {
 		return nil
 	}
-	return rt.TMatchAs[types.Bool](x)
+	return rt.TMatchAs[types.Bool](a, x)
 }
 
 func tv2(a *tslabs, v any) *types.Bottom {
@@ -499,7 +499,7 @@ func tv2(a *tslabs, v any) *types.Bottom {
 	if x == nil || x.Nt != types.SXIRNodeTypes[3] {
 		return nil
 	}
-	return rt.TMatchAs[types.Bottom](x)
+	return rt.TMatchAs[types.Bottom](a, x)
 }
 
 func tv3(a *tslabs, v any) *types.Float {
@@ -508,7 +508,7 @@ func tv3(a *tslabs, v any) *types.Float {
 	if x == nil || x.Nt != types.SXIRNodeTypes[4] {
 		return nil
 	}
-	return rt.TMatchAs[types.Float](x)
+	return rt.TMatchAs[types.Float](a, x)
 }
 
 func tv4(a *tslabs, v any) *types.Ident {
@@ -517,7 +517,7 @@ func tv4(a *tslabs, v any) *types.Ident {
 	if x == nil || x.Nt != types.SXIRNodeTypes[5] {
 		return nil
 	}
-	return rt.TMatchAs[types.Ident](x)
+	return rt.TMatchAs[types.Ident](a, x)
 }
 
 func tv5(a *tslabs, v any) *types.Int {
@@ -526,7 +526,7 @@ func tv5(a *tslabs, v any) *types.Int {
 	if x == nil || x.Nt != types.SXIRNodeTypes[6] {
 		return nil
 	}
-	return rt.TMatchAs[types.Int](x)
+	return rt.TMatchAs[types.Int](a, x)
 }
 
 func tv6(a *tslabs, v any) *types.Null {
@@ -535,7 +535,135 @@ func tv6(a *tslabs, v any) *types.Null {
 	if x == nil || x.Nt != types.SXIRNodeTypes[7] {
 		return nil
 	}
-	return rt.TMatchAs[types.Null](x)
+	return rt.TMatchAs[types.Null](a, x)
+}
+
+func tv7(a *tslabs, v any) types.Expr {
+	switch x := v.(type) {
+	case *types.String:
+		return x
+	case *types.Interpolation:
+		return x
+	case *types.StructLit:
+		return x
+	case *types.ListLit:
+		return x
+	case *types.ParenExpr:
+		return x
+	case *types.SelectorExpr:
+		return x
+	case *types.IndexExpr:
+		return x
+	case *types.SliceExpr:
+		return x
+	case *types.CallExpr:
+		return x
+	case *types.UnaryExpr:
+		return x
+	case *types.BinaryExpr:
+		return x
+	case *types.PostfixExpr:
+		return x
+	case *types.Alias:
+		return x
+	case *types.Ellipsis:
+		return x
+	case *types.Comprehension:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[5]:
+			return tv4(a, v)
+		case types.SXIRNodeTypes[6]:
+			return tv5(a, v)
+		case types.SXIRNodeTypes[4]:
+			return tv3(a, v)
+		case types.SXIRNodeTypes[2]:
+			return tv1(a, v)
+		case types.SXIRNodeTypes[7]:
+			return tv6(a, v)
+		case types.SXIRNodeTypes[3]:
+			return tv2(a, v)
+		}
+	}
+	return rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv8(a *tslabs, v any) types.Label {
+	switch x := v.(type) {
+	case *types.String:
+		return x
+	case *types.Interpolation:
+		return x
+	case *types.ParenExpr:
+		return x
+	case *types.ListLit:
+		return x
+	case *types.Alias:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[5]:
+			return tv4(a, v)
+		case types.SXIRNodeTypes[2]:
+			return tv1(a, v)
+		case types.SXIRNodeTypes[7]:
+			return tv6(a, v)
+		}
+	}
+	return rt.TAs[types.Label](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv9(a *tslabs, v any) types.Selector {
+	switch x := v.(type) {
+	case *types.String:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[5]:
+			return tv4(a, v)
+		}
+	}
+	return rt.TAs[types.Selector](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv10(a *tslabs, v any) types.Clause {
+	switch x := v.(type) {
+	case *types.ForClause:
+		return x
+	case *types.IfClause:
+		return x
+	case *types.LetClause:
+		return x
+	case *types.TryClause:
+		return x
+	}
+	return rt.TAs[types.Clause](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv11(a *tslabs, v any) types.Decl {
+	switch x := v.(type) {
+	case *types.Package:
+		return x
+	case *types.ImportDecl:
+		return x
+	case *types.Field:
+		return x
+	case *types.EmbedDecl:
+		return x
+	case *types.LetClause:
+		return x
+	case *types.Ellipsis:
+		return x
+	case *types.Comprehension:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[1]:
+			return tv0(a, v)
+		}
+	}
+	return rt.TAs[types.Decl](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
 type tslabs struct {
@@ -569,6 +697,8 @@ type tslabs struct {
 	tStructLit      rt.Chunk[types.StructLit]
 	tTryClause      rt.Chunk[types.TryClause]
 	tUnaryExpr      rt.Chunk[types.UnaryExpr]
+	pubMatch        rt.Chunk[rt.TNode[string]]
+	pubMatchV       rt.Chunk[rt.TValue[string]]
 	tl0Chunk        rt.Chunk[types.Expr]
 	tl1Chunk        rt.Chunk[types.Clause]
 	tl2Chunk        rt.Chunk[*types.Attribute]
@@ -577,6 +707,22 @@ type tslabs struct {
 }
 
 func (a *tslabs) SetBudgetControl(c *rt.BudgetControl) { a.control = c }
+
+var _ rt.TPubStore = (*tslabs)(nil)
+
+func (a *tslabs) TAllocMatch() *rt.TNode[string] {
+	if a == nil {
+		return new(rt.TNode[string])
+	}
+	return rt.Alloc(&a.pubMatch)
+}
+
+func (a *tslabs) TAllocMatchValue() *rt.TValue[string] {
+	if a == nil {
+		return new(rt.TValue[string])
+	}
+	return rt.Alloc(&a.pubMatchV)
+}
 
 func (a *tslabs) spend() {
 	if a.control == nil || !a.result {
@@ -589,7 +735,7 @@ func (a *tslabs) spend() {
 }
 
 func (a *tslabs) MemoryBytes() uint64 {
-	return a.tAlias.MemoryBytes() + a.tBinaryExpr.MemoryBytes() + a.tCallExpr.MemoryBytes() + a.tComprehension.MemoryBytes() + a.tEllipsis.MemoryBytes() + a.tEmbedDecl.MemoryBytes() + a.tFallbackClause.MemoryBytes() + a.tField.MemoryBytes() + a.tFile.MemoryBytes() + a.tForClause.MemoryBytes() + a.tIfClause.MemoryBytes() + a.tImportDecl.MemoryBytes() + a.tImportSpec.MemoryBytes() + a.tIndexExpr.MemoryBytes() + a.tInterpolation.MemoryBytes() + a.tLetClause.MemoryBytes() + a.tListLit.MemoryBytes() + a.tPackage.MemoryBytes() + a.tParenExpr.MemoryBytes() + a.tPostfixAlias.MemoryBytes() + a.tPostfixExpr.MemoryBytes() + a.tSelectorExpr.MemoryBytes() + a.tSliceExpr.MemoryBytes() + a.tString.MemoryBytes() + a.tStructLit.MemoryBytes() + a.tTryClause.MemoryBytes() + a.tUnaryExpr.MemoryBytes() + a.tl0Chunk.MemoryBytes() + a.tl1Chunk.MemoryBytes() + a.tl2Chunk.MemoryBytes() + a.tl3Chunk.MemoryBytes() + a.tl4Chunk.MemoryBytes()
+	return a.pubMatch.MemoryBytes() + a.pubMatchV.MemoryBytes() + a.tAlias.MemoryBytes() + a.tBinaryExpr.MemoryBytes() + a.tCallExpr.MemoryBytes() + a.tComprehension.MemoryBytes() + a.tEllipsis.MemoryBytes() + a.tEmbedDecl.MemoryBytes() + a.tFallbackClause.MemoryBytes() + a.tField.MemoryBytes() + a.tFile.MemoryBytes() + a.tForClause.MemoryBytes() + a.tIfClause.MemoryBytes() + a.tImportDecl.MemoryBytes() + a.tImportSpec.MemoryBytes() + a.tIndexExpr.MemoryBytes() + a.tInterpolation.MemoryBytes() + a.tLetClause.MemoryBytes() + a.tListLit.MemoryBytes() + a.tPackage.MemoryBytes() + a.tParenExpr.MemoryBytes() + a.tPostfixAlias.MemoryBytes() + a.tPostfixExpr.MemoryBytes() + a.tSelectorExpr.MemoryBytes() + a.tSliceExpr.MemoryBytes() + a.tString.MemoryBytes() + a.tStructLit.MemoryBytes() + a.tTryClause.MemoryBytes() + a.tUnaryExpr.MemoryBytes() + a.tl0Chunk.MemoryBytes() + a.tl1Chunk.MemoryBytes() + a.tl2Chunk.MemoryBytes() + a.tl3Chunk.MemoryBytes() + a.tl4Chunk.MemoryBytes()
 }
 
 // ParseValue parses the input like Parse and returns the result as typed values. If the parse recovered
@@ -22036,4 +22182,4 @@ fail:
 
 const _ = types.SXIRSchema_d198151f4d6f71d4
 
-const _ = rt.Protocol44
+const _ = rt.Protocol50

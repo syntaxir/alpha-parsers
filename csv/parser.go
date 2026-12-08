@@ -124,20 +124,38 @@ func tv0(a *tslabs, v any) *types.Field {
 	if x == nil || x.Nt != types.SXIRNodeTypes[1] {
 		return nil
 	}
-	return rt.TMatchAs[types.Field](x)
+	return rt.TMatchAs[types.Field](a, x)
 }
 
 type tslabs struct {
-	control  *rt.BudgetControl
-	result   bool
-	steps    uint64
-	tFile    rt.Chunk[types.File]
-	tRecord  rt.Chunk[types.Record]
-	tl0Chunk rt.Chunk[*types.Record]
-	tl1Chunk rt.Chunk[*types.Field]
+	control   *rt.BudgetControl
+	result    bool
+	steps     uint64
+	tFile     rt.Chunk[types.File]
+	tRecord   rt.Chunk[types.Record]
+	pubMatch  rt.Chunk[rt.TNode[string]]
+	pubMatchV rt.Chunk[rt.TValue[string]]
+	tl0Chunk  rt.Chunk[*types.Record]
+	tl1Chunk  rt.Chunk[*types.Field]
 }
 
 func (a *tslabs) SetBudgetControl(c *rt.BudgetControl) { a.control = c }
+
+var _ rt.TPubStore = (*tslabs)(nil)
+
+func (a *tslabs) TAllocMatch() *rt.TNode[string] {
+	if a == nil {
+		return new(rt.TNode[string])
+	}
+	return rt.Alloc(&a.pubMatch)
+}
+
+func (a *tslabs) TAllocMatchValue() *rt.TValue[string] {
+	if a == nil {
+		return new(rt.TValue[string])
+	}
+	return rt.Alloc(&a.pubMatchV)
+}
 
 func (a *tslabs) spend() {
 	if a.control == nil || !a.result {
@@ -150,7 +168,7 @@ func (a *tslabs) spend() {
 }
 
 func (a *tslabs) MemoryBytes() uint64 {
-	return a.tFile.MemoryBytes() + a.tRecord.MemoryBytes() + a.tl0Chunk.MemoryBytes() + a.tl1Chunk.MemoryBytes()
+	return a.pubMatch.MemoryBytes() + a.pubMatchV.MemoryBytes() + a.tFile.MemoryBytes() + a.tRecord.MemoryBytes() + a.tl0Chunk.MemoryBytes() + a.tl1Chunk.MemoryBytes()
 }
 
 // ParseValue parses the input like Parse and returns the result as typed values. If the parse recovered
@@ -640,7 +658,7 @@ L3:
 func r2(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e10(p, 0)
 	p.Cut = prevCut
@@ -651,6 +669,7 @@ func r2(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
@@ -1561,4 +1580,4 @@ fail:
 
 const _ = types.SXIRSchema_f00dfa2dd6ca3916
 
-const _ = rt.Protocol44
+const _ = rt.Protocol50

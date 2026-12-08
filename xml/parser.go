@@ -127,7 +127,7 @@ func tmk_AttDef(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tAttDef)
 	v.Name = tv9(a, f0)
-	v.Type = rt.TAs[types.AttType](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Type = tv18(a, f1)
 	v.Default = tv8(a, f2)
 	v.Value = tv0(a, f3)
 	if final {
@@ -218,7 +218,7 @@ func tmk_ElementDecl(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tElementDecl)
 	v.Name = tv9(a, f0)
-	v.Content = rt.TAs[types.ContentSpec](rt.TPubIn(types.SXIRHooks, a, f1))
+	v.Content = tv19(a, f1)
 	if final {
 		v.Span = sxirinput.Span{Start: c.Start, End: c.End}
 		return v
@@ -376,7 +376,7 @@ func tl1(a *tslabs, v any) []types.Particle {
 	out := rt.AllocSlice(&a.tl1Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = rt.TAs[types.Particle](rt.TPubIn(types.SXIRHooks, a, c))
+		out[i] = tv20(a, c)
 	}
 	return out
 }
@@ -393,7 +393,7 @@ func tl2(a *tslabs, v any) []types.Decl {
 	out := rt.AllocSlice(&a.tl2Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = rt.TAs[types.Decl](rt.TPubIn(types.SXIRHooks, a, c))
+		out[i] = tv21(a, c)
 	}
 	return out
 }
@@ -410,7 +410,7 @@ func tl3(a *tslabs, v any) []types.Misc {
 	out := rt.AllocSlice(&a.tl3Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = rt.TAs[types.Misc](rt.TPubIn(types.SXIRHooks, a, c))
+		out[i] = tv22(a, c)
 	}
 	return out
 }
@@ -444,7 +444,7 @@ func tl5(a *tslabs, v any) []types.Content {
 	out := rt.AllocSlice(&a.tl5Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = rt.TAs[types.Content](rt.TPubIn(types.SXIRHooks, a, c))
+		out[i] = tv23(a, c)
 	}
 	return out
 }
@@ -489,7 +489,7 @@ func tv0(a *tslabs, v any) *types.AttValue {
 	if x == nil || x.Nt != types.SXIRNodeTypes[1] {
 		return nil
 	}
-	return rt.TMatchAs[types.AttValue](x)
+	return rt.TMatchAs[types.AttValue](a, x)
 }
 
 func tv1(a *tslabs, v any) *types.CDSect {
@@ -498,7 +498,7 @@ func tv1(a *tslabs, v any) *types.CDSect {
 	if x == nil || x.Nt != types.SXIRNodeTypes[2] {
 		return nil
 	}
-	return rt.TMatchAs[types.CDSect](x)
+	return rt.TMatchAs[types.CDSect](a, x)
 }
 
 func tv2(a *tslabs, v any) *types.CharData {
@@ -507,7 +507,7 @@ func tv2(a *tslabs, v any) *types.CharData {
 	if x == nil || x.Nt != types.SXIRNodeTypes[3] {
 		return nil
 	}
-	return rt.TMatchAs[types.CharData](x)
+	return rt.TMatchAs[types.CharData](a, x)
 }
 
 func tv3(a *tslabs, v any) *types.CharRef {
@@ -516,7 +516,7 @@ func tv3(a *tslabs, v any) *types.CharRef {
 	if x == nil || x.Nt != types.SXIRNodeTypes[4] {
 		return nil
 	}
-	return rt.TMatchAs[types.CharRef](x)
+	return rt.TMatchAs[types.CharRef](a, x)
 }
 
 func tv4(a *tslabs, v any) *types.Comment {
@@ -525,7 +525,7 @@ func tv4(a *tslabs, v any) *types.Comment {
 	if x == nil || x.Nt != types.SXIRNodeTypes[5] {
 		return nil
 	}
-	return rt.TMatchAs[types.Comment](x)
+	return rt.TMatchAs[types.Comment](a, x)
 }
 
 func tv5(a *tslabs, v any) *types.EncName {
@@ -534,7 +534,7 @@ func tv5(a *tslabs, v any) *types.EncName {
 	if x == nil || x.Nt != types.SXIRNodeTypes[6] {
 		return nil
 	}
-	return rt.TMatchAs[types.EncName](x)
+	return rt.TMatchAs[types.EncName](a, x)
 }
 
 func tv6(a *tslabs, v any) *types.EntityRef {
@@ -543,7 +543,7 @@ func tv6(a *tslabs, v any) *types.EntityRef {
 	if x == nil || x.Nt != types.SXIRNodeTypes[7] {
 		return nil
 	}
-	return rt.TMatchAs[types.EntityRef](x)
+	return rt.TMatchAs[types.EntityRef](a, x)
 }
 
 func tv7(a *tslabs, v any) *types.EntityValue {
@@ -552,7 +552,7 @@ func tv7(a *tslabs, v any) *types.EntityValue {
 	if x == nil || x.Nt != types.SXIRNodeTypes[8] {
 		return nil
 	}
-	return rt.TMatchAs[types.EntityValue](x)
+	return rt.TMatchAs[types.EntityValue](a, x)
 }
 
 func tv8(a *tslabs, v any) *types.Keyword {
@@ -561,7 +561,7 @@ func tv8(a *tslabs, v any) *types.Keyword {
 	if x == nil || x.Nt != types.SXIRNodeTypes[9] {
 		return nil
 	}
-	return rt.TMatchAs[types.Keyword](x)
+	return rt.TMatchAs[types.Keyword](a, x)
 }
 
 func tv9(a *tslabs, v any) *types.Name {
@@ -570,7 +570,7 @@ func tv9(a *tslabs, v any) *types.Name {
 	if x == nil || x.Nt != types.SXIRNodeTypes[10] {
 		return nil
 	}
-	return rt.TMatchAs[types.Name](x)
+	return rt.TMatchAs[types.Name](a, x)
 }
 
 func tv10(a *tslabs, v any) *types.Nmtoken {
@@ -579,7 +579,7 @@ func tv10(a *tslabs, v any) *types.Nmtoken {
 	if x == nil || x.Nt != types.SXIRNodeTypes[11] {
 		return nil
 	}
-	return rt.TMatchAs[types.Nmtoken](x)
+	return rt.TMatchAs[types.Nmtoken](a, x)
 }
 
 func tv11(a *tslabs, v any) *types.Occurrence {
@@ -588,7 +588,7 @@ func tv11(a *tslabs, v any) *types.Occurrence {
 	if x == nil || x.Nt != types.SXIRNodeTypes[12] {
 		return nil
 	}
-	return rt.TMatchAs[types.Occurrence](x)
+	return rt.TMatchAs[types.Occurrence](a, x)
 }
 
 func tv12(a *tslabs, v any) *types.PERef {
@@ -597,7 +597,7 @@ func tv12(a *tslabs, v any) *types.PERef {
 	if x == nil || x.Nt != types.SXIRNodeTypes[13] {
 		return nil
 	}
-	return rt.TMatchAs[types.PERef](x)
+	return rt.TMatchAs[types.PERef](a, x)
 }
 
 func tv13(a *tslabs, v any) *types.PIData {
@@ -606,7 +606,7 @@ func tv13(a *tslabs, v any) *types.PIData {
 	if x == nil || x.Nt != types.SXIRNodeTypes[14] {
 		return nil
 	}
-	return rt.TMatchAs[types.PIData](x)
+	return rt.TMatchAs[types.PIData](a, x)
 }
 
 func tv14(a *tslabs, v any) *types.PubidLiteral {
@@ -615,7 +615,7 @@ func tv14(a *tslabs, v any) *types.PubidLiteral {
 	if x == nil || x.Nt != types.SXIRNodeTypes[15] {
 		return nil
 	}
-	return rt.TMatchAs[types.PubidLiteral](x)
+	return rt.TMatchAs[types.PubidLiteral](a, x)
 }
 
 func tv15(a *tslabs, v any) *types.SystemLiteral {
@@ -624,7 +624,7 @@ func tv15(a *tslabs, v any) *types.SystemLiteral {
 	if x == nil || x.Nt != types.SXIRNodeTypes[16] {
 		return nil
 	}
-	return rt.TMatchAs[types.SystemLiteral](x)
+	return rt.TMatchAs[types.SystemLiteral](a, x)
 }
 
 func tv16(a *tslabs, v any) *types.Version {
@@ -633,7 +633,7 @@ func tv16(a *tslabs, v any) *types.Version {
 	if x == nil || x.Nt != types.SXIRNodeTypes[17] {
 		return nil
 	}
-	return rt.TMatchAs[types.Version](x)
+	return rt.TMatchAs[types.Version](a, x)
 }
 
 func tv17(a *tslabs, v any) *types.YesNo {
@@ -642,7 +642,110 @@ func tv17(a *tslabs, v any) *types.YesNo {
 	if x == nil || x.Nt != types.SXIRNodeTypes[18] {
 		return nil
 	}
-	return rt.TMatchAs[types.YesNo](x)
+	return rt.TMatchAs[types.YesNo](a, x)
+}
+
+func tv18(a *tslabs, v any) types.AttType {
+	switch x := v.(type) {
+	case *types.Enumeration:
+		return x
+	case *types.NotationType:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[9]:
+			return tv8(a, v)
+		}
+	}
+	return rt.TAs[types.AttType](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv19(a *tslabs, v any) types.ContentSpec {
+	switch x := v.(type) {
+	case *types.Mixed:
+		return x
+	case *types.Choice:
+		return x
+	case *types.Sequence:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[9]:
+			return tv8(a, v)
+		}
+	}
+	return rt.TAs[types.ContentSpec](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv20(a *tslabs, v any) types.Particle {
+	switch x := v.(type) {
+	case *types.NameParticle:
+		return x
+	case *types.Choice:
+		return x
+	case *types.Sequence:
+		return x
+	}
+	return rt.TAs[types.Particle](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv21(a *tslabs, v any) types.Decl {
+	switch x := v.(type) {
+	case *types.ElementDecl:
+		return x
+	case *types.AttlistDecl:
+		return x
+	case *types.EntityDecl:
+		return x
+	case *types.NotationDecl:
+		return x
+	case *types.PI:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[5]:
+			return tv4(a, v)
+		case types.SXIRNodeTypes[13]:
+			return tv12(a, v)
+		}
+	}
+	return rt.TAs[types.Decl](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv22(a *tslabs, v any) types.Misc {
+	switch x := v.(type) {
+	case *types.PI:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[5]:
+			return tv4(a, v)
+		}
+	}
+	return rt.TAs[types.Misc](rt.TPubIn(types.SXIRHooks, a, v))
+}
+
+func tv23(a *tslabs, v any) types.Content {
+	switch x := v.(type) {
+	case *types.Element:
+		return x
+	case *types.PI:
+		return x
+	case *rt.TMatch:
+		switch x.Nt {
+		case types.SXIRNodeTypes[3]:
+			return tv2(a, v)
+		case types.SXIRNodeTypes[7]:
+			return tv6(a, v)
+		case types.SXIRNodeTypes[4]:
+			return tv3(a, v)
+		case types.SXIRNodeTypes[2]:
+			return tv1(a, v)
+		case types.SXIRNodeTypes[5]:
+			return tv4(a, v)
+		}
+	}
+	return rt.TAs[types.Content](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
 type tslabs struct {
@@ -667,6 +770,8 @@ type tslabs struct {
 	tPI           rt.Chunk[types.PI]
 	tSequence     rt.Chunk[types.Sequence]
 	tXMLDecl      rt.Chunk[types.XMLDecl]
+	pubMatch      rt.Chunk[rt.TNode[string]]
+	pubMatchV     rt.Chunk[rt.TValue[string]]
 	tl0Chunk      rt.Chunk[*types.AttDef]
 	tl1Chunk      rt.Chunk[types.Particle]
 	tl2Chunk      rt.Chunk[types.Decl]
@@ -679,6 +784,22 @@ type tslabs struct {
 
 func (a *tslabs) SetBudgetControl(c *rt.BudgetControl) { a.control = c }
 
+var _ rt.TPubStore = (*tslabs)(nil)
+
+func (a *tslabs) TAllocMatch() *rt.TNode[string] {
+	if a == nil {
+		return new(rt.TNode[string])
+	}
+	return rt.Alloc(&a.pubMatch)
+}
+
+func (a *tslabs) TAllocMatchValue() *rt.TValue[string] {
+	if a == nil {
+		return new(rt.TValue[string])
+	}
+	return rt.Alloc(&a.pubMatchV)
+}
+
 func (a *tslabs) spend() {
 	if a.control == nil || !a.result {
 		return
@@ -690,7 +811,7 @@ func (a *tslabs) spend() {
 }
 
 func (a *tslabs) MemoryBytes() uint64 {
-	return a.tAttDef.MemoryBytes() + a.tAttlistDecl.MemoryBytes() + a.tAttribute.MemoryBytes() + a.tChoice.MemoryBytes() + a.tDoctype.MemoryBytes() + a.tDocument.MemoryBytes() + a.tElement.MemoryBytes() + a.tElementDecl.MemoryBytes() + a.tEntityDecl.MemoryBytes() + a.tEnumeration.MemoryBytes() + a.tExternalID.MemoryBytes() + a.tMixed.MemoryBytes() + a.tNameParticle.MemoryBytes() + a.tNotationDecl.MemoryBytes() + a.tNotationType.MemoryBytes() + a.tPI.MemoryBytes() + a.tSequence.MemoryBytes() + a.tXMLDecl.MemoryBytes() + a.tl0Chunk.MemoryBytes() + a.tl1Chunk.MemoryBytes() + a.tl2Chunk.MemoryBytes() + a.tl3Chunk.MemoryBytes() + a.tl4Chunk.MemoryBytes() + a.tl5Chunk.MemoryBytes() + a.tl6Chunk.MemoryBytes() + a.tl7Chunk.MemoryBytes()
+	return a.pubMatch.MemoryBytes() + a.pubMatchV.MemoryBytes() + a.tAttDef.MemoryBytes() + a.tAttlistDecl.MemoryBytes() + a.tAttribute.MemoryBytes() + a.tChoice.MemoryBytes() + a.tDoctype.MemoryBytes() + a.tDocument.MemoryBytes() + a.tElement.MemoryBytes() + a.tElementDecl.MemoryBytes() + a.tEntityDecl.MemoryBytes() + a.tEnumeration.MemoryBytes() + a.tExternalID.MemoryBytes() + a.tMixed.MemoryBytes() + a.tNameParticle.MemoryBytes() + a.tNotationDecl.MemoryBytes() + a.tNotationType.MemoryBytes() + a.tPI.MemoryBytes() + a.tSequence.MemoryBytes() + a.tXMLDecl.MemoryBytes() + a.tl0Chunk.MemoryBytes() + a.tl1Chunk.MemoryBytes() + a.tl2Chunk.MemoryBytes() + a.tl3Chunk.MemoryBytes() + a.tl4Chunk.MemoryBytes() + a.tl5Chunk.MemoryBytes() + a.tl6Chunk.MemoryBytes() + a.tl7Chunk.MemoryBytes()
 }
 
 // ParseValue parses the input like Parse and returns the result as typed values. If the parse recovered
@@ -5633,7 +5754,7 @@ fail:
 func r2(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e5(p, 0)
 	p.Cut = prevCut
@@ -5644,13 +5765,14 @@ func r2(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r5(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e14(p, 0)
 	p.Cut = prevCut
@@ -5661,13 +5783,14 @@ func r5(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r7(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e17(p, 0)
 	p.Cut = prevCut
@@ -5678,13 +5801,14 @@ func r7(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r9(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e22(p, 0)
 	p.Cut = prevCut
@@ -5695,13 +5819,14 @@ func r9(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r12(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e27(p, 0)
 	p.Cut = prevCut
@@ -5712,13 +5837,14 @@ func r12(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r14(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e32(p, 0)
 	p.Cut = prevCut
@@ -5729,13 +5855,14 @@ func r14(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r17(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e39(p, 0)
 	p.Cut = prevCut
@@ -5746,13 +5873,14 @@ func r17(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r18(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e42(p, 0)
 	p.Cut = prevCut
@@ -5763,13 +5891,14 @@ func r18(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r23(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e49(p, 0)
 	p.Cut = prevCut
@@ -5780,13 +5909,14 @@ func r23(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r24(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e50(p, 0)
 	p.Cut = prevCut
@@ -5797,13 +5927,14 @@ func r24(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r26(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e52(p, 0)
 	p.Cut = prevCut
@@ -5814,13 +5945,14 @@ func r26(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r27(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e53(p, 0)
 	p.Cut = prevCut
@@ -5831,13 +5963,14 @@ func r27(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r29(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e56(p, 0)
 	p.Cut = prevCut
@@ -5848,13 +5981,14 @@ func r29(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r30(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e58(p, 0)
 	p.Cut = prevCut
@@ -5865,13 +5999,14 @@ func r30(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r31(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e60(p, 0)
 	p.Cut = prevCut
@@ -5882,13 +6017,14 @@ func r31(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r37(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e76(p, 0)
 	p.Cut = prevCut
@@ -5899,13 +6035,14 @@ func r37(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r40(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e83(p, 0)
 	p.Cut = prevCut
@@ -5916,13 +6053,14 @@ func r40(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r41(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e85(p, 0)
 	p.Cut = prevCut
@@ -5933,13 +6071,14 @@ func r41(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r42(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e86(p, 0)
 	p.Cut = prevCut
@@ -5950,13 +6089,14 @@ func r42(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r43(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e95(p, 0)
 	p.Cut = prevCut
@@ -5967,13 +6107,14 @@ func r43(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r46(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e101(p, 0)
 	p.Cut = prevCut
@@ -5984,13 +6125,14 @@ func r46(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r50(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e107(p, 0)
 	p.Cut = prevCut
@@ -6001,13 +6143,14 @@ func r50(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r51(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e108(p, 0)
 	p.Cut = prevCut
@@ -6018,13 +6161,14 @@ func r51(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r53(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e111(p, 0)
 	p.Cut = prevCut
@@ -6035,13 +6179,14 @@ func r53(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r58(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e120(p, 0)
 	p.Cut = prevCut
@@ -6052,13 +6197,14 @@ func r58(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r59(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e121(p, 0)
 	p.Cut = prevCut
@@ -6069,6 +6215,7 @@ func r59(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
@@ -6078,7 +6225,7 @@ func r60(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.PollUnits()
 	}
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	p.Enter()
 	v, ok := e123(p, 0)
@@ -6091,6 +6238,7 @@ func r60(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
@@ -6100,7 +6248,7 @@ func r61(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.PollUnits()
 	}
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	p.Enter()
 	v, ok := e124(p, 0)
@@ -6113,13 +6261,14 @@ func r61(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r63(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e127(p, 0)
 	p.Cut = prevCut
@@ -6130,13 +6279,14 @@ func r63(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r65(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e131(p, 0)
 	p.Cut = prevCut
@@ -6147,13 +6297,14 @@ func r65(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r67(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e135(p, 0)
 	p.Cut = prevCut
@@ -6164,13 +6315,14 @@ func r67(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r68(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e137(p, 0)
 	p.Cut = prevCut
@@ -6181,13 +6333,14 @@ func r68(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
 func r69(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e138(p, 0)
 	p.Cut = prevCut
@@ -6198,6 +6351,7 @@ func r69(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
@@ -10468,7 +10622,7 @@ fail:
 func q69(p *rt.Parser) (*sxirvalue.Node, bool) {
 	p.Units++
 	start, trail := p.Pos, len(p.Trail)
-	prevEnv, prevCut := p.Env, p.Cut
+	prevEnv, prevCut, frames := p.Env, p.Cut, p.FrameTop()
 	p.Cut = false
 	v, ok := e138(p, 0)
 	p.Cut = prevCut
@@ -10479,6 +10633,7 @@ func q69(p *rt.Parser) (*sxirvalue.Node, bool) {
 		p.Pos = start
 	}
 	p.Env = prevEnv
+	p.RewindFrames(frames)
 	return v, ok
 }
 
@@ -16202,4 +16357,4 @@ fail:
 
 const _ = types.SXIRSchema_8991903df37dceea
 
-const _ = rt.Protocol44
+const _ = rt.Protocol50
