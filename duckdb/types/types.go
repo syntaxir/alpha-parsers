@@ -23,8 +23,8 @@ type Error struct {
 // SXIRHooks makes the values of the types of this package from those the typed library builds, and
 // back. It is for generated parsers.
 var SXIRHooks = &rt.TPubHooks{
-	Match: func(m *rt.TNode[string]) any { return (*TNode[string])(m) },
 	Error: func(e *rt.TErrorValue) any { return (*Error)(e) },
+	Match: func(m *rt.TNode[string]) any { return (*TNode[string])(m) },
 	Node:  func(n *rt.TNode[any]) any { return (*TNode[any])(n) },
 	Back: func(v any) any {
 		switch x := v.(type) {
@@ -8634,7 +8634,7 @@ func tb7(v *Param) any {
 // is no named node type. It is for generated parsers.
 var SXIRNodeTypes [9]uint16
 
-// SXIRSchema_a106a9aa744a09e6 ties the parser package to this package: the parser refers to it once, so a
+// SXIRSchema_b2197e83ff5d5e37 ties the parser package to this package: the parser refers to it once, so a
 // parser and a types package generated from different schemas do not compile together.
 // It is for generated parsers; not a stable API.
-const SXIRSchema_a106a9aa744a09e6 = 0
+const SXIRSchema_b2197e83ff5d5e37 = 0
