@@ -207,7 +207,7 @@ func TestGolden(t *testing.T) {
 		}
 		var got string
 		n, err := json.Parse(string(data))
-		if n != nil {
+		if n.IsValid() {
 			got = n.String()
 		}
 		if err != nil {

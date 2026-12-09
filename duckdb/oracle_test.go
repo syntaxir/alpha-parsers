@@ -68,7 +68,7 @@ func interpreterDiff(src string, p runtime.Parser) string {
 		if gerr != nil {
 			continue
 		}
-		if start, end, ok := spanOf(v); ok && n != nil && (start != n.Start() || end != n.End()) {
+		if start, end, ok := spanOf(v); ok && n.IsValid() && (start != n.Start() || end != n.End()) {
 			return fmt.Sprintf("%q (%s): ParseValue covers %d..%d; interpreter %d..%d", src, unit.name, start, end, n.Start(), n.End())
 		}
 	}

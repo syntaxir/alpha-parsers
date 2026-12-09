@@ -370,7 +370,7 @@ func TestGolden(t *testing.T) {
 		}
 		var got string
 		n, err := xml.Parse(string(data), xml.WithExpectations())
-		if n != nil {
+		if n.IsValid() {
 			got = n.String()
 		}
 		if err != nil {

@@ -28,7 +28,7 @@ func TestGolden(t *testing.T) {
 		}
 		var got string
 		n, err := yaml.Parse(string(data))
-		if n != nil {
+		if n.IsValid() {
 			got = n.String()
 		}
 		if err != nil {

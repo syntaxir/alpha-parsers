@@ -30,7 +30,7 @@ func TestBudgetErrorsAreDeterministic(t *testing.T) {
 	runs := map[string]func(in string, b uint64) string{
 		"Parse": func(in string, b uint64) string {
 			n, err := yaml.Parse(in, yaml.WithLimits(yaml.Limits{Compute: b}))
-			return describe(n != nil, err)
+			return describe(n.IsValid(), err)
 		},
 		"ParseValue": func(in string, b uint64) string {
 			v, err := yaml.ParseValue(in, yaml.WithLimits(yaml.Limits{Compute: b}))

@@ -174,7 +174,7 @@ func TestBackends(t *testing.T) {
 						opts = append(opts, runtime.WithExpectations())
 					}
 					n, err := b.p.Parse(string(data), opts...)
-					if n != nil {
+					if n.IsValid() {
 						got = n.String()
 					}
 					if err != nil {
