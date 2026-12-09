@@ -390,6 +390,73 @@ func tmk_UnaryExpr(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	return c.MadeOf(v, f0, f1)
 }
 
+func tmk_CallExpr_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tCallExpr)
+	v.Fun = tv7(a, f0)
+	a.spend()
+	v.Args = tl0e(a, f1)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_Comprehension_e1(c *rt.TActCtx, f0 []any, f1 any, f2 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tComprehension)
+	a.spend()
+	v.Clauses = tl1e(a, f0)
+	v.Value = rt.TAs[*types.StructLit](f1)
+	v.Fallback = rt.TAs[*types.FallbackClause](f2)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_File_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tFile)
+	a.spend()
+	v.Decls = tl3e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ImportDecl_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tImportDecl)
+	v.Lparen = (*types.TNode[string])(rt.TPubMatch(a, f0))
+	a.spend()
+	v.Specs = tl4e(a, f1)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_Interpolation_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tInterpolation)
+	a.spend()
+	v.Elts = tl0e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ListLit_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tListLit)
+	a.spend()
+	v.Elts = tl0e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_StructLit_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tStructLit)
+	a.spend()
+	v.Elts = tl3e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
 func tl0(a *tslabs, v any) []types.Expr {
 	a.spend()
 	if v == nil {
@@ -399,8 +466,12 @@ func tl0(a *tslabs, v any) []types.Expr {
 	if n == nil {
 		return []types.Expr{}
 	}
-	out := rt.AllocSlice(&a.tl0Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl0e(a, n.Kids)
+}
+
+func tl0e(a *tslabs, kids []any) []types.Expr {
+	out := rt.AllocSlice(&a.tl0Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = tv7(a, c)
 	}
@@ -416,8 +487,12 @@ func tl1(a *tslabs, v any) []types.Clause {
 	if n == nil {
 		return []types.Clause{}
 	}
-	out := rt.AllocSlice(&a.tl1Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl1e(a, n.Kids)
+}
+
+func tl1e(a *tslabs, kids []any) []types.Clause {
+	out := rt.AllocSlice(&a.tl1Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = tv10(a, c)
 	}
@@ -450,8 +525,12 @@ func tl3(a *tslabs, v any) []types.Decl {
 	if n == nil {
 		return []types.Decl{}
 	}
-	out := rt.AllocSlice(&a.tl3Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl3e(a, n.Kids)
+}
+
+func tl3e(a *tslabs, kids []any) []types.Decl {
+	out := rt.AllocSlice(&a.tl3Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = tv11(a, c)
 	}
@@ -467,8 +546,12 @@ func tl4(a *tslabs, v any) []*types.ImportSpec {
 	if n == nil {
 		return []*types.ImportSpec{}
 	}
-	out := rt.AllocSlice(&a.tl4Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl4e(a, n.Kids)
+}
+
+func tl4e(a *tslabs, kids []any) []*types.ImportSpec {
+	out := rt.AllocSlice(&a.tl4Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.ImportSpec](c)
 	}
@@ -1409,9 +1492,8 @@ func init() {
 					c.ActionSetSpan(tbs5, tbe5)
 				}
 				tk10 := c.P.Kids(tm1)
-				tn11 := c.P.ActionHull(c, false, tk10)
-				tv12 := tmk_CallExpr(c, true, (c.Lhs), any(tn11))
-				return tv12, nil
+				tv11 := tmk_CallExpr_e2(c, (c.Lhs), tk10)
+				return tv11, nil
 			}, Value: sh35}},
 			{Id: 14, Kind: "postfix", Assoc: "", Level: 9, Line: &rt.TOperatorsRuleLine{Scope: []string{"o"}, M: e380, Action: func(c *rt.TActCtx) (any, any) {
 				tv1 := tmk_PostfixExpr(c, true, (c.Lhs), c.Cap(0))
@@ -1834,9 +1916,8 @@ L75:
 				c.ActionRaise(tf41)
 			}
 			tk42 := c.P.Kids(tm36)
-			tn43 := c.P.ActionHull(c, false, tk42)
-			tv44 := tmk_File(c, true, any(tn43))
-			tr54 = tv44
+			tv43 := tmk_File_e1(c, tk42)
+			tr54 = tv43
 		}
 		v = tr54
 	}
@@ -2168,9 +2249,8 @@ L2:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_ImportDecl(c, true, any(nil), any(tn4))
-			tr58 = tv5
+			tv4 := tmk_ImportDecl_e2(c, any(nil), tk3)
+			tr58 = tv4
 		}
 		v = tr58
 	}
@@ -5033,9 +5113,8 @@ func i57(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_StructLit(c, true, any(tn4))
-			tr80 = tv5
+			tv4 := tmk_StructLit_e1(c, tk3)
+			tr80 = tv4
 		}
 		v = tr80
 	}
@@ -6154,9 +6233,8 @@ L21:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_Comprehension(c, true, any(tn4), k13, k16)
-			tr92 = tv5
+			tv4 := tmk_Comprehension_e1(c, tk3, k13, k16)
+			tr92 = tv4
 		}
 		v = tr92
 	}
@@ -6243,9 +6321,8 @@ L22:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm1)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_Comprehension(c, true, any(tn5), k14, k17)
-			tr93 = tv6
+			tv5 := tmk_Comprehension_e1(c, tk4, k14, k17)
+			tr93 = tv5
 		}
 		v = tr93
 	}
@@ -7335,9 +7412,8 @@ func i97(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm1)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_ListLit(c, true, any(tn5))
-			tr108 = tv6
+			tv5 := tmk_ListLit_e1(c, tk4)
+			tr108 = tv5
 		}
 		v = tr108
 	}
@@ -11838,9 +11914,8 @@ func i167(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf7)
 			}
 			tk8 := c.P.Kids(tm5)
-			tn9 := c.P.ActionHull(c, false, tk8)
-			tv10 := tmk_Interpolation(c, true, any(tn9))
-			tr127 = tv10
+			tv9 := tmk_Interpolation_e1(c, tk8)
+			tr127 = tv9
 		}
 		v = tr127
 	}
@@ -12301,9 +12376,8 @@ func i176(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf7)
 			}
 			tk8 := c.P.Kids(tm5)
-			tn9 := c.P.ActionHull(c, false, tk8)
-			tv10 := tmk_Interpolation(c, true, any(tn9))
-			tr134 = tv10
+			tv9 := tmk_Interpolation_e1(c, tk8)
+			tr134 = tv9
 		}
 		v = tr134
 	}
@@ -14208,9 +14282,8 @@ L3:
 				c.ActionRaise(tf7)
 			}
 			tk8 := c.P.Kids(tm5)
-			tn9 := c.P.ActionHull(c, false, tk8)
-			tv10 := tmk_Interpolation(c, true, any(tn9))
-			tr161 = tv10
+			tv9 := tmk_Interpolation_e1(c, tk8)
+			tr161 = tv9
 		}
 		v = tr161
 	}
@@ -14340,9 +14413,8 @@ L3:
 				c.ActionRaise(tf7)
 			}
 			tk8 := c.P.Kids(tm5)
-			tn9 := c.P.ActionHull(c, false, tk8)
-			tv10 := tmk_Interpolation(c, true, any(tn9))
-			tr163 = tv10
+			tv9 := tmk_Interpolation_e1(c, tk8)
+			tr163 = tv9
 		}
 		v = tr163
 	}
@@ -15328,9 +15400,8 @@ L3:
 				c.ActionRaise(tf7)
 			}
 			tk8 := c.P.Kids(tm5)
-			tn9 := c.P.ActionHull(c, false, tk8)
-			tv10 := tmk_Interpolation(c, true, any(tn9))
-			tr175 = tv10
+			tv9 := tmk_Interpolation_e1(c, tk8)
+			tr175 = tv9
 		}
 		v = tr175
 	}
@@ -15460,9 +15531,8 @@ L3:
 				c.ActionRaise(tf7)
 			}
 			tk8 := c.P.Kids(tm5)
-			tn9 := c.P.ActionHull(c, false, tk8)
-			tv10 := tmk_Interpolation(c, true, any(tn9))
-			tr177 = tv10
+			tv9 := tmk_Interpolation_e1(c, tk8)
+			tr177 = tv9
 		}
 		v = tr177
 	}

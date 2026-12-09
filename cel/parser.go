@@ -220,6 +220,45 @@ func tmk_Unary(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	return c.MadeOf(v, f0, f1)
 }
 
+func tmk_Call_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tCall)
+	v.Target = tv0(a, f0)
+	v.Func = tv4(a, f1)
+	a.spend()
+	v.Args = tl0e(a, f2)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ListLit_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tListLit)
+	a.spend()
+	v.Elems = tl0e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_MapLit_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tMapLit)
+	a.spend()
+	v.Entries = tl1e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_MessageLit_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tMessageLit)
+	v.Type = tv4(a, f0)
+	a.spend()
+	v.Fields = tl2e(a, f1)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
 func tl0(a *tslabs, v any) []types.Expr {
 	a.spend()
 	if v == nil {
@@ -229,8 +268,12 @@ func tl0(a *tslabs, v any) []types.Expr {
 	if n == nil {
 		return []types.Expr{}
 	}
-	out := rt.AllocSlice(&a.tl0Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl0e(a, n.Kids)
+}
+
+func tl0e(a *tslabs, kids []any) []types.Expr {
+	out := rt.AllocSlice(&a.tl0Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = tv0(a, c)
 	}
@@ -246,8 +289,12 @@ func tl1(a *tslabs, v any) []*types.Entry {
 	if n == nil {
 		return []*types.Entry{}
 	}
-	out := rt.AllocSlice(&a.tl1Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl1e(a, n.Kids)
+}
+
+func tl1e(a *tslabs, kids []any) []*types.Entry {
+	out := rt.AllocSlice(&a.tl1Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.Entry](c)
 	}
@@ -263,8 +310,12 @@ func tl2(a *tslabs, v any) []*types.Field {
 	if n == nil {
 		return []*types.Field{}
 	}
-	out := rt.AllocSlice(&a.tl2Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl2e(a, n.Kids)
+}
+
+func tl2e(a *tslabs, kids []any) []*types.Field {
+	out := rt.AllocSlice(&a.tl2Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.Field](c)
 	}
@@ -794,9 +845,8 @@ func init() {
 					return nil, tf2
 				}
 				tk3 := c.P.Kids(tm1)
-				tn4 := c.P.ActionHull(c, false, tk3)
-				tv5 := tmk_Call(c, true, (c.Lhs), c.Cap(0), any(tn4))
-				return tv5, nil
+				tv4 := tmk_Call_e4(c, (c.Lhs), c.Cap(0), tk3)
+				return tv4, nil
 			}, Value: sh114}},
 			{Id: 2, Kind: "postfix", Assoc: "", Level: 1, Line: &rt.TOperatorsRuleLine{Scope: []string{"q", "i"}, M: e162, Action: func(c *rt.TActCtx) (any, any) {
 				tv1, tf1 := c.P.ActionLength(c.Cap(0))
@@ -2466,9 +2516,8 @@ L9:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_Call(c, true, any(nil), k1, any(tn4))
-			tr7 = tv5
+			tv4 := tmk_Call_e4(c, any(nil), k1, tk3)
+			tr7 = tv4
 		}
 		v = tr7
 	}
@@ -2672,9 +2721,8 @@ L10:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_ListLit(c, true, any(tn4))
-			tr9 = tv5
+			tv4 := tmk_ListLit_e1(c, tk3)
+			tr9 = tv4
 		}
 		v = tr9
 	}
@@ -2969,9 +3017,8 @@ L10:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_MapLit(c, true, any(tn4))
-			tr12 = tv5
+			tv4 := tmk_MapLit_e1(c, tk3)
+			tr12 = tv4
 		}
 		v = tr12
 	}
@@ -3403,9 +3450,8 @@ L24:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_MessageLit(c, true, k12, any(tn4))
-			tr16 = tv5
+			tv4 := tmk_MessageLit_e2(c, k12, tk3)
+			tr16 = tv4
 		}
 		v = tr16
 	}

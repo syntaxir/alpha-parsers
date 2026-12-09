@@ -1879,6 +1879,542 @@ func tmk_YieldExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	return c.MadeOf(v, f0, f1)
 }
 
+func tmk_ArrayBindingPattern_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tArrayBindingPattern)
+	a.spend()
+	v.Elements = tl0e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ArrayLiteralExpression_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tArrayLiteralExpression)
+	a.spend()
+	v.Elements = tl1e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ArrowFunction_e3(c *rt.TActCtx, f0 []any, f1 []any, f2 any, f3 any, f4 any, f5 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tArrowFunction)
+	a.spend()
+	v.Modifiers = tl2e(a, f0)
+	a.spend()
+	v.TypeParameters = tl3e(a, f1)
+	v.Parameters = tl4(a, f2)
+	v.Type = tv29(a, f3)
+	v.EqualsGreaterThanToken = tv28(a, f4)
+	v.Body = tv30(a, f5)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ArrowFunction_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any, f4 any, f5 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tArrowFunction)
+	v.Modifiers = tl2(a, f0)
+	v.TypeParameters = tl3(a, f1)
+	a.spend()
+	v.Parameters = tl4e(a, f2)
+	v.Type = tv29(a, f3)
+	v.EqualsGreaterThanToken = tv28(a, f4)
+	v.Body = tv30(a, f5)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ArrowFunction_e5(c *rt.TActCtx, f0 []any, f1 any, f2 []any, f3 any, f4 any, f5 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tArrowFunction)
+	a.spend()
+	v.Modifiers = tl2e(a, f0)
+	v.TypeParameters = tl3(a, f1)
+	a.spend()
+	v.Parameters = tl4e(a, f2)
+	v.Type = tv29(a, f3)
+	v.EqualsGreaterThanToken = tv28(a, f4)
+	v.Body = tv30(a, f5)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_Block_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tBlock)
+	a.spend()
+	v.Statements = tl5e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_CallExpression_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tCallExpression)
+	v.Expression = tv31(a, f0)
+	v.QuestionDotToken = tv28(a, f1)
+	a.spend()
+	v.TypeArguments = tl6e(a, f2)
+	v.Arguments = tl1(a, f3)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_CallSignature_e1(c *rt.TActCtx, f0 []any, f1 any, f2 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tCallSignature)
+	a.spend()
+	v.TypeParameters = tl3e(a, f0)
+	v.Parameters = tl4(a, f1)
+	v.Type = tv29(a, f2)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_CaseClause_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tCaseClause)
+	v.Expression = tv31(a, f0)
+	a.spend()
+	v.Statements = tl5e(a, f1)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ClassDeclaration_ec(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 []any, f4 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tClassDeclaration)
+	v.Modifiers = tl2(a, f0)
+	v.Name = tv5(a, f1)
+	a.spend()
+	v.TypeParameters = tl3e(a, f2)
+	a.spend()
+	v.HeritageClauses = tl8e(a, f3)
+	v.Members = tl9(a, f4)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ClassExpression_ec(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 []any, f4 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tClassExpression)
+	v.Modifiers = tl2(a, f0)
+	v.Name = tv5(a, f1)
+	a.spend()
+	v.TypeParameters = tl3e(a, f2)
+	a.spend()
+	v.HeritageClauses = tl8e(a, f3)
+	v.Members = tl9(a, f4)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ConstructSignature_e1(c *rt.TActCtx, f0 []any, f1 any, f2 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tConstructSignature)
+	a.spend()
+	v.TypeParameters = tl3e(a, f0)
+	v.Parameters = tl4(a, f1)
+	v.Type = tv29(a, f2)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_Constructor_e2(c *rt.TActCtx, f0 any, f1 []any, f2 any, f3 any, f4 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tConstructor)
+	v.Modifiers = tl2(a, f0)
+	a.spend()
+	v.TypeParameters = tl3e(a, f1)
+	v.Parameters = tl4(a, f2)
+	v.Type = tv29(a, f3)
+	v.Body = rt.TAs[*types.Block](f4)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ConstructorType_e3(c *rt.TActCtx, f0 []any, f1 []any, f2 any, f3 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tConstructorType)
+	a.spend()
+	v.Modifiers = tl2e(a, f0)
+	a.spend()
+	v.TypeParameters = tl3e(a, f1)
+	v.Parameters = tl4(a, f2)
+	v.Type = tv29(a, f3)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_DefaultClause_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tDefaultClause)
+	a.spend()
+	v.Statements = tl5e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_EnumDeclaration_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tEnumDeclaration)
+	v.Modifiers = tl2(a, f0)
+	v.Name = tv5(a, f1)
+	a.spend()
+	v.Members = tl10e(a, f2)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ExpressionWithTypeArguments_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tExpressionWithTypeArguments)
+	v.Expression = tv31(a, f0)
+	a.spend()
+	v.TypeArguments = tl6e(a, f1)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_FunctionDeclaration_e8(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 []any, f4 any, f5 any, f6 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tFunctionDeclaration)
+	v.Modifiers = tl2(a, f0)
+	v.AsteriskToken = tv28(a, f1)
+	v.Name = tv5(a, f2)
+	a.spend()
+	v.TypeParameters = tl3e(a, f3)
+	v.Parameters = tl4(a, f4)
+	v.Type = tv29(a, f5)
+	v.Body = rt.TAs[*types.Block](f6)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_FunctionExpression_e9(c *rt.TActCtx, f0 []any, f1 any, f2 any, f3 []any, f4 any, f5 any, f6 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tFunctionExpression)
+	a.spend()
+	v.Modifiers = tl2e(a, f0)
+	v.AsteriskToken = tv28(a, f1)
+	v.Name = tv5(a, f2)
+	a.spend()
+	v.TypeParameters = tl3e(a, f3)
+	v.Parameters = tl4(a, f4)
+	v.Type = tv29(a, f5)
+	v.Body = rt.TAs[*types.Block](f6)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_FunctionType_e1(c *rt.TActCtx, f0 []any, f1 any, f2 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tFunctionType)
+	a.spend()
+	v.TypeParameters = tl3e(a, f0)
+	v.Parameters = tl4(a, f1)
+	v.Type = tv29(a, f2)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_GetAccessor_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any, f4 any, f5 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tGetAccessor)
+	v.Modifiers = tl2(a, f0)
+	v.Name = tv32(a, f1)
+	a.spend()
+	v.TypeParameters = tl3e(a, f2)
+	v.Parameters = tl4(a, f3)
+	v.Type = tv29(a, f4)
+	v.Body = rt.TAs[*types.Block](f5)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_HeritageClause_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tHeritageClause)
+	v.Token = astString(f0)
+	a.spend()
+	v.Types = tl11e(a, f1)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ImportType_e8(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 []any, f4 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tImportType)
+	v.Argument = tv29(a, f0)
+	v.Attributes = rt.TAs[*types.ImportAttributes](f1)
+	v.Qualifier = tv40(a, f2)
+	a.spend()
+	v.TypeArguments = tl6e(a, f3)
+	v.IsTypeOf = astBool(f4)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_IndexSignature_e2(c *rt.TActCtx, f0 any, f1 []any, f2 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tIndexSignature)
+	v.Modifiers = tl2(a, f0)
+	a.spend()
+	v.Parameters = tl4e(a, f1)
+	v.Type = tv29(a, f2)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_InterfaceDeclaration_ec(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 []any, f4 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tInterfaceDeclaration)
+	v.Modifiers = tl2(a, f0)
+	v.Name = tv5(a, f1)
+	a.spend()
+	v.TypeParameters = tl3e(a, f2)
+	a.spend()
+	v.HeritageClauses = tl8e(a, f3)
+	v.Members = tl13(a, f4)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_IntersectionType_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tIntersectionType)
+	a.spend()
+	v.Types = tl6e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_JSDocFunctionType_e1(c *rt.TActCtx, f0 []any, f1 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tJSDocFunctionType)
+	a.spend()
+	v.Parameters = tl4e(a, f0)
+	v.Type = tv29(a, f1)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_JsxAttributes_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tJsxAttributes)
+	a.spend()
+	v.Properties = tl14e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_JsxOpeningElement_e2(c *rt.TActCtx, f0 any, f1 []any, f2 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tJsxOpeningElement)
+	v.TagName = tv43(a, f0)
+	a.spend()
+	v.TypeArguments = tl6e(a, f1)
+	v.Attributes = rt.TAs[*types.JsxAttributes](f2)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_JsxSelfClosingElement_e2(c *rt.TActCtx, f0 any, f1 []any, f2 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tJsxSelfClosingElement)
+	v.TagName = tv43(a, f0)
+	a.spend()
+	v.TypeArguments = tl6e(a, f1)
+	v.Attributes = rt.TAs[*types.JsxAttributes](f2)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_MethodDeclaration_e20(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 any, f4 any, f5 []any, f6 any, f7 any, f8 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tMethodDeclaration)
+	v.Modifiers = tl2(a, f0)
+	v.AsteriskToken = tv28(a, f1)
+	v.Name = tv32(a, f2)
+	v.QuestionToken = tv28(a, f3)
+	v.ExclamationToken = tv28(a, f4)
+	a.spend()
+	v.TypeParameters = tl3e(a, f5)
+	v.Parameters = tl4(a, f6)
+	v.Type = tv29(a, f7)
+	v.Body = rt.TAs[*types.Block](f8)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_MethodSignature_e8(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 []any, f4 any, f5 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tMethodSignature)
+	v.Modifiers = tl2(a, f0)
+	v.Name = tv32(a, f1)
+	v.QuestionToken = tv28(a, f2)
+	a.spend()
+	v.TypeParameters = tl3e(a, f3)
+	v.Parameters = tl4(a, f4)
+	v.Type = tv29(a, f5)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ModuleBlock_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tModuleBlock)
+	a.spend()
+	v.Statements = tl5e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_NamedExports_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tNamedExports)
+	a.spend()
+	v.Elements = tl16e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_NamedImports_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tNamedImports)
+	a.spend()
+	v.Elements = tl17e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_NewExpression_e2(c *rt.TActCtx, f0 any, f1 []any, f2 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tNewExpression)
+	v.Expression = tv31(a, f0)
+	a.spend()
+	v.TypeArguments = tl6e(a, f1)
+	v.Arguments = tl1(a, f2)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ObjectBindingPattern_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tObjectBindingPattern)
+	a.spend()
+	v.Elements = tl18e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ObjectLiteralExpression_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tObjectLiteralExpression)
+	a.spend()
+	v.Properties = tl19e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_SetAccessor_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any, f4 any, f5 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tSetAccessor)
+	v.Modifiers = tl2(a, f0)
+	v.Name = tv32(a, f1)
+	a.spend()
+	v.TypeParameters = tl3e(a, f2)
+	v.Parameters = tl4(a, f3)
+	v.Type = tv29(a, f4)
+	v.Body = rt.TAs[*types.Block](f5)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_SourceFile_e1(c *rt.TActCtx, f0 []any, f1 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tSourceFile)
+	a.spend()
+	v.Statements = tl5e(a, f0)
+	v.EndOfFileToken = tv4(a, f1)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_TaggedTemplateExpression_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tTaggedTemplateExpression)
+	v.Tag = tv31(a, f0)
+	v.QuestionDotToken = tv28(a, f1)
+	a.spend()
+	v.TypeArguments = tl6e(a, f2)
+	v.Template = tv47(a, f3)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_TupleType_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tTupleType)
+	a.spend()
+	v.Elements = tl6e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_TypeAliasDeclaration_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tTypeAliasDeclaration)
+	v.Modifiers = tl2(a, f0)
+	v.Name = tv5(a, f1)
+	a.spend()
+	v.TypeParameters = tl3e(a, f2)
+	v.Type = tv29(a, f3)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_TypeQuery_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tTypeQuery)
+	v.ExprName = tv40(a, f0)
+	a.spend()
+	v.TypeArguments = tl6e(a, f1)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_TypeReference_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tTypeReference)
+	v.TypeName = tv40(a, f0)
+	a.spend()
+	v.TypeArguments = tl6e(a, f1)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_UnionType_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tUnionType)
+	a.spend()
+	v.Types = tl6e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_VariableDeclarationList_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tVariableDeclarationList)
+	v.Keyword = astString(f0)
+	a.spend()
+	v.Declarations = tl22e(a, f1)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
 func tl0(a *tslabs, v any) []types.ArrayBindingElement {
 	a.spend()
 	if v == nil {
@@ -1888,8 +2424,12 @@ func tl0(a *tslabs, v any) []types.ArrayBindingElement {
 	if n == nil {
 		return []types.ArrayBindingElement{}
 	}
-	out := rt.AllocSlice(&a.tl0Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl0e(a, n.Kids)
+}
+
+func tl0e(a *tslabs, kids []any) []types.ArrayBindingElement {
+	out := rt.AllocSlice(&a.tl0Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = tv50(a, c)
 	}
@@ -1905,8 +2445,12 @@ func tl1(a *tslabs, v any) []types.Expression {
 	if n == nil {
 		return []types.Expression{}
 	}
-	out := rt.AllocSlice(&a.tl1Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl1e(a, n.Kids)
+}
+
+func tl1e(a *tslabs, kids []any) []types.Expression {
+	out := rt.AllocSlice(&a.tl1Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = tv31(a, c)
 	}
@@ -1922,8 +2466,12 @@ func tl2(a *tslabs, v any) []types.ModifierLike {
 	if n == nil {
 		return []types.ModifierLike{}
 	}
-	out := rt.AllocSlice(&a.tl2Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl2e(a, n.Kids)
+}
+
+func tl2e(a *tslabs, kids []any) []types.ModifierLike {
+	out := rt.AllocSlice(&a.tl2Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = tv51(a, c)
 	}
@@ -1939,8 +2487,12 @@ func tl3(a *tslabs, v any) []*types.TypeParameter {
 	if n == nil {
 		return []*types.TypeParameter{}
 	}
-	out := rt.AllocSlice(&a.tl3Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl3e(a, n.Kids)
+}
+
+func tl3e(a *tslabs, kids []any) []*types.TypeParameter {
+	out := rt.AllocSlice(&a.tl3Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.TypeParameter](c)
 	}
@@ -1956,8 +2508,12 @@ func tl4(a *tslabs, v any) []*types.Parameter {
 	if n == nil {
 		return []*types.Parameter{}
 	}
-	out := rt.AllocSlice(&a.tl4Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl4e(a, n.Kids)
+}
+
+func tl4e(a *tslabs, kids []any) []*types.Parameter {
+	out := rt.AllocSlice(&a.tl4Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.Parameter](c)
 	}
@@ -1973,8 +2529,12 @@ func tl5(a *tslabs, v any) []types.Statement {
 	if n == nil {
 		return []types.Statement{}
 	}
-	out := rt.AllocSlice(&a.tl5Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl5e(a, n.Kids)
+}
+
+func tl5e(a *tslabs, kids []any) []types.Statement {
+	out := rt.AllocSlice(&a.tl5Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = tv34(a, c)
 	}
@@ -1990,8 +2550,12 @@ func tl6(a *tslabs, v any) []types.TypeNode {
 	if n == nil {
 		return []types.TypeNode{}
 	}
-	out := rt.AllocSlice(&a.tl6Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl6e(a, n.Kids)
+}
+
+func tl6e(a *tslabs, kids []any) []types.TypeNode {
+	out := rt.AllocSlice(&a.tl6Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = tv29(a, c)
 	}
@@ -2024,8 +2588,12 @@ func tl8(a *tslabs, v any) []*types.HeritageClause {
 	if n == nil {
 		return []*types.HeritageClause{}
 	}
-	out := rt.AllocSlice(&a.tl8Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl8e(a, n.Kids)
+}
+
+func tl8e(a *tslabs, kids []any) []*types.HeritageClause {
+	out := rt.AllocSlice(&a.tl8Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.HeritageClause](c)
 	}
@@ -2058,8 +2626,12 @@ func tl10(a *tslabs, v any) []*types.EnumMember {
 	if n == nil {
 		return []*types.EnumMember{}
 	}
-	out := rt.AllocSlice(&a.tl10Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl10e(a, n.Kids)
+}
+
+func tl10e(a *tslabs, kids []any) []*types.EnumMember {
+	out := rt.AllocSlice(&a.tl10Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.EnumMember](c)
 	}
@@ -2075,8 +2647,12 @@ func tl11(a *tslabs, v any) []*types.ExpressionWithTypeArguments {
 	if n == nil {
 		return []*types.ExpressionWithTypeArguments{}
 	}
-	out := rt.AllocSlice(&a.tl11Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl11e(a, n.Kids)
+}
+
+func tl11e(a *tslabs, kids []any) []*types.ExpressionWithTypeArguments {
+	out := rt.AllocSlice(&a.tl11Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.ExpressionWithTypeArguments](c)
 	}
@@ -2126,8 +2702,12 @@ func tl14(a *tslabs, v any) []types.JsxAttributeLike {
 	if n == nil {
 		return []types.JsxAttributeLike{}
 	}
-	out := rt.AllocSlice(&a.tl14Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl14e(a, n.Kids)
+}
+
+func tl14e(a *tslabs, kids []any) []types.JsxAttributeLike {
+	out := rt.AllocSlice(&a.tl14Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = tv55(a, c)
 	}
@@ -2160,8 +2740,12 @@ func tl16(a *tslabs, v any) []*types.ExportSpecifier {
 	if n == nil {
 		return []*types.ExportSpecifier{}
 	}
-	out := rt.AllocSlice(&a.tl16Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl16e(a, n.Kids)
+}
+
+func tl16e(a *tslabs, kids []any) []*types.ExportSpecifier {
+	out := rt.AllocSlice(&a.tl16Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.ExportSpecifier](c)
 	}
@@ -2177,8 +2761,12 @@ func tl17(a *tslabs, v any) []*types.ImportSpecifier {
 	if n == nil {
 		return []*types.ImportSpecifier{}
 	}
-	out := rt.AllocSlice(&a.tl17Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl17e(a, n.Kids)
+}
+
+func tl17e(a *tslabs, kids []any) []*types.ImportSpecifier {
+	out := rt.AllocSlice(&a.tl17Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.ImportSpecifier](c)
 	}
@@ -2194,8 +2782,12 @@ func tl18(a *tslabs, v any) []*types.BindingElement {
 	if n == nil {
 		return []*types.BindingElement{}
 	}
-	out := rt.AllocSlice(&a.tl18Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl18e(a, n.Kids)
+}
+
+func tl18e(a *tslabs, kids []any) []*types.BindingElement {
+	out := rt.AllocSlice(&a.tl18Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.BindingElement](c)
 	}
@@ -2211,8 +2803,12 @@ func tl19(a *tslabs, v any) []types.ObjectLiteralElement {
 	if n == nil {
 		return []types.ObjectLiteralElement{}
 	}
-	out := rt.AllocSlice(&a.tl19Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl19e(a, n.Kids)
+}
+
+func tl19e(a *tslabs, kids []any) []types.ObjectLiteralElement {
+	out := rt.AllocSlice(&a.tl19Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = tv57(a, c)
 	}
@@ -2262,8 +2858,12 @@ func tl22(a *tslabs, v any) []*types.VariableDeclaration {
 	if n == nil {
 		return []*types.VariableDeclaration{}
 	}
-	out := rt.AllocSlice(&a.tl22Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl22e(a, n.Kids)
+}
+
+func tl22e(a *tslabs, kids []any) []*types.VariableDeclaration {
+	out := rt.AllocSlice(&a.tl22Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.VariableDeclaration](c)
 	}
@@ -4924,9 +5524,8 @@ func init() {
 					return nil, tf2
 				}
 				tk3 := c.P.Kids(tm1)
-				tn4 := c.P.ActionHull(c, false, tk3)
-				tv5 := tmk_TaggedTemplateExpression(c, true, (c.Lhs), any(nil), any(tn4), c.Cap(1))
-				return tv5, nil
+				tv4 := tmk_TaggedTemplateExpression_e4(c, (c.Lhs), any(nil), tk3, c.Cap(1))
+				return tv4, nil
 			}, Value: sh13}},
 			{Id: 5, Kind: "postfix", Assoc: "", Level: 1, Line: &rt.TOperatorsRuleLine{Scope: []string{"q", "t", "l"}, M: e877, Action: func(c *rt.TActCtx) (any, any) {
 				tm1 := len(c.P.KidStack)
@@ -4935,9 +5534,8 @@ func init() {
 					return nil, tf2
 				}
 				tk3 := c.P.Kids(tm1)
-				tn4 := c.P.ActionHull(c, false, tk3)
-				tv5 := tmk_TaggedTemplateExpression(c, true, (c.Lhs), c.Cap(0), any(tn4), c.Cap(2))
-				return tv5, nil
+				tv4 := tmk_TaggedTemplateExpression_e4(c, (c.Lhs), c.Cap(0), tk3, c.Cap(2))
+				return tv4, nil
 			}, Value: sh73}},
 			{Id: 6, Kind: "postfix", Assoc: "", Level: 1, Line: &rt.TOperatorsRuleLine{Scope: []string{}, M: e878, Action: func(c *rt.TActCtx) (any, any) {
 				tv1 := tmk_NonNullExpression(c, true, (c.Lhs))
@@ -4954,9 +5552,8 @@ func init() {
 					return nil, tf2
 				}
 				tk3 := c.P.Kids(tm1)
-				tn4 := c.P.ActionHull(c, false, tk3)
-				tv5 := tmk_CallExpression(c, true, (c.Lhs), any(nil), any(tn4), c.Cap(1))
-				return tv5, nil
+				tv4 := tmk_CallExpression_e4(c, (c.Lhs), any(nil), tk3, c.Cap(1))
+				return tv4, nil
 			}, Value: sh13}},
 			{Id: 9, Kind: "postfix", Assoc: "", Level: 1, Line: &rt.TOperatorsRuleLine{Scope: []string{"q", "t", "a"}, M: e881, Action: func(c *rt.TActCtx) (any, any) {
 				tm1 := len(c.P.KidStack)
@@ -4965,9 +5562,8 @@ func init() {
 					return nil, tf2
 				}
 				tk3 := c.P.Kids(tm1)
-				tn4 := c.P.ActionHull(c, false, tk3)
-				tv5 := tmk_CallExpression(c, true, (c.Lhs), c.Cap(0), any(tn4), c.Cap(2))
-				return tv5, nil
+				tv4 := tmk_CallExpression_e4(c, (c.Lhs), c.Cap(0), tk3, c.Cap(2))
+				return tv4, nil
 			}, Value: sh73}}},
 	}
 	trules[236].Body = func(p *rt.TParser, min int) (any, bool) { return p.OperatorsRuleParse(trules[236], min) }
@@ -5003,9 +5599,8 @@ func init() {
 					return nil, tf2
 				}
 				tk3 := c.P.Kids(tm1)
-				tn4 := c.P.ActionHull(c, false, tk3)
-				tv5 := tmk_TaggedTemplateExpression(c, true, (c.Lhs), any(nil), any(tn4), c.Cap(1))
-				return tv5, nil
+				tv4 := tmk_TaggedTemplateExpression_e4(c, (c.Lhs), any(nil), tk3, c.Cap(1))
+				return tv4, nil
 			}, Value: sh13}},
 			{Id: 5, Kind: "postfix", Assoc: "", Level: 1, Line: &rt.TOperatorsRuleLine{Scope: []string{"q", "t", "l"}, M: e888, Action: func(c *rt.TActCtx) (any, any) {
 				tm1 := len(c.P.KidStack)
@@ -5014,9 +5609,8 @@ func init() {
 					return nil, tf2
 				}
 				tk3 := c.P.Kids(tm1)
-				tn4 := c.P.ActionHull(c, false, tk3)
-				tv5 := tmk_TaggedTemplateExpression(c, true, (c.Lhs), c.Cap(0), any(tn4), c.Cap(2))
-				return tv5, nil
+				tv4 := tmk_TaggedTemplateExpression_e4(c, (c.Lhs), c.Cap(0), tk3, c.Cap(2))
+				return tv4, nil
 			}, Value: sh73}},
 			{Id: 6, Kind: "postfix", Assoc: "", Level: 1, Line: &rt.TOperatorsRuleLine{Scope: []string{}, M: e889, Action: func(c *rt.TActCtx) (any, any) {
 				tv1 := tmk_NonNullExpression(c, true, (c.Lhs))
@@ -5029,9 +5623,8 @@ func init() {
 					return nil, tf2
 				}
 				tk3 := c.P.Kids(tm1)
-				tn4 := c.P.ActionHull(c, false, tk3)
-				tv5 := tmk_CallExpression(c, true, (c.Lhs), any(nil), any(tn4), c.Cap(1))
-				return tv5, nil
+				tv4 := tmk_CallExpression_e4(c, (c.Lhs), any(nil), tk3, c.Cap(1))
+				return tv4, nil
 			}, Value: sh13}},
 			{Id: 8, Kind: "postfix", Assoc: "", Level: 1, Line: &rt.TOperatorsRuleLine{Scope: []string{"q", "t", "a"}, M: e891, Action: func(c *rt.TActCtx) (any, any) {
 				tm1 := len(c.P.KidStack)
@@ -5040,9 +5633,8 @@ func init() {
 					return nil, tf2
 				}
 				tk3 := c.P.Kids(tm1)
-				tn4 := c.P.ActionHull(c, false, tk3)
-				tv5 := tmk_CallExpression(c, true, (c.Lhs), c.Cap(0), any(tn4), c.Cap(2))
-				return tv5, nil
+				tv4 := tmk_CallExpression_e4(c, (c.Lhs), c.Cap(0), tk3, c.Cap(2))
+				return tv4, nil
 			}, Value: sh73}}},
 	}
 	trules[237].Body = func(p *rt.TParser, min int) (any, bool) { return p.OperatorsRuleParse(trules[237], min) }
@@ -5068,9 +5660,8 @@ func init() {
 					return nil, tf2
 				}
 				tk3 := c.P.Kids(tm1)
-				tn4 := c.P.ActionHull(c, false, tk3)
-				tv5 := tmk_TaggedTemplateExpression(c, true, (c.Lhs), any(nil), any(tn4), c.Cap(1))
-				return tv5, nil
+				tv4 := tmk_TaggedTemplateExpression_e4(c, (c.Lhs), any(nil), tk3, c.Cap(1))
+				return tv4, nil
 			}, Value: sh13}},
 			{Id: 3, Kind: "postfix", Assoc: "", Level: 1, Line: &rt.TOperatorsRuleLine{Scope: []string{}, M: e897, Action: func(c *rt.TActCtx) (any, any) {
 				tv1 := tmk_NonNullExpression(c, true, (c.Lhs))
@@ -5307,9 +5898,8 @@ L3:
 				c.ActionSetSpan(tbs5, tbe5)
 			}
 			tk10 := c.P.Kids(tm1)
-			tn11 := c.P.ActionHull(c, false, tk10)
-			tv12 := tmk_SourceFile(c, true, any(tn11), k20)
-			tr84 = tv12
+			tv11 := tmk_SourceFile_e1(c, tk10, k20)
+			tr84 = tv11
 		}
 		v = tr84
 	}
@@ -6288,9 +6878,8 @@ L18:
 				c.ActionSetSpan(tbs5, tbe5)
 			}
 			tk10 := c.P.Kids(tm1)
-			tn11 := c.P.ActionHull(c, false, tk10)
-			tv12 := tmk_Block(c, true, any(tn11))
-			tr96 = tv12
+			tv11 := tmk_Block_e1(c, tk10)
+			tr96 = tv11
 		}
 		v = tr96
 	}
@@ -8287,9 +8876,8 @@ L2:
 				c.ActionSetSpan(tbs5, tbe5)
 			}
 			tk10 := c.P.Kids(tm1)
-			tn11 := c.P.ActionHull(c, false, tk10)
-			tv12 := tmk_CaseClause(c, true, k3, any(tn11))
-			tr115 = tv12
+			tv11 := tmk_CaseClause_e2(c, k3, tk10)
+			tr115 = tv11
 		}
 		v = tr115
 	}
@@ -8397,9 +8985,8 @@ L2:
 				c.ActionSetSpan(tbs5, tbe5)
 			}
 			tk10 := c.P.Kids(tm1)
-			tn11 := c.P.ActionHull(c, false, tk10)
-			tv12 := tmk_DefaultClause(c, true, any(tn11))
-			tr116 = tv12
+			tv11 := tmk_DefaultClause_e1(c, tk10)
+			tr116 = tv11
 		}
 		v = tr116
 	}
@@ -9622,9 +10209,8 @@ L7:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_VariableDeclarationList(c, true, any(p.Text(x2, x3)), any(tn4))
-			tr127 = tv5
+			tv4 := tmk_VariableDeclarationList_e2(c, any(p.Text(x2, x3)), tk3)
+			tr127 = tv4
 		}
 		v = tr127
 	}
@@ -10228,9 +10814,8 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_ObjectBindingPattern(c, true, any(tn4))
-			tr134 = tv5
+			tv4 := tmk_ObjectBindingPattern_e1(c, tk3)
+			tr134 = tv4
 		}
 		v = tr134
 	}
@@ -10510,9 +11095,8 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_ArrayBindingPattern(c, true, any(tn4))
-			tr138 = tv5
+			tv4 := tmk_ArrayBindingPattern_e1(c, tk3)
+			tr138 = tv4
 		}
 		v = tr138
 	}
@@ -10886,9 +11470,8 @@ L68:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_FunctionDeclaration(c, true, k21, k29, k42, any(tn4), k55, k58, k66)
-			tr141 = tv5
+			tv4 := tmk_FunctionDeclaration_e8(c, k21, k29, k42, tk3, k55, k58, k66)
+			tr141 = tv4
 		}
 		v = tr141
 	}
@@ -11742,16 +12325,14 @@ L24:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tm5 := len(c.P.KidStack)
-			tf6 := c.P.ActionPushItems(c, "concat", k21)
-			if tf6 != nil {
-				c.ActionRaise(tf6)
+			tm4 := len(c.P.KidStack)
+			tf5 := c.P.ActionPushItems(c, "concat", k21)
+			if tf5 != nil {
+				c.ActionRaise(tf5)
 			}
-			tk7 := c.P.Kids(tm5)
-			tn8 := c.P.ActionHull(c, false, tk7)
-			tv9 := tmk_ClassDeclaration(c, true, k1, k7, any(tn4), any(tn8), k27)
-			tr150 = tv9
+			tk6 := c.P.Kids(tm4)
+			tv7 := tmk_ClassDeclaration_ec(c, k1, k7, tk3, tk6, k27)
+			tr150 = tv7
 		}
 		v = tr150
 	}
@@ -11873,16 +12454,14 @@ L24:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tm5 := len(c.P.KidStack)
-			tf6 := c.P.ActionPushItems(c, "concat", k21)
-			if tf6 != nil {
-				c.ActionRaise(tf6)
+			tm4 := len(c.P.KidStack)
+			tf5 := c.P.ActionPushItems(c, "concat", k21)
+			if tf5 != nil {
+				c.ActionRaise(tf5)
 			}
-			tk7 := c.P.Kids(tm5)
-			tn8 := c.P.ActionHull(c, false, tk7)
-			tv9 := tmk_ClassExpression(c, true, k1, k7, any(tn4), any(tn8), k27)
-			tr151 = tv9
+			tk6 := c.P.Kids(tm4)
+			tv7 := tmk_ClassExpression_ec(c, k1, k7, tk3, tk6, k27)
+			tr151 = tv7
 		}
 		v = tr151
 	}
@@ -12172,9 +12751,8 @@ L16:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_HeritageClause(c, true, any(ts1), any(tn5))
-			tr154 = tv6
+			tv5 := tmk_HeritageClause_e2(c, any(ts1), tk4)
+			tr154 = tv5
 		}
 		v = tr154
 	}
@@ -12491,9 +13069,8 @@ L37:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_ExpressionWithTypeArguments(c, true, k30, any(tn4))
-			tr156 = tv5
+			tv4 := tmk_ExpressionWithTypeArguments_e2(c, k30, tk3)
+			tr156 = tv4
 		}
 		v = tr156
 	}
@@ -13102,9 +13679,8 @@ L32:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_GetAccessor(c, true, k1, k9, any(tn4), k19, k22, k30)
-			tr163 = tv5
+			tv4 := tmk_GetAccessor_e4(c, k1, k9, tk3, k19, k22, k30)
+			tr163 = tv4
 		}
 		v = tr163
 	}
@@ -13284,9 +13860,8 @@ L32:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_SetAccessor(c, true, k1, k9, any(tn4), k19, k22, k30)
-			tr165 = tv5
+			tv4 := tmk_SetAccessor_e4(c, k1, k9, tk3, k19, k22, k30)
+			tr165 = tv4
 		}
 		v = tr165
 	}
@@ -13424,9 +13999,8 @@ L24:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_Constructor(c, true, k1, any(tn4), k11, k14, k22)
-			tr167 = tv5
+			tv4 := tmk_Constructor_e2(c, k1, tk3, k11, k14, k22)
+			tr167 = tv4
 		}
 		v = tr167
 	}
@@ -13528,9 +14102,8 @@ L19:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_IndexSignature(c, true, k1, any(tn4), k14)
-			tr168 = tv5
+			tv4 := tmk_IndexSignature_e2(c, k1, tk3, k14)
+			tr168 = tv4
 		}
 		v = tr168
 	}
@@ -13815,9 +14388,8 @@ L68:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_MethodDeclaration(c, true, k11, k19, k31, k35, any(nil), any(tn4), k55, k58, k66)
-			tr171 = tv5
+			tv4 := tmk_MethodDeclaration_e20(c, k11, k19, k31, k35, any(nil), tk3, k55, k58, k66)
+			tr171 = tv4
 		}
 		v = tr171
 	}
@@ -14110,16 +14682,14 @@ L20:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tm5 := len(c.P.KidStack)
-			tf6 := c.P.ActionPushItems(c, "concat", k17)
-			if tf6 != nil {
-				c.ActionRaise(tf6)
+			tm4 := len(c.P.KidStack)
+			tf5 := c.P.ActionPushItems(c, "concat", k17)
+			if tf5 != nil {
+				c.ActionRaise(tf5)
 			}
-			tk7 := c.P.Kids(tm5)
-			tn8 := c.P.ActionHull(c, false, tk7)
-			tv9 := tmk_InterfaceDeclaration(c, true, k1, k6, any(tn4), any(tn8), k23)
-			tr174 = tv9
+			tk6 := c.P.Kids(tm4)
+			tv7 := tmk_InterfaceDeclaration_ec(c, k1, k6, tk3, tk6, k23)
+			tr174 = tv7
 		}
 		v = tr174
 	}
@@ -14253,9 +14823,8 @@ L22:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_TypeAliasDeclaration(c, true, k1, k8, any(tn4), k18)
-			tr175 = tv5
+			tv4 := tmk_TypeAliasDeclaration_e4(c, k1, k8, tk3, k18)
+			tr175 = tv4
 		}
 		v = tr175
 	}
@@ -14426,9 +14995,8 @@ L14:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_EnumDeclaration(c, true, k1, k6, any(tn4))
-			tr177 = tv5
+			tv4 := tmk_EnumDeclaration_e4(c, k1, k6, tk3)
+			tr177 = tv4
 		}
 		v = tr177
 	}
@@ -15037,9 +15605,8 @@ func i126(p *rt.TParser) (any, bool) {
 				c.ActionSetSpan(tbs5, tbe5)
 			}
 			tk10 := c.P.Kids(tm1)
-			tn11 := c.P.ActionHull(c, false, tk10)
-			tv12 := tmk_ModuleBlock(c, true, any(tn11))
-			tr184 = tv12
+			tv11 := tmk_ModuleBlock_e1(c, tk10)
+			tr184 = tv11
 		}
 		v = tr184
 	}
@@ -15786,9 +16353,8 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_NamedImports(c, true, any(tn4))
-			tr190 = tv5
+			tv4 := tmk_NamedImports_e1(c, tk3)
+			tr190 = tv4
 		}
 		v = tr190
 	}
@@ -17594,9 +18160,8 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_NamedExports(c, true, any(tn4))
-			tr207 = tv5
+			tv4 := tmk_NamedExports_e1(c, tk3)
+			tr207 = tv4
 		}
 		v = tr207
 	}
@@ -21358,16 +21923,14 @@ L37:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tm5 := len(c.P.KidStack)
-			tf6 := c.P.ActionPushItems(c, "concat", k11)
-			if tf6 != nil {
-				c.ActionRaise(tf6)
+			tm4 := len(c.P.KidStack)
+			tf5 := c.P.ActionPushItems(c, "concat", k11)
+			if tf5 != nil {
+				c.ActionRaise(tf5)
 			}
-			tk7 := c.P.Kids(tm5)
-			tn8 := c.P.ActionHull(c, false, tk7)
-			tv9 := tmk_ArrowFunction(c, true, any(tn4), any(tn8), k20, k23, k30, k33)
-			tr248 = tv9
+			tk6 := c.P.Kids(tm4)
+			tv7 := tmk_ArrowFunction_e3(c, tk3, tk6, k20, k23, k30, k33)
+			tr248 = tv7
 		}
 		v = tr248
 	}
@@ -21680,9 +22243,8 @@ func i205(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_ArrowFunction(c, true, any(nil), any(nil), any(tn4), any(nil), k4, k7)
-			tr253 = tv5
+			tv4 := tmk_ArrowFunction_e4(c, any(nil), any(nil), tk3, any(nil), k4, k7)
+			tr253 = tv4
 		}
 		v = tr253
 	}
@@ -21825,16 +22387,14 @@ L5:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tm5 := len(c.P.KidStack)
-			tf6 := c.P.ActionPush(c, "list", k6)
-			if tf6 != nil {
-				c.ActionRaise(tf6)
+			tm4 := len(c.P.KidStack)
+			tf5 := c.P.ActionPush(c, "list", k6)
+			if tf5 != nil {
+				c.ActionRaise(tf5)
 			}
-			tk7 := c.P.Kids(tm5)
-			tn8 := c.P.ActionHull(c, false, tk7)
-			tv9 := tmk_ArrowFunction(c, true, any(tn4), any(nil), any(tn8), any(nil), k9, k12)
-			tr256 = tv9
+			tk6 := c.P.Kids(tm4)
+			tv7 := tmk_ArrowFunction_e5(c, tk3, any(nil), tk6, any(nil), k9, k12)
+			tr256 = tv7
 		}
 		v = tr256
 	}
@@ -28118,9 +28678,8 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_ArrayLiteralExpression(c, true, any(tn4))
-			tr289 = tv5
+			tv4 := tmk_ArrayLiteralExpression_e1(c, tk3)
+			tr289 = tv4
 		}
 		v = tr289
 	}
@@ -28243,9 +28802,8 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_ObjectLiteralExpression(c, true, any(tn4))
-			tr290 = tv5
+			tv4 := tmk_ObjectLiteralExpression_e1(c, tk3)
+			tr290 = tv4
 		}
 		v = tr290
 	}
@@ -28671,9 +29229,8 @@ L32:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_GetAccessor(c, true, k1, k9, any(tn4), k19, k22, k30)
-			tr295 = tv5
+			tv4 := tmk_GetAccessor_e4(c, k1, k9, tk3, k19, k22, k30)
+			tr295 = tv4
 		}
 		v = tr295
 	}
@@ -28853,9 +29410,8 @@ L32:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_SetAccessor(c, true, k1, k9, any(tn4), k19, k22, k30)
-			tr297 = tv5
+			tv4 := tmk_SetAccessor_e4(c, k1, k9, tk3, k19, k22, k30)
+			tr297 = tv4
 		}
 		v = tr297
 	}
@@ -29142,9 +29698,8 @@ L73:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_MethodDeclaration(c, true, k11, k17, k29, k33, k40, any(tn4), k60, k63, k71)
-			tr300 = tv5
+			tv4 := tmk_MethodDeclaration_e20(c, k11, k17, k29, k33, k40, tk3, k60, k63, k71)
+			tr300 = tv4
 		}
 		v = tr300
 	}
@@ -29590,16 +30145,14 @@ L47:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tm5 := len(c.P.KidStack)
-			tf6 := c.P.ActionPushItems(c, "concat", k33)
-			if tf6 != nil {
-				c.ActionRaise(tf6)
+			tm4 := len(c.P.KidStack)
+			tf5 := c.P.ActionPushItems(c, "concat", k33)
+			if tf5 != nil {
+				c.ActionRaise(tf5)
 			}
-			tk7 := c.P.Kids(tm5)
-			tn8 := c.P.ActionHull(c, false, tk7)
-			tv9 := tmk_FunctionExpression(c, true, any(tn4), k13, k26, any(tn8), k39, k42, k49)
-			tr306 = tv9
+			tk6 := c.P.Kids(tm4)
+			tv7 := tmk_FunctionExpression_e9(c, tk3, k13, k26, tk6, k39, k42, k49)
+			tr306 = tv7
 		}
 		v = tr306
 	}
@@ -30011,9 +30564,8 @@ L21:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_NewExpression(c, true, k3, any(tn4), k18)
-			tr310 = tv5
+			tv4 := tmk_NewExpression_e2(c, k3, tk3, k18)
+			tr310 = tv4
 		}
 		v = tr310
 	}
@@ -30629,9 +31181,8 @@ L8:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_JsxSelfClosingElement(c, true, k1, any(tn4), k11)
-			tr319 = tv5
+			tv4 := tmk_JsxSelfClosingElement_e2(c, k1, tk3, k11)
+			tr319 = tv4
 		}
 		v = tr319
 	}
@@ -30839,9 +31390,8 @@ L8:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_JsxOpeningElement(c, true, k1, any(tn4), k11)
-			tr322 = tv5
+			tv4 := tmk_JsxOpeningElement_e2(c, k1, tk3, k11)
+			tr322 = tv4
 		}
 		v = tr322
 	}
@@ -31466,9 +32016,8 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_JsxAttributes(c, true, any(tn4))
-			tr327 = tv5
+			tv4 := tmk_JsxAttributes_e1(c, tk3)
+			tr327 = tv4
 		}
 		v = tr327
 	}
@@ -32843,9 +33392,8 @@ L18:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_FunctionType(c, true, any(tn4), k21, k24)
-			tr342 = tv5
+			tv4 := tmk_FunctionType_e1(c, tk3, k21, k24)
+			tr342 = tv4
 		}
 		v = tr342
 	}
@@ -33007,16 +33555,14 @@ L25:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tm5 := len(c.P.KidStack)
-			tf6 := c.P.ActionPushItems(c, "concat", k22)
-			if tf6 != nil {
-				c.ActionRaise(tf6)
+			tm4 := len(c.P.KidStack)
+			tf5 := c.P.ActionPushItems(c, "concat", k22)
+			if tf5 != nil {
+				c.ActionRaise(tf5)
 			}
-			tk7 := c.P.Kids(tm5)
-			tn8 := c.P.ActionHull(c, false, tk7)
-			tv9 := tmk_ConstructorType(c, true, any(tn4), any(tn8), k28, k31)
-			tr343 = tv9
+			tk6 := c.P.Kids(tm4)
+			tv7 := tmk_ConstructorType_e3(c, tk3, tk6, k28, k31)
+			tr343 = tv7
 		}
 		v = tr343
 	}
@@ -33342,9 +33888,8 @@ L22:
 				c.ActionSetSpan(tbs6, tbe6)
 			}
 			tk11 := c.P.Kids(tm1)
-			tn12 := c.P.ActionHull(c, false, tk11)
-			tv13 := tmk_UnionType(c, true, any(tn12))
-			tr348 = tv13
+			tv12 := tmk_UnionType_e1(c, tk11)
+			tr348 = tv12
 		}
 		v = tr348
 	}
@@ -33684,9 +34229,8 @@ L22:
 				c.ActionSetSpan(tbs6, tbe6)
 			}
 			tk11 := c.P.Kids(tm1)
-			tn12 := c.P.ActionHull(c, false, tk11)
-			tv13 := tmk_IntersectionType(c, true, any(tn12))
-			tr351 = tv13
+			tv12 := tmk_IntersectionType_e1(c, tk11)
+			tr351 = tv12
 		}
 		v = tr351
 	}
@@ -35911,9 +36455,8 @@ L10:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_TypeQuery(c, true, k3, any(tn4))
-			tr366 = tv5
+			tv4 := tmk_TypeQuery_e2(c, k3, tk3)
+			tr366 = tv4
 		}
 		v = tr366
 	}
@@ -36167,13 +36710,12 @@ L49:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5, tf5 := c.P.ActionBinary(rt.OpNe, k1, any(nil))
-			if tf5 != nil {
-				c.ActionRaise(tf5)
+			tv4, tf4 := c.P.ActionBinary(rt.OpNe, k1, any(nil))
+			if tf4 != nil {
+				c.ActionRaise(tf4)
 			}
-			tv6 := tmk_ImportType(c, true, k17, k21, k39, any(tn4), tv5)
-			tr367 = tv6
+			tv5 := tmk_ImportType_e8(c, k17, k21, k39, tk3, tv4)
+			tr367 = tv5
 		}
 		v = tr367
 	}
@@ -36544,9 +37086,8 @@ L49:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_TypeReference(c, true, k37, any(tn4))
-			tr369 = tv5
+			tv4 := tmk_TypeReference_e2(c, k37, tk3)
+			tr369 = tv4
 		}
 		v = tr369
 	}
@@ -37186,9 +37727,8 @@ L15:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_JSDocFunctionType(c, true, any(tn4), k10)
-			tr378 = tv5
+			tv4 := tmk_JSDocFunctionType_e1(c, tk3, k10)
+			tr378 = tv4
 		}
 		v = tr378
 	}
@@ -38095,9 +38635,8 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_TupleType(c, true, any(tn4))
-			tr386 = tv5
+			tv4 := tmk_TupleType_e1(c, tk3)
+			tr386 = tv4
 		}
 		v = tr386
 	}
@@ -39376,9 +39915,8 @@ L16:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_CallSignature(c, true, any(tn4), k8, k11)
-			tr400 = tv5
+			tv4 := tmk_CallSignature_e1(c, tk3, k8, k11)
+			tr400 = tv4
 		}
 		v = tr400
 	}
@@ -39491,9 +40029,8 @@ L21:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_ConstructSignature(c, true, any(tn4), k13, k16)
-			tr401 = tv5
+			tv4 := tmk_ConstructSignature_e1(c, tk3, k13, k16)
+			tr401 = tv4
 		}
 		v = tr401
 	}
@@ -39654,9 +40191,8 @@ L32:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_GetAccessor(c, true, k1, k9, any(tn4), k19, k22, k30)
-			tr402 = tv5
+			tv4 := tmk_GetAccessor_e4(c, k1, k9, tk3, k19, k22, k30)
+			tr402 = tv4
 		}
 		v = tr402
 	}
@@ -39817,9 +40353,8 @@ L32:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_SetAccessor(c, true, k1, k9, any(tn4), k19, k22, k30)
-			tr403 = tv5
+			tv4 := tmk_SetAccessor_e4(c, k1, k9, tk3, k19, k22, k30)
+			tr403 = tv4
 		}
 		v = tr403
 	}
@@ -39919,9 +40454,8 @@ L19:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_IndexSignature(c, true, k1, any(tn4), k14)
-			tr404 = tv5
+			tv4 := tmk_IndexSignature_e2(c, k1, tk3, k14)
+			tr404 = tv4
 		}
 		v = tr404
 	}
@@ -40037,9 +40571,8 @@ L32:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_MethodSignature(c, true, k1, k4, k8, any(tn4), k24, k27)
-			tr405 = tv5
+			tv4 := tmk_MethodSignature_e8(c, k1, k4, k8, tk3, k24, k27)
+			tr405 = tv4
 		}
 		v = tr405
 	}

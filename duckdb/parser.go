@@ -2289,6 +2289,871 @@ func tmk_With(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	return c.MadeOf(v, f0, f1)
 }
 
+func tmk_AlterCmd_e10000(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 any, f4 any, f5 any, f6 any, f7 any, f8 any, f9 any, f10 any, f11 any, f12 any, f13 any, f14 any, f15 any, f16 []any, f17 any, f18 any, f19 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tAlterCmd)
+	v.Kind = astString(f0)
+	v.IfExists = astBool(f1)
+	v.IfNotExists = astBool(f2)
+	v.Column = rt.TAs[*types.Name](f3)
+	v.Type = rt.TAs[*types.Type](f4)
+	v.Generated = rt.TAs[*types.GeneratedColumn](f5)
+	v.Constraints = tl0(a, f6)
+	v.Constraint = rt.TAs[*types.TableConstraint](f7)
+	v.Name = tv3(a, f8)
+	v.Expr = tv8(a, f9)
+	v.Exprs = tl1(a, f10)
+	v.SortBy = tl2(a, f11)
+	v.Collate = rt.TAs[*types.Name](f12)
+	v.Using = tv8(a, f13)
+	v.Value = astString(f14)
+	v.Options = tl3(a, f15)
+	a.spend()
+	v.Identity = tl4e(a, f16)
+	v.When = astString(f17)
+	v.Behavior = astString(f18)
+	v.Generic = tl5(a, f19)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_AnalyzeStmt_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tAnalyzeStmt)
+	v.Verbose = astBool(f0)
+	v.Table = rt.TAs[*types.Name](f1)
+	a.spend()
+	v.Columns = tl7e(a, f2)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ArrayLit_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tArrayLit)
+	a.spend()
+	v.Items = tl1e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_AttachStmt_e20(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 any, f4 any, f5 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tAttachStmt)
+	v.OrReplace = astBool(f0)
+	v.IfNotExists = astBool(f1)
+	v.Database = astBool(f2)
+	v.Path = tv7(a, f3)
+	v.Alias = tv3(a, f4)
+	a.spend()
+	v.Options = tl8e(a, f5)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_CTE_e6(c *rt.TActCtx, f0 any, f1 []any, f2 []any, f3 any, f4 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tCTE)
+	v.Name = tv3(a, f0)
+	a.spend()
+	v.Columns = tl7e(a, f1)
+	a.spend()
+	v.UsingKey = tl7e(a, f2)
+	v.Materialized = (*types.TNode[string])(rt.TPubMatch(a, f3))
+	v.Query = tv9(a, f4)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ColumnConstraint_e40(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 any, f4 any, f5 any, f6 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tColumnConstraint)
+	v.Name = tv3(a, f0)
+	v.Kind = astString(f1)
+	v.Expr = tv8(a, f2)
+	v.Reference = rt.TAs[*types.Reference](f3)
+	v.Collation = rt.TAs[*types.Name](f4)
+	v.Compression = tv3(a, f5)
+	a.spend()
+	v.Options = tl10e(a, f6)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ColumnRef_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tColumnRef)
+	a.spend()
+	v.Parts = tl7e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_CopyStmt_e400(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 any, f4 any, f5 any, f6 any, f7 any, f8 any, f9 any, f10 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tCopyStmt)
+	v.Binary = astBool(f0)
+	v.Table = rt.TAs[*types.Name](f1)
+	v.Columns = tl7(a, f2)
+	v.Query = rt.TAs[*types.Select](f3)
+	v.Direction = astString(f4)
+	v.Program = astBool(f5)
+	v.File = tv8(a, f6)
+	v.Std = astString(f7)
+	v.Delimiters = tv7(a, f8)
+	v.Legacy = tl11(a, f9)
+	a.spend()
+	v.Options = tl8e(a, f10)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_CopyStmt_e404(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any, f4 any, f5 any, f6 any, f7 any, f8 any, f9 any, f10 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tCopyStmt)
+	v.Binary = astBool(f0)
+	v.Table = rt.TAs[*types.Name](f1)
+	a.spend()
+	v.Columns = tl7e(a, f2)
+	v.Query = rt.TAs[*types.Select](f3)
+	v.Direction = astString(f4)
+	v.Program = astBool(f5)
+	v.File = tv8(a, f6)
+	v.Std = astString(f7)
+	v.Delimiters = tv7(a, f8)
+	v.Legacy = tl11(a, f9)
+	a.spend()
+	v.Options = tl8e(a, f10)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_CreateIndexStmt_e80(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 any, f4 any, f5 any, f6 any, f7 []any, f8 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tCreateIndexStmt)
+	v.Unique = astBool(f0)
+	v.Concurrently = astBool(f1)
+	v.IfNotExists = astBool(f2)
+	v.Name = tv3(a, f3)
+	v.Table = rt.TAs[*types.Name](f4)
+	v.Method = tv3(a, f5)
+	v.Params = tl12(a, f6)
+	a.spend()
+	v.Options = tl3e(a, f7)
+	v.Where = tv8(a, f8)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_CreateSequenceStmt_e10(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 any, f4 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tCreateSequenceStmt)
+	v.OrReplace = astBool(f0)
+	v.Temp = astString(f1)
+	v.IfNotExists = astBool(f2)
+	v.Name = rt.TAs[*types.Name](f3)
+	a.spend()
+	v.Options = tl4e(a, f4)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_CreateTableAsStmt_e50(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 any, f4 []any, f5 any, f6 []any, f7 any, f8 any, f9 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tCreateTableAsStmt)
+	v.OrReplace = astBool(f0)
+	v.Temp = astString(f1)
+	v.IfNotExists = astBool(f2)
+	v.Name = rt.TAs[*types.Name](f3)
+	a.spend()
+	v.Columns = tl7e(a, f4)
+	v.PartitionSorted = tl16(a, f5)
+	a.spend()
+	v.With = tl3e(a, f6)
+	v.OnCommit = astString(f7)
+	v.Source = tv9(a, f8)
+	v.WithData = astString(f9)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_CreateTableStmt_e40(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 any, f4 any, f5 any, f6 []any, f7 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tCreateTableStmt)
+	v.OrReplace = astBool(f0)
+	v.Temp = astString(f1)
+	v.IfNotExists = astBool(f2)
+	v.Name = rt.TAs[*types.Name](f3)
+	v.Elements = tl17(a, f4)
+	v.PartitionSorted = tl16(a, f5)
+	a.spend()
+	v.With = tl3e(a, f6)
+	v.OnCommit = astString(f7)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_CreateTypeStmt_e20(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 any, f4 any, f5 []any, f6 any, f7 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tCreateTypeStmt)
+	v.OrReplace = astBool(f0)
+	v.Temp = astString(f1)
+	v.IfNotExists = astBool(f2)
+	v.Name = rt.TAs[*types.Name](f3)
+	v.Enum = astBool(f4)
+	a.spend()
+	v.Values = tl18e(a, f5)
+	v.Query = rt.TAs[*types.ParenQuery](f6)
+	v.Type = rt.TAs[*types.Type](f7)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_CreateViewStmt_e60(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 any, f4 any, f5 []any, f6 []any, f7 any, f8 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tCreateViewStmt)
+	v.OrReplace = astBool(f0)
+	v.Temp = astString(f1)
+	v.Recursive = astBool(f2)
+	v.IfNotExists = astBool(f3)
+	v.Name = rt.TAs[*types.Name](f4)
+	a.spend()
+	v.Columns = tl7e(a, f5)
+	a.spend()
+	v.Options = tl3e(a, f6)
+	v.Query = rt.TAs[*types.Select](f7)
+	v.CheckOption = astString(f8)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_DeleteStmt_e14(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any, f4 []any, f5 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tDeleteStmt)
+	v.With = rt.TAs[*types.With](f0)
+	v.Table = rt.TAs[*types.TargetTable](f1)
+	a.spend()
+	v.Using = tl19e(a, f2)
+	v.Where = tv8(a, f3)
+	a.spend()
+	v.Returning = tl20e(a, f4)
+	v.Truncate = astBool(f5)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_DistinctClause_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tDistinctClause)
+	a.spend()
+	v.On = tl1e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_DropStmt_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any, f4 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tDropStmt)
+	v.Type = astString(f0)
+	v.IfExists = astBool(f1)
+	a.spend()
+	v.Names = tl21e(a, f2)
+	v.On = rt.TAs[*types.Name](f3)
+	v.Behavior = astString(f4)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ExecuteStmt_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tExecuteStmt)
+	v.Name = tv3(a, f0)
+	a.spend()
+	v.Params = tl1e(a, f1)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ExportStmt_e8(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tExportStmt)
+	v.Database = tv3(a, f0)
+	v.Path = tv7(a, f1)
+	v.Legacy = tl11(a, f2)
+	a.spend()
+	v.Options = tl8e(a, f3)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_FuncCall_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any, f4 any, f5 any, f6 any, f7 any, f8 any, f9 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tFuncCall)
+	v.Name = rt.TAs[*types.Name](f0)
+	v.Quantifier = astString(f1)
+	a.spend()
+	v.Args = tl1e(a, f2)
+	v.Variadic = tv8(a, f3)
+	v.OrderBy = rt.TAs[*types.OrderBy](f4)
+	v.Nulls = astString(f5)
+	v.WithinGroup = rt.TAs[*types.OrderBy](f6)
+	v.Filter = tv8(a, f7)
+	v.ExportState = astBool(f8)
+	v.Over = rt.TAs[*types.WindowOver](f9)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_FuncTable_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any, f4 any, f5 any, f6 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tFuncTable)
+	v.Prefix = tv3(a, f0)
+	v.Func = tv8(a, f1)
+	a.spend()
+	v.RowsFrom = tl23e(a, f2)
+	v.Lateral = astBool(f3)
+	v.Ordinality = astBool(f4)
+	v.Alias = rt.TAs[*types.TableAlias](f5)
+	v.Sample = rt.TAs[*types.SampleClause](f6)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_GeneratedColumn_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any, f4 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tGeneratedColumn)
+	v.When = astString(f0)
+	v.Identity = astBool(f1)
+	a.spend()
+	v.SeqOptions = tl4e(a, f2)
+	v.Expr = tv8(a, f3)
+	v.Storage = astString(f4)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_GroupBy_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tGroupBy)
+	v.All = astBool(f0)
+	a.spend()
+	v.Items = tl1e(a, f1)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_In_e8(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 []any, f4 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tIn)
+	v.X = tv8(a, f0)
+	v.Negated = astBool(f1)
+	v.Query = rt.TAs[*types.ParenQuery](f2)
+	a.spend()
+	v.Items = tl1e(a, f3)
+	v.Source = tv8(a, f4)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_InsertStmt_e420(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 any, f4 any, f5 []any, f6 any, f7 any, f8 any, f9 any, f10 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tInsertStmt)
+	v.With = rt.TAs[*types.With](f0)
+	v.OrAction = astString(f1)
+	v.Table = rt.TAs[*types.Name](f2)
+	v.Alias = tv3(a, f3)
+	v.By = astString(f4)
+	a.spend()
+	v.Columns = tl21e(a, f5)
+	v.Overriding = astString(f6)
+	v.Query = rt.TAs[*types.Select](f7)
+	v.DefaultValues = astBool(f8)
+	v.OnConflict = rt.TAs[*types.OnConflict](f9)
+	a.spend()
+	v.Returning = tl20e(a, f10)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ListLit_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tListLit)
+	a.spend()
+	v.Items = tl1e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_LockClause_e2(c *rt.TActCtx, f0 any, f1 []any, f2 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tLockClause)
+	v.Strength = astString(f0)
+	a.spend()
+	v.Of = tl21e(a, f1)
+	v.Wait = astString(f2)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_MapLit_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tMapLit)
+	a.spend()
+	v.Entries = tl26e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_MergeAction_e10(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 any, f4 []any, f5 any, f6 any, f7 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tMergeAction)
+	v.Kind = astString(f0)
+	v.Set = tl27(a, f1)
+	v.ByName = astString(f2)
+	v.Star = astBool(f3)
+	a.spend()
+	v.Columns = tl7e(a, f4)
+	v.Values = tl1(a, f5)
+	v.DefaultValues = astBool(f6)
+	v.Message = tv8(a, f7)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_MergeStmt_e70(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 any, f4 []any, f5 []any, f6 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tMergeStmt)
+	v.With = rt.TAs[*types.With](f0)
+	v.Target = rt.TAs[*types.TargetTable](f1)
+	v.Source = tv11(a, f2)
+	v.On = tv8(a, f3)
+	a.spend()
+	v.Using = tl7e(a, f4)
+	a.spend()
+	v.Whens = tl28e(a, f5)
+	a.spend()
+	v.Returning = tl20e(a, f6)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_Name_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tName)
+	a.spend()
+	v.Parts = tl7e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_OnConflict_e11(c *rt.TActCtx, f0 []any, f1 any, f2 any, f3 any, f4 []any, f5 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tOnConflict)
+	a.spend()
+	v.Target = tl12e(a, f0)
+	v.TargetWhere = tv8(a, f1)
+	v.Constraint = tv3(a, f2)
+	v.Nothing = astBool(f3)
+	a.spend()
+	v.Set = tl27e(a, f4)
+	v.Where = tv8(a, f5)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_OrderBy_e1(c *rt.TActCtx, f0 []any, f1 any, f2 any, f3 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tOrderBy)
+	a.spend()
+	v.Items = tl2e(a, f0)
+	v.All = astBool(f1)
+	v.Direction = astString(f2)
+	v.Nulls = astString(f3)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_PivotColumn_e2(c *rt.TActCtx, f0 any, f1 []any, f2 any, f3 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tPivotColumn)
+	v.Expr = tv8(a, f0)
+	a.spend()
+	v.In = tl20e(a, f1)
+	v.Query = rt.TAs[*types.Select](f2)
+	v.Enum = tv3(a, f3)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_PivotQuery_ee(c *rt.TActCtx, f0 any, f1 []any, f2 []any, f3 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tPivotQuery)
+	v.Source = tv11(a, f0)
+	a.spend()
+	v.On = tl29e(a, f1)
+	a.spend()
+	v.Using = tl20e(a, f2)
+	a.spend()
+	v.GroupBy = tl7e(a, f3)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_PivotRef_e8(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 []any, f4 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tPivotRef)
+	v.Source = tv11(a, f0)
+	v.Aggregates = tl20(a, f1)
+	v.Values = tl30(a, f2)
+	a.spend()
+	v.GroupBy = tl7e(a, f3)
+	v.Alias = rt.TAs[*types.TableAlias](f4)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_PivotValue_e2(c *rt.TActCtx, f0 any, f1 []any, f2 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tPivotValue)
+	v.Header = tl1(a, f0)
+	a.spend()
+	v.Items = tl20e(a, f1)
+	v.Enum = tv3(a, f2)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_PrepareStmt_e2(c *rt.TActCtx, f0 any, f1 []any, f2 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tPrepareStmt)
+	v.Name = tv3(a, f0)
+	a.spend()
+	v.Types = tl24e(a, f1)
+	v.Stmt = tv9(a, f2)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_Reference_e2(c *rt.TActCtx, f0 any, f1 []any, f2 any, f3 any, f4 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tReference)
+	v.Table = rt.TAs[*types.Name](f0)
+	a.spend()
+	v.Columns = tl7e(a, f1)
+	v.Match = (*types.TNode[string])(rt.TPubMatch(a, f2))
+	v.OnUpdate = (*types.TNode[string])(rt.TPubMatch(a, f3))
+	v.OnDelete = (*types.TNode[string])(rt.TPubMatch(a, f4))
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_Row_e1(c *rt.TActCtx, f0 []any, f1 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tRow)
+	a.spend()
+	v.Items = tl1e(a, f0)
+	v.Keyword = astBool(f1)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_RowsFromItem_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tRowsFromItem)
+	v.Func = tv8(a, f0)
+	a.spend()
+	v.ColDefs = tl31e(a, f1)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_Script_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tScript)
+	a.spend()
+	v.Statements = tl14e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_Select_e20(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 any, f4 any, f5 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tSelect)
+	v.With = rt.TAs[*types.With](f0)
+	v.Body = tv13(a, f1)
+	v.OrderBy = rt.TAs[*types.OrderBy](f2)
+	v.Limit = rt.TAs[*types.LimitClause](f3)
+	v.Offset = rt.TAs[*types.OffsetClause](f4)
+	a.spend()
+	v.Locking = tl32e(a, f5)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_SelectCore_e104(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any, f4 any, f5 any, f6 any, f7 any, f8 []any, f9 any, f10 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tSelectCore)
+	v.FromFirst = astBool(f0)
+	v.Distinct = rt.TAs[*types.DistinctClause](f1)
+	a.spend()
+	v.Items = tl20e(a, f2)
+	v.Into = rt.TAs[*types.IntoClause](f3)
+	v.From = tl19(a, f4)
+	v.Where = tv8(a, f5)
+	v.GroupBy = rt.TAs[*types.GroupBy](f6)
+	v.Having = tv8(a, f7)
+	a.spend()
+	v.Windows = tl33e(a, f8)
+	v.Qualify = tv8(a, f9)
+	v.Sample = rt.TAs[*types.SampleClause](f10)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_SelectCore_e114(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any, f4 []any, f5 any, f6 any, f7 any, f8 []any, f9 any, f10 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tSelectCore)
+	v.FromFirst = astBool(f0)
+	v.Distinct = rt.TAs[*types.DistinctClause](f1)
+	a.spend()
+	v.Items = tl20e(a, f2)
+	v.Into = rt.TAs[*types.IntoClause](f3)
+	a.spend()
+	v.From = tl19e(a, f4)
+	v.Where = tv8(a, f5)
+	v.GroupBy = rt.TAs[*types.GroupBy](f6)
+	v.Having = tv8(a, f7)
+	a.spend()
+	v.Windows = tl33e(a, f8)
+	v.Qualify = tv8(a, f9)
+	v.Sample = rt.TAs[*types.SampleClause](f10)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_SetClause_e1(c *rt.TActCtx, f0 []any, f1 any, f2 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tSetClause)
+	a.spend()
+	v.Targets = tl21e(a, f0)
+	v.Value = tv8(a, f1)
+	v.Paren = astBool(f2)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_SetStmt_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any, f4 any, f5 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tSetStmt)
+	v.Scope = astString(f0)
+	v.Name = rt.TAs[*types.Name](f1)
+	a.spend()
+	v.Values = tl1e(a, f2)
+	v.TimeZone = astString(f3)
+	v.FromCurrent = astBool(f4)
+	v.Schema = tv7(a, f5)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_SpecialCall_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any, f4 any, f5 any, f6 any, f7 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tSpecialCall)
+	v.Name = astString(f0)
+	v.Spec = astString(f1)
+	a.spend()
+	v.Args = tl1e(a, f2)
+	v.From = tl1(a, f3)
+	v.For = tv8(a, f4)
+	v.Placing = tv8(a, f5)
+	v.Chars = tv8(a, f6)
+	v.Type = rt.TAs[*types.Type](f7)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_SpecialCall_ec(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 []any, f4 any, f5 any, f6 any, f7 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tSpecialCall)
+	v.Name = astString(f0)
+	v.Spec = astString(f1)
+	a.spend()
+	v.Args = tl1e(a, f2)
+	a.spend()
+	v.From = tl1e(a, f3)
+	v.For = tv8(a, f4)
+	v.Placing = tv8(a, f5)
+	v.Chars = tv8(a, f6)
+	v.Type = rt.TAs[*types.Type](f7)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_Star_ee(c *rt.TActCtx, f0 any, f1 []any, f2 []any, f3 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tStar)
+	v.Qualifier = tv3(a, f0)
+	a.spend()
+	v.Exclude = tl21e(a, f1)
+	a.spend()
+	v.Replace = tl34e(a, f2)
+	a.spend()
+	v.Rename = tl35e(a, f3)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_StructLit_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tStructLit)
+	a.spend()
+	v.Fields = tl36e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_TableConstraint_e40(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 any, f4 any, f5 any, f6 []any, f7 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tTableConstraint)
+	v.Name = tv3(a, f0)
+	v.Kind = astString(f1)
+	v.Columns = tl7(a, f2)
+	v.Expr = tv8(a, f3)
+	v.Reference = rt.TAs[*types.Reference](f4)
+	v.Index = tv3(a, f5)
+	a.spend()
+	v.Options = tl10e(a, f6)
+	v.Attributes = tl37(a, f7)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_Type_e2(c *rt.TActCtx, f0 any, f1 []any, f2 any, f3 any, f4 any, f5 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tType)
+	v.Name = astString(f0)
+	a.spend()
+	v.Mods = tl1e(a, f1)
+	v.Fields = tl38(a, f2)
+	v.Elems = tl24(a, f3)
+	v.Dims = tl39(a, f4)
+	v.Zone = astString(f5)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_Type_e10(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 any, f4 []any, f5 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tType)
+	v.Name = astString(f0)
+	v.Mods = tl1(a, f1)
+	v.Fields = tl38(a, f2)
+	v.Elems = tl24(a, f3)
+	a.spend()
+	v.Dims = tl39e(a, f4)
+	v.Zone = astString(f5)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_Type_e12(c *rt.TActCtx, f0 any, f1 []any, f2 any, f3 any, f4 []any, f5 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tType)
+	v.Name = astString(f0)
+	a.spend()
+	v.Mods = tl1e(a, f1)
+	v.Fields = tl38(a, f2)
+	v.Elems = tl24(a, f3)
+	a.spend()
+	v.Dims = tl39e(a, f4)
+	v.Zone = astString(f5)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_UnpivotQuery_e8(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tUnpivotQuery)
+	v.Source = tv11(a, f0)
+	v.On = tl20(a, f1)
+	v.Name = tv3(a, f2)
+	a.spend()
+	v.Values = tl7e(a, f3)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_UpdateExtensionsStmt_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tUpdateExtensionsStmt)
+	v.With = rt.TAs[*types.With](f0)
+	a.spend()
+	v.Names = tl7e(a, f1)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_UpdateStmt_e28(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 []any, f4 any, f5 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tUpdateStmt)
+	v.With = rt.TAs[*types.With](f0)
+	v.Table = rt.TAs[*types.TargetTable](f1)
+	v.Set = tl27(a, f2)
+	a.spend()
+	v.From = tl19e(a, f3)
+	v.Where = tv8(a, f4)
+	a.spend()
+	v.Returning = tl20e(a, f5)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_VacuumStmt_e40(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 any, f4 any, f5 any, f6 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tVacuumStmt)
+	v.Full = astBool(f0)
+	v.Freeze = astBool(f1)
+	v.Verbose = astBool(f2)
+	v.Options = tl37(a, f3)
+	v.Analyze = rt.TAs[*types.AnalyzeStmt](f4)
+	v.Table = rt.TAs[*types.Name](f5)
+	a.spend()
+	v.Columns = tl7e(a, f6)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ValuesClause_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tValuesClause)
+	a.spend()
+	v.Rows = tl41e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_WindowSpec_e2(c *rt.TActCtx, f0 any, f1 []any, f2 any, f3 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tWindowSpec)
+	v.Base = tv3(a, f0)
+	a.spend()
+	v.PartitionBy = tl1e(a, f1)
+	v.OrderBy = rt.TAs[*types.OrderBy](f2)
+	v.Frame = rt.TAs[*types.Frame](f3)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_With_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tWith)
+	v.Recursive = astBool(f0)
+	a.spend()
+	v.CTEs = tl42e(a, f1)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
 func tl0(a *tslabs, v any) []*types.ColumnConstraint {
 	a.spend()
 	if v == nil {
@@ -2315,8 +3180,12 @@ func tl1(a *tslabs, v any) []types.Expr {
 	if n == nil {
 		return []types.Expr{}
 	}
-	out := rt.AllocSlice(&a.tl1Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl1e(a, n.Kids)
+}
+
+func tl1e(a *tslabs, kids []any) []types.Expr {
+	out := rt.AllocSlice(&a.tl1Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = tv8(a, c)
 	}
@@ -2332,8 +3201,12 @@ func tl2(a *tslabs, v any) []*types.SortItem {
 	if n == nil {
 		return []*types.SortItem{}
 	}
-	out := rt.AllocSlice(&a.tl2Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl2e(a, n.Kids)
+}
+
+func tl2e(a *tslabs, kids []any) []*types.SortItem {
+	out := rt.AllocSlice(&a.tl2Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.SortItem](c)
 	}
@@ -2349,8 +3222,12 @@ func tl3(a *tslabs, v any) []*types.Reloption {
 	if n == nil {
 		return []*types.Reloption{}
 	}
-	out := rt.AllocSlice(&a.tl3Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl3e(a, n.Kids)
+}
+
+func tl3e(a *tslabs, kids []any) []*types.Reloption {
+	out := rt.AllocSlice(&a.tl3Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.Reloption](c)
 	}
@@ -2366,8 +3243,12 @@ func tl4(a *tslabs, v any) []*types.SeqOption {
 	if n == nil {
 		return []*types.SeqOption{}
 	}
-	out := rt.AllocSlice(&a.tl4Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl4e(a, n.Kids)
+}
+
+func tl4e(a *tslabs, kids []any) []*types.SeqOption {
+	out := rt.AllocSlice(&a.tl4Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.SeqOption](c)
 	}
@@ -2417,8 +3298,12 @@ func tl7(a *tslabs, v any) []*types.Ident {
 	if n == nil {
 		return []*types.Ident{}
 	}
-	out := rt.AllocSlice(&a.tl7Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl7e(a, n.Kids)
+}
+
+func tl7e(a *tslabs, kids []any) []*types.Ident {
+	out := rt.AllocSlice(&a.tl7Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = tv3(a, c)
 	}
@@ -2434,8 +3319,12 @@ func tl8(a *tslabs, v any) []*types.GenericOption {
 	if n == nil {
 		return []*types.GenericOption{}
 	}
-	out := rt.AllocSlice(&a.tl8Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl8e(a, n.Kids)
+}
+
+func tl8e(a *tslabs, kids []any) []*types.GenericOption {
+	out := rt.AllocSlice(&a.tl8Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.GenericOption](c)
 	}
@@ -2468,8 +3357,12 @@ func tl10(a *tslabs, v any) []*types.DefElem {
 	if n == nil {
 		return []*types.DefElem{}
 	}
-	out := rt.AllocSlice(&a.tl10Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl10e(a, n.Kids)
+}
+
+func tl10e(a *tslabs, kids []any) []*types.DefElem {
+	out := rt.AllocSlice(&a.tl10Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.DefElem](c)
 	}
@@ -2502,8 +3395,12 @@ func tl12(a *tslabs, v any) []*types.IndexElem {
 	if n == nil {
 		return []*types.IndexElem{}
 	}
-	out := rt.AllocSlice(&a.tl12Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl12e(a, n.Kids)
+}
+
+func tl12e(a *tslabs, kids []any) []*types.IndexElem {
+	out := rt.AllocSlice(&a.tl12Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.IndexElem](c)
 	}
@@ -2536,8 +3433,12 @@ func tl14(a *tslabs, v any) []types.Statement {
 	if n == nil {
 		return []types.Statement{}
 	}
-	out := rt.AllocSlice(&a.tl14Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl14e(a, n.Kids)
+}
+
+func tl14e(a *tslabs, kids []any) []types.Statement {
+	out := rt.AllocSlice(&a.tl14Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = tv9(a, c)
 	}
@@ -2604,8 +3505,12 @@ func tl18(a *tslabs, v any) []*types.StringLit {
 	if n == nil {
 		return []*types.StringLit{}
 	}
-	out := rt.AllocSlice(&a.tl18Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl18e(a, n.Kids)
+}
+
+func tl18e(a *tslabs, kids []any) []*types.StringLit {
+	out := rt.AllocSlice(&a.tl18Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = tv7(a, c)
 	}
@@ -2621,8 +3526,12 @@ func tl19(a *tslabs, v any) []types.TableRef {
 	if n == nil {
 		return []types.TableRef{}
 	}
-	out := rt.AllocSlice(&a.tl19Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl19e(a, n.Kids)
+}
+
+func tl19e(a *tslabs, kids []any) []types.TableRef {
+	out := rt.AllocSlice(&a.tl19Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = tv11(a, c)
 	}
@@ -2638,8 +3547,12 @@ func tl20(a *tslabs, v any) []*types.SelectItem {
 	if n == nil {
 		return []*types.SelectItem{}
 	}
-	out := rt.AllocSlice(&a.tl20Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl20e(a, n.Kids)
+}
+
+func tl20e(a *tslabs, kids []any) []*types.SelectItem {
+	out := rt.AllocSlice(&a.tl20Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.SelectItem](c)
 	}
@@ -2655,8 +3568,12 @@ func tl21(a *tslabs, v any) []*types.Name {
 	if n == nil {
 		return []*types.Name{}
 	}
-	out := rt.AllocSlice(&a.tl21Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl21e(a, n.Kids)
+}
+
+func tl21e(a *tslabs, kids []any) []*types.Name {
+	out := rt.AllocSlice(&a.tl21Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.Name](c)
 	}
@@ -2689,8 +3606,12 @@ func tl23(a *tslabs, v any) []*types.RowsFromItem {
 	if n == nil {
 		return []*types.RowsFromItem{}
 	}
-	out := rt.AllocSlice(&a.tl23Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl23e(a, n.Kids)
+}
+
+func tl23e(a *tslabs, kids []any) []*types.RowsFromItem {
+	out := rt.AllocSlice(&a.tl23Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.RowsFromItem](c)
 	}
@@ -2706,8 +3627,12 @@ func tl24(a *tslabs, v any) []*types.Type {
 	if n == nil {
 		return []*types.Type{}
 	}
-	out := rt.AllocSlice(&a.tl24Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl24e(a, n.Kids)
+}
+
+func tl24e(a *tslabs, kids []any) []*types.Type {
+	out := rt.AllocSlice(&a.tl24Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.Type](c)
 	}
@@ -2740,8 +3665,12 @@ func tl26(a *tslabs, v any) []*types.MapEntry {
 	if n == nil {
 		return []*types.MapEntry{}
 	}
-	out := rt.AllocSlice(&a.tl26Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl26e(a, n.Kids)
+}
+
+func tl26e(a *tslabs, kids []any) []*types.MapEntry {
+	out := rt.AllocSlice(&a.tl26Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.MapEntry](c)
 	}
@@ -2757,8 +3686,12 @@ func tl27(a *tslabs, v any) []*types.SetClause {
 	if n == nil {
 		return []*types.SetClause{}
 	}
-	out := rt.AllocSlice(&a.tl27Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl27e(a, n.Kids)
+}
+
+func tl27e(a *tslabs, kids []any) []*types.SetClause {
+	out := rt.AllocSlice(&a.tl27Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.SetClause](c)
 	}
@@ -2774,8 +3707,12 @@ func tl28(a *tslabs, v any) []*types.MergeWhen {
 	if n == nil {
 		return []*types.MergeWhen{}
 	}
-	out := rt.AllocSlice(&a.tl28Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl28e(a, n.Kids)
+}
+
+func tl28e(a *tslabs, kids []any) []*types.MergeWhen {
+	out := rt.AllocSlice(&a.tl28Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.MergeWhen](c)
 	}
@@ -2791,8 +3728,12 @@ func tl29(a *tslabs, v any) []*types.PivotColumn {
 	if n == nil {
 		return []*types.PivotColumn{}
 	}
-	out := rt.AllocSlice(&a.tl29Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl29e(a, n.Kids)
+}
+
+func tl29e(a *tslabs, kids []any) []*types.PivotColumn {
+	out := rt.AllocSlice(&a.tl29Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.PivotColumn](c)
 	}
@@ -2825,8 +3766,12 @@ func tl31(a *tslabs, v any) []*types.ColDef {
 	if n == nil {
 		return []*types.ColDef{}
 	}
-	out := rt.AllocSlice(&a.tl31Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl31e(a, n.Kids)
+}
+
+func tl31e(a *tslabs, kids []any) []*types.ColDef {
+	out := rt.AllocSlice(&a.tl31Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.ColDef](c)
 	}
@@ -2842,8 +3787,12 @@ func tl32(a *tslabs, v any) []*types.LockClause {
 	if n == nil {
 		return []*types.LockClause{}
 	}
-	out := rt.AllocSlice(&a.tl32Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl32e(a, n.Kids)
+}
+
+func tl32e(a *tslabs, kids []any) []*types.LockClause {
+	out := rt.AllocSlice(&a.tl32Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.LockClause](c)
 	}
@@ -2859,8 +3808,12 @@ func tl33(a *tslabs, v any) []*types.WindowDef {
 	if n == nil {
 		return []*types.WindowDef{}
 	}
-	out := rt.AllocSlice(&a.tl33Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl33e(a, n.Kids)
+}
+
+func tl33e(a *tslabs, kids []any) []*types.WindowDef {
+	out := rt.AllocSlice(&a.tl33Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.WindowDef](c)
 	}
@@ -2876,8 +3829,12 @@ func tl34(a *tslabs, v any) []*types.ReplaceItem {
 	if n == nil {
 		return []*types.ReplaceItem{}
 	}
-	out := rt.AllocSlice(&a.tl34Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl34e(a, n.Kids)
+}
+
+func tl34e(a *tslabs, kids []any) []*types.ReplaceItem {
+	out := rt.AllocSlice(&a.tl34Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.ReplaceItem](c)
 	}
@@ -2893,8 +3850,12 @@ func tl35(a *tslabs, v any) []*types.RenameItem {
 	if n == nil {
 		return []*types.RenameItem{}
 	}
-	out := rt.AllocSlice(&a.tl35Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl35e(a, n.Kids)
+}
+
+func tl35e(a *tslabs, kids []any) []*types.RenameItem {
+	out := rt.AllocSlice(&a.tl35Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.RenameItem](c)
 	}
@@ -2910,8 +3871,12 @@ func tl36(a *tslabs, v any) []*types.StructField {
 	if n == nil {
 		return []*types.StructField{}
 	}
-	out := rt.AllocSlice(&a.tl36Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl36e(a, n.Kids)
+}
+
+func tl36e(a *tslabs, kids []any) []*types.StructField {
+	out := rt.AllocSlice(&a.tl36Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.StructField](c)
 	}
@@ -2961,8 +3926,12 @@ func tl39(a *tslabs, v any) []*types.ArrayDim {
 	if n == nil {
 		return []*types.ArrayDim{}
 	}
-	out := rt.AllocSlice(&a.tl39Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl39e(a, n.Kids)
+}
+
+func tl39e(a *tslabs, kids []any) []*types.ArrayDim {
+	out := rt.AllocSlice(&a.tl39Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.ArrayDim](c)
 	}
@@ -2995,8 +3964,12 @@ func tl41(a *tslabs, v any) []*types.ValuesRow {
 	if n == nil {
 		return []*types.ValuesRow{}
 	}
-	out := rt.AllocSlice(&a.tl41Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl41e(a, n.Kids)
+}
+
+func tl41e(a *tslabs, kids []any) []*types.ValuesRow {
+	out := rt.AllocSlice(&a.tl41Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.ValuesRow](c)
 	}
@@ -3012,8 +3985,12 @@ func tl42(a *tslabs, v any) []*types.CTE {
 	if n == nil {
 		return []*types.CTE{}
 	}
-	out := rt.AllocSlice(&a.tl42Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl42e(a, n.Kids)
+}
+
+func tl42e(a *tslabs, kids []any) []*types.CTE {
+	out := rt.AllocSlice(&a.tl42Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.CTE](c)
 	}
@@ -6166,9 +7143,8 @@ func init() {
 					return nil, tf4
 				}
 				tk5 := c.P.Kids(tm3)
-				tn6 := c.P.ActionHull(c, false, tk5)
-				tv7 := tmk_In(c, true, (c.Lhs), tv2, c.Cap(1), any(tn6), c.Cap(3))
-				return tv7, nil
+				tv6 := tmk_In_e8(c, (c.Lhs), tv2, c.Cap(1), tk5, c.Cap(3))
+				return tv6, nil
 			}, Value: sh127}},
 			{Id: 14, Kind: "postfix", Assoc: "", Level: 7, Line: &rt.TOperatorsRuleLine{Scope: []string{"n", "sy", "lo", "hi"}, M: e1571, Action: func(c *rt.TActCtx) (any, any) {
 				tv1, tf1 := c.P.ActionLength(c.Cap(0))
@@ -6519,9 +7495,8 @@ func init() {
 					return nil, tf2
 				}
 				tk3 := c.P.Kids(tm1)
-				tn4 := c.P.ActionHull(c, false, tk3)
-				tv5 := tmk_PivotRef(c, true, (c.Lhs), c.Cap(0), c.Cap(1), any(tn4), c.Cap(3))
-				return tv5, nil
+				tv4 := tmk_PivotRef_e8(c, (c.Lhs), c.Cap(0), c.Cap(1), tk3, c.Cap(3))
+				return tv4, nil
 			}, Value: sh1199}},
 			{Id: 8, Kind: "postfix", Assoc: "", Level: 1, Line: &rt.TOperatorsRuleLine{Scope: []string{"n", "h", "vs", "a"}, M: e1618, Action: func(c *rt.TActCtx) (any, any) {
 				tv1 := tmk_UnpivotRef(c, true, (c.Lhs), c.Cap(0), c.Cap(1), c.Cap(2), c.Cap(3))
@@ -8770,9 +9745,8 @@ func i63(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm1)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_Name(c, true, any(tn5))
-			tr22 = tv6
+			tv5 := tmk_Name_e1(c, tk4)
+			tr22 = tv5
 		}
 		v = tr22
 	}
@@ -8812,9 +9786,8 @@ func i64(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_Name(c, true, any(tn4))
-			tr23 = tv5
+			tv4 := tmk_Name_e1(c, tk3)
+			tr23 = tv4
 		}
 		v = tr23
 	}
@@ -8891,9 +9864,8 @@ func i65(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm1)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_Name(c, true, any(tn5))
-			tr24 = tv6
+			tv5 := tmk_Name_e1(c, tk4)
+			tr24 = tv5
 		}
 		v = tr24
 	}
@@ -9224,9 +10196,8 @@ func i70(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm1)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_Name(c, true, any(tn5))
-			tr28 = tv6
+			tv5 := tmk_Name_e1(c, tk4)
+			tr28 = tv5
 		}
 		v = tr28
 	}
@@ -9287,9 +10258,8 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_Name(c, true, any(tn4))
-			tr29 = tv5
+			tv4 := tmk_Name_e1(c, tk3)
+			tr29 = tv4
 		}
 		v = tr29
 	}
@@ -13961,9 +14931,8 @@ func i104(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm1)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_Row(c, true, any(tn5), any(false))
-			tr39 = tv6
+			tv5 := tmk_Row_e1(c, tk4, any(false))
+			tr39 = tv5
 		}
 		v = tr39
 	}
@@ -14360,9 +15329,8 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_ListLit(c, true, any(tn4))
-			tr43 = tv5
+			tv4 := tmk_ListLit_e1(c, tk3)
+			tr43 = tv4
 		}
 		v = tr43
 	}
@@ -14525,9 +15493,8 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_ArrayLit(c, true, any(tn4))
-			tr45 = tv5
+			tv4 := tmk_ArrayLit_e1(c, tk3)
+			tr45 = tv4
 		}
 		v = tr45
 	}
@@ -14633,9 +15600,8 @@ L16:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm1)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_StructLit(c, true, any(tn5))
-			tr46 = tv6
+			tv5 := tmk_StructLit_e1(c, tk4)
+			tr46 = tv5
 		}
 		v = tr46
 	}
@@ -14761,9 +15727,8 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_MapLit(c, true, any(tn4))
-			tr48 = tv5
+			tv4 := tmk_MapLit_e1(c, tk3)
+			tr48 = tv4
 		}
 		v = tr48
 	}
@@ -15428,9 +16393,8 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_Row(c, true, any(tn4), any(true))
-			tr56 = tv5
+			tv4 := tmk_Row_e1(c, tk3, any(true))
+			tr56 = tv4
 		}
 		v = tr56
 	}
@@ -15960,23 +16924,20 @@ L19:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tm5 := len(c.P.KidStack)
-			tf6 := c.P.ActionPushItems(c, "concat", k9)
-			if tf6 != nil {
-				c.ActionRaise(tf6)
+			tm4 := len(c.P.KidStack)
+			tf5 := c.P.ActionPushItems(c, "concat", k9)
+			if tf5 != nil {
+				c.ActionRaise(tf5)
 			}
-			tk7 := c.P.Kids(tm5)
-			tn8 := c.P.ActionHull(c, false, tk7)
-			tm9 := len(c.P.KidStack)
-			tf10 := c.P.ActionPushItems(c, "concat", k16)
-			if tf10 != nil {
-				c.ActionRaise(tf10)
+			tk6 := c.P.Kids(tm4)
+			tm7 := len(c.P.KidStack)
+			tf8 := c.P.ActionPushItems(c, "concat", k16)
+			if tf8 != nil {
+				c.ActionRaise(tf8)
 			}
-			tk11 := c.P.Kids(tm9)
-			tn12 := c.P.ActionHull(c, false, tk11)
-			tv13 := tmk_Star(c, true, any(nil), any(tn4), any(tn8), any(tn12))
-			tr62 = tv13
+			tk9 := c.P.Kids(tm7)
+			tv10 := tmk_Star_ee(c, any(nil), tk3, tk6, tk9)
+			tr62 = tv10
 		}
 		v = tr62
 	}
@@ -16075,23 +17036,20 @@ L22:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tm5 := len(c.P.KidStack)
-			tf6 := c.P.ActionPushItems(c, "concat", k12)
-			if tf6 != nil {
-				c.ActionRaise(tf6)
+			tm4 := len(c.P.KidStack)
+			tf5 := c.P.ActionPushItems(c, "concat", k12)
+			if tf5 != nil {
+				c.ActionRaise(tf5)
 			}
-			tk7 := c.P.Kids(tm5)
-			tn8 := c.P.ActionHull(c, false, tk7)
-			tm9 := len(c.P.KidStack)
-			tf10 := c.P.ActionPushItems(c, "concat", k19)
-			if tf10 != nil {
-				c.ActionRaise(tf10)
+			tk6 := c.P.Kids(tm4)
+			tm7 := len(c.P.KidStack)
+			tf8 := c.P.ActionPushItems(c, "concat", k19)
+			if tf8 != nil {
+				c.ActionRaise(tf8)
 			}
-			tk11 := c.P.Kids(tm9)
-			tn12 := c.P.ActionHull(c, false, tk11)
-			tv13 := tmk_Star(c, true, k1, any(tn4), any(tn8), any(tn12))
-			tr63 = tv13
+			tk9 := c.P.Kids(tm7)
+			tv10 := tmk_Star_ee(c, k1, tk3, tk6, tk9)
+			tr63 = tv10
 		}
 		v = tr63
 	}
@@ -16227,9 +17185,8 @@ func i135(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm1)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_Name(c, true, any(tn5))
-			tr65 = tv6
+			tv5 := tmk_Name_e1(c, tk4)
+			tr65 = tv5
 		}
 		v = tr65
 	}
@@ -18157,9 +19114,8 @@ func i164(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf4)
 			}
 			tk5 := c.P.Kids(tm2)
-			tn6 := c.P.ActionHull(c, false, tk5)
-			tv7 := tmk_SpecialCall(c, true, any(ts1), any(nil), any(tn6), any(nil), any(nil), any(nil), any(nil), any(nil))
-			tr83 = tv7
+			tv6 := tmk_SpecialCall_e4(c, any(ts1), any(nil), tk5, any(nil), any(nil), any(nil), any(nil), any(nil))
+			tr83 = tv6
 		}
 		v = tr83
 	}
@@ -18246,9 +19202,8 @@ func i165(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf4)
 			}
 			tk5 := c.P.Kids(tm3)
-			tn6 := c.P.ActionHull(c, false, tk5)
-			tv7 := tmk_SpecialCall(c, true, any(ts1), any(ts2), any(tn6), any(nil), any(nil), any(nil), any(nil), any(nil))
-			tr84 = tv7
+			tv6 := tmk_SpecialCall_e4(c, any(ts1), any(ts2), tk5, any(nil), any(nil), any(nil), any(nil), any(nil))
+			tr84 = tv6
 		}
 		v = tr84
 	}
@@ -18420,20 +19375,16 @@ L17:
 				c.ActionRaise(tf4)
 			}
 			tk5 := c.P.Kids(tm3)
-			tn6 := c.P.ActionHull(c, false, tk5)
-			tf7 := any(tn6)
-			tf8 := k7
-			tm9 := len(c.P.KidStack)
-			tf10 := c.P.ActionPush(c, "list", k10)
-			if tf10 != nil {
-				c.ActionRaise(tf10)
+			tf6 := k7
+			tm7 := len(c.P.KidStack)
+			tf8 := c.P.ActionPush(c, "list", k10)
+			if tf8 != nil {
+				c.ActionRaise(tf8)
 			}
-			tk11 := c.P.Kids(tm9)
-			tn12 := c.P.ActionHull(c, false, tk11)
-			tf13 := any(tn12)
-			tf14 := k14
-			tv15 := tmk_SpecialCall(c, true, tf2, any(nil), tf7, tf13, tf14, tf8, any(nil), any(nil))
-			tr86 = tv15
+			tk9 := c.P.Kids(tm7)
+			tf10 := k14
+			tv11 := tmk_SpecialCall_ec(c, tf2, any(nil), tk5, tk9, tf10, tf6, any(nil), any(nil))
+			tr86 = tv11
 		}
 		v = tr86
 	}
@@ -18520,9 +19471,8 @@ func i168(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf4)
 			}
 			tk5 := c.P.Kids(tm2)
-			tn6 := c.P.ActionHull(c, false, tk5)
-			tv7 := tmk_SpecialCall(c, true, any(ts1), any(nil), any(tn6), any(nil), any(nil), any(nil), any(nil), any(nil))
-			tr87 = tv7
+			tv6 := tmk_SpecialCall_e4(c, any(ts1), any(nil), tk5, any(nil), any(nil), any(nil), any(nil), any(nil))
+			tr87 = tv6
 		}
 		v = tr87
 	}
@@ -18680,16 +19630,14 @@ L14:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tm6 := len(c.P.KidStack)
-			tf7 := c.P.ActionPush(c, "list", k7)
-			if tf7 != nil {
-				c.ActionRaise(tf7)
+			tm5 := len(c.P.KidStack)
+			tf6 := c.P.ActionPush(c, "list", k7)
+			if tf6 != nil {
+				c.ActionRaise(tf6)
 			}
-			tk8 := c.P.Kids(tm6)
-			tn9 := c.P.ActionHull(c, false, tk8)
-			tv10 := tmk_SpecialCall(c, true, any(ts1), any(nil), any(tn5), any(tn9), k11, any(nil), any(nil), any(nil))
-			tr89 = tv10
+			tk7 := c.P.Kids(tm5)
+			tv8 := tmk_SpecialCall_ec(c, any(ts1), any(nil), tk4, tk7, k11, any(nil), any(nil), any(nil))
+			tr89 = tv8
 		}
 		v = tr89
 	}
@@ -18785,16 +19733,14 @@ func i171(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tm6 := len(c.P.KidStack)
-			tf7 := c.P.ActionPush(c, "list", k10)
-			if tf7 != nil {
-				c.ActionRaise(tf7)
+			tm5 := len(c.P.KidStack)
+			tf6 := c.P.ActionPush(c, "list", k10)
+			if tf6 != nil {
+				c.ActionRaise(tf6)
 			}
-			tk8 := c.P.Kids(tm6)
-			tn9 := c.P.ActionHull(c, false, tk8)
-			tv10 := tmk_SpecialCall(c, true, any(ts1), any(nil), any(tn5), any(tn9), k7, any(nil), any(nil), any(nil))
-			tr90 = tv10
+			tk7 := c.P.Kids(tm5)
+			tv8 := tmk_SpecialCall_ec(c, any(ts1), any(nil), tk4, tk7, k7, any(nil), any(nil), any(nil))
+			tr90 = tv8
 		}
 		v = tr90
 	}
@@ -18877,9 +19823,8 @@ func i172(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_SpecialCall(c, true, any(ts1), any(nil), any(tn5), any(nil), k7, any(nil), any(nil), any(nil))
-			tr91 = tv6
+			tv5 := tmk_SpecialCall_e4(c, any(ts1), any(nil), tk4, any(nil), k7, any(nil), any(nil), any(nil))
+			tr91 = tv5
 		}
 		v = tr91
 	}
@@ -19082,9 +20027,8 @@ func i175(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_SpecialCall(c, true, any(ts1), any(nil), any(tn5), any(nil), any(nil), any(nil), any(nil), k7)
-			tr94 = tv6
+			tv5 := tmk_SpecialCall_e4(c, any(ts1), any(nil), tk4, any(nil), any(nil), any(nil), any(nil), k7)
+			tr94 = tv5
 		}
 		v = tr94
 	}
@@ -19437,9 +20381,8 @@ func i178(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_SpecialCall(c, true, any(ts1), any(nil), any(tn5), any(nil), any(nil), any(nil), any(nil), any(nil))
-			tr97 = tv6
+			tv5 := tmk_SpecialCall_e4(c, any(ts1), any(nil), tk4, any(nil), any(nil), any(nil), any(nil), any(nil))
+			tr97 = tv5
 		}
 		v = tr97
 	}
@@ -19850,21 +20793,20 @@ L93:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			ts6, tf6 := c.P.ActionText(k62)
+			ts5, tf5 := c.P.ActionText(k62)
+			if tf5 != nil {
+				c.ActionRaise(tf5)
+			}
+			tv6, tf6 := c.P.ActionLength(k83)
 			if tf6 != nil {
 				c.ActionRaise(tf6)
 			}
-			tv7, tf7 := c.P.ActionLength(k83)
+			tv7, tf7 := c.P.ActionBinary(rt.OpGt, tv6, any(0))
 			if tf7 != nil {
 				c.ActionRaise(tf7)
 			}
-			tv8, tf8 := c.P.ActionBinary(rt.OpGt, tv7, any(0))
-			if tf8 != nil {
-				c.ActionRaise(tf8)
-			}
-			tv9 := tmk_FuncCall(c, true, k1, any(ts1), any(tn5), k9, k55, any(ts6), k69, k76, tv8, k90)
-			tr99 = tv9
+			tv8 := tmk_FuncCall_e4(c, k1, any(ts1), tk4, k9, k55, any(ts5), k69, k76, tv7, k90)
+			tr99 = tv8
 		}
 		v = tr99
 	}
@@ -20561,9 +21503,8 @@ L40:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_WindowSpec(c, true, k2, any(tn4), k30, k37)
-			tr105 = tv5
+			tv4 := tmk_WindowSpec_e2(c, k2, tk3, k30, k37)
+			tr105 = tv4
 		}
 		v = tr105
 	}
@@ -22151,9 +23092,8 @@ L23:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_Type(c, true, any(ts1), any(nil), k15, any(nil), any(tn5), any(nil))
-			tr119 = tv6
+			tv5 := tmk_Type_e10(c, any(ts1), any(nil), k15, any(nil), tk4, any(nil))
+			tr119 = tv5
 		}
 		v = tr119
 	}
@@ -22363,9 +23303,8 @@ L13:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_Type(c, true, any(ts1), any(nil), any(nil), k5, any(tn5), any(nil))
-			tr122 = tv6
+			tv5 := tmk_Type_e10(c, any(ts1), any(nil), any(nil), k5, tk4, any(nil))
+			tr122 = tv5
 		}
 		v = tr122
 	}
@@ -22466,9 +23405,8 @@ L17:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_Type(c, true, any(ts1), any(nil), any(nil), any(nil), any(tn5), any(nil))
-			tr123 = tv6
+			tv5 := tmk_Type_e10(c, any(ts1), any(nil), any(nil), any(nil), tk4, any(nil))
+			tr123 = tv5
 		}
 		v = tr123
 	}
@@ -22624,23 +23562,19 @@ L42:
 				c.ActionSetSpan(tbs7, tbe7)
 			}
 			tk12 := c.P.Kids(tm3)
-			tn13 := c.P.ActionHull(c, false, tk12)
-			tf14 := any(tn13)
-			ts15, tf15 := c.P.ActionText(k31)
-			if tf15 != nil {
-				c.ActionRaise(tf15)
+			ts13, tf13 := c.P.ActionText(k31)
+			if tf13 != nil {
+				c.ActionRaise(tf13)
 			}
-			tf16 := any(ts15)
-			tm17 := len(c.P.KidStack)
-			tf18 := c.P.ActionPushItems(c, "concat", k37)
-			if tf18 != nil {
-				c.ActionRaise(tf18)
+			tf14 := any(ts13)
+			tm15 := len(c.P.KidStack)
+			tf16 := c.P.ActionPushItems(c, "concat", k37)
+			if tf16 != nil {
+				c.ActionRaise(tf16)
 			}
-			tk19 := c.P.Kids(tm17)
-			tn20 := c.P.ActionHull(c, false, tk19)
-			tf21 := any(tn20)
-			tv22 := tmk_Type(c, true, tf2, tf14, any(nil), any(nil), tf21, tf16)
-			tr124 = tv22
+			tk17 := c.P.Kids(tm15)
+			tv18 := tmk_Type_e12(c, tf2, tk12, any(nil), any(nil), tk17, tf14)
+			tr124 = tv18
 		}
 		v = tr124
 	}
@@ -22819,16 +23753,14 @@ L26:
 				c.ActionSetSpan(tbs6, tbe6)
 			}
 			tk11 := c.P.Kids(tm2)
-			tn12 := c.P.ActionHull(c, false, tk11)
-			tm13 := len(c.P.KidStack)
-			tf14 := c.P.ActionPushItems(c, "concat", k21)
-			if tf14 != nil {
-				c.ActionRaise(tf14)
+			tm12 := len(c.P.KidStack)
+			tf13 := c.P.ActionPushItems(c, "concat", k21)
+			if tf13 != nil {
+				c.ActionRaise(tf13)
 			}
-			tk15 := c.P.Kids(tm13)
-			tn16 := c.P.ActionHull(c, false, tk15)
-			tv17 := tmk_Type(c, true, any(ts1), any(tn12), any(nil), any(nil), any(tn16), any(nil))
-			tr125 = tv17
+			tk14 := c.P.Kids(tm12)
+			tv15 := tmk_Type_e12(c, any(ts1), tk11, any(nil), any(nil), tk14, any(nil))
+			tr125 = tv15
 		}
 		v = tr125
 	}
@@ -23085,16 +24017,14 @@ L20:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tm6 := len(c.P.KidStack)
-			tf7 := c.P.ActionPushItems(c, "concat", k15)
-			if tf7 != nil {
-				c.ActionRaise(tf7)
+			tm5 := len(c.P.KidStack)
+			tf6 := c.P.ActionPushItems(c, "concat", k15)
+			if tf6 != nil {
+				c.ActionRaise(tf6)
 			}
-			tk8 := c.P.Kids(tm6)
-			tn9 := c.P.ActionHull(c, false, tk8)
-			tv10 := tmk_Type(c, true, any(ts1), any(tn5), any(nil), any(nil), any(tn9), any(nil))
-			tr126 = tv10
+			tk7 := c.P.Kids(tm5)
+			tv8 := tmk_Type_e12(c, any(ts1), tk4, any(nil), any(nil), tk7, any(nil))
+			tr126 = tv8
 		}
 		v = tr126
 	}
@@ -23208,9 +24138,8 @@ L10:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_Type(c, true, any(ts1), any(nil), any(nil), any(nil), any(tn5), any(nil))
-			tr127 = tv6
+			tv5 := tmk_Type_e10(c, any(ts1), any(nil), any(nil), any(nil), tk4, any(nil))
+			tr127 = tv5
 		}
 		v = tr127
 	}
@@ -23352,9 +24281,8 @@ L21:
 				c.ActionRaise(tf5)
 			}
 			tk6 := c.P.Kids(tm4)
-			tn7 := c.P.ActionHull(c, false, tk6)
-			tv8 := tmk_Type(c, true, any(ts1), tv3, any(nil), any(nil), any(tn7), any(nil))
-			tr128 = tv8
+			tv7 := tmk_Type_e10(c, any(ts1), tv3, any(nil), any(nil), tk6, any(nil))
+			tr128 = tv7
 		}
 		v = tr128
 	}
@@ -23461,16 +24389,14 @@ L27:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tm6 := len(c.P.KidStack)
-			tf7 := c.P.ActionPushItems(c, "concat", k22)
-			if tf7 != nil {
-				c.ActionRaise(tf7)
+			tm5 := len(c.P.KidStack)
+			tf6 := c.P.ActionPushItems(c, "concat", k22)
+			if tf6 != nil {
+				c.ActionRaise(tf6)
 			}
-			tk8 := c.P.Kids(tm6)
-			tn9 := c.P.ActionHull(c, false, tk8)
-			tv10 := tmk_Type(c, true, any(ts1), any(tn5), any(nil), any(nil), any(tn9), any(nil))
-			tr129 = tv10
+			tk7 := c.P.Kids(tm5)
+			tv8 := tmk_Type_e12(c, any(ts1), tk4, any(nil), any(nil), tk7, any(nil))
+			tr129 = tv8
 		}
 		v = tr129
 	}
@@ -23597,9 +24523,8 @@ L26:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_Type(c, true, any(ts1), any(nil), any(nil), any(nil), any(tn5), any(nil))
-			tr130 = tv6
+			tv5 := tmk_Type_e10(c, any(ts1), any(nil), any(nil), any(nil), tk4, any(nil))
+			tr130 = tv5
 		}
 		v = tr130
 	}
@@ -23708,9 +24633,8 @@ L15:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_Type(c, true, any(ts1), any(nil), any(nil), any(nil), any(tn5), any(nil))
-			tr131 = tv6
+			tv5 := tmk_Type_e10(c, any(ts1), any(nil), any(nil), any(nil), tk4, any(nil))
+			tr131 = tv5
 		}
 		v = tr131
 	}
@@ -23782,16 +24706,14 @@ L17:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tm6 := len(c.P.KidStack)
-			tf7 := c.P.ActionPushItems(c, "concat", k12)
-			if tf7 != nil {
-				c.ActionRaise(tf7)
+			tm5 := len(c.P.KidStack)
+			tf6 := c.P.ActionPushItems(c, "concat", k12)
+			if tf6 != nil {
+				c.ActionRaise(tf6)
 			}
-			tk8 := c.P.Kids(tm6)
-			tn9 := c.P.ActionHull(c, false, tk8)
-			tv10 := tmk_Type(c, true, any(ts1), any(tn5), any(nil), any(nil), any(tn9), any(nil))
-			tr132 = tv10
+			tk7 := c.P.Kids(tm5)
+			tv8 := tmk_Type_e12(c, any(ts1), tk4, any(nil), any(nil), tk7, any(nil))
+			tr132 = tv8
 		}
 		v = tr132
 	}
@@ -24461,9 +25383,8 @@ L19:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_Type(c, true, any(ts1), any(tn5), any(nil), any(nil), any(nil), any(nil))
-			tr139 = tv6
+			tv5 := tmk_Type_e2(c, any(ts1), tk4, any(nil), any(nil), any(nil), any(nil))
+			tr139 = tv5
 		}
 		v = tr139
 	}
@@ -24678,9 +25599,8 @@ func i242(p *rt.TParser) (any, bool) {
 				c.ActionSetSpan(tbs6, tbe6)
 			}
 			tk11 := c.P.Kids(tm2)
-			tn12 := c.P.ActionHull(c, false, tk11)
-			tv13 := tmk_Type(c, true, any(ts1), any(tn12), any(nil), any(nil), any(nil), any(nil))
-			tr141 = tv13
+			tv12 := tmk_Type_e2(c, any(ts1), tk11, any(nil), any(nil), any(nil), any(nil))
+			tr141 = tv12
 		}
 		v = tr141
 	}
@@ -24768,9 +25688,8 @@ L12:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_Type(c, true, any(ts1), any(tn5), any(nil), any(nil), any(nil), any(nil))
-			tr142 = tv6
+			tv5 := tmk_Type_e2(c, any(ts1), tk4, any(nil), any(nil), any(nil), any(nil))
+			tr142 = tv5
 		}
 		v = tr142
 	}
@@ -24916,13 +25835,12 @@ L34:
 				c.ActionSetSpan(tbs6, tbe6)
 			}
 			tk11 := c.P.Kids(tm2)
-			tn12 := c.P.ActionHull(c, false, tk11)
-			ts13, tf13 := c.P.ActionText(k31)
-			if tf13 != nil {
-				c.ActionRaise(tf13)
+			ts12, tf12 := c.P.ActionText(k31)
+			if tf12 != nil {
+				c.ActionRaise(tf12)
 			}
-			tv14 := tmk_Type(c, true, any(ts1), any(tn12), any(nil), any(nil), any(nil), any(ts13))
-			tr143 = tv14
+			tv13 := tmk_Type_e2(c, any(ts1), tk11, any(nil), any(nil), any(nil), any(ts12))
+			tr143 = tv13
 		}
 		v = tr143
 	}
@@ -25279,9 +26197,8 @@ L58:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm1)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_Select(c, true, k2, k8, k12, k26, k28, any(tn5))
-			tr146 = tv6
+			tv5 := tmk_Select_e20(c, k2, k8, k12, k26, k28, tk4)
+			tr146 = tv5
 		}
 		v = tr146
 	}
@@ -25425,9 +26342,8 @@ func i251(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm1)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_With(c, true, any(true), any(tn5))
-			tr147 = tv6
+			tv5 := tmk_With_e2(c, any(true), tk4)
+			tr147 = tv5
 		}
 		v = tr147
 	}
@@ -25510,9 +26426,8 @@ func i252(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm1)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_With(c, true, any(nil), any(tn5))
-			tr148 = tv6
+			tv5 := tmk_With_e2(c, any(nil), tk4)
+			tr148 = tv5
 		}
 		v = tr148
 	}
@@ -25686,16 +26601,14 @@ L25:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tm5 := len(c.P.KidStack)
-			tf6 := c.P.ActionPushItems(c, "concat", k12)
-			if tf6 != nil {
-				c.ActionRaise(tf6)
+			tm4 := len(c.P.KidStack)
+			tf5 := c.P.ActionPushItems(c, "concat", k12)
+			if tf5 != nil {
+				c.ActionRaise(tf5)
 			}
-			tk7 := c.P.Kids(tm5)
-			tn8 := c.P.ActionHull(c, false, tk7)
-			tv9 := tmk_CTE(c, true, k1, any(tn4), any(tn8), k22, k28)
-			tr149 = tv9
+			tk6 := c.P.Kids(tm4)
+			tv7 := tmk_CTE_e6(c, k1, tk3, tk6, k22, k28)
+			tr149 = tv7
 		}
 		v = tr149
 	}
@@ -26264,23 +27177,20 @@ L75:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tm5 := len(c.P.KidStack)
-			tf6 := c.P.ActionPushItems(c, "concat", k30)
-			if tf6 != nil {
-				c.ActionRaise(tf6)
+			tm4 := len(c.P.KidStack)
+			tf5 := c.P.ActionPushItems(c, "concat", k30)
+			if tf5 != nil {
+				c.ActionRaise(tf5)
 			}
-			tk7 := c.P.Kids(tm5)
-			tn8 := c.P.ActionHull(c, false, tk7)
-			tm9 := len(c.P.KidStack)
-			tf10 := c.P.ActionPushItems(c, "concat", k58)
-			if tf10 != nil {
-				c.ActionRaise(tf10)
+			tk6 := c.P.Kids(tm4)
+			tm7 := len(c.P.KidStack)
+			tf8 := c.P.ActionPushItems(c, "concat", k58)
+			if tf8 != nil {
+				c.ActionRaise(tf8)
 			}
-			tk11 := c.P.Kids(tm9)
-			tn12 := c.P.ActionHull(c, false, tk11)
-			tv13 := tmk_SelectCore(c, true, any(nil), k2, any(tn4), k23, any(tn8), k37, k44, k51, any(tn12), k65, k72)
-			tr150 = tv13
+			tk9 := c.P.Kids(tm7)
+			tv10 := tmk_SelectCore_e114(c, any(nil), k2, tk3, k23, tk6, k37, k44, k51, tk9, k65, k72)
+			tr150 = tv10
 		}
 		v = tr150
 	}
@@ -26509,16 +27419,14 @@ L76:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tm5 := len(c.P.KidStack)
-			tf6 := c.P.ActionPushItems(c, "concat", k59)
-			if tf6 != nil {
-				c.ActionRaise(tf6)
+			tm4 := len(c.P.KidStack)
+			tf5 := c.P.ActionPushItems(c, "concat", k59)
+			if tf5 != nil {
+				c.ActionRaise(tf5)
 			}
-			tk7 := c.P.Kids(tm5)
-			tn8 := c.P.ActionHull(c, false, tk7)
-			tv9 := tmk_SelectCore(c, true, any(true), k5, any(tn4), k31, k1, k38, k45, k52, any(tn8), k66, k73)
-			tr151 = tv9
+			tk6 := c.P.Kids(tm4)
+			tv7 := tmk_SelectCore_e104(c, any(true), k5, tk3, k31, k1, k38, k45, k52, tk6, k66, k73)
+			tr151 = tv7
 		}
 		v = tr151
 	}
@@ -26599,9 +27507,8 @@ L5:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_DistinctClause(c, true, any(tn4))
-			tr152 = tv5
+			tv4 := tmk_DistinctClause_e1(c, tk3)
+			tr152 = tv4
 		}
 		v = tr152
 	}
@@ -27464,9 +28371,8 @@ L16:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm1)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_GroupBy(c, true, any(nil), any(tn5))
-			tr161 = tv6
+			tv5 := tmk_GroupBy_e2(c, any(nil), tk4)
+			tr161 = tv5
 		}
 		v = tr161
 	}
@@ -28179,9 +29085,8 @@ L16:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm1)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_ValuesClause(c, true, any(tn5))
-			tr169 = tv6
+			tv5 := tmk_ValuesClause_e1(c, tk4)
+			tr169 = tv5
 		}
 		v = tr169
 	}
@@ -28448,23 +29353,20 @@ L35:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tm5 := len(c.P.KidStack)
-			tf6 := c.P.ActionPushItems(c, "concat", k25)
-			if tf6 != nil {
-				c.ActionRaise(tf6)
+			tm4 := len(c.P.KidStack)
+			tf5 := c.P.ActionPushItems(c, "concat", k25)
+			if tf5 != nil {
+				c.ActionRaise(tf5)
 			}
-			tk7 := c.P.Kids(tm5)
-			tn8 := c.P.ActionHull(c, false, tk7)
-			tm9 := len(c.P.KidStack)
-			tf10 := c.P.ActionPushItems(c, "concat", k32)
-			if tf10 != nil {
-				c.ActionRaise(tf10)
+			tk6 := c.P.Kids(tm4)
+			tm7 := len(c.P.KidStack)
+			tf8 := c.P.ActionPushItems(c, "concat", k32)
+			if tf8 != nil {
+				c.ActionRaise(tf8)
 			}
-			tk11 := c.P.Kids(tm9)
-			tn12 := c.P.ActionHull(c, false, tk11)
-			tv13 := tmk_PivotQuery(c, true, k1, any(tn4), any(tn8), any(tn12))
-			tr172 = tv13
+			tk9 := c.P.Kids(tm7)
+			tv10 := tmk_PivotQuery_ee(c, k1, tk3, tk6, tk9)
+			tr172 = tv10
 		}
 		v = tr172
 	}
@@ -28591,9 +29493,8 @@ L13:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_UnpivotQuery(c, true, k1, k4, k8, any(tn4))
-			tr173 = tv5
+			tv4 := tmk_UnpivotQuery_e8(c, k1, k4, k8, tk3)
+			tr173 = tv4
 		}
 		v = tr173
 	}
@@ -28930,11 +29831,9 @@ L12:
 				c.ActionRaise(tf4)
 			}
 			tk5 := c.P.Kids(tm3)
-			tn6 := c.P.ActionHull(c, false, tk5)
-			tf7 := any(tn6)
-			tf8 := k9
-			tv9 := tmk_PivotColumn(c, true, tf1, tf7, tf2, tf8)
-			tr176 = tv9
+			tf6 := k9
+			tv7 := tmk_PivotColumn_e2(c, tf1, tk5, tf2, tf6)
+			tr176 = tv7
 		}
 		v = tr176
 	}
@@ -29160,9 +30059,8 @@ func i294(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm1)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_OrderBy(c, true, any(tn5), any(nil), any(nil), any(nil))
-			tr178 = tv6
+			tv5 := tmk_OrderBy_e1(c, tk4, any(nil), any(nil), any(nil))
+			tr178 = tv5
 		}
 		v = tr178
 	}
@@ -30814,13 +31712,12 @@ L28:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			ts6, tf6 := c.P.ActionText(k25)
-			if tf6 != nil {
-				c.ActionRaise(tf6)
+			ts5, tf5 := c.P.ActionText(k25)
+			if tf5 != nil {
+				c.ActionRaise(tf5)
 			}
-			tv7 := tmk_LockClause(c, true, any(ts1), any(tn5), any(ts6))
-			tr193 = tv7
+			tv6 := tmk_LockClause_e2(c, any(ts1), tk4, any(ts5))
+			tr193 = tv6
 		}
 		v = tr193
 	}
@@ -32723,9 +33620,8 @@ L9:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_PivotValue(c, true, k1, any(tn4), k7)
-			tr208 = tv5
+			tv4 := tmk_PivotValue_e2(c, k1, tk3, k7)
+			tr208 = tv4
 		}
 		v = tr208
 	}
@@ -34001,17 +34897,16 @@ L39:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm1)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6, tf6 := c.P.ActionLength(k22)
+			tv5, tf5 := c.P.ActionLength(k22)
+			if tf5 != nil {
+				c.ActionRaise(tf5)
+			}
+			tv6, tf6 := c.P.ActionBinary(rt.OpGt, tv5, any(0))
 			if tf6 != nil {
 				c.ActionRaise(tf6)
 			}
-			tv7, tf7 := c.P.ActionBinary(rt.OpGt, tv6, any(0))
-			if tf7 != nil {
-				c.ActionRaise(tf7)
-			}
-			tv8 := tmk_FuncTable(c, true, k2, any(nil), any(tn5), any(nil), tv7, k29, k36)
-			tr224 = tv8
+			tv7 := tmk_FuncTable_e4(c, k2, any(nil), tk4, any(nil), tv6, k29, k36)
+			tr224 = tv7
 		}
 		v = tr224
 	}
@@ -34093,9 +34988,8 @@ L8:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_RowsFromItem(c, true, k1, any(tn4))
-			tr225 = tv5
+			tv4 := tmk_RowsFromItem_e2(c, k1, tk3)
+			tr225 = tv4
 		}
 		v = tr225
 	}
@@ -34387,13 +35281,12 @@ L65:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			ts6, tf6 := c.P.ActionText(k62)
-			if tf6 != nil {
-				c.ActionRaise(tf6)
+			ts5, tf5 := c.P.ActionText(k62)
+			if tf5 != nil {
+				c.ActionRaise(tf5)
 			}
-			tv7 := tmk_FuncCall(c, true, k1, any(ts1), any(tn5), k9, k55, any(ts6), any(nil), any(nil), any(nil), any(nil))
-			tr226 = tv7
+			tv6 := tmk_FuncCall_e4(c, k1, any(ts1), tk4, k9, k55, any(ts5), any(nil), any(nil), any(nil), any(nil))
+			tr226 = tv6
 		}
 		v = tr226
 	}
@@ -35488,28 +36381,26 @@ L93:
 				c.ActionRaise(tf4)
 			}
 			tk5 := c.P.Kids(tm3)
-			tn6 := c.P.ActionHull(c, false, tk5)
-			ts7, tf7 := c.P.ActionText(k55)
+			ts6, tf6 := c.P.ActionText(k55)
+			if tf6 != nil {
+				c.ActionRaise(tf6)
+			}
+			tv7, tf7 := c.P.ActionLength(k51)
 			if tf7 != nil {
 				c.ActionRaise(tf7)
 			}
-			tv8, tf8 := c.P.ActionLength(k51)
+			tv8, tf8 := c.P.ActionBinary(rt.OpGt, tv7, any(0))
 			if tf8 != nil {
 				c.ActionRaise(tf8)
 			}
-			tv9, tf9 := c.P.ActionBinary(rt.OpGt, tv8, any(0))
-			if tf9 != nil {
-				c.ActionRaise(tf9)
+			tm9 := len(c.P.KidStack)
+			tf10 := c.P.ActionPushItems(c, "concat", k90)
+			if tf10 != nil {
+				c.ActionRaise(tf10)
 			}
-			tm10 := len(c.P.KidStack)
-			tf11 := c.P.ActionPushItems(c, "concat", k90)
-			if tf11 != nil {
-				c.ActionRaise(tf11)
-			}
-			tk12 := c.P.Kids(tm10)
-			tn13 := c.P.ActionHull(c, false, tk12)
-			tv14 := tmk_InsertStmt(c, true, k2, any(ts1), k24, k28, any(ts2), any(tn6), any(ts7), k57, tv9, k83, any(tn13))
-			tr237 = tv14
+			tk11 := c.P.Kids(tm9)
+			tv12 := tmk_InsertStmt_e420(c, k2, any(ts1), k24, k28, any(ts2), tk5, any(ts6), k57, tv8, k83, tk11)
+			tr237 = tv12
 		}
 		v = tr237
 	}
@@ -35936,24 +36827,22 @@ L34:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5, tf5 := c.P.ActionLength(k32)
+			tv4, tf4 := c.P.ActionLength(k32)
+			if tf4 != nil {
+				c.ActionRaise(tf4)
+			}
+			tv5, tf5 := c.P.ActionBinary(rt.OpGt, tv4, any(0))
 			if tf5 != nil {
 				c.ActionRaise(tf5)
 			}
-			tv6, tf6 := c.P.ActionBinary(rt.OpGt, tv5, any(0))
-			if tf6 != nil {
-				c.ActionRaise(tf6)
+			tm6 := len(c.P.KidStack)
+			tf7 := c.P.ActionPushItems(c, "concat", k28)
+			if tf7 != nil {
+				c.ActionRaise(tf7)
 			}
-			tm7 := len(c.P.KidStack)
-			tf8 := c.P.ActionPushItems(c, "concat", k28)
-			if tf8 != nil {
-				c.ActionRaise(tf8)
-			}
-			tk9 := c.P.Kids(tm7)
-			tn10 := c.P.ActionHull(c, false, tk9)
-			tv11 := tmk_OnConflict(c, true, any(tn4), k4, k6, tv6, any(tn10), k30)
-			tr240 = tv11
+			tk8 := c.P.Kids(tm6)
+			tv9 := tmk_OnConflict_e11(c, tk3, k4, k6, tv5, tk8, k30)
+			tr240 = tv9
 		}
 		v = tr240
 	}
@@ -36717,9 +37606,8 @@ func i383(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_SetClause(c, true, any(tn4), k4, any(nil))
-			tr247 = tv5
+			tv4 := tmk_SetClause_e1(c, tk3, k4, any(nil))
+			tr247 = tv4
 		}
 		v = tr247
 	}
@@ -36825,9 +37713,8 @@ func i384(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm1)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_SetClause(c, true, any(tn5), k14, any(true))
-			tr248 = tv6
+			tv5 := tmk_SetClause_e1(c, tk4, k14, any(true))
+			tr248 = tv5
 		}
 		v = tr248
 	}
@@ -37182,16 +38069,14 @@ L32:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tm5 := len(c.P.KidStack)
-			tf6 := c.P.ActionPushItems(c, "concat", k29)
-			if tf6 != nil {
-				c.ActionRaise(tf6)
+			tm4 := len(c.P.KidStack)
+			tf5 := c.P.ActionPushItems(c, "concat", k29)
+			if tf5 != nil {
+				c.ActionRaise(tf5)
 			}
-			tk7 := c.P.Kids(tm5)
-			tn8 := c.P.ActionHull(c, false, tk7)
-			tv9 := tmk_UpdateStmt(c, true, k2, k8, k11, any(tn4), k22, any(tn8))
-			tr250 = tv9
+			tk6 := c.P.Kids(tm4)
+			tv7 := tmk_UpdateStmt_e28(c, k2, k8, k11, tk3, k22, tk6)
+			tr250 = tv7
 		}
 		v = tr250
 	}
@@ -37323,16 +38208,14 @@ L29:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tm5 := len(c.P.KidStack)
-			tf6 := c.P.ActionPushItems(c, "concat", k26)
-			if tf6 != nil {
-				c.ActionRaise(tf6)
+			tm4 := len(c.P.KidStack)
+			tf5 := c.P.ActionPushItems(c, "concat", k26)
+			if tf5 != nil {
+				c.ActionRaise(tf5)
 			}
-			tk7 := c.P.Kids(tm5)
-			tn8 := c.P.ActionHull(c, false, tk7)
-			tv9 := tmk_DeleteStmt(c, true, k2, k8, any(tn4), k19, any(tn8), any(nil))
-			tr251 = tv9
+			tk6 := c.P.Kids(tm4)
+			tv7 := tmk_DeleteStmt_e14(c, k2, k8, tk3, k19, tk6, any(nil))
+			tr251 = tv7
 		}
 		v = tr251
 	}
@@ -37586,27 +38469,24 @@ L47:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tm5 := len(c.P.KidStack)
-			tf6 := c.P.ActionPush(c, "list", k30)
+			tm4 := len(c.P.KidStack)
+			tf5 := c.P.ActionPush(c, "list", k30)
+			if tf5 != nil {
+				c.ActionRaise(tf5)
+			}
+			tf6 := c.P.ActionPushItems(c, "concat", k33)
 			if tf6 != nil {
 				c.ActionRaise(tf6)
 			}
-			tf7 := c.P.ActionPushItems(c, "concat", k33)
-			if tf7 != nil {
-				c.ActionRaise(tf7)
+			tk7 := c.P.Kids(tm4)
+			tm8 := len(c.P.KidStack)
+			tf9 := c.P.ActionPushItems(c, "concat", k44)
+			if tf9 != nil {
+				c.ActionRaise(tf9)
 			}
-			tk8 := c.P.Kids(tm5)
-			tn9 := c.P.ActionHull(c, false, tk8)
-			tm10 := len(c.P.KidStack)
-			tf11 := c.P.ActionPushItems(c, "concat", k44)
-			if tf11 != nil {
-				c.ActionRaise(tf11)
-			}
-			tk12 := c.P.Kids(tm10)
-			tn13 := c.P.ActionHull(c, false, tk12)
-			tv14 := tmk_MergeStmt(c, true, k2, k8, k11, k15, any(tn4), any(tn9), any(tn13))
-			tr253 = tv14
+			tk10 := c.P.Kids(tm8)
+			tv11 := tmk_MergeStmt_e70(c, k2, k8, k11, k15, tk3, tk7, tk10)
+			tr253 = tv11
 		}
 		v = tr253
 	}
@@ -38330,9 +39210,8 @@ L8:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_MergeAction(c, true, any(ts1), any(nil), any(nil), any(nil), any(tn5), k11, any(nil), any(nil))
-			tr260 = tv6
+			tv5 := tmk_MergeAction_e10(c, any(ts1), any(nil), any(nil), any(nil), tk4, k11, any(nil), any(nil))
+			tr260 = tv5
 		}
 		v = tr260
 	}
@@ -39129,13 +40008,12 @@ L49:
 				c.ActionRaise(tf9)
 			}
 			tk10 := c.P.Kids(tm8)
-			tn11 := c.P.ActionHull(c, false, tk10)
-			ts12, tf12 := c.P.ActionText(k46)
-			if tf12 != nil {
-				c.ActionRaise(tf12)
+			ts11, tf11 := c.P.ActionText(k46)
+			if tf11 != nil {
+				c.ActionRaise(tf11)
 			}
-			tv13 := tmk_CreateTableStmt(c, true, tv2, any(ts3), tv5, k22, k25, tv7, any(tn11), any(ts12))
-			tr267 = tv13
+			tv12 := tmk_CreateTableStmt_e40(c, tv2, any(ts3), tv5, k22, k25, tv7, tk10, any(ts11))
+			tr267 = tv12
 		}
 		v = tr267
 	}
@@ -39923,9 +40801,8 @@ func i420(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_Name(c, true, any(tn4))
-			tr275 = tv5
+			tv4 := tmk_Name_e1(c, tk3)
+			tr275 = tv4
 		}
 		v = tr275
 	}
@@ -40646,9 +41523,8 @@ L8:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_GeneratedColumn(c, true, any(ts1), any(true), any(tn5), any(nil), any(nil))
-			tr282 = tv6
+			tv5 := tmk_GeneratedColumn_e4(c, any(ts1), any(true), tk4, any(nil), any(nil))
+			tr282 = tv5
 		}
 		v = tr282
 	}
@@ -41259,9 +42135,8 @@ L15:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_ColumnConstraint(c, true, k2, any(ts1), any(nil), any(nil), any(nil), any(nil), any(tn5))
-			tr288 = tv6
+			tv5 := tmk_ColumnConstraint_e40(c, k2, any(ts1), any(nil), any(nil), any(nil), any(nil), tk4)
+			tr288 = tv5
 		}
 		v = tr288
 	}
@@ -41341,9 +42216,8 @@ L16:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_ColumnConstraint(c, true, k2, any(ts1), any(nil), any(nil), any(nil), any(nil), any(tn5))
-			tr289 = tv6
+			tv5 := tmk_ColumnConstraint_e40(c, k2, any(ts1), any(nil), any(nil), any(nil), any(nil), tk4)
+			tr289 = tv5
 		}
 		v = tr289
 	}
@@ -41961,9 +42835,8 @@ L24:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_Reference(c, true, k1, any(tn4), k12, k19, k21)
-			tr296 = tv5
+			tv4 := tmk_Reference_e2(c, k1, tk3, k12, k19, k21)
+			tr296 = tv4
 		}
 		v = tr296
 	}
@@ -42605,9 +43478,8 @@ L18:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_TableConstraint(c, true, k2, any(ts1), k11, any(nil), any(nil), any(nil), any(tn5), k21)
-			tr300 = tv6
+			tv5 := tmk_TableConstraint_e40(c, k2, any(ts1), k11, any(nil), any(nil), any(nil), tk4, k21)
+			tr300 = tv5
 		}
 		v = tr300
 	}
@@ -42790,9 +43662,8 @@ L19:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_TableConstraint(c, true, k2, any(ts1), k12, any(nil), any(nil), any(nil), any(tn5), k22)
-			tr302 = tv6
+			tv5 := tmk_TableConstraint_e40(c, k2, any(ts1), k12, any(nil), any(nil), any(nil), tk4, k22)
+			tr302 = tv5
 		}
 		v = tr302
 	}
@@ -43442,29 +44313,27 @@ L72:
 				c.ActionRaise(tf7)
 			}
 			tk8 := c.P.Kids(tm6)
-			tn9 := c.P.ActionHull(c, false, tk8)
-			ti10, tf10 := c.P.ActionItems("map", k32)
-			if tf10 != nil {
-				c.ActionRaise(tf10)
+			ti9, tf9 := c.P.ActionItems("map", k32)
+			if tf9 != nil {
+				c.ActionRaise(tf9)
 			}
-			tv11 := (c.NewList(ti10))
-			tm12 := len(c.P.KidStack)
-			tf13 := c.P.ActionPushItems(c, "concat", k43)
-			if tf13 != nil {
-				c.ActionRaise(tf13)
+			tv10 := (c.NewList(ti9))
+			tm11 := len(c.P.KidStack)
+			tf12 := c.P.ActionPushItems(c, "concat", k43)
+			if tf12 != nil {
+				c.ActionRaise(tf12)
 			}
-			tk14 := c.P.Kids(tm12)
-			tn15 := c.P.ActionHull(c, false, tk14)
-			ts16, tf16 := c.P.ActionText(k50)
-			if tf16 != nil {
-				c.ActionRaise(tf16)
+			tk13 := c.P.Kids(tm11)
+			ts14, tf14 := c.P.ActionText(k50)
+			if tf14 != nil {
+				c.ActionRaise(tf14)
 			}
-			ts17, tf17 := c.P.ActionText(k69)
-			if tf17 != nil {
-				c.ActionRaise(tf17)
+			ts15, tf15 := c.P.ActionText(k69)
+			if tf15 != nil {
+				c.ActionRaise(tf15)
 			}
-			tv18 := tmk_CreateTableAsStmt(c, true, tv2, any(ts3), tv5, k22, any(tn9), tv11, any(tn15), any(ts16), k56, any(ts17))
-			tr307 = tv18
+			tv16 := tmk_CreateTableAsStmt_e50(c, tv2, any(ts3), tv5, k22, tk8, tv10, tk13, any(ts14), k56, any(ts15))
+			tr307 = tv16
 		}
 		v = tr307
 	}
@@ -43746,20 +44615,18 @@ L53:
 				c.ActionRaise(tf9)
 			}
 			tk10 := c.P.Kids(tm8)
-			tn11 := c.P.ActionHull(c, false, tk10)
-			tm12 := len(c.P.KidStack)
-			tf13 := c.P.ActionPushItems(c, "concat", k40)
-			if tf13 != nil {
-				c.ActionRaise(tf13)
+			tm11 := len(c.P.KidStack)
+			tf12 := c.P.ActionPushItems(c, "concat", k40)
+			if tf12 != nil {
+				c.ActionRaise(tf12)
 			}
-			tk14 := c.P.Kids(tm12)
-			tn15 := c.P.ActionHull(c, false, tk14)
-			ts16, tf16 := c.P.ActionText(k50)
-			if tf16 != nil {
-				c.ActionRaise(tf16)
+			tk13 := c.P.Kids(tm11)
+			ts14, tf14 := c.P.ActionText(k50)
+			if tf14 != nil {
+				c.ActionRaise(tf14)
 			}
-			tv17 := tmk_CreateViewStmt(c, true, tv2, any(ts3), tv5, tv7, k29, any(tn11), any(tn15), k46, any(ts16))
-			tr309 = tv17
+			tv15 := tmk_CreateViewStmt_e60(c, tv2, any(ts3), tv5, tv7, k29, tk10, tk13, k46, any(ts14))
+			tr309 = tv15
 		}
 		v = tr309
 	}
@@ -44086,9 +44953,8 @@ L58:
 				c.ActionRaise(tf8)
 			}
 			tk9 := c.P.Kids(tm7)
-			tn10 := c.P.ActionHull(c, false, tk9)
-			tv11 := tmk_CreateIndexStmt(c, true, tv2, tv4, tv6, k18, k34, k38, k44, any(tn10), k55)
-			tr310 = tv11
+			tv10 := tmk_CreateIndexStmt_e80(c, tv2, tv4, tv6, k18, k34, k38, k44, tk9, k55)
+			tr310 = tv10
 		}
 		v = tr310
 	}
@@ -44434,9 +45300,8 @@ L29:
 				c.ActionRaise(tf7)
 			}
 			tk8 := c.P.Kids(tm6)
-			tn9 := c.P.ActionHull(c, false, tk8)
-			tv10 := tmk_CreateSequenceStmt(c, true, tv2, any(ts3), tv5, k22, any(tn9))
-			tr314 = tv10
+			tv9 := tmk_CreateSequenceStmt_e10(c, tv2, any(ts3), tv5, k22, tk8)
+			tr314 = tv9
 		}
 		v = tr314
 	}
@@ -45322,9 +46187,8 @@ L34:
 				c.ActionRaise(tf9)
 			}
 			tk10 := c.P.Kids(tm8)
-			tn11 := c.P.ActionHull(c, false, tk10)
-			tv12 := tmk_CreateTypeStmt(c, true, tv2, any(ts3), tv5, k22, tv7, any(tn11), k28, k32)
-			tr323 = tv12
+			tv11 := tmk_CreateTypeStmt_e20(c, tv2, any(ts3), tv5, k22, tv7, tk10, k28, k32)
+			tr323 = tv11
 		}
 		v = tr323
 	}
@@ -48748,10 +49612,8 @@ L14:
 				c.ActionRaise(tf7)
 			}
 			tk8 := c.P.Kids(tm6)
-			tn9 := c.P.ActionHull(c, false, tk8)
-			tf10 := any(tn9)
-			tv11 := tmk_AlterCmd(c, true, tf2, any(nil), any(nil), any(nil), any(nil), any(nil), any(nil), any(nil), tf3, any(nil), any(nil), any(nil), any(nil), any(nil), any(nil), any(nil), tf10, tf5, any(nil), any(nil))
-			tr359 = tv11
+			tv9 := tmk_AlterCmd_e10000(c, tf2, any(nil), any(nil), any(nil), any(nil), any(nil), any(nil), any(nil), tf3, any(nil), any(nil), any(nil), any(nil), any(nil), any(nil), any(nil), tk8, tf5, any(nil), any(nil))
+			tr359 = tv9
 		}
 		v = tr359
 	}
@@ -52065,13 +52927,12 @@ L32:
 				c.ActionRaise(tf10)
 			}
 			tk11 := c.P.Kids(tm9)
-			tn12 := c.P.ActionHull(c, false, tk11)
-			ts13, tf13 := c.P.ActionText(k29)
-			if tf13 != nil {
-				c.ActionRaise(tf13)
+			ts12, tf12 := c.P.ActionText(k29)
+			if tf12 != nil {
+				c.ActionRaise(tf12)
 			}
-			tv14 := tmk_DropStmt(c, true, any(ts1), tv3, any(tn12), k25, any(ts13))
-			tr390 = tv14
+			tv13 := tmk_DropStmt_e4(c, any(ts1), tv3, tk11, k25, any(ts12))
+			tr390 = tv13
 		}
 		v = tr390
 	}
@@ -53146,37 +54007,35 @@ L80:
 				c.ActionRaise(tf4)
 			}
 			tk5 := c.P.Kids(tm3)
-			tn6 := c.P.ActionHull(c, false, tk5)
-			ts7, tf7 := c.P.ActionText(k21)
+			ts6, tf6 := c.P.ActionText(k21)
+			if tf6 != nil {
+				c.ActionRaise(tf6)
+			}
+			tv7, tf7 := c.P.ActionLength(k35)
 			if tf7 != nil {
 				c.ActionRaise(tf7)
 			}
-			tv8, tf8 := c.P.ActionLength(k35)
+			tv8, tf8 := c.P.ActionBinary(rt.OpGt, tv7, any(0))
 			if tf8 != nil {
 				c.ActionRaise(tf8)
 			}
-			tv9, tf9 := c.P.ActionBinary(rt.OpGt, tv8, any(0))
+			ts9, tf9 := c.P.ActionText(k44)
 			if tf9 != nil {
 				c.ActionRaise(tf9)
 			}
-			ts10, tf10 := c.P.ActionText(k44)
+			ti10, tf10 := c.P.ActionItems("map", k78)
 			if tf10 != nil {
 				c.ActionRaise(tf10)
 			}
-			ti11, tf11 := c.P.ActionItems("map", k78)
-			if tf11 != nil {
-				c.ActionRaise(tf11)
+			tv11 := (c.NewList(ti10))
+			tm12 := len(c.P.KidStack)
+			tf13 := c.P.ActionPushItems(c, "concat", k76)
+			if tf13 != nil {
+				c.ActionRaise(tf13)
 			}
-			tv12 := (c.NewList(ti11))
-			tm13 := len(c.P.KidStack)
-			tf14 := c.P.ActionPushItems(c, "concat", k76)
-			if tf14 != nil {
-				c.ActionRaise(tf14)
-			}
-			tk15 := c.P.Kids(tm13)
-			tn16 := c.P.ActionHull(c, false, tk15)
-			tv17 := tmk_CopyStmt(c, true, tv2, k8, any(tn6), any(nil), any(ts7), tv9, k42, any(ts10), k63, tv12, any(tn16))
-			tr394 = tv17
+			tk14 := c.P.Kids(tm12)
+			tv15 := tmk_CopyStmt_e404(c, tv2, k8, tk5, any(nil), any(ts6), tv8, k42, any(ts9), k63, tv11, tk14)
+			tr394 = tv15
 		}
 		v = tr394
 	}
@@ -53385,9 +54244,8 @@ L43:
 				c.ActionRaise(tf8)
 			}
 			tk9 := c.P.Kids(tm7)
-			tn10 := c.P.ActionHull(c, false, tk9)
-			tv11 := tmk_CopyStmt(c, true, any(nil), any(nil), any(nil), k1, any(ts1), tv3, k15, any(ts4), any(nil), tv6, any(tn10))
-			tr395 = tv11
+			tv10 := tmk_CopyStmt_e400(c, any(nil), any(nil), any(nil), k1, any(ts1), tv3, k15, any(ts4), any(nil), tv6, tk9)
+			tr395 = tv10
 		}
 		v = tr395
 	}
@@ -53669,9 +54527,8 @@ func i574(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm1)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_ColumnRef(c, true, any(tn5))
-			tr397 = tv6
+			tv5 := tmk_ColumnRef_e1(c, tk4)
+			tr397 = tv5
 		}
 		v = tr397
 	}
@@ -54521,9 +55378,8 @@ L16:
 				c.ActionRaise(tf4)
 			}
 			tk5 := c.P.Kids(tm3)
-			tn6 := c.P.ActionHull(c, false, tk5)
-			tv7 := tmk_ExportStmt(c, true, k2, k8, tv2, any(tn6))
-			tr406 = tv7
+			tv6 := tmk_ExportStmt_e8(c, k2, k8, tv2, tk5)
+			tr406 = tv6
 		}
 		v = tr406
 	}
@@ -54726,9 +55582,8 @@ L39:
 				c.ActionRaise(tf8)
 			}
 			tk9 := c.P.Kids(tm7)
-			tn10 := c.P.ActionHull(c, false, tk9)
-			tv11 := tmk_AttachStmt(c, true, tv2, tv4, tv6, k25, k29, any(tn10))
-			tr408 = tv11
+			tv10 := tmk_AttachStmt_e20(c, tv2, tv4, tv6, k25, k29, tk9)
+			tr408 = tv10
 		}
 		v = tr408
 	}
@@ -55414,9 +56269,8 @@ func i598(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm1)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_Name(c, true, any(tn5))
-			tr417 = tv6
+			tv5 := tmk_Name_e1(c, tk4)
+			tr417 = tv5
 		}
 		v = tr417
 	}
@@ -55734,21 +56588,20 @@ L15:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			ts6, tf6 := c.P.ActionText(k11)
+			ts5, tf5 := c.P.ActionText(k11)
+			if tf5 != nil {
+				c.ActionRaise(tf5)
+			}
+			tv6, tf6 := c.P.ActionLength(k9)
 			if tf6 != nil {
 				c.ActionRaise(tf6)
 			}
-			tv7, tf7 := c.P.ActionLength(k9)
+			tv7, tf7 := c.P.ActionBinary(rt.OpGt, tv6, any(0))
 			if tf7 != nil {
 				c.ActionRaise(tf7)
 			}
-			tv8, tf8 := c.P.ActionBinary(rt.OpGt, tv7, any(0))
-			if tf8 != nil {
-				c.ActionRaise(tf8)
-			}
-			tv9 := tmk_SetStmt(c, true, any(ts1), k5, any(tn5), any(ts6), tv8, k13)
-			tr418 = tv9
+			tv8 := tmk_SetStmt_e4(c, any(ts1), k5, tk4, any(ts5), tv7, k13)
+			tr418 = tv8
 		}
 		v = tr418
 	}
@@ -55927,21 +56780,20 @@ L12:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			ts5, tf5 := c.P.ActionText(k8)
+			ts4, tf4 := c.P.ActionText(k8)
+			if tf4 != nil {
+				c.ActionRaise(tf4)
+			}
+			tv5, tf5 := c.P.ActionLength(k6)
 			if tf5 != nil {
 				c.ActionRaise(tf5)
 			}
-			tv6, tf6 := c.P.ActionLength(k6)
+			tv6, tf6 := c.P.ActionBinary(rt.OpGt, tv5, any(0))
 			if tf6 != nil {
 				c.ActionRaise(tf6)
 			}
-			tv7, tf7 := c.P.ActionBinary(rt.OpGt, tv6, any(0))
-			if tf7 != nil {
-				c.ActionRaise(tf7)
-			}
-			tv8 := tmk_SetStmt(c, true, any(nil), k2, any(tn4), any(ts5), tv7, k10)
-			tr419 = tv8
+			tv7 := tmk_SetStmt_e4(c, any(nil), k2, tk3, any(ts4), tv6, k10)
+			tr419 = tv7
 		}
 		v = tr419
 	}
@@ -58014,9 +58866,8 @@ L8:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_PrepareStmt(c, true, k1, any(tn4), k11)
-			tr437 = tv5
+			tv4 := tmk_PrepareStmt_e2(c, k1, tk3, k11)
+			tr437 = tv4
 		}
 		v = tr437
 	}
@@ -58180,9 +59031,8 @@ L8:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_ExecuteStmt(c, true, k1, any(tn4))
-			tr438 = tv5
+			tv4 := tmk_ExecuteStmt_e2(c, k1, tk3)
+			tr438 = tv4
 		}
 		v = tr438
 	}
@@ -58995,9 +59845,8 @@ L10:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_VacuumStmt(c, true, any(nil), any(nil), any(nil), k1, any(nil), k5, any(tn4))
-			tr444 = tv5
+			tv4 := tmk_VacuumStmt_e40(c, any(nil), any(nil), any(nil), k1, any(nil), k5, tk3)
+			tr444 = tv4
 		}
 		v = tr444
 	}
@@ -59339,9 +60188,8 @@ L30:
 				c.ActionRaise(tf8)
 			}
 			tk9 := c.P.Kids(tm7)
-			tn10 := c.P.ActionHull(c, false, tk9)
-			tv11 := tmk_VacuumStmt(c, true, tv2, tv4, tv6, any(nil), k23, k25, any(tn10))
-			tr446 = tv11
+			tv10 := tmk_VacuumStmt_e40(c, tv2, tv4, tv6, any(nil), k23, k25, tk9)
+			tr446 = tv10
 		}
 		v = tr446
 	}
@@ -59475,9 +60323,8 @@ L22:
 				c.ActionRaise(tf4)
 			}
 			tk5 := c.P.Kids(tm3)
-			tn6 := c.P.ActionHull(c, false, tk5)
-			tv7 := tmk_AnalyzeStmt(c, true, tv2, k17, any(tn6))
-			tr447 = tv7
+			tv6 := tmk_AnalyzeStmt_e4(c, tv2, k17, tk5)
+			tr447 = tv6
 		}
 		v = tr447
 	}
@@ -60037,9 +60884,8 @@ L12:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_UpdateExtensionsStmt(c, true, k2, any(tn4))
-			tr452 = tv5
+			tv4 := tmk_UpdateExtensionsStmt_e2(c, k2, tk3)
+			tr452 = tv4
 		}
 		v = tr452
 	}
@@ -60214,9 +61060,8 @@ func i652(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf5)
 			}
 			tk6 := c.P.Kids(tm3)
-			tn7 := c.P.ActionHull(c, false, tk6)
-			tv8 := tmk_Script(c, true, any(tn7))
-			tr453 = tv8
+			tv7 := tmk_Script_e1(c, tk6)
+			tr453 = tv7
 		}
 		v = tr453
 	}

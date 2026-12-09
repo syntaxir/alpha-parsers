@@ -635,6 +635,87 @@ func tmk_ValueSpec(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	return c.MadeOf(v, f0, f1, f2)
 }
 
+func tmk_AssignStmt_e5(c *rt.TActCtx, f0 []any, f1 any, f2 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tAssignStmt)
+	a.spend()
+	v.Lhs = tl0e(a, f0)
+	v.Tok = astString(f1)
+	a.spend()
+	v.Rhs = tl0e(a, f2)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_BlockStmt_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tBlockStmt)
+	a.spend()
+	v.List = tl1e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_Field_e1(c *rt.TActCtx, f0 []any, f1 any, f2 any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tField)
+	a.spend()
+	v.Names = tl2e(a, f0)
+	v.Type = tv6(a, f1)
+	v.Tag = tv5(a, f2)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_FieldList_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tFieldList)
+	a.spend()
+	v.List = tl3e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_File_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tFile)
+	v.Name = tv2(a, f0)
+	a.spend()
+	v.Decls = tl4e(a, f1)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_IndexListExpr_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tIndexListExpr)
+	v.X = tv6(a, f0)
+	a.spend()
+	v.Indices = tl0e(a, f1)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ReturnStmt_e1(c *rt.TActCtx, f0 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tReturnStmt)
+	a.spend()
+	v.Results = tl0e(a, f0)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
+func tmk_ValueSpec_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any) any {
+	a := c.P.Ext.(*tslabs)
+	v := rt.Alloc(&a.tValueSpec)
+	v.Names = tl2(a, f0)
+	v.Type = tv6(a, f1)
+	a.spend()
+	v.Values = tl0e(a, f2)
+	v.Span = sxirinput.Span{Start: c.Start, End: c.End}
+	return v
+}
+
 func tl0(a *tslabs, v any) []types.Expr {
 	a.spend()
 	if v == nil {
@@ -644,8 +725,12 @@ func tl0(a *tslabs, v any) []types.Expr {
 	if n == nil {
 		return []types.Expr{}
 	}
-	out := rt.AllocSlice(&a.tl0Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl0e(a, n.Kids)
+}
+
+func tl0e(a *tslabs, kids []any) []types.Expr {
+	out := rt.AllocSlice(&a.tl0Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = tv6(a, c)
 	}
@@ -661,8 +746,12 @@ func tl1(a *tslabs, v any) []types.Stmt {
 	if n == nil {
 		return []types.Stmt{}
 	}
-	out := rt.AllocSlice(&a.tl1Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl1e(a, n.Kids)
+}
+
+func tl1e(a *tslabs, kids []any) []types.Stmt {
+	out := rt.AllocSlice(&a.tl1Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = tv7(a, c)
 	}
@@ -678,8 +767,12 @@ func tl2(a *tslabs, v any) []*types.Ident {
 	if n == nil {
 		return []*types.Ident{}
 	}
-	out := rt.AllocSlice(&a.tl2Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl2e(a, n.Kids)
+}
+
+func tl2e(a *tslabs, kids []any) []*types.Ident {
+	out := rt.AllocSlice(&a.tl2Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = tv2(a, c)
 	}
@@ -695,8 +788,12 @@ func tl3(a *tslabs, v any) []*types.Field {
 	if n == nil {
 		return []*types.Field{}
 	}
-	out := rt.AllocSlice(&a.tl3Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl3e(a, n.Kids)
+}
+
+func tl3e(a *tslabs, kids []any) []*types.Field {
+	out := rt.AllocSlice(&a.tl3Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.Field](c)
 	}
@@ -712,8 +809,12 @@ func tl4(a *tslabs, v any) []types.Decl {
 	if n == nil {
 		return []types.Decl{}
 	}
-	out := rt.AllocSlice(&a.tl4Chunk, len(n.Kids))
-	for i, c := range n.Kids {
+	return tl4e(a, n.Kids)
+}
+
+func tl4e(a *tslabs, kids []any) []types.Decl {
+	out := rt.AllocSlice(&a.tl4Chunk, len(kids))
+	for i, c := range kids {
 		a.spend()
 		out[i] = tv8(a, c)
 	}
@@ -2117,9 +2218,8 @@ L3:
 				c.ActionSetSpan(tbs13, tbe13)
 			}
 			tk18 := c.P.Kids(tm1)
-			tn19 := c.P.ActionHull(c, false, tk18)
-			tv20 := tmk_File(c, true, k4, any(tn19))
-			tr65 = tv20
+			tv19 := tmk_File_e2(c, k4, tk18)
+			tr65 = tv19
 		}
 		v = tr65
 	}
@@ -2773,9 +2873,8 @@ L16:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_ValueSpec(c, true, k1, k4, any(tn4))
-			tr74 = tv5
+			tv4 := tmk_ValueSpec_e4(c, k1, k4, tk3)
+			tr74 = tv4
 		}
 		v = tr74
 	}
@@ -3258,9 +3357,8 @@ L12:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_ValueSpec(c, true, k1, k4, any(tn4))
-			tr81 = tv5
+			tv4 := tmk_ValueSpec_e4(c, k1, k4, tk3)
+			tr81 = tv4
 		}
 		v = tr81
 	}
@@ -4080,9 +4178,8 @@ L22:
 				c.ActionRaise(tf8)
 			}
 			tk9 := c.P.Kids(tm1)
-			tn10 := c.P.ActionHull(c, false, tk9)
-			tv11 := tmk_FieldList(c, true, any(tn10))
-			tr91 = tv11
+			tv10 := tmk_FieldList_e1(c, tk9)
+			tr91 = tv10
 		}
 		v = tr91
 	}
@@ -4700,9 +4797,8 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_FieldList(c, true, any(tn4))
-			tr100 = tv5
+			tv4 := tmk_FieldList_e1(c, tk3)
+			tr100 = tv4
 		}
 		v = tr100
 	}
@@ -4998,9 +5094,8 @@ func i51(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_Field(c, true, any(tn4), k4, any(nil))
-			tr103 = tv5
+			tv4 := tmk_Field_e1(c, tk3, k4, any(nil))
+			tr103 = tv4
 		}
 		v = tr103
 	}
@@ -5643,9 +5738,8 @@ func i60(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_FieldList(c, true, any(tn5))
-			tr111 = tv6
+			tv5 := tmk_FieldList_e1(c, tk4)
+			tr111 = tv5
 		}
 		v = tr111
 	}
@@ -5709,9 +5803,8 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_FieldList(c, true, any(tn4))
-			tr112 = tv5
+			tv4 := tmk_FieldList_e1(c, tk3)
+			tr112 = tv4
 		}
 		v = tr112
 	}
@@ -6086,9 +6179,8 @@ L16:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm1)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_FieldList(c, true, any(tn5))
-			tr116 = tv6
+			tv5 := tmk_FieldList_e1(c, tk4)
+			tr116 = tv5
 		}
 		v = tr116
 	}
@@ -6786,9 +6878,8 @@ L27:
 				c.ActionSetSpan(tbs6, tbe6)
 			}
 			tk11 := c.P.Kids(tm1)
-			tn12 := c.P.ActionHull(c, false, tk11)
-			tv13 := tmk_IndexListExpr(c, true, k1, any(tn12))
-			tr124 = tv13
+			tv12 := tmk_IndexListExpr_e2(c, k1, tk11)
+			tr124 = tv12
 		}
 		v = tr124
 	}
@@ -7392,9 +7483,8 @@ L27:
 				c.ActionSetSpan(tbs6, tbe6)
 			}
 			tk11 := c.P.Kids(tm1)
-			tn12 := c.P.ActionHull(c, false, tk11)
-			tv13 := tmk_IndexListExpr(c, true, k1, any(tn12))
-			tr130 = tv13
+			tv12 := tmk_IndexListExpr_e2(c, k1, tk11)
+			tr130 = tv12
 		}
 		v = tr130
 	}
@@ -8637,9 +8727,8 @@ L22:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm1)
-			tn5 := c.P.ActionHull(c, false, tk4)
-			tv6 := tmk_Field(c, true, any(tn5), k14, k17)
-			tr147 = tv6
+			tv5 := tmk_Field_e1(c, tk4, k14, k17)
+			tr147 = tv5
 		}
 		v = tr147
 	}
@@ -8700,9 +8789,8 @@ L12:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_Field(c, true, any(tn4), k4, k7)
-			tr148 = tv5
+			tv4 := tmk_Field_e1(c, tk3, k4, k7)
+			tr148 = tv4
 		}
 		v = tr148
 	}
@@ -8779,9 +8867,8 @@ L14:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_Field(c, true, any(tn4), k6, k9)
-			tr149 = tv5
+			tv4 := tmk_Field_e1(c, tk3, k6, k9)
+			tr149 = tv4
 		}
 		v = tr149
 	}
@@ -9098,9 +9185,8 @@ func i110(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_Field(c, true, any(tn4), k4, any(nil))
-			tr154 = tv5
+			tv4 := tmk_Field_e1(c, tk3, k4, any(nil))
+			tr154 = tv4
 		}
 		v = tr154
 	}
@@ -9558,9 +9644,8 @@ L27:
 				c.ActionSetSpan(tbs6, tbe6)
 			}
 			tk11 := c.P.Kids(tm1)
-			tn12 := c.P.ActionHull(c, false, tk11)
-			tv13 := tmk_IndexListExpr(c, true, k1, any(tn12))
-			tr159 = tv13
+			tv12 := tmk_IndexListExpr_e2(c, k1, tk11)
+			tr159 = tv12
 		}
 		v = tr159
 	}
@@ -9659,9 +9744,8 @@ func i116(p *rt.TParser) (any, bool) {
 				c.ActionSetSpan(tbs5, tbe5)
 			}
 			tk10 := c.P.Kids(tm1)
-			tn11 := c.P.ActionHull(c, false, tk10)
-			tv12 := tmk_BlockStmt(c, true, any(tn11))
-			tr160 = tv12
+			tv11 := tmk_BlockStmt_e1(c, tk10)
+			tr160 = tv11
 		}
 		v = tr160
 	}
@@ -11557,9 +11641,8 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tv5 := tmk_ReturnStmt(c, true, any(tn4))
-			tr186 = tv5
+			tv4 := tmk_ReturnStmt_e1(c, tk3)
+			tr186 = tv4
 		}
 		v = tr186
 	}
@@ -12409,16 +12492,14 @@ func i163(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tn4 := c.P.ActionHull(c, false, tk3)
-			tm5 := len(c.P.KidStack)
-			tf6 := c.P.ActionPush(c, "list", k4)
-			if tf6 != nil {
-				c.ActionRaise(tf6)
+			tm4 := len(c.P.KidStack)
+			tf5 := c.P.ActionPush(c, "list", k4)
+			if tf5 != nil {
+				c.ActionRaise(tf5)
 			}
-			tk7 := c.P.Kids(tm5)
-			tn8 := c.P.ActionHull(c, false, tk7)
-			tv9 := tmk_AssignStmt(c, true, any(tn4), any(":="), any(tn8))
-			tr199 = tv9
+			tk6 := c.P.Kids(tm4)
+			tv7 := tmk_AssignStmt_e5(c, tk3, any(":="), tk6)
+			tr199 = tv7
 		}
 		v = tr199
 	}
@@ -13308,20 +13389,18 @@ L27:
 				c.ActionSetSpan(tbs6, tbe6)
 			}
 			tk11 := c.P.Kids(tm1)
-			tn12 := c.P.ActionHull(c, false, tk11)
-			ts13, tf13 := c.P.ActionText(k23)
-			if tf13 != nil {
-				c.ActionRaise(tf13)
+			ts12, tf12 := c.P.ActionText(k23)
+			if tf12 != nil {
+				c.ActionRaise(tf12)
 			}
-			tm14 := len(c.P.KidStack)
-			tf15 := c.P.ActionPush(c, "list", k35)
-			if tf15 != nil {
-				c.ActionRaise(tf15)
+			tm13 := len(c.P.KidStack)
+			tf14 := c.P.ActionPush(c, "list", k35)
+			if tf14 != nil {
+				c.ActionRaise(tf14)
 			}
-			tk16 := c.P.Kids(tm14)
-			tn17 := c.P.ActionHull(c, false, tk16)
-			tv18 := tmk_AssignStmt(c, true, any(tn12), any(ts13), any(tn17))
-			tr209 = tv18
+			tk15 := c.P.Kids(tm13)
+			tv16 := tmk_AssignStmt_e5(c, tk11, any(ts12), tk15)
+			tr209 = tv16
 		}
 		v = tr209
 	}
