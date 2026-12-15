@@ -336,7 +336,7 @@ func (p *processor) entityDecl(d *types.EntityDecl, doc bool) error {
 			j := i + strings.IndexByte(raw[i:], ';')
 			r, ok := text.CharRef(raw[i+2 : j])
 			if !ok {
-				return p.errorf(d.Value.Start, "character reference %s is not a legal character", raw[i:j+1])
+				return p.errorf(int(d.Value.Start), "character reference %s is not a legal character", raw[i:j+1])
 			}
 			b.WriteRune(r)
 			i = j + 1
@@ -379,7 +379,7 @@ func (p *processor) attlistDecl(d *types.AttlistDecl, doc bool) error {
 		}
 		if def.Value != nil {
 			var b strings.Builder
-			if err := p.attValue(&b, def.Value.TNode.Value, doc, def.Value.Start); err != nil {
+			if err := p.attValue(&b, def.Value.TNode.Value, doc, int(def.Value.Start)); err != nil {
 				return err
 			}
 			a.Value = b.String()
@@ -410,7 +410,7 @@ func (p *processor) peRef(r *types.PERef) error {
 	switch {
 	case e == nil:
 		if p.tree.Standalone {
-			return p.errorf(r.Start, "parameter entity %%%s; is not declared", name)
+			return p.errorf(int(r.Start), "parameter entity %%%s; is not declared", name)
 		}
 		p.unread()
 		return nil
@@ -418,7 +418,7 @@ func (p *processor) peRef(r *types.PERef) error {
 		p.unread()
 		return nil
 	}
-	ref, in, err := p.enter(e, r.Start)
+	ref, in, err := p.enter(e, int(r.Start))
 	if err != nil {
 		return err
 	}
@@ -428,7 +428,7 @@ func (p *processor) peRef(r *types.PERef) error {
 		e.decls, e.err = parseDecls(e.Value)
 	}
 	if e.err != nil {
-		return p.errorf(r.Start, "%v", e.err)
+		return p.errorf(int(r.Start), "%v", e.err)
 	}
 	return p.subset(e.decls, false)
 }
@@ -450,20 +450,20 @@ func (p *processor) element(x *types.Element, doc bool, ent string) (*Elem, erro
 		if i < 16 {
 			for _, o := range x.Attrs[:i] {
 				if o.Name.Value == name {
-					return nil, p.errorf(a.Start, "attribute %s appears twice", name)
+					return nil, p.errorf(int(a.Start), "attribute %s appears twice", name)
 				}
 			}
 		} else {
 			for _, o := range el.Attrs[:i] { // a set would be faster; tags with many attributes are rare
 				if o.Name == name {
-					return nil, p.errorf(a.Start, "attribute %s appears twice", name)
+					return nil, p.errorf(int(a.Start), "attribute %s appears twice", name)
 				}
 			}
 		}
 		v := a.Value.TNode.Value
 		if strings.ContainsAny(v, "&\t\n\r") {
 			var b strings.Builder
-			if err := p.attValue(&b, v, doc, a.Value.Start); err != nil {
+			if err := p.attValue(&b, v, doc, int(a.Value.Start)); err != nil {
 				return nil, err
 			}
 			v = b.String()
@@ -623,7 +623,7 @@ func (p *processor) content(b *builder, items []types.Content, doc bool, ent str
 		case *types.CharRef:
 			r, ok := text.CharRef(x.Value[2 : len(x.Value)-1])
 			if !ok {
-				return p.errorf(x.Start, "character reference %s is not a legal character", x.Value)
+				return p.errorf(int(x.Start), "character reference %s is not a legal character", x.Value)
 			}
 			b.addRune(r)
 		case *types.EntityRef:
@@ -659,17 +659,17 @@ func (p *processor) entityRef(b *builder, x *types.EntityRef) error {
 	switch {
 	case e == nil:
 		if p.strict {
-			return p.errorf(x.Start, "entity &%s; is not declared", name)
+			return p.errorf(int(x.Start), "entity &%s; is not declared", name)
 		}
 		b.add(x)
 		return nil
 	case e.NData != "":
-		return p.errorf(x.Start, "reference to the unparsed entity %s", name)
+		return p.errorf(int(x.Start), "reference to the unparsed entity %s", name)
 	case e.External != nil:
 		b.add(x)
 		return nil
 	}
-	ref, in, err := p.enter(e, x.Start)
+	ref, in, err := p.enter(e, int(x.Start))
 	if err != nil {
 		return err
 	}
@@ -679,7 +679,7 @@ func (p *processor) entityRef(b *builder, x *types.EntityRef) error {
 		e.content, e.err = parseContent(e.Value)
 	}
 	if e.err != nil {
-		return p.errorf(x.Start, "%v", e.err)
+		return p.errorf(int(x.Start), "%v", e.err)
 	}
 	return p.content(b, e.content, false, e.Name)
 }
@@ -826,7 +826,7 @@ func parseContent(s string) ([]types.Content, error) {
 	if err != nil {
 		return nil, entitySyntaxError(err, len(contentOpen), n, "an element or markup is not closed in it")
 	}
-	if doc.Root.End != len(contentOpen)+n+len(contentClose) {
+	if int(doc.Root.End) != len(contentOpen)+n+len(contentClose) {
 		return nil, errors.New("the replacement text is not content: the elements do not nest in it")
 	}
 	shift(reflect.ValueOf(doc.Root.Content), -len(contentOpen))
@@ -843,7 +843,7 @@ func parseDecls(s string) ([]types.Decl, error) {
 	if err != nil {
 		return nil, entitySyntaxError(err, len(declsOpen), n, "a declaration is not closed in it")
 	}
-	if doc.Doctype == nil || doc.Doctype.End != len(declsOpen)+n+2 {
+	if doc.Doctype == nil || int(doc.Doctype.End) != len(declsOpen)+n+2 {
 		return nil, errors.New("the replacement text is not a sequence of declarations")
 	}
 	shift(reflect.ValueOf(doc.Doctype.Subset), -len(declsOpen))

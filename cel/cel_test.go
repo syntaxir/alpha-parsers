@@ -244,7 +244,7 @@ func checkSpans(t testing.TB, src string, e types.Expr, bytes bool) {
 	var walk func(e types.Expr, parent cel.Span, after int) int
 	walk = func(e types.Expr, parent cel.Span, after int) int {
 		sp := cel.SpanOf(e)
-		if sp.Start < parent.Start || sp.End > parent.End || sp.Start < after || sp.End < sp.Start || sp.End > size {
+		if sp.Start < parent.Start || sp.End > parent.End || int(sp.Start) < after || sp.End < sp.Start || int(sp.End) > size {
 			t.Fatalf("%q: %T has span %v, outside %v or before %d", src, e, sp, parent, after)
 		}
 		switch e := e.(type) {
@@ -261,11 +261,11 @@ func checkSpans(t testing.TB, src string, e types.Expr, bytes bool) {
 				t.Fatalf("%q: %T span %v is %q, text %q", src, e, sp, slice(sp), e.TNode.Value)
 			}
 		}
-		end := sp.Start
+		end := int(sp.Start)
 		cel.Children(e, func(c types.Expr) { end = walk(c, sp, end) })
-		return sp.End
+		return int(sp.End)
 	}
-	walk(e, cel.Span{Start: 0, End: size}, 0)
+	walk(e, cel.Span{Start: 0, End: int32(size)}, 0)
 }
 
 // TestSpans checks the spans of every expression of the reference corpora, in both position units.

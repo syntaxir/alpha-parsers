@@ -50,7 +50,7 @@ func ParseFile(input string, unit ...PositionUnit) (*types.File, error) {
 		if len(unit) == 0 || unit[0] != Bytes {
 			pos = utf8.RuneCountInString(input[:pos])
 		}
-		return nil, locate(input, &SemanticError{Span: Span{Start: pos, End: pos}, Msg: "illegal UTF-8 encoding"}, unit)
+		return nil, locate(input, &SemanticError{Span: Span{Start: int32(pos), End: int32(pos)}, Msg: "illegal UTF-8 encoding"}, unit)
 	}
 	f, err := ParseValue(input, unitOptions(unit)...)
 	if err != nil {
@@ -108,7 +108,7 @@ func locate(input string, err error, unit []PositionUnit) error {
 	}
 	bytes := len(unit) > 0 && unit[0] == Bytes
 	e.Line, e.Col = 1, 1
-	rest, left := input, e.Start // left: the units of the position that remain in rest
+	rest, left := input, int(e.Start) // left: the units of the position that remain in rest
 	for left > 0 {
 		line := rest
 		nl := strings.IndexByte(rest, '\n')

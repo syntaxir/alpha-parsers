@@ -271,7 +271,7 @@ func TestParseValue(t *testing.T) {
 		{11, 12, []field{{"", 11, 11, false, ""}}},
 		{12, 21, []field{{"x", 12, 13, false, "x"}, {"\"y\nz\"", 14, 19, true, "y\nz"}, {"", 20, 20, false, ""}}},
 	}
-	if f.Start != 0 || f.End != len([]rune(in)) {
+	if f.Start != 0 || int(f.End) != len([]rune(in)) {
 		t.Errorf("file span %v", f.Span)
 	}
 	if len(f.Records) != len(want) {
@@ -279,7 +279,7 @@ func TestParseValue(t *testing.T) {
 	}
 	for i, r := range f.Records {
 		w := want[i]
-		if r.Start != w.start || r.End != w.end || len(r.Fields) != len(w.fields) {
+		if int(r.Start) != w.start || int(r.End) != w.end || len(r.Fields) != len(w.fields) {
 			t.Fatalf("record %d: %v with %d fields, want %d-%d with %d", i, r.Span, len(r.Fields), w.start, w.end, len(w.fields))
 		}
 		if r.Blank() != (i == 1) {
@@ -288,7 +288,7 @@ func TestParseValue(t *testing.T) {
 		var values []string
 		for j, fl := range r.Fields {
 			wf := w.fields[j]
-			if fl.TNode.Value != wf.text || fl.Start != wf.start || fl.End != wf.end || fl.Quoted() != wf.quoted || fl.Value() != wf.value {
+			if fl.TNode.Value != wf.text || int(fl.Start) != wf.start || int(fl.End) != wf.end || fl.Quoted() != wf.quoted || fl.Value() != wf.value {
 				t.Errorf("record %d field %d: %q %v quoted %v value %q, want %+v", i, j, fl.TNode.Value, fl.Span, fl.Quoted(), fl.Value(), wf)
 			}
 			values = append(values, wf.value)

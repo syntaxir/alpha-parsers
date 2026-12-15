@@ -364,7 +364,7 @@ func TestSpans(t *testing.T) {
 				if c == n {
 					return true
 				}
-				if sp.Start < parent.Start || sp.End > parent.End || sp.Start > sp.End || sp.End > len(src) {
+				if sp.Start < parent.Start || sp.End > parent.End || sp.Start > sp.End || int(sp.End) > len(src) {
 					t.Errorf("%s: %T spans %d-%d, outside %d-%d", in, c, sp.Start, sp.End, parent.Start, parent.End)
 					return false
 				}

@@ -126,8 +126,8 @@ func (*Sequence) isValue() {}
 
 func (v *Directive) TName() string           { return "Directive" }
 func (v *Directive) TText() (string, bool)   { return "", false }
-func (v *Directive) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Directive) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Directive) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Directive) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Directive) TKids() []any            { return nil }
 func (v *Directive) TStruct() bool           { return true }
 func (v *Directive) TFresh() bool            { return false }
@@ -164,8 +164,8 @@ func (v *Directive) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Document) TName() string           { return "Document" }
 func (v *Document) TText() (string, bool)   { return "", false }
-func (v *Document) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Document) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Document) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Document) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Document) TKids() []any            { return nil }
 func (v *Document) TStruct() bool           { return true }
 func (v *Document) TFresh() bool            { return false }
@@ -206,8 +206,8 @@ func (v *Document) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Mapping) TName() string           { return "Mapping" }
 func (v *Mapping) TText() (string, bool)   { return "", false }
-func (v *Mapping) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Mapping) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Mapping) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Mapping) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Mapping) TKids() []any            { return nil }
 func (v *Mapping) TStruct() bool           { return true }
 func (v *Mapping) TFresh() bool            { return false }
@@ -246,8 +246,8 @@ func (v *Mapping) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Pair) TName() string           { return "Pair" }
 func (v *Pair) TText() (string, bool)   { return "", false }
-func (v *Pair) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Pair) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Pair) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Pair) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Pair) TKids() []any            { return nil }
 func (v *Pair) TStruct() bool           { return true }
 func (v *Pair) TFresh() bool            { return false }
@@ -270,8 +270,8 @@ func (v *Pair) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Properties) TName() string           { return "Properties" }
 func (v *Properties) TText() (string, bool)   { return "", false }
-func (v *Properties) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Properties) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Properties) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Properties) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Properties) TKids() []any            { return nil }
 func (v *Properties) TStruct() bool           { return true }
 func (v *Properties) TFresh() bool            { return false }
@@ -294,8 +294,8 @@ func (v *Properties) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Scalar) TName() string           { return "Scalar" }
 func (v *Scalar) TText() (string, bool)   { return "", false }
-func (v *Scalar) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Scalar) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Scalar) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Scalar) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Scalar) TKids() []any            { return nil }
 func (v *Scalar) TStruct() bool           { return true }
 func (v *Scalar) TFresh() bool            { return false }
@@ -330,8 +330,8 @@ func (v *Scalar) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Sequence) TName() string           { return "Sequence" }
 func (v *Sequence) TText() (string, bool)   { return "", false }
-func (v *Sequence) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Sequence) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Sequence) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Sequence) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Sequence) TKids() []any            { return nil }
 func (v *Sequence) TStruct() bool           { return true }
 func (v *Sequence) TFresh() bool            { return false }
@@ -370,8 +370,8 @@ func (v *Sequence) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Stream) TName() string           { return "Stream" }
 func (v *Stream) TText() (string, bool)   { return "", false }
-func (v *Stream) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Stream) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Stream) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Stream) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Stream) TKids() []any            { return nil }
 func (v *Stream) TStruct() bool           { return true }
 func (v *Stream) TFresh() bool            { return false }
@@ -462,7 +462,7 @@ func tb4(v *Alias) any {
 // is no named node type. It is for generated parsers.
 var SXIRNodeTypes [6]uint16
 
-// SXIRSchema_25e3c4daf696f296 ties the parser package to this package: the parser refers to it once, so a
+// SXIRSchema_9bd25dbe6db9f004 ties the parser package to this package: the parser refers to it once, so a
 // parser and a types package generated from different schemas do not compile together.
 // It is for generated parsers; not a stable API.
-const SXIRSchema_25e3c4daf696f296 = 0
+const SXIRSchema_9bd25dbe6db9f004 = 0

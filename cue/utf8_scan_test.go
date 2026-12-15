@@ -51,7 +51,7 @@ func TestInvalidUTF8PositionsInLongInput(t *testing.T) {
 				if !errors.As(err, &se) {
 					t.Fatalf("%s: error %v; want SemanticError", mode.name, err)
 				}
-				if se.Start != mode.pos || se.End != mode.pos || se.Line != tc.line || se.Col != tc.col {
+				if int(se.Start) != mode.pos || int(se.End) != mode.pos || se.Line != tc.line || se.Col != tc.col {
 					t.Errorf("%s: error = %+v; want span [%d,%d), %d:%d", mode.name, *se, mode.pos, mode.pos, tc.line, tc.col)
 				}
 			}
@@ -87,7 +87,7 @@ func TestSemanticErrorLocationInLongInput(t *testing.T) {
 				if !errors.As(err, &se) {
 					t.Fatalf("error %v; want SemanticError", err)
 				}
-				if se.Start != mode.pos || se.Line != tc.line || se.Col != tc.col {
+				if int(se.Start) != mode.pos || se.Line != tc.line || se.Col != tc.col {
 					t.Errorf("error = %+v; want Start=%d, %d:%d", *se, mode.pos, tc.line, tc.col)
 				}
 			})

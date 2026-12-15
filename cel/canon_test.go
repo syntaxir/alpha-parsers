@@ -65,7 +65,7 @@ func (c *canon) call(off int, fn string, args ...types.Expr) {
 }
 
 func (c *canon) identOff(id *types.Ident) int {
-	off := id.Start
+	off := int(id.Start)
 	if id.Rooted() {
 		off = c.tok(off + 1)
 	}
@@ -112,7 +112,7 @@ func (c *canon) expr(e types.Expr) {
 	case *types.NullLit:
 		c.w("null@%d", e.Start)
 	case *types.Select:
-		dot := c.tok(cel.SpanOf(e.X).End)
+		dot := c.tok(int(cel.SpanOf(e.X).End))
 		if e.Optional {
 			c.w("(call@%d _?._ ", dot)
 			c.expr(e.X)
@@ -127,13 +127,13 @@ func (c *canon) expr(e types.Expr) {
 		if e.Optional {
 			fn = "_[?_]"
 		}
-		c.call(c.tok(cel.SpanOf(e.X).End), fn, e.X, e.Index)
+		c.call(c.tok(int(cel.SpanOf(e.X).End)), fn, e.X, e.Index)
 	case *types.Call:
 		name := e.Func.Name()
 		if e.Func.Rooted() {
 			name = "." + name
 		}
-		lparen := c.tok(e.Func.End)
+		lparen := c.tok(int(e.Func.End))
 		if e.Target == nil {
 			c.call(lparen, name, e.Args...)
 			return
@@ -165,7 +165,7 @@ func (c *canon) expr(e types.Expr) {
 		if e.Op.Value == "-" {
 			fn = "-_"
 		}
-		c.call(e.Op.Start, fn, inner)
+		c.call(int(e.Op.Start), fn, inner)
 	case *types.Binary:
 		fn := "_" + e.Op.Value + "_"
 		if e.Op.Value == "in" {
@@ -187,12 +187,12 @@ func (c *canon) expr(e types.Expr) {
 			for i, j := 0, len(terms)-1; i < j; i, j = i+1, j-1 {
 				terms[i], terms[j] = terms[j], terms[i]
 			}
-			c.call(first.Op.Start, fn, terms...)
+			c.call(int(first.Op.Start), fn, terms...)
 			return
 		}
-		c.call(e.Op.Start, fn, e.Left, e.Right)
+		c.call(int(e.Op.Start), fn, e.Left, e.Right)
 	case *types.Conditional:
-		c.call(c.tok(cel.SpanOf(e.Cond).End), "_?_:_", e.Cond, e.Then, e.Else)
+		c.call(c.tok(int(cel.SpanOf(e.Cond).End)), "_?_:_", e.Cond, e.Then, e.Else)
 	case *types.ListLit:
 		c.w("(list@%d", e.Start)
 		for _, el := range e.Elems {
@@ -211,7 +211,7 @@ func (c *canon) expr(e types.Expr) {
 			if en.Optional {
 				opt = "?"
 			}
-			c.w(" (%sentry@%d ", opt, c.tok(cel.SpanOf(en.Key).End))
+			c.w(" (%sentry@%d ", opt, c.tok(int(cel.SpanOf(en.Key).End)))
 			c.expr(en.Key)
 			c.b.WriteByte(' ')
 			c.expr(en.Value)
@@ -223,13 +223,13 @@ func (c *canon) expr(e types.Expr) {
 		if e.Type.Rooted() {
 			name = "." + name
 		}
-		c.w("(msg@%d %s", c.tok(e.Type.End), name)
+		c.w("(msg@%d %s", c.tok(int(e.Type.End)), name)
 		for _, f := range e.Fields {
 			opt := ""
 			if f.Optional {
 				opt = "?"
 			}
-			c.w(" (%sfield@%d %s ", opt, c.tok(f.Name.End), f.Name.Value())
+			c.w(" (%sfield@%d %s ", opt, c.tok(int(f.Name.End)), f.Name.Value())
 			c.expr(f.Value)
 			c.b.WriteByte(')')
 		}

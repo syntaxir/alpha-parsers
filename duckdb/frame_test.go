@@ -103,7 +103,7 @@ func TestFrameAST(t *testing.T) {
 				if unit == duckdb.CodePoints {
 					start, end = utf8.RuneCountInString(sql[:start]), utf8.RuneCountInString(sql[:end])
 				}
-				if f.Unit != frameUnit || f.Exclude != "EXCLUDE TIES" || f.Start_ == nil || f.Start_.Kind != "PRECEDING" || f.Span != (duckdb.Span{Start: start, End: end}) {
+				if f.Unit != frameUnit || f.Exclude != "EXCLUDE TIES" || f.Start_ == nil || f.Start_.Kind != "PRECEDING" || f.Span != (duckdb.Span{Start: int32(start), End: int32(end)}) {
 					t.Fatalf("%q: unexpected frame %#v", sql, f)
 				}
 				if tc.kind == "two" || tc.kind == "not" {

@@ -45,7 +45,7 @@ func TestInvalidUTF8Positions(t *testing.T) {
 					if f != nil || !errors.As(err, &se) {
 						t.Fatalf("ParseFile = %v, %v; want nil and SemanticError", f, err)
 					}
-					if se.Start != mode.pos || se.End != mode.pos || se.Line != tc.line || se.Col != tc.col || se.Msg != "illegal UTF-8 encoding" {
+					if int(se.Start) != mode.pos || int(se.End) != mode.pos || se.Line != tc.line || se.Col != tc.col || se.Msg != "illegal UTF-8 encoding" {
 						t.Errorf("error = %+v; want span [%d,%d), %d:%d, illegal UTF-8 encoding", *se, mode.pos, mode.pos, tc.line, tc.col)
 					}
 				})
@@ -64,7 +64,7 @@ func TestSemanticErrorColumnsWithUnicode(t *testing.T) {
 		if !errors.As(err, &se) {
 			t.Fatalf("error %v; want SemanticError", err)
 		}
-		if se.Start != tc.pos || se.Line != 1 || se.Col != 16 || se.Msg != `alias "X" redeclared in same scope` {
+		if int(se.Start) != tc.pos || se.Line != 1 || se.Col != 16 || se.Msg != `alias "X" redeclared in same scope` {
 			t.Errorf("%v: error = %+v; want Start=%d, 1:16, duplicate alias", tc.unit, *se, tc.pos)
 		}
 	}

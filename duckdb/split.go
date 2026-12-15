@@ -38,7 +38,7 @@ func SplitScript(input string, script *types.Script) []StatementText {
 		sp, _ := SpanOf(st)
 		for {
 			q = skipSpace(input, q)
-			if q < sp.Start && q < len(input) && input[q] == ';' {
+			if q < int(sp.Start) && q < len(input) && input[q] == ';' {
 				semi = q
 				q++
 				continue
@@ -48,7 +48,7 @@ func SplitScript(input string, script *types.Script) []StatementText {
 		start := semi + 1
 		end := len(input)
 		if i+1 < len(script.Statements) {
-			p := skipSpace(input, sp.End)
+			p := skipSpace(input, int(sp.End))
 			if p < len(input) && input[p] == ';' {
 				end = p
 			}

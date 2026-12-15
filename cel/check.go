@@ -101,7 +101,7 @@ func ParseExpr(input string, opts ...Option) (types.Expr, error) {
 	}
 	if err := Check(e, opts...); err != nil {
 		ce := err.(*CheckError)
-		ce.Line, ce.Col = lineCol(input, ce.Start)
+		ce.Line, ce.Col = lineCol(input, int(ce.Start))
 		return nil, ce
 	}
 	return e, nil

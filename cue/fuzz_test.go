@@ -44,11 +44,11 @@ func FuzzParse(f *testing.F) {
 		var walk func(x any, lo, hi int)
 		walk = func(x any, lo, hi int) {
 			sp := SpanOf(x)
-			if sp.Start < lo || sp.End > hi || sp.Start > sp.End {
+			if int(sp.Start) < lo || int(sp.End) > hi || sp.Start > sp.End {
 				t.Fatalf("%q: span %v of %T is not inside %d..%d", in, sp, x, lo, hi)
 			}
 			for _, ch := range children(x) {
-				walk(ch, sp.Start, sp.End)
+				walk(ch, int(sp.Start), int(sp.End))
 			}
 		}
 		walk(file, 0, n)

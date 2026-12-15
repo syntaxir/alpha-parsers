@@ -131,7 +131,7 @@ func Check(m *types.Module, src string, unit ...PositionUnit) error {
 			for _, id := range identifiersOf(n) {
 				switch NormalizeName(id) {
 				case "None", "True", "False":
-					err = fail(nodeSpan(n).Start, "identifier field can't represent '%s' constant", NormalizeName(id))
+					err = fail(int(nodeSpan(n).Start), "identifier field can't represent '%s' constant", NormalizeName(id))
 					return false
 				}
 			}
@@ -141,15 +141,15 @@ func Check(m *types.Module, src string, unit ...PositionUnit) error {
 			v, e := constValue(n.TNode.Value)
 			switch {
 			case e != nil:
-				err = fail(n.Start, "%s", strings.TrimPrefix(e.Error(), "python: "))
+				err = fail(int(n.Start), "%s", strings.TrimPrefix(e.Error(), "python: "))
 			case v.kind == kInt && isDecimal(n.TNode.Value):
 				if d := len(v.i.String()); d > 4300 {
-					err = fail(n.Start, "Exceeds the limit (4300 digits) for integer string conversion: value has %d digits", d)
+					err = fail(int(n.Start), "Exceeds the limit (4300 digits) for integer string conversion: value has %d digits", d)
 				}
 			}
 		case *types.FStringMiddle:
 			if _, e := decodeFStringText(n.TNode.Value, false); e != nil {
-				err = fail(n.Start, "%s", strings.TrimPrefix(e.Error(), "python: "))
+				err = fail(int(n.Start), "%s", strings.TrimPrefix(e.Error(), "python: "))
 			}
 		}
 		return true
@@ -262,9 +262,9 @@ func checkFuture(m *types.Module, fail func(int, string, ...any) error) error {
 		for _, a := range imp.Names {
 			switch {
 			case a.Name == "braces":
-				return fail(a.Start, "not a chance")
+				return fail(int(a.Start), "not a chance")
 			case !futureFeatures[a.Name]:
-				return fail(a.Start, "future feature %s is not defined", a.Name)
+				return fail(int(a.Start), "future feature %s is not defined", a.Name)
 			}
 		}
 	}
@@ -281,8 +281,8 @@ func checkBarry(m *types.Module, fail func(int, string, ...any) error) error {
 		case *types.ImportFrom:
 			if n.Level == 0 && n.Module == "__future__" {
 				for _, a := range n.Names {
-					if a.Name == "barry_as_FLUFL" && (barry < 0 || n.End < barry) {
-						barry = n.End
+					if a.Name == "barry_as_FLUFL" && (barry < 0 || int(n.End) < barry) {
+						barry = int(n.End)
 					}
 				}
 			}
@@ -296,12 +296,12 @@ func checkBarry(m *types.Module, fail func(int, string, ...any) error) error {
 		return true
 	})
 	for _, o := range ops {
-		after := barry >= 0 && o.Start >= barry
+		after := barry >= 0 && int(o.Start) >= barry
 		switch {
 		case o.Value == "<>" && !after:
-			return fail(o.Start, "invalid syntax")
+			return fail(int(o.Start), "invalid syntax")
 		case o.Value == "!=" && after:
-			return fail(o.Start, "with Barry as BDFL, use '<>' instead of '!='")
+			return fail(int(o.Start), "with Barry as BDFL, use '<>' instead of '!='")
 		}
 	}
 	return nil

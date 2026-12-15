@@ -24,7 +24,7 @@ import (
 func ToGoAST(fset *token.FileSet, filename, src string, f *types.File, mode Mode) *ast.File {
 	tf := fset.AddFile(filename, -1, len(src))
 	c := &converter{src: src, base: tf.Base()}
-	if f.Start != 0 || f.End != len(src) {
+	if f.Start != 0 || int(f.End) != len(src) {
 		panic(fmt.Sprintf("golang: ToGoAST: the file covers %d-%d of %d bytes; parse it with the Bytes unit", f.Start, f.End, len(src)))
 	}
 	c.lines(tf, mode)
@@ -109,7 +109,7 @@ func (c *converter) ident(id *types.Ident) *ast.Ident {
 	if id == nil {
 		return nil
 	}
-	return &ast.Ident{NamePos: c.pos(id.Start), Name: id.Value}
+	return &ast.Ident{NamePos: c.pos(int(id.Start)), Name: id.Value}
 }
 
 func (c *converter) idents(ids []*types.Ident) []*ast.Ident {
@@ -127,7 +127,7 @@ func (c *converter) basicLit(s Span, kind token.Token, text string) *ast.BasicLi
 	if kind == token.STRING && strings.HasPrefix(text, "`") && strings.Contains(text, "\r") {
 		text = strings.ReplaceAll(text, "\r", "") // as go/scanner does for raw strings
 	}
-	return &ast.BasicLit{ValuePos: c.pos(s.Start), ValueEnd: c.pos(s.End), Kind: kind, Value: text}
+	return &ast.BasicLit{ValuePos: c.pos(int(s.Start)), ValueEnd: c.pos(int(s.End)), Kind: kind, Value: text}
 }
 
 // --- Declarations ---
@@ -140,7 +140,7 @@ func (c *converter) decl(d types.Decl) ast.Decl {
 		fd := &ast.FuncDecl{
 			Recv: c.fieldList(d.Recv),
 			Name: c.ident(d.Name),
-			Type: c.funcType(d.Type, c.pos(d.Start)),
+			Type: c.funcType(d.Type, c.pos(int(d.Start))),
 		}
 		if d.Body != nil {
 			fd.Body = c.block(d.Body)
@@ -151,9 +151,9 @@ func (c *converter) decl(d types.Decl) ast.Decl {
 }
 
 func (c *converter) genDecl(d *types.GenDecl) *ast.GenDecl {
-	gd := &ast.GenDecl{TokPos: c.pos(d.Start), Tok: keyword(d.Tok)}
-	if p := c.next(d.Start + len(d.Tok)); c.src[p] == '(' {
-		gd.Lparen, gd.Rparen = c.pos(p), c.pos(d.End-1)
+	gd := &ast.GenDecl{TokPos: c.pos(int(d.Start)), Tok: keyword(d.Tok)}
+	if p := c.next(int(d.Start) + len(d.Tok)); c.src[p] == '(' {
+		gd.Lparen, gd.Rparen = c.pos(p), c.pos(int(d.End-1))
 	}
 	for _, s := range d.Specs {
 		gd.Specs = append(gd.Specs, c.spec(s))
@@ -172,7 +172,7 @@ func (c *converter) spec(s types.Spec) ast.Spec {
 	case *types.TypeSpec:
 		ts := &ast.TypeSpec{Name: c.ident(s.Name), TypeParams: c.fieldList(s.TypeParams), Type: c.expr(s.Type)}
 		if s.Assign != nil {
-			ts.Assign = c.pos(s.Assign.Start)
+			ts.Assign = c.pos(int(s.Assign.Start))
 		}
 		return ts
 	}
@@ -188,7 +188,7 @@ func (c *converter) fieldList(l *types.FieldList) *ast.FieldList {
 	fl := &ast.FieldList{}
 	// A list without parentheses (a single result type) has the range of its only field.
 	if len(l.List) != 1 || l.List[0].Start != l.Start {
-		fl.Opening, fl.Closing = c.pos(l.Start), c.pos(l.End-1)
+		fl.Opening, fl.Closing = c.pos(int(l.Start)), c.pos(int(l.End-1))
 	}
 	if len(l.List) > 0 {
 		fl.List = make([]*ast.Field, len(l.List))
@@ -248,51 +248,51 @@ func (c *converter) expr(e types.Expr) ast.Expr {
 	case *types.StringLit:
 		return c.basicLit(e.Span, token.STRING, e.TNode.Value)
 	case *types.Ellipsis:
-		return &ast.Ellipsis{Ellipsis: c.pos(e.Start), Elt: c.expr(e.Elt)}
+		return &ast.Ellipsis{Ellipsis: c.pos(int(e.Start)), Elt: c.expr(e.Elt)}
 	case *types.CompositeLit:
-		lbrace := e.Start
+		lbrace := int(e.Start)
 		if e.Type != nil {
 			lbrace = c.next(end(e.Type))
 		}
-		return &ast.CompositeLit{Type: c.expr(e.Type), Lbrace: c.pos(lbrace), Elts: c.exprs(e.Elts), Rbrace: c.pos(e.End - 1)}
+		return &ast.CompositeLit{Type: c.expr(e.Type), Lbrace: c.pos(lbrace), Elts: c.exprs(e.Elts), Rbrace: c.pos(int(e.End - 1))}
 	case *types.FuncLit:
-		return &ast.FuncLit{Type: c.funcType(e.Type, c.pos(e.Start)), Body: c.block(e.Body)}
+		return &ast.FuncLit{Type: c.funcType(e.Type, c.pos(int(e.Start))), Body: c.block(e.Body)}
 	case *types.ParenExpr:
-		return &ast.ParenExpr{Lparen: c.pos(e.Start), X: c.expr(e.X), Rparen: c.pos(e.End - 1)}
+		return &ast.ParenExpr{Lparen: c.pos(int(e.Start)), X: c.expr(e.X), Rparen: c.pos(int(e.End - 1))}
 	case *types.SelectorExpr:
 		return &ast.SelectorExpr{X: c.expr(e.X), Sel: c.ident(e.Sel)}
 	case *types.IndexExpr:
-		return &ast.IndexExpr{X: c.expr(e.X), Lbrack: c.pos(c.next(end(e.X))), Index: c.expr(e.Index), Rbrack: c.pos(e.End - 1)}
+		return &ast.IndexExpr{X: c.expr(e.X), Lbrack: c.pos(c.next(end(e.X))), Index: c.expr(e.Index), Rbrack: c.pos(int(e.End - 1))}
 	case *types.IndexListExpr:
-		return &ast.IndexListExpr{X: c.expr(e.X), Lbrack: c.pos(c.next(end(e.X))), Indices: c.exprs(e.Indices), Rbrack: c.pos(e.End - 1)}
+		return &ast.IndexListExpr{X: c.expr(e.X), Lbrack: c.pos(c.next(end(e.X))), Indices: c.exprs(e.Indices), Rbrack: c.pos(int(e.End - 1))}
 	case *types.SliceExpr:
 		return &ast.SliceExpr{X: c.expr(e.X), Lbrack: c.pos(c.next(end(e.X))), Low: c.expr(e.Low), High: c.expr(e.High),
-			Max: c.expr(e.Max), Slice3: e.Max != nil, Rbrack: c.pos(e.End - 1)}
+			Max: c.expr(e.Max), Slice3: e.Max != nil, Rbrack: c.pos(int(e.End - 1))}
 	case *types.TypeAssertExpr:
 		dot := c.next(end(e.X))
-		return &ast.TypeAssertExpr{X: c.expr(e.X), Lparen: c.pos(c.next(dot + 1)), Type: c.expr(e.Type), Rparen: c.pos(e.End - 1)}
+		return &ast.TypeAssertExpr{X: c.expr(e.X), Lparen: c.pos(c.next(dot + 1)), Type: c.expr(e.Type), Rparen: c.pos(int(e.End - 1))}
 	case *types.CallExpr:
-		call := &ast.CallExpr{Fun: c.expr(e.Fun), Lparen: c.pos(c.next(end(e.Fun))), Args: c.exprs(e.Args), Rparen: c.pos(e.End - 1)}
+		call := &ast.CallExpr{Fun: c.expr(e.Fun), Lparen: c.pos(c.next(end(e.Fun))), Args: c.exprs(e.Args), Rparen: c.pos(int(e.End - 1))}
 		if e.Ellipsis != nil {
-			call.Ellipsis = c.pos(e.Ellipsis.Start)
+			call.Ellipsis = c.pos(int(e.Ellipsis.Start))
 		}
 		return call
 	case *types.StarExpr:
-		return &ast.StarExpr{Star: c.pos(e.Start), X: c.expr(e.X)}
+		return &ast.StarExpr{Star: c.pos(int(e.Start)), X: c.expr(e.X)}
 	case *types.UnaryExpr:
-		return &ast.UnaryExpr{OpPos: c.pos(e.Start), Op: operator(e.Op), X: c.expr(e.X)}
+		return &ast.UnaryExpr{OpPos: c.pos(int(e.Start)), Op: operator(e.Op), X: c.expr(e.X)}
 	case *types.BinaryExpr:
 		return &ast.BinaryExpr{X: c.expr(e.X), OpPos: c.pos(c.next(end(e.X))), Op: operator(e.Op), Y: c.expr(e.Y)}
 	case *types.KeyValueExpr:
 		return &ast.KeyValueExpr{Key: c.expr(e.Key), Colon: c.pos(c.next(end(e.Key))), Value: c.expr(e.Value)}
 	case *types.ArrayType:
-		return &ast.ArrayType{Lbrack: c.pos(e.Start), Len: c.expr(e.Len), Elt: c.expr(e.Elt)}
+		return &ast.ArrayType{Lbrack: c.pos(int(e.Start)), Len: c.expr(e.Len), Elt: c.expr(e.Elt)}
 	case *types.StructType:
-		return &ast.StructType{Struct: c.pos(e.Start), Fields: c.fieldList(e.Fields)}
+		return &ast.StructType{Struct: c.pos(int(e.Start)), Fields: c.fieldList(e.Fields)}
 	case *types.FuncType:
-		return c.funcType(e, c.pos(e.Start))
+		return c.funcType(e, c.pos(int(e.Start)))
 	case *types.InterfaceType:
-		it := &ast.InterfaceType{Interface: c.pos(e.Start), Methods: c.fieldList(e.Methods)}
+		it := &ast.InterfaceType{Interface: c.pos(int(e.Start)), Methods: c.fieldList(e.Methods)}
 		for _, m := range it.Methods.List {
 			if ft, ok := m.Type.(*ast.FuncType); ok && len(m.Names) > 0 {
 				ft.Func = token.NoPos // a method has no "func"
@@ -300,12 +300,12 @@ func (c *converter) expr(e types.Expr) ast.Expr {
 		}
 		return it
 	case *types.MapType:
-		return &ast.MapType{Map: c.pos(e.Start), Key: c.expr(e.Key), Value: c.expr(e.Value)}
+		return &ast.MapType{Map: c.pos(int(e.Start)), Key: c.expr(e.Key), Value: c.expr(e.Value)}
 	case *types.ChanType:
-		ct := &ast.ChanType{Begin: c.pos(e.Start), Dir: ast.ChanDir(e.Dir), Value: c.expr(e.Value)}
+		ct := &ast.ChanType{Begin: c.pos(int(e.Start)), Dir: ast.ChanDir(e.Dir), Value: c.expr(e.Value)}
 		switch e.Dir {
 		case int(ast.SEND):
-			ct.Arrow = c.pos(c.next(e.Start + len("chan")))
+			ct.Arrow = c.pos(c.next(int(e.Start) + len("chan")))
 		case int(ast.RECV):
 			ct.Arrow = ct.Begin
 		}
@@ -317,7 +317,7 @@ func (c *converter) expr(e types.Expr) ast.Expr {
 // --- Statements ---
 
 func (c *converter) block(b *types.BlockStmt) *ast.BlockStmt {
-	return &ast.BlockStmt{Lbrace: c.pos(b.Start), List: c.stmts(b.List), Rbrace: c.pos(b.End - 1)}
+	return &ast.BlockStmt{Lbrace: c.pos(int(b.Start)), List: c.stmts(b.List), Rbrace: c.pos(int(b.End - 1))}
 }
 
 func (c *converter) stmts(ss []types.Stmt) []ast.Stmt {
@@ -338,9 +338,9 @@ func (c *converter) stmt(s types.Stmt) ast.Stmt {
 	case *types.DeclStmt:
 		return &ast.DeclStmt{Decl: c.genDecl(s.Decl)}
 	case *types.EmptyStmt:
-		return &ast.EmptyStmt{Semicolon: c.pos(s.Start), Implicit: s.Start == s.End}
+		return &ast.EmptyStmt{Semicolon: c.pos(int(s.Start)), Implicit: s.Start == s.End}
 	case *types.LabeledStmt:
-		return &ast.LabeledStmt{Label: c.ident(s.Label), Colon: c.pos(c.next(s.Label.End)), Stmt: c.stmt(s.Stmt)}
+		return &ast.LabeledStmt{Label: c.ident(s.Label), Colon: c.pos(c.next(int(s.Label.End))), Stmt: c.stmt(s.Stmt)}
 	case *types.ExprStmt:
 		return &ast.ExprStmt{X: c.expr(s.X)}
 	case *types.SendStmt:
@@ -350,49 +350,49 @@ func (c *converter) stmt(s types.Stmt) ast.Stmt {
 	case *types.AssignStmt:
 		return c.assign(s)
 	case *types.GoStmt:
-		return &ast.GoStmt{Go: c.pos(s.Start), Call: c.expr(s.Call).(*ast.CallExpr)}
+		return &ast.GoStmt{Go: c.pos(int(s.Start)), Call: c.expr(s.Call).(*ast.CallExpr)}
 	case *types.DeferStmt:
-		return &ast.DeferStmt{Defer: c.pos(s.Start), Call: c.expr(s.Call).(*ast.CallExpr)}
+		return &ast.DeferStmt{Defer: c.pos(int(s.Start)), Call: c.expr(s.Call).(*ast.CallExpr)}
 	case *types.ReturnStmt:
-		return &ast.ReturnStmt{Return: c.pos(s.Start), Results: c.exprs(s.Results)}
+		return &ast.ReturnStmt{Return: c.pos(int(s.Start)), Results: c.exprs(s.Results)}
 	case *types.BranchStmt:
-		return &ast.BranchStmt{TokPos: c.pos(s.Start), Tok: keyword(s.Tok), Label: c.ident(s.Label)}
+		return &ast.BranchStmt{TokPos: c.pos(int(s.Start)), Tok: keyword(s.Tok), Label: c.ident(s.Label)}
 	case *types.BlockStmt:
 		return c.block(s)
 	case *types.IfStmt:
-		is := &ast.IfStmt{If: c.pos(s.Start), Init: c.optStmt(s.Init), Cond: c.expr(s.Cond), Body: c.block(s.Body)}
+		is := &ast.IfStmt{If: c.pos(int(s.Start)), Init: c.optStmt(s.Init), Cond: c.expr(s.Cond), Body: c.block(s.Body)}
 		if s.Else != nil {
 			is.Else = c.stmt(s.Else)
 		}
 		return is
 	case *types.CaseClause:
-		cc := &ast.CaseClause{Case: c.pos(s.Start), List: c.exprs(s.List), Body: c.stmts(s.Body)}
+		cc := &ast.CaseClause{Case: c.pos(int(s.Start)), List: c.exprs(s.List), Body: c.stmts(s.Body)}
 		if len(s.List) > 0 {
 			cc.Colon = c.pos(c.next(end(s.List[len(s.List)-1])))
 		} else {
-			cc.Colon = c.pos(c.next(s.Start + len("default")))
+			cc.Colon = c.pos(c.next(int(s.Start) + len("default")))
 		}
 		return cc
 	case *types.SwitchStmt:
-		return &ast.SwitchStmt{Switch: c.pos(s.Start), Init: c.optStmt(s.Init), Tag: c.optExpr(s.Tag), Body: c.block(s.Body)}
+		return &ast.SwitchStmt{Switch: c.pos(int(s.Start)), Init: c.optStmt(s.Init), Tag: c.optExpr(s.Tag), Body: c.block(s.Body)}
 	case *types.TypeSwitchStmt:
-		return &ast.TypeSwitchStmt{Switch: c.pos(s.Start), Init: c.optStmt(s.Init), Assign: c.stmt(s.Assign), Body: c.block(s.Body)}
+		return &ast.TypeSwitchStmt{Switch: c.pos(int(s.Start)), Init: c.optStmt(s.Init), Assign: c.stmt(s.Assign), Body: c.block(s.Body)}
 	case *types.CommClause:
-		cc := &ast.CommClause{Case: c.pos(s.Start), Body: c.stmts(s.Body)}
+		cc := &ast.CommClause{Case: c.pos(int(s.Start)), Body: c.stmts(s.Body)}
 		if s.Comm != nil {
 			cc.Comm = c.stmt(s.Comm)
 			cc.Colon = c.pos(c.next(end(s.Comm)))
 		} else {
-			cc.Colon = c.pos(c.next(s.Start + len("default")))
+			cc.Colon = c.pos(c.next(int(s.Start) + len("default")))
 		}
 		return cc
 	case *types.SelectStmt:
-		return &ast.SelectStmt{Select: c.pos(s.Start), Body: c.block(s.Body)}
+		return &ast.SelectStmt{Select: c.pos(int(s.Start)), Body: c.block(s.Body)}
 	case *types.ForStmt:
-		return &ast.ForStmt{For: c.pos(s.Start), Init: c.optStmt(s.Init), Cond: c.optExpr(s.Cond), Post: c.optStmt(s.Post), Body: c.block(s.Body)}
+		return &ast.ForStmt{For: c.pos(int(s.Start)), Init: c.optStmt(s.Init), Cond: c.optExpr(s.Cond), Post: c.optStmt(s.Post), Body: c.block(s.Body)}
 	case *types.RangeStmt:
-		rs := &ast.RangeStmt{For: c.pos(s.Start), Key: c.optExpr(s.Key), Value: c.optExpr(s.Value), X: c.expr(s.X), Body: c.block(s.Body)}
-		rangePos := c.next(s.Start + len("for"))
+		rs := &ast.RangeStmt{For: c.pos(int(s.Start)), Key: c.optExpr(s.Key), Value: c.optExpr(s.Value), X: c.expr(s.X), Body: c.block(s.Body)}
+		rangePos := c.next(int(s.Start) + len("for"))
 		if s.Tok != "" {
 			last := s.Key
 			if s.Value != nil {

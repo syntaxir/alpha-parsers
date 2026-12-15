@@ -192,7 +192,7 @@ func shiftSpans(f *types.SourceFile, d int) {
 	Inspect(f, func(n ASTNode) bool {
 		if n != nil {
 			span := spanOf(n)
-			span.Start, span.End = max(span.Start-d, 0), max(span.End-d, 0)
+			span.Start, span.End = max(span.Start-int32(d), 0), max(span.End-int32(d), 0)
 		}
 		return true
 	})

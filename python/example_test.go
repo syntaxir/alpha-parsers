@@ -114,7 +114,7 @@ func ExampleLineIndex() {
 	}
 	// Spans are in code points; CPython's columns are in UTF-8 bytes.
 	x := m.Body[0].(*types.Assign).Value.(*types.BinOp).Right.(*types.Name)
-	line, col := python.NewLineIndex(src).Position(x.Start)
+	line, col := python.NewLineIndex(src).Position(int(x.Start))
 	fmt.Println(x.Start, x.End, "is line", line, "column", col)
 	// Output: 10 11 is line 1 column 11
 }

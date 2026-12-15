@@ -62,7 +62,7 @@ func TestUTF8ScansMatchRuneLoops(t *testing.T) {
 				want := oracleInvalidPos(input, bytes)
 				_, err := ParseFile(input, unit...)
 				var se *SemanticError
-				if !errors.As(err, &se) || se.Start != want {
+				if !errors.As(err, &se) || int(se.Start) != want {
 					t.Fatalf("ParseFile(%q, bytes=%v) error = %v; want Start=%d", input, bytes, err, want)
 				}
 				if l, c := oracleLocate(input, want, bytes); se.Line != l || se.Col != c {
@@ -72,7 +72,7 @@ func TestUTF8ScansMatchRuneLoops(t *testing.T) {
 			// locate itself, at every position including past the end.
 			step := 1 + len(input)/200 // every position of short input, a sample of long input
 			for start := 0; start <= len(input)+1; start += step {
-				e := &SemanticError{Span: Span{Start: start, End: start}}
+				e := &SemanticError{Span: Span{Start: int32(start), End: int32(start)}}
 				locate(input, e, unit)
 				if l, c := oracleLocate(input, start, bytes); e.Line != l || e.Col != c {
 					t.Fatalf("locate(%q, %d, bytes=%v) = %d:%d; want %d:%d", input, start, bytes, e.Line, e.Col, l, c)

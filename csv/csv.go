@@ -121,7 +121,7 @@ func Table(input string) (header []string, rows [][]string, err error) {
 		case want < 0:
 			want = len(r.Fields)
 		case len(r.Fields) != want:
-			start := r.Start
+			start := int(r.Start)
 			if unit == CodePoints {
 				start = byteOffset(input, start)
 			}

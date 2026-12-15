@@ -24,9 +24,9 @@ func Comments(src string, unit ...PositionUnit) []Comment {
 	for i := range s.out {
 		c := &s.out[i]
 		n += runeCount(src[last:c.Start])
-		last = c.Start
-		c.End = n + runeCount(src[c.Start:c.End])
-		c.Start = n
+		last = int(c.Start)
+		c.End = int32(n + runeCount(src[c.Start:c.End]))
+		c.Start = int32(n)
 	}
 	return s.out
 }
@@ -63,7 +63,7 @@ func (s *commentScanner) code(depth int, attr bool) {
 				if strings.IndexByte(text, '\r') >= 0 {
 					text = strings.ReplaceAll(text, "\r", "")
 				}
-				s.out = append(s.out, Comment{Span{Start: start, End: start + len(src[start:s.i])}, text})
+				s.out = append(s.out, Comment{Span{Start: int32(start), End: int32(s.i)}, text})
 			}
 		case c == '"' || c == '\'' || c == '#':
 			j := s.i

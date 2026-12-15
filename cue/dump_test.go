@@ -40,10 +40,10 @@ func (d *dumper) open(kind string, x any) { d.w("(%s %d %d", kind, SpanOf(x).Sta
 func nodeEnd(x any) int {
 	switch x := x.(type) {
 	case *types.Bottom:
-		return x.Start + 1
+		return int(x.Start + 1)
 	case *types.String:
 		// The reference drops the carriage returns of a multi-line string from its text, and so shortens it.
-		return x.Start + len(refText(x.Text))
+		return int(x.Start) + len(refText(x.Text))
 	case *types.Interpolation:
 		return nodeEnd(x.Elts[len(x.Elts)-1])
 	case *types.BinaryExpr:
@@ -80,7 +80,7 @@ func nodeEnd(x any) int {
 			}
 		}
 	}
-	return SpanOf(x).End
+	return int(SpanOf(x).End)
 }
 
 func (d *dumper) decl(x types.Decl) {

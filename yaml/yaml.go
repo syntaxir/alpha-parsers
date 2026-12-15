@@ -199,7 +199,7 @@ func locate(input string, err error) error {
 	e.Line, e.Col = 1, 1
 	i := 0
 	for _, r := range input {
-		if i == e.Start {
+		if i == int(e.Start) {
 			break
 		}
 		if r == '\n' {

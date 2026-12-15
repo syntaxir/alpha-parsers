@@ -1622,8 +1622,8 @@ func (*ValuesRef) isTableRef()              {}
 
 func (v *AlterCmd) TName() string           { return "AlterCmd" }
 func (v *AlterCmd) TText() (string, bool)   { return "", false }
-func (v *AlterCmd) TSpan() (int, int)       { return v.Start, v.End }
-func (v *AlterCmd) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *AlterCmd) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *AlterCmd) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *AlterCmd) TKids() []any            { return nil }
 func (v *AlterCmd) TStruct() bool           { return true }
 func (v *AlterCmd) TFresh() bool            { return false }
@@ -1780,8 +1780,8 @@ func (v *AlterCmd) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *AlterDatabaseStmt) TName() string           { return "AlterDatabaseStmt" }
 func (v *AlterDatabaseStmt) TText() (string, bool)   { return "", false }
-func (v *AlterDatabaseStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *AlterDatabaseStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *AlterDatabaseStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *AlterDatabaseStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *AlterDatabaseStmt) TKids() []any            { return nil }
 func (v *AlterDatabaseStmt) TStruct() bool           { return true }
 func (v *AlterDatabaseStmt) TFresh() bool            { return false }
@@ -1808,8 +1808,8 @@ func (v *AlterDatabaseStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *AlterObjectSchemaStmt) TName() string           { return "AlterObjectSchemaStmt" }
 func (v *AlterObjectSchemaStmt) TText() (string, bool)   { return "", false }
-func (v *AlterObjectSchemaStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *AlterObjectSchemaStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *AlterObjectSchemaStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *AlterObjectSchemaStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *AlterObjectSchemaStmt) TKids() []any            { return nil }
 func (v *AlterObjectSchemaStmt) TStruct() bool           { return true }
 func (v *AlterObjectSchemaStmt) TFresh() bool            { return false }
@@ -1849,8 +1849,8 @@ func (v *AlterObjectSchemaStmt) TZeroField(c *rt.TActCtx, name string) (any, boo
 
 func (v *AlterSequenceStmt) TName() string           { return "AlterSequenceStmt" }
 func (v *AlterSequenceStmt) TText() (string, bool)   { return "", false }
-func (v *AlterSequenceStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *AlterSequenceStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *AlterSequenceStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *AlterSequenceStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *AlterSequenceStmt) TKids() []any            { return nil }
 func (v *AlterSequenceStmt) TStruct() bool           { return true }
 func (v *AlterSequenceStmt) TFresh() bool            { return false }
@@ -1894,8 +1894,8 @@ func (v *AlterSequenceStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *AlterTableStmt) TName() string           { return "AlterTableStmt" }
 func (v *AlterTableStmt) TText() (string, bool)   { return "", false }
-func (v *AlterTableStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *AlterTableStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *AlterTableStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *AlterTableStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *AlterTableStmt) TKids() []any            { return nil }
 func (v *AlterTableStmt) TStruct() bool           { return true }
 func (v *AlterTableStmt) TFresh() bool            { return false }
@@ -1953,8 +1953,8 @@ func (v *AlterTableStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *AnalyzeStmt) TName() string           { return "AnalyzeStmt" }
 func (v *AnalyzeStmt) TText() (string, bool)   { return "", false }
-func (v *AnalyzeStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *AnalyzeStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *AnalyzeStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *AnalyzeStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *AnalyzeStmt) TKids() []any            { return nil }
 func (v *AnalyzeStmt) TStruct() bool           { return true }
 func (v *AnalyzeStmt) TFresh() bool            { return false }
@@ -1993,8 +1993,8 @@ func (v *AnalyzeStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *AnyAll) TName() string           { return "AnyAll" }
 func (v *AnyAll) TText() (string, bool)   { return "", false }
-func (v *AnyAll) TSpan() (int, int)       { return v.Start, v.End }
-func (v *AnyAll) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *AnyAll) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *AnyAll) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *AnyAll) TKids() []any            { return nil }
 func (v *AnyAll) TStruct() bool           { return true }
 func (v *AnyAll) TFresh() bool            { return false }
@@ -2031,8 +2031,8 @@ func (v *AnyAll) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *ArrayDim) TName() string           { return "ArrayDim" }
 func (v *ArrayDim) TText() (string, bool)   { return "", false }
-func (v *ArrayDim) TSpan() (int, int)       { return v.Start, v.End }
-func (v *ArrayDim) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *ArrayDim) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *ArrayDim) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *ArrayDim) TKids() []any            { return nil }
 func (v *ArrayDim) TStruct() bool           { return true }
 func (v *ArrayDim) TFresh() bool            { return false }
@@ -2053,8 +2053,8 @@ func (v *ArrayDim) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *ArrayLit) TName() string           { return "ArrayLit" }
 func (v *ArrayLit) TText() (string, bool)   { return "", false }
-func (v *ArrayLit) TSpan() (int, int)       { return v.Start, v.End }
-func (v *ArrayLit) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *ArrayLit) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *ArrayLit) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *ArrayLit) TKids() []any            { return nil }
 func (v *ArrayLit) TStruct() bool           { return true }
 func (v *ArrayLit) TFresh() bool            { return false }
@@ -2089,8 +2089,8 @@ func (v *ArrayLit) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *ArraySubquery) TName() string           { return "ArraySubquery" }
 func (v *ArraySubquery) TText() (string, bool)   { return "", false }
-func (v *ArraySubquery) TSpan() (int, int)       { return v.Start, v.End }
-func (v *ArraySubquery) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *ArraySubquery) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *ArraySubquery) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *ArraySubquery) TKids() []any            { return nil }
 func (v *ArraySubquery) TStruct() bool           { return true }
 func (v *ArraySubquery) TFresh() bool            { return false }
@@ -2116,8 +2116,8 @@ func (v *ArraySubquery) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *AtClause) TName() string           { return "AtClause" }
 func (v *AtClause) TText() (string, bool)   { return "", false }
-func (v *AtClause) TSpan() (int, int)       { return v.Start, v.End }
-func (v *AtClause) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *AtClause) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *AtClause) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *AtClause) TKids() []any            { return nil }
 func (v *AtClause) TStruct() bool           { return true }
 func (v *AtClause) TFresh() bool            { return false }
@@ -2148,8 +2148,8 @@ func (v *AtClause) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *AtTimeZone) TName() string           { return "AtTimeZone" }
 func (v *AtTimeZone) TText() (string, bool)   { return "", false }
-func (v *AtTimeZone) TSpan() (int, int)       { return v.Start, v.End }
-func (v *AtTimeZone) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *AtTimeZone) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *AtTimeZone) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *AtTimeZone) TKids() []any            { return nil }
 func (v *AtTimeZone) TStruct() bool           { return true }
 func (v *AtTimeZone) TFresh() bool            { return false }
@@ -2172,8 +2172,8 @@ func (v *AtTimeZone) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *AttachStmt) TName() string           { return "AttachStmt" }
 func (v *AttachStmt) TText() (string, bool)   { return "", false }
-func (v *AttachStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *AttachStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *AttachStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *AttachStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *AttachStmt) TKids() []any            { return nil }
 func (v *AttachStmt) TStruct() bool           { return true }
 func (v *AttachStmt) TFresh() bool            { return false }
@@ -2218,8 +2218,8 @@ func (v *AttachStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *BaseTable) TName() string           { return "BaseTable" }
 func (v *BaseTable) TText() (string, bool)   { return "", false }
-func (v *BaseTable) TSpan() (int, int)       { return v.Start, v.End }
-func (v *BaseTable) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *BaseTable) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *BaseTable) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *BaseTable) TKids() []any            { return nil }
 func (v *BaseTable) TStruct() bool           { return true }
 func (v *BaseTable) TFresh() bool            { return false }
@@ -2257,8 +2257,8 @@ func (v *BaseTable) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Between) TName() string           { return "Between" }
 func (v *Between) TText() (string, bool)   { return "", false }
-func (v *Between) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Between) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Between) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Between) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Between) TKids() []any            { return nil }
 func (v *Between) TStruct() bool           { return true }
 func (v *Between) TFresh() bool            { return false }
@@ -2287,8 +2287,8 @@ func (v *Between) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Binary) TName() string           { return "Binary" }
 func (v *Binary) TText() (string, bool)   { return "", false }
-func (v *Binary) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Binary) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Binary) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Binary) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Binary) TKids() []any            { return nil }
 func (v *Binary) TStruct() bool           { return true }
 func (v *Binary) TFresh() bool            { return false }
@@ -2313,8 +2313,8 @@ func (v *Binary) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *CTE) TName() string           { return "CTE" }
 func (v *CTE) TText() (string, bool)   { return "", false }
-func (v *CTE) TSpan() (int, int)       { return v.Start, v.End }
-func (v *CTE) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *CTE) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *CTE) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *CTE) TKids() []any            { return nil }
 func (v *CTE) TStruct() bool           { return true }
 func (v *CTE) TFresh() bool            { return false }
@@ -2371,8 +2371,8 @@ func (v *CTE) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *CallStmt) TName() string           { return "CallStmt" }
 func (v *CallStmt) TText() (string, bool)   { return "", false }
-func (v *CallStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *CallStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *CallStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *CallStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *CallStmt) TKids() []any            { return nil }
 func (v *CallStmt) TStruct() bool           { return true }
 func (v *CallStmt) TFresh() bool            { return false }
@@ -2398,8 +2398,8 @@ func (v *CallStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Case) TName() string           { return "Case" }
 func (v *Case) TText() (string, bool)   { return "", false }
-func (v *Case) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Case) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Case) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Case) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Case) TKids() []any            { return nil }
 func (v *Case) TStruct() bool           { return true }
 func (v *Case) TFresh() bool            { return false }
@@ -2438,8 +2438,8 @@ func (v *Case) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Cast) TName() string           { return "Cast" }
 func (v *Cast) TText() (string, bool)   { return "", false }
-func (v *Cast) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Cast) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Cast) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Cast) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Cast) TKids() []any            { return nil }
 func (v *Cast) TStruct() bool           { return true }
 func (v *Cast) TFresh() bool            { return false }
@@ -2471,8 +2471,8 @@ func (v *Cast) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *CheckpointStmt) TName() string           { return "CheckpointStmt" }
 func (v *CheckpointStmt) TText() (string, bool)   { return "", false }
-func (v *CheckpointStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *CheckpointStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *CheckpointStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *CheckpointStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *CheckpointStmt) TKids() []any            { return nil }
 func (v *CheckpointStmt) TStruct() bool           { return true }
 func (v *CheckpointStmt) TFresh() bool            { return false }
@@ -2495,8 +2495,8 @@ func (v *CheckpointStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *ColDef) TName() string           { return "ColDef" }
 func (v *ColDef) TText() (string, bool)   { return "", false }
-func (v *ColDef) TSpan() (int, int)       { return v.Start, v.End }
-func (v *ColDef) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *ColDef) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *ColDef) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *ColDef) TKids() []any            { return nil }
 func (v *ColDef) TStruct() bool           { return true }
 func (v *ColDef) TFresh() bool            { return false }
@@ -2526,8 +2526,8 @@ func (v *ColDef) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Collate) TName() string           { return "Collate" }
 func (v *Collate) TText() (string, bool)   { return "", false }
-func (v *Collate) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Collate) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Collate) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Collate) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Collate) TKids() []any            { return nil }
 func (v *Collate) TStruct() bool           { return true }
 func (v *Collate) TFresh() bool            { return false }
@@ -2555,8 +2555,8 @@ func (v *Collate) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *ColumnConstraint) TName() string           { return "ColumnConstraint" }
 func (v *ColumnConstraint) TText() (string, bool)   { return "", false }
-func (v *ColumnConstraint) TSpan() (int, int)       { return v.Start, v.End }
-func (v *ColumnConstraint) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *ColumnConstraint) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *ColumnConstraint) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *ColumnConstraint) TKids() []any            { return nil }
 func (v *ColumnConstraint) TStruct() bool           { return true }
 func (v *ColumnConstraint) TFresh() bool            { return false }
@@ -2611,8 +2611,8 @@ func (v *ColumnConstraint) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *ColumnDef) TName() string           { return "ColumnDef" }
 func (v *ColumnDef) TText() (string, bool)   { return "", false }
-func (v *ColumnDef) TSpan() (int, int)       { return v.Start, v.End }
-func (v *ColumnDef) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *ColumnDef) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *ColumnDef) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *ColumnDef) TKids() []any            { return nil }
 func (v *ColumnDef) TStruct() bool           { return true }
 func (v *ColumnDef) TFresh() bool            { return false }
@@ -2653,8 +2653,8 @@ func (v *ColumnDef) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *ColumnRef) TName() string           { return "ColumnRef" }
 func (v *ColumnRef) TText() (string, bool)   { return "", false }
-func (v *ColumnRef) TSpan() (int, int)       { return v.Start, v.End }
-func (v *ColumnRef) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *ColumnRef) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *ColumnRef) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *ColumnRef) TKids() []any            { return nil }
 func (v *ColumnRef) TStruct() bool           { return true }
 func (v *ColumnRef) TFresh() bool            { return false }
@@ -2689,8 +2689,8 @@ func (v *ColumnRef) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *ColumnsExpr) TName() string           { return "ColumnsExpr" }
 func (v *ColumnsExpr) TText() (string, bool)   { return "", false }
-func (v *ColumnsExpr) TSpan() (int, int)       { return v.Start, v.End }
-func (v *ColumnsExpr) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *ColumnsExpr) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *ColumnsExpr) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *ColumnsExpr) TKids() []any            { return nil }
 func (v *ColumnsExpr) TStruct() bool           { return true }
 func (v *ColumnsExpr) TFresh() bool            { return false }
@@ -2713,8 +2713,8 @@ func (v *ColumnsExpr) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *CommentStmt) TName() string           { return "CommentStmt" }
 func (v *CommentStmt) TText() (string, bool)   { return "", false }
-func (v *CommentStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *CommentStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *CommentStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *CommentStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *CommentStmt) TKids() []any            { return nil }
 func (v *CommentStmt) TStruct() bool           { return true }
 func (v *CommentStmt) TFresh() bool            { return false }
@@ -2749,8 +2749,8 @@ func (v *CommentStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *CopyDatabaseStmt) TName() string           { return "CopyDatabaseStmt" }
 func (v *CopyDatabaseStmt) TText() (string, bool)   { return "", false }
-func (v *CopyDatabaseStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *CopyDatabaseStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *CopyDatabaseStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *CopyDatabaseStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *CopyDatabaseStmt) TKids() []any            { return nil }
 func (v *CopyDatabaseStmt) TStruct() bool           { return true }
 func (v *CopyDatabaseStmt) TFresh() bool            { return false }
@@ -2783,8 +2783,8 @@ func (v *CopyDatabaseStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *CopyOption) TName() string           { return "CopyOption" }
 func (v *CopyOption) TText() (string, bool)   { return "", false }
-func (v *CopyOption) TSpan() (int, int)       { return v.Start, v.End }
-func (v *CopyOption) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *CopyOption) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *CopyOption) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *CopyOption) TKids() []any            { return nil }
 func (v *CopyOption) TStruct() bool           { return true }
 func (v *CopyOption) TFresh() bool            { return false }
@@ -2833,8 +2833,8 @@ func (v *CopyOption) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *CopyStmt) TName() string           { return "CopyStmt" }
 func (v *CopyStmt) TText() (string, bool)   { return "", false }
-func (v *CopyStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *CopyStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *CopyStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *CopyStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *CopyStmt) TKids() []any            { return nil }
 func (v *CopyStmt) TStruct() bool           { return true }
 func (v *CopyStmt) TFresh() bool            { return false }
@@ -2927,8 +2927,8 @@ func (v *CopyStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *CreateIndexStmt) TName() string           { return "CreateIndexStmt" }
 func (v *CreateIndexStmt) TText() (string, bool)   { return "", false }
-func (v *CreateIndexStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *CreateIndexStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *CreateIndexStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *CreateIndexStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *CreateIndexStmt) TKids() []any            { return nil }
 func (v *CreateIndexStmt) TStruct() bool           { return true }
 func (v *CreateIndexStmt) TFresh() bool            { return false }
@@ -2998,8 +2998,8 @@ func (v *CreateIndexStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *CreateMacroStmt) TName() string           { return "CreateMacroStmt" }
 func (v *CreateMacroStmt) TText() (string, bool)   { return "", false }
-func (v *CreateMacroStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *CreateMacroStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *CreateMacroStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *CreateMacroStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *CreateMacroStmt) TKids() []any            { return nil }
 func (v *CreateMacroStmt) TStruct() bool           { return true }
 func (v *CreateMacroStmt) TFresh() bool            { return false }
@@ -3057,8 +3057,8 @@ func (v *CreateMacroStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *CreateSchemaStmt) TName() string           { return "CreateSchemaStmt" }
 func (v *CreateSchemaStmt) TText() (string, bool)   { return "", false }
-func (v *CreateSchemaStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *CreateSchemaStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *CreateSchemaStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *CreateSchemaStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *CreateSchemaStmt) TKids() []any            { return nil }
 func (v *CreateSchemaStmt) TStruct() bool           { return true }
 func (v *CreateSchemaStmt) TFresh() bool            { return false }
@@ -3104,8 +3104,8 @@ func (v *CreateSchemaStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *CreateSecretStmt) TName() string           { return "CreateSecretStmt" }
 func (v *CreateSecretStmt) TText() (string, bool)   { return "", false }
-func (v *CreateSecretStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *CreateSecretStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *CreateSecretStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *CreateSecretStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *CreateSecretStmt) TKids() []any            { return nil }
 func (v *CreateSecretStmt) TStruct() bool           { return true }
 func (v *CreateSecretStmt) TFresh() bool            { return false }
@@ -3158,8 +3158,8 @@ func (v *CreateSecretStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *CreateSequenceStmt) TName() string           { return "CreateSequenceStmt" }
 func (v *CreateSequenceStmt) TText() (string, bool)   { return "", false }
-func (v *CreateSequenceStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *CreateSequenceStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *CreateSequenceStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *CreateSequenceStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *CreateSequenceStmt) TKids() []any            { return nil }
 func (v *CreateSequenceStmt) TStruct() bool           { return true }
 func (v *CreateSequenceStmt) TFresh() bool            { return false }
@@ -3215,8 +3215,8 @@ func (v *CreateSequenceStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) 
 
 func (v *CreateTableAsStmt) TName() string           { return "CreateTableAsStmt" }
 func (v *CreateTableAsStmt) TText() (string, bool)   { return "", false }
-func (v *CreateTableAsStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *CreateTableAsStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *CreateTableAsStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *CreateTableAsStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *CreateTableAsStmt) TKids() []any            { return nil }
 func (v *CreateTableAsStmt) TStruct() bool           { return true }
 func (v *CreateTableAsStmt) TFresh() bool            { return false }
@@ -3314,8 +3314,8 @@ func (v *CreateTableAsStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *CreateTableStmt) TName() string           { return "CreateTableStmt" }
 func (v *CreateTableStmt) TText() (string, bool)   { return "", false }
-func (v *CreateTableStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *CreateTableStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *CreateTableStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *CreateTableStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *CreateTableStmt) TKids() []any            { return nil }
 func (v *CreateTableStmt) TStruct() bool           { return true }
 func (v *CreateTableStmt) TFresh() bool            { return false }
@@ -3407,8 +3407,8 @@ func (v *CreateTableStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *CreateTypeStmt) TName() string           { return "CreateTypeStmt" }
 func (v *CreateTypeStmt) TText() (string, bool)   { return "", false }
-func (v *CreateTypeStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *CreateTypeStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *CreateTypeStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *CreateTypeStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *CreateTypeStmt) TKids() []any            { return nil }
 func (v *CreateTypeStmt) TStruct() bool           { return true }
 func (v *CreateTypeStmt) TFresh() bool            { return false }
@@ -3470,8 +3470,8 @@ func (v *CreateTypeStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *CreateViewStmt) TName() string           { return "CreateViewStmt" }
 func (v *CreateViewStmt) TText() (string, bool)   { return "", false }
-func (v *CreateViewStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *CreateViewStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *CreateViewStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *CreateViewStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *CreateViewStmt) TKids() []any            { return nil }
 func (v *CreateViewStmt) TStruct() bool           { return true }
 func (v *CreateViewStmt) TFresh() bool            { return false }
@@ -3556,8 +3556,8 @@ func (v *CreateViewStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *DeallocateStmt) TName() string           { return "DeallocateStmt" }
 func (v *DeallocateStmt) TText() (string, bool)   { return "", false }
-func (v *DeallocateStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *DeallocateStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *DeallocateStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *DeallocateStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *DeallocateStmt) TKids() []any            { return nil }
 func (v *DeallocateStmt) TStruct() bool           { return true }
 func (v *DeallocateStmt) TFresh() bool            { return false }
@@ -3580,8 +3580,8 @@ func (v *DeallocateStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *DefElem) TName() string           { return "DefElem" }
 func (v *DefElem) TText() (string, bool)   { return "", false }
-func (v *DefElem) TSpan() (int, int)       { return v.Start, v.End }
-func (v *DefElem) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *DefElem) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *DefElem) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *DefElem) TKids() []any            { return nil }
 func (v *DefElem) TStruct() bool           { return true }
 func (v *DefElem) TFresh() bool            { return false }
@@ -3612,8 +3612,8 @@ func (v *DefElem) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *DeleteStmt) TName() string           { return "DeleteStmt" }
 func (v *DeleteStmt) TText() (string, bool)   { return "", false }
-func (v *DeleteStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *DeleteStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *DeleteStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *DeleteStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *DeleteStmt) TKids() []any            { return nil }
 func (v *DeleteStmt) TStruct() bool           { return true }
 func (v *DeleteStmt) TFresh() bool            { return false }
@@ -3677,8 +3677,8 @@ func (v *DeleteStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *DetachStmt) TName() string           { return "DetachStmt" }
 func (v *DetachStmt) TText() (string, bool)   { return "", false }
-func (v *DetachStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *DetachStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *DetachStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *DetachStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *DetachStmt) TKids() []any            { return nil }
 func (v *DetachStmt) TStruct() bool           { return true }
 func (v *DetachStmt) TFresh() bool            { return false }
@@ -3703,8 +3703,8 @@ func (v *DetachStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *DistinctClause) TName() string           { return "DistinctClause" }
 func (v *DistinctClause) TText() (string, bool)   { return "", false }
-func (v *DistinctClause) TSpan() (int, int)       { return v.Start, v.End }
-func (v *DistinctClause) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *DistinctClause) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *DistinctClause) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *DistinctClause) TKids() []any            { return nil }
 func (v *DistinctClause) TStruct() bool           { return true }
 func (v *DistinctClause) TFresh() bool            { return false }
@@ -3739,8 +3739,8 @@ func (v *DistinctClause) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *DistinctFrom) TName() string           { return "DistinctFrom" }
 func (v *DistinctFrom) TText() (string, bool)   { return "", false }
-func (v *DistinctFrom) TSpan() (int, int)       { return v.Start, v.End }
-func (v *DistinctFrom) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *DistinctFrom) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *DistinctFrom) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *DistinctFrom) TKids() []any            { return nil }
 func (v *DistinctFrom) TStruct() bool           { return true }
 func (v *DistinctFrom) TFresh() bool            { return false }
@@ -3765,8 +3765,8 @@ func (v *DistinctFrom) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *DropSecretStmt) TName() string           { return "DropSecretStmt" }
 func (v *DropSecretStmt) TText() (string, bool)   { return "", false }
-func (v *DropSecretStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *DropSecretStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *DropSecretStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *DropSecretStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *DropSecretStmt) TKids() []any            { return nil }
 func (v *DropSecretStmt) TStruct() bool           { return true }
 func (v *DropSecretStmt) TFresh() bool            { return false }
@@ -3801,8 +3801,8 @@ func (v *DropSecretStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *DropStmt) TName() string           { return "DropStmt" }
 func (v *DropStmt) TText() (string, bool)   { return "", false }
-func (v *DropStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *DropStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *DropStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *DropStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *DropStmt) TKids() []any            { return nil }
 func (v *DropStmt) TStruct() bool           { return true }
 func (v *DropStmt) TFresh() bool            { return false }
@@ -3855,8 +3855,8 @@ func (v *DropStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *ExecuteStmt) TName() string           { return "ExecuteStmt" }
 func (v *ExecuteStmt) TText() (string, bool)   { return "", false }
-func (v *ExecuteStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *ExecuteStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *ExecuteStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *ExecuteStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *ExecuteStmt) TKids() []any            { return nil }
 func (v *ExecuteStmt) TStruct() bool           { return true }
 func (v *ExecuteStmt) TFresh() bool            { return false }
@@ -3893,8 +3893,8 @@ func (v *ExecuteStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Exists) TName() string           { return "Exists" }
 func (v *Exists) TText() (string, bool)   { return "", false }
-func (v *Exists) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Exists) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Exists) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Exists) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Exists) TKids() []any            { return nil }
 func (v *Exists) TStruct() bool           { return true }
 func (v *Exists) TFresh() bool            { return false }
@@ -3920,8 +3920,8 @@ func (v *Exists) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *ExplainOption) TName() string           { return "ExplainOption" }
 func (v *ExplainOption) TText() (string, bool)   { return "", false }
-func (v *ExplainOption) TSpan() (int, int)       { return v.Start, v.End }
-func (v *ExplainOption) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *ExplainOption) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *ExplainOption) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *ExplainOption) TKids() []any            { return nil }
 func (v *ExplainOption) TStruct() bool           { return true }
 func (v *ExplainOption) TFresh() bool            { return false }
@@ -3954,8 +3954,8 @@ func (v *ExplainOption) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *ExplainStmt) TName() string           { return "ExplainStmt" }
 func (v *ExplainStmt) TText() (string, bool)   { return "", false }
-func (v *ExplainStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *ExplainStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *ExplainStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *ExplainStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *ExplainStmt) TKids() []any            { return nil }
 func (v *ExplainStmt) TStruct() bool           { return true }
 func (v *ExplainStmt) TFresh() bool            { return false }
@@ -4004,8 +4004,8 @@ func (v *ExplainStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *ExportStmt) TName() string           { return "ExportStmt" }
 func (v *ExportStmt) TText() (string, bool)   { return "", false }
-func (v *ExportStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *ExportStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *ExportStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *ExportStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *ExportStmt) TKids() []any            { return nil }
 func (v *ExportStmt) TStruct() bool           { return true }
 func (v *ExportStmt) TFresh() bool            { return false }
@@ -4060,8 +4060,8 @@ func (v *ExportStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *FieldStep) TName() string           { return "FieldStep" }
 func (v *FieldStep) TText() (string, bool)   { return "", false }
-func (v *FieldStep) TSpan() (int, int)       { return v.Start, v.End }
-func (v *FieldStep) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *FieldStep) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *FieldStep) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *FieldStep) TKids() []any            { return nil }
 func (v *FieldStep) TStruct() bool           { return true }
 func (v *FieldStep) TFresh() bool            { return false }
@@ -4100,8 +4100,8 @@ func (v *FieldStep) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Frame) TName() string           { return "Frame" }
 func (v *Frame) TText() (string, bool)   { return "", false }
-func (v *Frame) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Frame) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Frame) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Frame) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Frame) TKids() []any            { return nil }
 func (v *Frame) TStruct() bool           { return true }
 func (v *Frame) TFresh() bool            { return false }
@@ -4143,8 +4143,8 @@ func (v *Frame) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *FrameBound) TName() string           { return "FrameBound" }
 func (v *FrameBound) TText() (string, bool)   { return "", false }
-func (v *FrameBound) TSpan() (int, int)       { return v.Start, v.End }
-func (v *FrameBound) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *FrameBound) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *FrameBound) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *FrameBound) TKids() []any            { return nil }
 func (v *FrameBound) TStruct() bool           { return true }
 func (v *FrameBound) TFresh() bool            { return false }
@@ -4175,8 +4175,8 @@ func (v *FrameBound) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *FuncCall) TName() string           { return "FuncCall" }
 func (v *FuncCall) TText() (string, bool)   { return "", false }
-func (v *FuncCall) TSpan() (int, int)       { return v.Start, v.End }
-func (v *FuncCall) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *FuncCall) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *FuncCall) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *FuncCall) TKids() []any            { return nil }
 func (v *FuncCall) TStruct() bool           { return true }
 func (v *FuncCall) TFresh() bool            { return false }
@@ -4244,8 +4244,8 @@ func (v *FuncCall) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *FuncTable) TName() string           { return "FuncTable" }
 func (v *FuncTable) TText() (string, bool)   { return "", false }
-func (v *FuncTable) TSpan() (int, int)       { return v.Start, v.End }
-func (v *FuncTable) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *FuncTable) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *FuncTable) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *FuncTable) TKids() []any            { return nil }
 func (v *FuncTable) TStruct() bool           { return true }
 func (v *FuncTable) TFresh() bool            { return false }
@@ -4292,8 +4292,8 @@ func (v *FuncTable) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *GeneratedColumn) TName() string           { return "GeneratedColumn" }
 func (v *GeneratedColumn) TText() (string, bool)   { return "", false }
-func (v *GeneratedColumn) TSpan() (int, int)       { return v.Start, v.End }
-func (v *GeneratedColumn) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *GeneratedColumn) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *GeneratedColumn) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *GeneratedColumn) TKids() []any            { return nil }
 func (v *GeneratedColumn) TStruct() bool           { return true }
 func (v *GeneratedColumn) TFresh() bool            { return false }
@@ -4346,8 +4346,8 @@ func (v *GeneratedColumn) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *GenericAlterOption) TName() string           { return "GenericAlterOption" }
 func (v *GenericAlterOption) TText() (string, bool)   { return "", false }
-func (v *GenericAlterOption) TSpan() (int, int)       { return v.Start, v.End }
-func (v *GenericAlterOption) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *GenericAlterOption) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *GenericAlterOption) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *GenericAlterOption) TKids() []any            { return nil }
 func (v *GenericAlterOption) TStruct() bool           { return true }
 func (v *GenericAlterOption) TFresh() bool            { return false }
@@ -4380,8 +4380,8 @@ func (v *GenericAlterOption) TZeroField(c *rt.TActCtx, name string) (any, bool) 
 
 func (v *GenericOption) TName() string           { return "GenericOption" }
 func (v *GenericOption) TText() (string, bool)   { return "", false }
-func (v *GenericOption) TSpan() (int, int)       { return v.Start, v.End }
-func (v *GenericOption) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *GenericOption) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *GenericOption) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *GenericOption) TKids() []any            { return nil }
 func (v *GenericOption) TStruct() bool           { return true }
 func (v *GenericOption) TFresh() bool            { return false }
@@ -4404,8 +4404,8 @@ func (v *GenericOption) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *GroupBy) TName() string           { return "GroupBy" }
 func (v *GroupBy) TText() (string, bool)   { return "", false }
-func (v *GroupBy) TSpan() (int, int)       { return v.Start, v.End }
-func (v *GroupBy) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *GroupBy) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *GroupBy) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *GroupBy) TKids() []any            { return nil }
 func (v *GroupBy) TStruct() bool           { return true }
 func (v *GroupBy) TFresh() bool            { return false }
@@ -4442,8 +4442,8 @@ func (v *GroupBy) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Grouping) TName() string           { return "Grouping" }
 func (v *Grouping) TText() (string, bool)   { return "", false }
-func (v *Grouping) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Grouping) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Grouping) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Grouping) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Grouping) TKids() []any            { return nil }
 func (v *Grouping) TStruct() bool           { return true }
 func (v *Grouping) TFresh() bool            { return false }
@@ -4488,8 +4488,8 @@ func (v *Grouping) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *GroupingSet) TName() string           { return "GroupingSet" }
 func (v *GroupingSet) TText() (string, bool)   { return "", false }
-func (v *GroupingSet) TSpan() (int, int)       { return v.Start, v.End }
-func (v *GroupingSet) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *GroupingSet) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *GroupingSet) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *GroupingSet) TKids() []any            { return nil }
 func (v *GroupingSet) TStruct() bool           { return true }
 func (v *GroupingSet) TFresh() bool            { return false }
@@ -4534,8 +4534,8 @@ func (v *GroupingSet) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *ImportStmt) TName() string           { return "ImportStmt" }
 func (v *ImportStmt) TText() (string, bool)   { return "", false }
-func (v *ImportStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *ImportStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *ImportStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *ImportStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *ImportStmt) TKids() []any            { return nil }
 func (v *ImportStmt) TStruct() bool           { return true }
 func (v *ImportStmt) TFresh() bool            { return false }
@@ -4556,8 +4556,8 @@ func (v *ImportStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *In) TName() string           { return "In" }
 func (v *In) TText() (string, bool)   { return "", false }
-func (v *In) TSpan() (int, int)       { return v.Start, v.End }
-func (v *In) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *In) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *In) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *In) TKids() []any            { return nil }
 func (v *In) TStruct() bool           { return true }
 func (v *In) TFresh() bool            { return false }
@@ -4600,8 +4600,8 @@ func (v *In) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *IndexElem) TName() string           { return "IndexElem" }
 func (v *IndexElem) TText() (string, bool)   { return "", false }
-func (v *IndexElem) TSpan() (int, int)       { return v.Start, v.End }
-func (v *IndexElem) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *IndexElem) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *IndexElem) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *IndexElem) TKids() []any            { return nil }
 func (v *IndexElem) TStruct() bool           { return true }
 func (v *IndexElem) TFresh() bool            { return false }
@@ -4640,8 +4640,8 @@ func (v *IndexElem) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *IndexStep) TName() string           { return "IndexStep" }
 func (v *IndexStep) TText() (string, bool)   { return "", false }
-func (v *IndexStep) TSpan() (int, int)       { return v.Start, v.End }
-func (v *IndexStep) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *IndexStep) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *IndexStep) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *IndexStep) TKids() []any            { return nil }
 func (v *IndexStep) TStruct() bool           { return true }
 func (v *IndexStep) TFresh() bool            { return false }
@@ -4662,8 +4662,8 @@ func (v *IndexStep) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Indirection) TName() string           { return "Indirection" }
 func (v *Indirection) TText() (string, bool)   { return "", false }
-func (v *Indirection) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Indirection) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Indirection) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Indirection) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Indirection) TKids() []any            { return nil }
 func (v *Indirection) TStruct() bool           { return true }
 func (v *Indirection) TFresh() bool            { return false }
@@ -4686,8 +4686,8 @@ func (v *Indirection) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *InsertStmt) TName() string           { return "InsertStmt" }
 func (v *InsertStmt) TText() (string, bool)   { return "", false }
-func (v *InsertStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *InsertStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *InsertStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *InsertStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *InsertStmt) TKids() []any            { return nil }
 func (v *InsertStmt) TStruct() bool           { return true }
 func (v *InsertStmt) TFresh() bool            { return false }
@@ -4773,8 +4773,8 @@ func (v *InsertStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *IntervalLit) TName() string           { return "IntervalLit" }
 func (v *IntervalLit) TText() (string, bool)   { return "", false }
-func (v *IntervalLit) TSpan() (int, int)       { return v.Start, v.End }
-func (v *IntervalLit) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *IntervalLit) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *IntervalLit) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *IntervalLit) TKids() []any            { return nil }
 func (v *IntervalLit) TStruct() bool           { return true }
 func (v *IntervalLit) TFresh() bool            { return false }
@@ -4797,8 +4797,8 @@ func (v *IntervalLit) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *IntoClause) TName() string           { return "IntoClause" }
 func (v *IntoClause) TText() (string, bool)   { return "", false }
-func (v *IntoClause) TSpan() (int, int)       { return v.Start, v.End }
-func (v *IntoClause) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *IntoClause) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *IntoClause) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *IntoClause) TKids() []any            { return nil }
 func (v *IntoClause) TStruct() bool           { return true }
 func (v *IntoClause) TFresh() bool            { return false }
@@ -4834,8 +4834,8 @@ func (v *IntoClause) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *IsExpr) TName() string           { return "IsExpr" }
 func (v *IsExpr) TText() (string, bool)   { return "", false }
-func (v *IsExpr) TSpan() (int, int)       { return v.Start, v.End }
-func (v *IsExpr) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *IsExpr) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *IsExpr) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *IsExpr) TKids() []any            { return nil }
 func (v *IsExpr) TStruct() bool           { return true }
 func (v *IsExpr) TFresh() bool            { return false }
@@ -4868,8 +4868,8 @@ func (v *IsExpr) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *IsOf) TName() string           { return "IsOf" }
 func (v *IsOf) TText() (string, bool)   { return "", false }
-func (v *IsOf) TSpan() (int, int)       { return v.Start, v.End }
-func (v *IsOf) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *IsOf) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *IsOf) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *IsOf) TKids() []any            { return nil }
 func (v *IsOf) TStruct() bool           { return true }
 func (v *IsOf) TFresh() bool            { return false }
@@ -4908,8 +4908,8 @@ func (v *IsOf) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Join) TName() string           { return "Join" }
 func (v *Join) TText() (string, bool)   { return "", false }
-func (v *Join) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Join) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Join) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Join) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Join) TKids() []any            { return nil }
 func (v *Join) TStruct() bool           { return true }
 func (v *Join) TFresh() bool            { return false }
@@ -4960,8 +4960,8 @@ func (v *Join) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Lambda) TName() string           { return "Lambda" }
 func (v *Lambda) TText() (string, bool)   { return "", false }
-func (v *Lambda) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Lambda) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Lambda) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Lambda) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Lambda) TKids() []any            { return nil }
 func (v *Lambda) TStruct() bool           { return true }
 func (v *Lambda) TFresh() bool            { return false }
@@ -5000,8 +5000,8 @@ func (v *Lambda) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Like) TName() string           { return "Like" }
 func (v *Like) TText() (string, bool)   { return "", false }
-func (v *Like) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Like) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Like) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Like) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Like) TKids() []any            { return nil }
 func (v *Like) TStruct() bool           { return true }
 func (v *Like) TFresh() bool            { return false }
@@ -5038,8 +5038,8 @@ func (v *Like) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *LimitClause) TName() string           { return "LimitClause" }
 func (v *LimitClause) TText() (string, bool)   { return "", false }
-func (v *LimitClause) TSpan() (int, int)       { return v.Start, v.End }
-func (v *LimitClause) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *LimitClause) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *LimitClause) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *LimitClause) TKids() []any            { return nil }
 func (v *LimitClause) TStruct() bool           { return true }
 func (v *LimitClause) TFresh() bool            { return false }
@@ -5078,8 +5078,8 @@ func (v *LimitClause) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *ListComp) TName() string           { return "ListComp" }
 func (v *ListComp) TText() (string, bool)   { return "", false }
-func (v *ListComp) TSpan() (int, int)       { return v.Start, v.End }
-func (v *ListComp) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *ListComp) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *ListComp) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *ListComp) TKids() []any            { return nil }
 func (v *ListComp) TStruct() bool           { return true }
 func (v *ListComp) TFresh() bool            { return false }
@@ -5120,8 +5120,8 @@ func (v *ListComp) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *ListLit) TName() string           { return "ListLit" }
 func (v *ListLit) TText() (string, bool)   { return "", false }
-func (v *ListLit) TSpan() (int, int)       { return v.Start, v.End }
-func (v *ListLit) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *ListLit) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *ListLit) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *ListLit) TKids() []any            { return nil }
 func (v *ListLit) TStruct() bool           { return true }
 func (v *ListLit) TFresh() bool            { return false }
@@ -5156,8 +5156,8 @@ func (v *ListLit) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *LoadStmt) TName() string           { return "LoadStmt" }
 func (v *LoadStmt) TText() (string, bool)   { return "", false }
-func (v *LoadStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *LoadStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *LoadStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *LoadStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *LoadStmt) TKids() []any            { return nil }
 func (v *LoadStmt) TStruct() bool           { return true }
 func (v *LoadStmt) TFresh() bool            { return false }
@@ -5186,8 +5186,8 @@ func (v *LoadStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *LockClause) TName() string           { return "LockClause" }
 func (v *LockClause) TText() (string, bool)   { return "", false }
-func (v *LockClause) TSpan() (int, int)       { return v.Start, v.End }
-func (v *LockClause) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *LockClause) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *LockClause) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *LockClause) TKids() []any            { return nil }
 func (v *LockClause) TStruct() bool           { return true }
 func (v *LockClause) TFresh() bool            { return false }
@@ -5236,8 +5236,8 @@ func (v *LockClause) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *MacroDef) TName() string           { return "MacroDef" }
 func (v *MacroDef) TText() (string, bool)   { return "", false }
-func (v *MacroDef) TSpan() (int, int)       { return v.Start, v.End }
-func (v *MacroDef) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *MacroDef) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *MacroDef) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *MacroDef) TKids() []any            { return nil }
 func (v *MacroDef) TStruct() bool           { return true }
 func (v *MacroDef) TFresh() bool            { return false }
@@ -5276,8 +5276,8 @@ func (v *MacroDef) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *MacroParam) TName() string           { return "MacroParam" }
 func (v *MacroParam) TText() (string, bool)   { return "", false }
-func (v *MacroParam) TSpan() (int, int)       { return v.Start, v.End }
-func (v *MacroParam) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *MacroParam) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *MacroParam) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *MacroParam) TKids() []any            { return nil }
 func (v *MacroParam) TStruct() bool           { return true }
 func (v *MacroParam) TFresh() bool            { return false }
@@ -5304,8 +5304,8 @@ func (v *MacroParam) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *MapEntry) TName() string           { return "MapEntry" }
 func (v *MapEntry) TText() (string, bool)   { return "", false }
-func (v *MapEntry) TSpan() (int, int)       { return v.Start, v.End }
-func (v *MapEntry) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *MapEntry) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *MapEntry) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *MapEntry) TKids() []any            { return nil }
 func (v *MapEntry) TStruct() bool           { return true }
 func (v *MapEntry) TFresh() bool            { return false }
@@ -5328,8 +5328,8 @@ func (v *MapEntry) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *MapLit) TName() string           { return "MapLit" }
 func (v *MapLit) TText() (string, bool)   { return "", false }
-func (v *MapLit) TSpan() (int, int)       { return v.Start, v.End }
-func (v *MapLit) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *MapLit) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *MapLit) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *MapLit) TKids() []any            { return nil }
 func (v *MapLit) TStruct() bool           { return true }
 func (v *MapLit) TFresh() bool            { return false }
@@ -5364,8 +5364,8 @@ func (v *MapLit) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *MergeAction) TName() string           { return "MergeAction" }
 func (v *MergeAction) TText() (string, bool)   { return "", false }
-func (v *MergeAction) TSpan() (int, int)       { return v.Start, v.End }
-func (v *MergeAction) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *MergeAction) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *MergeAction) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *MergeAction) TKids() []any            { return nil }
 func (v *MergeAction) TStruct() bool           { return true }
 func (v *MergeAction) TFresh() bool            { return false }
@@ -5452,8 +5452,8 @@ func (v *MergeAction) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *MergeStmt) TName() string           { return "MergeStmt" }
 func (v *MergeStmt) TText() (string, bool)   { return "", false }
-func (v *MergeStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *MergeStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *MergeStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *MergeStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *MergeStmt) TKids() []any            { return nil }
 func (v *MergeStmt) TStruct() bool           { return true }
 func (v *MergeStmt) TFresh() bool            { return false }
@@ -5533,8 +5533,8 @@ func (v *MergeStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *MergeWhen) TName() string           { return "MergeWhen" }
 func (v *MergeWhen) TText() (string, bool)   { return "", false }
-func (v *MergeWhen) TSpan() (int, int)       { return v.Start, v.End }
-func (v *MergeWhen) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *MergeWhen) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *MergeWhen) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *MergeWhen) TKids() []any            { return nil }
 func (v *MergeWhen) TStruct() bool           { return true }
 func (v *MergeWhen) TFresh() bool            { return false }
@@ -5574,8 +5574,8 @@ func (v *MergeWhen) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Name) TName() string           { return "Name" }
 func (v *Name) TText() (string, bool)   { return "", false }
-func (v *Name) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Name) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Name) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Name) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Name) TKids() []any            { return nil }
 func (v *Name) TStruct() bool           { return true }
 func (v *Name) TFresh() bool            { return false }
@@ -5610,8 +5610,8 @@ func (v *Name) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *NamedArg) TName() string           { return "NamedArg" }
 func (v *NamedArg) TText() (string, bool)   { return "", false }
-func (v *NamedArg) TSpan() (int, int)       { return v.Start, v.End }
-func (v *NamedArg) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *NamedArg) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *NamedArg) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *NamedArg) TKids() []any            { return nil }
 func (v *NamedArg) TStruct() bool           { return true }
 func (v *NamedArg) TFresh() bool            { return false }
@@ -5636,8 +5636,8 @@ func (v *NamedArg) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Not) TName() string           { return "Not" }
 func (v *Not) TText() (string, bool)   { return "", false }
-func (v *Not) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Not) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Not) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Not) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Not) TKids() []any            { return nil }
 func (v *Not) TStruct() bool           { return true }
 func (v *Not) TFresh() bool            { return false }
@@ -5658,8 +5658,8 @@ func (v *Not) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Number) TName() string           { return "Number" }
 func (v *Number) TText() (string, bool)   { return "", false }
-func (v *Number) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Number) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Number) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Number) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Number) TKids() []any            { return nil }
 func (v *Number) TStruct() bool           { return true }
 func (v *Number) TFresh() bool            { return false }
@@ -5688,8 +5688,8 @@ func (v *Number) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *OffsetClause) TName() string           { return "OffsetClause" }
 func (v *OffsetClause) TText() (string, bool)   { return "", false }
-func (v *OffsetClause) TSpan() (int, int)       { return v.Start, v.End }
-func (v *OffsetClause) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *OffsetClause) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *OffsetClause) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *OffsetClause) TKids() []any            { return nil }
 func (v *OffsetClause) TStruct() bool           { return true }
 func (v *OffsetClause) TFresh() bool            { return false }
@@ -5720,8 +5720,8 @@ func (v *OffsetClause) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *OnConflict) TName() string           { return "OnConflict" }
 func (v *OnConflict) TText() (string, bool)   { return "", false }
-func (v *OnConflict) TSpan() (int, int)       { return v.Start, v.End }
-func (v *OnConflict) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *OnConflict) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *OnConflict) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *OnConflict) TKids() []any            { return nil }
 func (v *OnConflict) TStruct() bool           { return true }
 func (v *OnConflict) TFresh() bool            { return false }
@@ -5780,8 +5780,8 @@ func (v *OnConflict) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *OrderBy) TName() string           { return "OrderBy" }
 func (v *OrderBy) TText() (string, bool)   { return "", false }
-func (v *OrderBy) TSpan() (int, int)       { return v.Start, v.End }
-func (v *OrderBy) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *OrderBy) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *OrderBy) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *OrderBy) TKids() []any            { return nil }
 func (v *OrderBy) TStruct() bool           { return true }
 func (v *OrderBy) TFresh() bool            { return false }
@@ -5832,8 +5832,8 @@ func (v *OrderBy) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Paren) TName() string           { return "Paren" }
 func (v *Paren) TText() (string, bool)   { return "", false }
-func (v *Paren) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Paren) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Paren) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Paren) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Paren) TKids() []any            { return nil }
 func (v *Paren) TStruct() bool           { return true }
 func (v *Paren) TFresh() bool            { return false }
@@ -5854,8 +5854,8 @@ func (v *Paren) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *ParenQuery) TName() string           { return "ParenQuery" }
 func (v *ParenQuery) TText() (string, bool)   { return "", false }
-func (v *ParenQuery) TSpan() (int, int)       { return v.Start, v.End }
-func (v *ParenQuery) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *ParenQuery) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *ParenQuery) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *ParenQuery) TKids() []any            { return nil }
 func (v *ParenQuery) TStruct() bool           { return true }
 func (v *ParenQuery) TFresh() bool            { return false }
@@ -5876,8 +5876,8 @@ func (v *ParenQuery) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *ParenTable) TName() string           { return "ParenTable" }
 func (v *ParenTable) TText() (string, bool)   { return "", false }
-func (v *ParenTable) TSpan() (int, int)       { return v.Start, v.End }
-func (v *ParenTable) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *ParenTable) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *ParenTable) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *ParenTable) TKids() []any            { return nil }
 func (v *ParenTable) TStruct() bool           { return true }
 func (v *ParenTable) TFresh() bool            { return false }
@@ -5902,8 +5902,8 @@ func (v *ParenTable) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *PartitionSorted) TName() string           { return "PartitionSorted" }
 func (v *PartitionSorted) TText() (string, bool)   { return "", false }
-func (v *PartitionSorted) TSpan() (int, int)       { return v.Start, v.End }
-func (v *PartitionSorted) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *PartitionSorted) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *PartitionSorted) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *PartitionSorted) TKids() []any            { return nil }
 func (v *PartitionSorted) TStruct() bool           { return true }
 func (v *PartitionSorted) TFresh() bool            { return false }
@@ -5940,8 +5940,8 @@ func (v *PartitionSorted) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *PivotColumn) TName() string           { return "PivotColumn" }
 func (v *PivotColumn) TText() (string, bool)   { return "", false }
-func (v *PivotColumn) TSpan() (int, int)       { return v.Start, v.End }
-func (v *PivotColumn) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *PivotColumn) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *PivotColumn) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *PivotColumn) TKids() []any            { return nil }
 func (v *PivotColumn) TStruct() bool           { return true }
 func (v *PivotColumn) TFresh() bool            { return false }
@@ -5982,8 +5982,8 @@ func (v *PivotColumn) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *PivotQuery) TName() string           { return "PivotQuery" }
 func (v *PivotQuery) TText() (string, bool)   { return "", false }
-func (v *PivotQuery) TSpan() (int, int)       { return v.Start, v.End }
-func (v *PivotQuery) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *PivotQuery) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *PivotQuery) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *PivotQuery) TKids() []any            { return nil }
 func (v *PivotQuery) TStruct() bool           { return true }
 func (v *PivotQuery) TFresh() bool            { return false }
@@ -6052,8 +6052,8 @@ func (v *PivotQuery) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *PivotRef) TName() string           { return "PivotRef" }
 func (v *PivotRef) TText() (string, bool)   { return "", false }
-func (v *PivotRef) TSpan() (int, int)       { return v.Start, v.End }
-func (v *PivotRef) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *PivotRef) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *PivotRef) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *PivotRef) TKids() []any            { return nil }
 func (v *PivotRef) TStruct() bool           { return true }
 func (v *PivotRef) TFresh() bool            { return false }
@@ -6124,8 +6124,8 @@ func (v *PivotRef) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *PivotValue) TName() string           { return "PivotValue" }
 func (v *PivotValue) TText() (string, bool)   { return "", false }
-func (v *PivotValue) TSpan() (int, int)       { return v.Start, v.End }
-func (v *PivotValue) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *PivotValue) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *PivotValue) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *PivotValue) TKids() []any            { return nil }
 func (v *PivotValue) TStruct() bool           { return true }
 func (v *PivotValue) TFresh() bool            { return false }
@@ -6178,8 +6178,8 @@ func (v *PivotValue) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *PositionalRef) TName() string           { return "PositionalRef" }
 func (v *PositionalRef) TText() (string, bool)   { return "", false }
-func (v *PositionalRef) TSpan() (int, int)       { return v.Start, v.End }
-func (v *PositionalRef) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *PositionalRef) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *PositionalRef) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *PositionalRef) TKids() []any            { return nil }
 func (v *PositionalRef) TStruct() bool           { return true }
 func (v *PositionalRef) TFresh() bool            { return false }
@@ -6205,8 +6205,8 @@ func (v *PositionalRef) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *PostfixOp) TName() string           { return "PostfixOp" }
 func (v *PostfixOp) TText() (string, bool)   { return "", false }
-func (v *PostfixOp) TSpan() (int, int)       { return v.Start, v.End }
-func (v *PostfixOp) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *PostfixOp) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *PostfixOp) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *PostfixOp) TKids() []any            { return nil }
 func (v *PostfixOp) TStruct() bool           { return true }
 func (v *PostfixOp) TFresh() bool            { return false }
@@ -6229,8 +6229,8 @@ func (v *PostfixOp) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *PragmaStmt) TName() string           { return "PragmaStmt" }
 func (v *PragmaStmt) TText() (string, bool)   { return "", false }
-func (v *PragmaStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *PragmaStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *PragmaStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *PragmaStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *PragmaStmt) TKids() []any            { return nil }
 func (v *PragmaStmt) TStruct() bool           { return true }
 func (v *PragmaStmt) TFresh() bool            { return false }
@@ -6285,8 +6285,8 @@ func (v *PragmaStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *PrepareStmt) TName() string           { return "PrepareStmt" }
 func (v *PrepareStmt) TText() (string, bool)   { return "", false }
-func (v *PrepareStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *PrepareStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *PrepareStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *PrepareStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *PrepareStmt) TKids() []any            { return nil }
 func (v *PrepareStmt) TStruct() bool           { return true }
 func (v *PrepareStmt) TFresh() bool            { return false }
@@ -6325,8 +6325,8 @@ func (v *PrepareStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Reference) TName() string           { return "Reference" }
 func (v *Reference) TText() (string, bool)   { return "", false }
-func (v *Reference) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Reference) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Reference) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Reference) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Reference) TKids() []any            { return nil }
 func (v *Reference) TStruct() bool           { return true }
 func (v *Reference) TFresh() bool            { return false }
@@ -6374,8 +6374,8 @@ func (v *Reference) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Reloption) TName() string           { return "Reloption" }
 func (v *Reloption) TText() (string, bool)   { return "", false }
-func (v *Reloption) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Reloption) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Reloption) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Reloption) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Reloption) TKids() []any            { return nil }
 func (v *Reloption) TStruct() bool           { return true }
 func (v *Reloption) TFresh() bool            { return false }
@@ -6405,8 +6405,8 @@ func (v *Reloption) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *RenameItem) TName() string           { return "RenameItem" }
 func (v *RenameItem) TText() (string, bool)   { return "", false }
-func (v *RenameItem) TSpan() (int, int)       { return v.Start, v.End }
-func (v *RenameItem) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *RenameItem) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *RenameItem) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *RenameItem) TKids() []any            { return nil }
 func (v *RenameItem) TStruct() bool           { return true }
 func (v *RenameItem) TFresh() bool            { return false }
@@ -6434,8 +6434,8 @@ func (v *RenameItem) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *RenameStmt) TName() string           { return "RenameStmt" }
 func (v *RenameStmt) TText() (string, bool)   { return "", false }
-func (v *RenameStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *RenameStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *RenameStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *RenameStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *RenameStmt) TKids() []any            { return nil }
 func (v *RenameStmt) TStruct() bool           { return true }
 func (v *RenameStmt) TFresh() bool            { return false }
@@ -6479,8 +6479,8 @@ func (v *RenameStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *ReplaceItem) TName() string           { return "ReplaceItem" }
 func (v *ReplaceItem) TText() (string, bool)   { return "", false }
-func (v *ReplaceItem) TSpan() (int, int)       { return v.Start, v.End }
-func (v *ReplaceItem) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *ReplaceItem) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *ReplaceItem) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *ReplaceItem) TKids() []any            { return nil }
 func (v *ReplaceItem) TStruct() bool           { return true }
 func (v *ReplaceItem) TFresh() bool            { return false }
@@ -6503,8 +6503,8 @@ func (v *ReplaceItem) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *ResetStmt) TName() string           { return "ResetStmt" }
 func (v *ResetStmt) TText() (string, bool)   { return "", false }
-func (v *ResetStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *ResetStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *ResetStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *ResetStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *ResetStmt) TKids() []any            { return nil }
 func (v *ResetStmt) TStruct() bool           { return true }
 func (v *ResetStmt) TFresh() bool            { return false }
@@ -6541,8 +6541,8 @@ func (v *ResetStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Row) TName() string           { return "Row" }
 func (v *Row) TText() (string, bool)   { return "", false }
-func (v *Row) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Row) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Row) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Row) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Row) TKids() []any            { return nil }
 func (v *Row) TStruct() bool           { return true }
 func (v *Row) TFresh() bool            { return false }
@@ -6579,8 +6579,8 @@ func (v *Row) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *RowsFromItem) TName() string           { return "RowsFromItem" }
 func (v *RowsFromItem) TText() (string, bool)   { return "", false }
-func (v *RowsFromItem) TSpan() (int, int)       { return v.Start, v.End }
-func (v *RowsFromItem) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *RowsFromItem) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *RowsFromItem) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *RowsFromItem) TKids() []any            { return nil }
 func (v *RowsFromItem) TStruct() bool           { return true }
 func (v *RowsFromItem) TFresh() bool            { return false }
@@ -6617,8 +6617,8 @@ func (v *RowsFromItem) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *SampleClause) TName() string           { return "SampleClause" }
 func (v *SampleClause) TText() (string, bool)   { return "", false }
-func (v *SampleClause) TSpan() (int, int)       { return v.Start, v.End }
-func (v *SampleClause) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *SampleClause) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *SampleClause) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *SampleClause) TKids() []any            { return nil }
 func (v *SampleClause) TStruct() bool           { return true }
 func (v *SampleClause) TFresh() bool            { return false }
@@ -6655,8 +6655,8 @@ func (v *SampleClause) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Script) TName() string           { return "Script" }
 func (v *Script) TText() (string, bool)   { return "", false }
-func (v *Script) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Script) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Script) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Script) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Script) TKids() []any            { return nil }
 func (v *Script) TStruct() bool           { return true }
 func (v *Script) TFresh() bool            { return false }
@@ -6691,8 +6691,8 @@ func (v *Script) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *SecretOption) TName() string           { return "SecretOption" }
 func (v *SecretOption) TText() (string, bool)   { return "", false }
-func (v *SecretOption) TSpan() (int, int)       { return v.Start, v.End }
-func (v *SecretOption) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *SecretOption) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *SecretOption) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *SecretOption) TKids() []any            { return nil }
 func (v *SecretOption) TStruct() bool           { return true }
 func (v *SecretOption) TFresh() bool            { return false }
@@ -6715,8 +6715,8 @@ func (v *SecretOption) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Select) TName() string           { return "Select" }
 func (v *Select) TText() (string, bool)   { return "", false }
-func (v *Select) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Select) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Select) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Select) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Select) TKids() []any            { return nil }
 func (v *Select) TStruct() bool           { return true }
 func (v *Select) TFresh() bool            { return false }
@@ -6761,8 +6761,8 @@ func (v *Select) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *SelectCore) TName() string           { return "SelectCore" }
 func (v *SelectCore) TText() (string, bool)   { return "", false }
-func (v *SelectCore) TSpan() (int, int)       { return v.Start, v.End }
-func (v *SelectCore) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *SelectCore) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *SelectCore) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *SelectCore) TKids() []any            { return nil }
 func (v *SelectCore) TStruct() bool           { return true }
 func (v *SelectCore) TFresh() bool            { return false }
@@ -6845,8 +6845,8 @@ func (v *SelectCore) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *SelectItem) TName() string           { return "SelectItem" }
 func (v *SelectItem) TText() (string, bool)   { return "", false }
-func (v *SelectItem) TSpan() (int, int)       { return v.Start, v.End }
-func (v *SelectItem) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *SelectItem) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *SelectItem) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *SelectItem) TKids() []any            { return nil }
 func (v *SelectItem) TStruct() bool           { return true }
 func (v *SelectItem) TFresh() bool            { return false }
@@ -6873,8 +6873,8 @@ func (v *SelectItem) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *SeqOption) TName() string           { return "SeqOption" }
 func (v *SeqOption) TText() (string, bool)   { return "", false }
-func (v *SeqOption) TSpan() (int, int)       { return v.Start, v.End }
-func (v *SeqOption) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *SeqOption) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *SeqOption) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *SeqOption) TKids() []any            { return nil }
 func (v *SeqOption) TStruct() bool           { return true }
 func (v *SeqOption) TFresh() bool            { return false }
@@ -6911,8 +6911,8 @@ func (v *SeqOption) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *SetClause) TName() string           { return "SetClause" }
 func (v *SetClause) TText() (string, bool)   { return "", false }
-func (v *SetClause) TSpan() (int, int)       { return v.Start, v.End }
-func (v *SetClause) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *SetClause) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *SetClause) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *SetClause) TKids() []any            { return nil }
 func (v *SetClause) TStruct() bool           { return true }
 func (v *SetClause) TFresh() bool            { return false }
@@ -6951,8 +6951,8 @@ func (v *SetClause) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *SetOp) TName() string           { return "SetOp" }
 func (v *SetOp) TText() (string, bool)   { return "", false }
-func (v *SetOp) TSpan() (int, int)       { return v.Start, v.End }
-func (v *SetOp) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *SetOp) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *SetOp) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *SetOp) TKids() []any            { return nil }
 func (v *SetOp) TStruct() bool           { return true }
 func (v *SetOp) TFresh() bool            { return false }
@@ -6991,8 +6991,8 @@ func (v *SetOp) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *SetStmt) TName() string           { return "SetStmt" }
 func (v *SetStmt) TText() (string, bool)   { return "", false }
-func (v *SetStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *SetStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *SetStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *SetStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *SetStmt) TKids() []any            { return nil }
 func (v *SetStmt) TStruct() bool           { return true }
 func (v *SetStmt) TFresh() bool            { return false }
@@ -7047,8 +7047,8 @@ func (v *SetStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *ShowStmt) TName() string           { return "ShowStmt" }
 func (v *ShowStmt) TText() (string, bool)   { return "", false }
-func (v *ShowStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *ShowStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *ShowStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *ShowStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *ShowStmt) TKids() []any            { return nil }
 func (v *ShowStmt) TStruct() bool           { return true }
 func (v *ShowStmt) TFresh() bool            { return false }
@@ -7091,8 +7091,8 @@ func (v *ShowStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *SliceStep) TName() string           { return "SliceStep" }
 func (v *SliceStep) TText() (string, bool)   { return "", false }
-func (v *SliceStep) TSpan() (int, int)       { return v.Start, v.End }
-func (v *SliceStep) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *SliceStep) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *SliceStep) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *SliceStep) TKids() []any            { return nil }
 func (v *SliceStep) TStruct() bool           { return true }
 func (v *SliceStep) TFresh() bool            { return false }
@@ -7119,8 +7119,8 @@ func (v *SliceStep) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *SortItem) TName() string           { return "SortItem" }
 func (v *SortItem) TText() (string, bool)   { return "", false }
-func (v *SortItem) TSpan() (int, int)       { return v.Start, v.End }
-func (v *SortItem) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *SortItem) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *SortItem) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *SortItem) TKids() []any            { return nil }
 func (v *SortItem) TStruct() bool           { return true }
 func (v *SortItem) TFresh() bool            { return false }
@@ -7159,8 +7159,8 @@ func (v *SortItem) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *SpecialCall) TName() string           { return "SpecialCall" }
 func (v *SpecialCall) TText() (string, bool)   { return "", false }
-func (v *SpecialCall) TSpan() (int, int)       { return v.Start, v.End }
-func (v *SpecialCall) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *SpecialCall) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *SpecialCall) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *SpecialCall) TKids() []any            { return nil }
 func (v *SpecialCall) TStruct() bool           { return true }
 func (v *SpecialCall) TFresh() bool            { return false }
@@ -7233,8 +7233,8 @@ func (v *SpecialCall) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Star) TName() string           { return "Star" }
 func (v *Star) TText() (string, bool)   { return "", false }
-func (v *Star) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Star) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Star) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Star) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Star) TKids() []any            { return nil }
 func (v *Star) TStruct() bool           { return true }
 func (v *Star) TFresh() bool            { return false }
@@ -7303,8 +7303,8 @@ func (v *Star) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *StructField) TName() string           { return "StructField" }
 func (v *StructField) TText() (string, bool)   { return "", false }
-func (v *StructField) TSpan() (int, int)       { return v.Start, v.End }
-func (v *StructField) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *StructField) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *StructField) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *StructField) TKids() []any            { return nil }
 func (v *StructField) TStruct() bool           { return true }
 func (v *StructField) TFresh() bool            { return false }
@@ -7327,8 +7327,8 @@ func (v *StructField) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *StructLit) TName() string           { return "StructLit" }
 func (v *StructLit) TText() (string, bool)   { return "", false }
-func (v *StructLit) TSpan() (int, int)       { return v.Start, v.End }
-func (v *StructLit) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *StructLit) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *StructLit) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *StructLit) TKids() []any            { return nil }
 func (v *StructLit) TStruct() bool           { return true }
 func (v *StructLit) TFresh() bool            { return false }
@@ -7363,8 +7363,8 @@ func (v *StructLit) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Subquery) TName() string           { return "Subquery" }
 func (v *Subquery) TText() (string, bool)   { return "", false }
-func (v *Subquery) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Subquery) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Subquery) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Subquery) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Subquery) TKids() []any            { return nil }
 func (v *Subquery) TStruct() bool           { return true }
 func (v *Subquery) TFresh() bool            { return false }
@@ -7390,8 +7390,8 @@ func (v *Subquery) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *SubqueryRef) TName() string           { return "SubqueryRef" }
 func (v *SubqueryRef) TText() (string, bool)   { return "", false }
-func (v *SubqueryRef) TSpan() (int, int)       { return v.Start, v.End }
-func (v *SubqueryRef) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *SubqueryRef) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *SubqueryRef) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *SubqueryRef) TKids() []any            { return nil }
 func (v *SubqueryRef) TStruct() bool           { return true }
 func (v *SubqueryRef) TFresh() bool            { return false }
@@ -7425,8 +7425,8 @@ func (v *SubqueryRef) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *TableAlias) TName() string           { return "TableAlias" }
 func (v *TableAlias) TText() (string, bool)   { return "", false }
-func (v *TableAlias) TSpan() (int, int)       { return v.Start, v.End }
-func (v *TableAlias) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *TableAlias) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *TableAlias) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *TableAlias) TKids() []any            { return nil }
 func (v *TableAlias) TStruct() bool           { return true }
 func (v *TableAlias) TFresh() bool            { return false }
@@ -7481,8 +7481,8 @@ func (v *TableAlias) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *TableConstraint) TName() string           { return "TableConstraint" }
 func (v *TableConstraint) TText() (string, bool)   { return "", false }
-func (v *TableConstraint) TSpan() (int, int)       { return v.Start, v.End }
-func (v *TableConstraint) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *TableConstraint) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *TableConstraint) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *TableConstraint) TKids() []any            { return nil }
 func (v *TableConstraint) TStruct() bool           { return true }
 func (v *TableConstraint) TFresh() bool            { return false }
@@ -7567,8 +7567,8 @@ func (v *TableConstraint) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *TableLike) TName() string           { return "TableLike" }
 func (v *TableLike) TText() (string, bool)   { return "", false }
-func (v *TableLike) TSpan() (int, int)       { return v.Start, v.End }
-func (v *TableLike) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *TableLike) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *TableLike) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *TableLike) TKids() []any            { return nil }
 func (v *TableLike) TStruct() bool           { return true }
 func (v *TableLike) TFresh() bool            { return false }
@@ -7610,8 +7610,8 @@ func (v *TableLike) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *TableQuery) TName() string           { return "TableQuery" }
 func (v *TableQuery) TText() (string, bool)   { return "", false }
-func (v *TableQuery) TSpan() (int, int)       { return v.Start, v.End }
-func (v *TableQuery) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *TableQuery) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *TableQuery) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *TableQuery) TKids() []any            { return nil }
 func (v *TableQuery) TStruct() bool           { return true }
 func (v *TableQuery) TFresh() bool            { return false }
@@ -7637,8 +7637,8 @@ func (v *TableQuery) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *TargetTable) TName() string           { return "TargetTable" }
 func (v *TargetTable) TText() (string, bool)   { return "", false }
-func (v *TargetTable) TSpan() (int, int)       { return v.Start, v.End }
-func (v *TargetTable) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *TargetTable) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *TargetTable) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *TargetTable) TKids() []any            { return nil }
 func (v *TargetTable) TStruct() bool           { return true }
 func (v *TargetTable) TFresh() bool            { return false }
@@ -7672,8 +7672,8 @@ func (v *TargetTable) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *TransactionStmt) TName() string           { return "TransactionStmt" }
 func (v *TransactionStmt) TText() (string, bool)   { return "", false }
-func (v *TransactionStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *TransactionStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *TransactionStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *TransactionStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *TransactionStmt) TKids() []any            { return nil }
 func (v *TransactionStmt) TStruct() bool           { return true }
 func (v *TransactionStmt) TFresh() bool            { return false }
@@ -7710,8 +7710,8 @@ func (v *TransactionStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Type) TName() string           { return "Type" }
 func (v *Type) TText() (string, bool)   { return "", false }
-func (v *Type) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Type) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Type) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Type) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Type) TKids() []any            { return nil }
 func (v *Type) TStruct() bool           { return true }
 func (v *Type) TFresh() bool            { return false }
@@ -7808,8 +7808,8 @@ func (v *Type) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *TypeField) TName() string           { return "TypeField" }
 func (v *TypeField) TText() (string, bool)   { return "", false }
-func (v *TypeField) TSpan() (int, int)       { return v.Start, v.End }
-func (v *TypeField) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *TypeField) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *TypeField) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *TypeField) TKids() []any            { return nil }
 func (v *TypeField) TStruct() bool           { return true }
 func (v *TypeField) TFresh() bool            { return false }
@@ -7837,8 +7837,8 @@ func (v *TypeField) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *TypedLit) TName() string           { return "TypedLit" }
 func (v *TypedLit) TText() (string, bool)   { return "", false }
-func (v *TypedLit) TSpan() (int, int)       { return v.Start, v.End }
-func (v *TypedLit) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *TypedLit) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *TypedLit) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *TypedLit) TKids() []any            { return nil }
 func (v *TypedLit) TStruct() bool           { return true }
 func (v *TypedLit) TFresh() bool            { return false }
@@ -7866,8 +7866,8 @@ func (v *TypedLit) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *Unary) TName() string           { return "Unary" }
 func (v *Unary) TText() (string, bool)   { return "", false }
-func (v *Unary) TSpan() (int, int)       { return v.Start, v.End }
-func (v *Unary) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *Unary) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *Unary) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *Unary) TKids() []any            { return nil }
 func (v *Unary) TStruct() bool           { return true }
 func (v *Unary) TFresh() bool            { return false }
@@ -7890,8 +7890,8 @@ func (v *Unary) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *UnpackExpr) TName() string           { return "UnpackExpr" }
 func (v *UnpackExpr) TText() (string, bool)   { return "", false }
-func (v *UnpackExpr) TSpan() (int, int)       { return v.Start, v.End }
-func (v *UnpackExpr) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *UnpackExpr) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *UnpackExpr) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *UnpackExpr) TKids() []any            { return nil }
 func (v *UnpackExpr) TStruct() bool           { return true }
 func (v *UnpackExpr) TFresh() bool            { return false }
@@ -7912,8 +7912,8 @@ func (v *UnpackExpr) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *UnpivotQuery) TName() string           { return "UnpivotQuery" }
 func (v *UnpivotQuery) TText() (string, bool)   { return "", false }
-func (v *UnpivotQuery) TSpan() (int, int)       { return v.Start, v.End }
-func (v *UnpivotQuery) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *UnpivotQuery) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *UnpivotQuery) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *UnpivotQuery) TKids() []any            { return nil }
 func (v *UnpivotQuery) TStruct() bool           { return true }
 func (v *UnpivotQuery) TFresh() bool            { return false }
@@ -7968,8 +7968,8 @@ func (v *UnpivotQuery) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *UnpivotRef) TName() string           { return "UnpivotRef" }
 func (v *UnpivotRef) TText() (string, bool)   { return "", false }
-func (v *UnpivotRef) TSpan() (int, int)       { return v.Start, v.End }
-func (v *UnpivotRef) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *UnpivotRef) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *UnpivotRef) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *UnpivotRef) TKids() []any            { return nil }
 func (v *UnpivotRef) TStruct() bool           { return true }
 func (v *UnpivotRef) TFresh() bool            { return false }
@@ -8026,8 +8026,8 @@ func (v *UnpivotRef) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *UnpivotValue) TName() string           { return "UnpivotValue" }
 func (v *UnpivotValue) TText() (string, bool)   { return "", false }
-func (v *UnpivotValue) TSpan() (int, int)       { return v.Start, v.End }
-func (v *UnpivotValue) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *UnpivotValue) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *UnpivotValue) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *UnpivotValue) TKids() []any            { return nil }
 func (v *UnpivotValue) TStruct() bool           { return true }
 func (v *UnpivotValue) TFresh() bool            { return false }
@@ -8078,8 +8078,8 @@ func (v *UnpivotValue) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *UpdateExtensionsStmt) TName() string           { return "UpdateExtensionsStmt" }
 func (v *UpdateExtensionsStmt) TText() (string, bool)   { return "", false }
-func (v *UpdateExtensionsStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *UpdateExtensionsStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *UpdateExtensionsStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *UpdateExtensionsStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *UpdateExtensionsStmt) TKids() []any            { return nil }
 func (v *UpdateExtensionsStmt) TStruct() bool           { return true }
 func (v *UpdateExtensionsStmt) TFresh() bool            { return false }
@@ -8116,8 +8116,8 @@ func (v *UpdateExtensionsStmt) TZeroField(c *rt.TActCtx, name string) (any, bool
 
 func (v *UpdateStmt) TName() string           { return "UpdateStmt" }
 func (v *UpdateStmt) TText() (string, bool)   { return "", false }
-func (v *UpdateStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *UpdateStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *UpdateStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *UpdateStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *UpdateStmt) TKids() []any            { return nil }
 func (v *UpdateStmt) TStruct() bool           { return true }
 func (v *UpdateStmt) TFresh() bool            { return false }
@@ -8195,8 +8195,8 @@ func (v *UpdateStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *UseStmt) TName() string           { return "UseStmt" }
 func (v *UseStmt) TText() (string, bool)   { return "", false }
-func (v *UseStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *UseStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *UseStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *UseStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *UseStmt) TKids() []any            { return nil }
 func (v *UseStmt) TStruct() bool           { return true }
 func (v *UseStmt) TFresh() bool            { return false }
@@ -8222,8 +8222,8 @@ func (v *UseStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *VacuumStmt) TName() string           { return "VacuumStmt" }
 func (v *VacuumStmt) TText() (string, bool)   { return "", false }
-func (v *VacuumStmt) TSpan() (int, int)       { return v.Start, v.End }
-func (v *VacuumStmt) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *VacuumStmt) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *VacuumStmt) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *VacuumStmt) TKids() []any            { return nil }
 func (v *VacuumStmt) TStruct() bool           { return true }
 func (v *VacuumStmt) TFresh() bool            { return false }
@@ -8284,8 +8284,8 @@ func (v *VacuumStmt) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *ValuesClause) TName() string           { return "ValuesClause" }
 func (v *ValuesClause) TText() (string, bool)   { return "", false }
-func (v *ValuesClause) TSpan() (int, int)       { return v.Start, v.End }
-func (v *ValuesClause) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *ValuesClause) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *ValuesClause) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *ValuesClause) TKids() []any            { return nil }
 func (v *ValuesClause) TStruct() bool           { return true }
 func (v *ValuesClause) TFresh() bool            { return false }
@@ -8320,8 +8320,8 @@ func (v *ValuesClause) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *ValuesRef) TName() string           { return "ValuesRef" }
 func (v *ValuesRef) TText() (string, bool)   { return "", false }
-func (v *ValuesRef) TSpan() (int, int)       { return v.Start, v.End }
-func (v *ValuesRef) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *ValuesRef) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *ValuesRef) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *ValuesRef) TKids() []any            { return nil }
 func (v *ValuesRef) TStruct() bool           { return true }
 func (v *ValuesRef) TFresh() bool            { return false }
@@ -8358,8 +8358,8 @@ func (v *ValuesRef) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *ValuesRow) TName() string           { return "ValuesRow" }
 func (v *ValuesRow) TText() (string, bool)   { return "", false }
-func (v *ValuesRow) TSpan() (int, int)       { return v.Start, v.End }
-func (v *ValuesRow) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *ValuesRow) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *ValuesRow) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *ValuesRow) TKids() []any            { return nil }
 func (v *ValuesRow) TStruct() bool           { return true }
 func (v *ValuesRow) TFresh() bool            { return false }
@@ -8394,8 +8394,8 @@ func (v *ValuesRow) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *When) TName() string           { return "When" }
 func (v *When) TText() (string, bool)   { return "", false }
-func (v *When) TSpan() (int, int)       { return v.Start, v.End }
-func (v *When) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *When) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *When) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *When) TKids() []any            { return nil }
 func (v *When) TStruct() bool           { return true }
 func (v *When) TFresh() bool            { return false }
@@ -8418,8 +8418,8 @@ func (v *When) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *WindowDef) TName() string           { return "WindowDef" }
 func (v *WindowDef) TText() (string, bool)   { return "", false }
-func (v *WindowDef) TSpan() (int, int)       { return v.Start, v.End }
-func (v *WindowDef) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *WindowDef) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *WindowDef) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *WindowDef) TKids() []any            { return nil }
 func (v *WindowDef) TStruct() bool           { return true }
 func (v *WindowDef) TFresh() bool            { return false }
@@ -8447,8 +8447,8 @@ func (v *WindowDef) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *WindowOver) TName() string           { return "WindowOver" }
 func (v *WindowOver) TText() (string, bool)   { return "", false }
-func (v *WindowOver) TSpan() (int, int)       { return v.Start, v.End }
-func (v *WindowOver) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *WindowOver) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *WindowOver) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *WindowOver) TKids() []any            { return nil }
 func (v *WindowOver) TStruct() bool           { return true }
 func (v *WindowOver) TFresh() bool            { return false }
@@ -8471,8 +8471,8 @@ func (v *WindowOver) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *WindowSpec) TName() string           { return "WindowSpec" }
 func (v *WindowSpec) TText() (string, bool)   { return "", false }
-func (v *WindowSpec) TSpan() (int, int)       { return v.Start, v.End }
-func (v *WindowSpec) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *WindowSpec) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *WindowSpec) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *WindowSpec) TKids() []any            { return nil }
 func (v *WindowSpec) TStruct() bool           { return true }
 func (v *WindowSpec) TFresh() bool            { return false }
@@ -8513,8 +8513,8 @@ func (v *WindowSpec) TZeroField(c *rt.TActCtx, name string) (any, bool) {
 
 func (v *With) TName() string           { return "With" }
 func (v *With) TText() (string, bool)   { return "", false }
-func (v *With) TSpan() (int, int)       { return v.Start, v.End }
-func (v *With) TSetSpan(start, end int) { v.Start, v.End = start, end }
+func (v *With) TSpan() (int, int)       { return int(v.Start), int(v.End) }
+func (v *With) TSetSpan(start, end int) { v.Start, v.End = int32(start), int32(end) }
 func (v *With) TKids() []any            { return nil }
 func (v *With) TStruct() bool           { return true }
 func (v *With) TFresh() bool            { return false }
@@ -8634,7 +8634,7 @@ func tb7(v *Param) any {
 // is no named node type. It is for generated parsers.
 var SXIRNodeTypes [9]uint16
 
-// SXIRSchema_b2197e83ff5d5e37 ties the parser package to this package: the parser refers to it once, so a
+// SXIRSchema_187e8c50eed69248 ties the parser package to this package: the parser refers to it once, so a
 // parser and a types package generated from different schemas do not compile together.
 // It is for generated parsers; not a stable API.
-const SXIRSchema_b2197e83ff5d5e37 = 0
+const SXIRSchema_187e8c50eed69248 = 0

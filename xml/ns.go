@@ -29,7 +29,7 @@ func (t *Tree) ResolveNamespaces() error {
 	for _, items := range [][]Item{t.Prolog, t.Epilog} {
 		for _, it := range items {
 			if pi, ok := it.(*types.PI); ok && strings.Contains(pi.Target.Value, ":") {
-				return r.errorf(pi.Start, -1, "the processing instruction target %s contains a colon", pi.Target.Value)
+				return r.errorf(int(pi.Start), -1, "the processing instruction target %s contains a colon", pi.Target.Value)
 			}
 		}
 	}
@@ -79,17 +79,17 @@ func (r *resolver) dtd() error {
 			var pos int
 			switch d := d.(type) {
 			case *types.EntityDecl:
-				name, pos = d.Name.Value, d.Start
+				name, pos = d.Name.Value, int(d.Start)
 			case *types.NotationDecl:
-				name, pos = d.Name.Value, d.Start
+				name, pos = d.Name.Value, int(d.Start)
 			case *types.PI:
-				name, pos = d.Target.Value, d.Start
+				name, pos = d.Target.Value, int(d.Start)
 			case *types.PERef:
 				if e := r.t.DTD.Params[d.Name()]; e != nil && e.decls != nil && !seen[e] {
 					seen[e] = true
 					at := ref
 					if at < 0 {
-						at = d.Start
+						at = int(d.Start)
 					}
 					if err := check(e.decls, at); err != nil {
 						return err
@@ -125,7 +125,7 @@ func qname(name string) (prefix, local string, ok bool) {
 }
 
 func (r *resolver) elem(el *Elem, scope *binding) error {
-	pos := el.Src.Start
+	pos := int(el.Src.Start)
 	for i := range el.Attrs {
 		a := &el.Attrs[i]
 		if a.Name == "xmlns" {
@@ -197,7 +197,7 @@ func (r *resolver) elem(el *Elem, scope *binding) error {
 			}
 		case *types.PI:
 			if strings.Contains(c.Target.Value, ":") {
-				return r.errorf(c.Start, el.ref, "the processing instruction target %s contains a colon", c.Target.Value)
+				return r.errorf(int(c.Start), el.ref, "the processing instruction target %s contains a colon", c.Target.Value)
 			}
 		}
 	}

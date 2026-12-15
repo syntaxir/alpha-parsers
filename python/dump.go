@@ -171,8 +171,8 @@ func hasAttributes(x any) bool {
 }
 
 func (d *dumper) addPosition(n *pnode, s Span) {
-	l, c := d.lines.Position(s.Start)
-	el, ec := d.lines.Position(s.End)
+	l, c := d.lines.Position(int(s.Start))
+	el, ec := d.lines.Position(int(s.End))
 	n.fields = append(n.fields, f("lineno", prepr(strconv.Itoa(l))), f("col_offset", prepr(strconv.Itoa(c))),
 		f("end_lineno", prepr(strconv.Itoa(el))), f("end_col_offset", prepr(strconv.Itoa(ec))))
 }
@@ -195,9 +195,9 @@ func (d *dumper) span(x any) Span {
 		v := d.extent(n.Value)
 		s = d.cover(s, v)
 		// The attributes of dotted names in patterns span their value only.
-		if e, ok := d.skipForward(v.End); ok && d.src[d.lines.Offset(e)] == '.' {
+		if e, ok := d.skipForward(int(v.End)); ok && d.src[d.lines.Offset(e)] == '.' {
 			if e, ok := d.skipForward(e + 1); ok {
-				s.End = max(s.End, d.pos(d.lines.Offset(e)+len(n.Attr)))
+				s.End = max(s.End, int32(d.pos(d.lines.Offset(e)+len(n.Attr))))
 			}
 		}
 	case *types.Subscript:
@@ -205,22 +205,22 @@ func (d *dumper) span(x any) Span {
 	case *types.Call:
 		s = d.cover(s, d.extent(n.Func))
 	case *types.FunctionDef:
-		s.Start = d.afterDecorators(s, n.DecoratorList)
+		s.Start = int32(d.afterDecorators(s, n.DecoratorList))
 	case *types.AsyncFunctionDef:
-		s.Start = d.afterDecorators(s, n.DecoratorList)
+		s.Start = int32(d.afterDecorators(s, n.DecoratorList))
 	case *types.ClassDef:
-		s.Start = d.afterDecorators(s, n.DecoratorList)
+		s.Start = int32(d.afterDecorators(s, n.DecoratorList))
 	}
 	switch x.(type) {
 	case *types.FunctionDef, *types.AsyncFunctionDef, *types.ClassDef, *types.For, *types.AsyncFor, *types.While, *types.If, *types.With, *types.AsyncWith, *types.MatchStmt,
 		*types.Try, *types.TryStar, *types.ExceptHandler:
 		// A compound statement ends with the ';' after its last statement.
-		i := d.lines.Offset(s.End)
+		i := d.lines.Offset(int(s.End))
 		for i < len(d.src) && (d.src[i] == ' ' || d.src[i] == '\t' || d.src[i] == '\f') {
 			i++
 		}
 		if i < len(d.src) && d.src[i] == ';' {
-			s.End = d.pos(i + 1)
+			s.End = int32(d.pos(i + 1))
 		}
 	}
 	d.spans[x] = s
@@ -238,12 +238,12 @@ func (d *dumper) cover(s Span, xs ...Span) Span {
 func (d *dumper) extent(x any) Span {
 	s := d.span(x)
 	for {
-		b, ok1 := d.skipBack(s.Start)
-		e, ok2 := d.skipForward(s.End)
+		b, ok1 := d.skipBack(int(s.Start))
+		e, ok2 := d.skipForward(int(s.End))
 		if !ok1 || !ok2 || d.src[d.lines.Offset(b-1)] != '(' || d.src[d.lines.Offset(e)] != ')' {
 			return s
 		}
-		s = Span{Start: b - 1, End: e + 1}
+		s = Span{Start: int32(b - 1), End: int32(e + 1)}
 	}
 }
 
@@ -304,9 +304,9 @@ func (d *dumper) skipForward(pos int) (int, bool) {
 // afterDecorators returns the start of the def or class keyword of a definition.
 func (d *dumper) afterDecorators(s Span, decorators []types.Expr) int {
 	if len(decorators) == 0 {
-		return s.Start
+		return int(s.Start)
 	}
-	i := d.lines.Offset(d.span(decorators[len(decorators)-1]).End)
+	i := d.lines.Offset(int(d.span(decorators[len(decorators)-1]).End))
 	for i < len(d.src) {
 		if strings.HasPrefix(d.src[i:], "def") || strings.HasPrefix(d.src[i:], "async") || strings.HasPrefix(d.src[i:], "class") {
 			if j := i; j == 0 || d.src[j-1] == ' ' || d.src[j-1] == '\t' || d.src[j-1] == '\n' || d.src[j-1] == '\r' || d.src[j-1] == '\f' {
@@ -321,7 +321,7 @@ func (d *dumper) afterDecorators(s Span, decorators []types.Expr) int {
 		}
 		i++
 	}
-	return s.Start
+	return int(s.Start)
 }
 
 func (d *dumper) conv0(x any) any {
@@ -694,7 +694,7 @@ func (d *dumper) debugSpan(field Span, text string) Span {
 	if !d.bytes {
 		n = utf8.RuneCountInString(text)
 	}
-	return Span{Start: field.Start + 1, End: field.Start + 1 + n}
+	return Span{Start: field.Start + 1, End: field.Start + 1 + int32(n)}
 }
 
 // debugText is the text of a replacement field with '=' that comes before its value: the

@@ -79,8 +79,8 @@ func TestSetofTypeAST(t *testing.T) {
 			if unit == duckdb.CodePoints {
 				start, end = utf8.RuneCountInString(sql[:start]), utf8.RuneCountInString(sql[:end])
 			}
-			if typ.Name != tc.name || typ.Start != start || typ.End != end {
-				t.Errorf("%q: type name/span = %q/%v, want %q/%v", sql, typ.Name, typ.Span, tc.name, duckdb.Span{Start: start, End: end})
+			if typ.Name != tc.name || int(typ.Start) != start || int(typ.End) != end {
+				t.Errorf("%q: type name/span = %q/%v, want %q/%v", sql, typ.Name, typ.Span, tc.name, duckdb.Span{Start: int32(start), End: int32(end)})
 			}
 			if len(typ.Dims) != 1 || typ.Dims[0].Size == nil || typ.Dims[0].Size.Text != tc.size {
 				t.Errorf("%q: dimensions = %#v", sql, typ.Dims)

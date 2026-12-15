@@ -77,7 +77,7 @@ func TestAttributeStrings(t *testing.T) {
 			continue
 		}
 		a := f.Decls[0].(*types.Field).Attrs
-		if len(a) != 1 || a[0].End != len([]rune(strings.TrimSuffix(in, "\n"))) {
+		if len(a) != 1 || int(a[0].End) != len([]rune(strings.TrimSuffix(in, "\n"))) {
 			t.Errorf("%q: attribute %+v", in, a)
 		}
 	}
