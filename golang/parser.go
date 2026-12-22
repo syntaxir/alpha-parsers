@@ -2326,6 +2326,7 @@ func s1(p *rt.TParser) (any, bool) {
 	x1 = p.Pos
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 102 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(102, false)) && p.Depth <= p.MaxDepth {
 		p.Expect(p.Pos, 6)
+		p.SkipCalls(6, rules[43], rules[328])
 		goto L4
 	}
 	if v6, ok = u43(p); !ok {
@@ -2338,6 +2339,7 @@ L5:
 L4:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 99 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(99, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 7)
+		p.SkipCalls(7, rules[8], rules[316])
 		goto L7
 	}
 	if v9, ok = u8(p); !ok {
@@ -2350,6 +2352,7 @@ L8:
 L7:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 118 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(118, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 8)
+		p.SkipCalls(8, rules[15], rules[317])
 		goto L10
 	}
 	if v12, ok = u15(p); !ok {
@@ -2362,6 +2365,7 @@ L11:
 L10:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 116 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(116, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 9)
+		p.SkipCalls(9, rules[21], rules[318])
 		goto L13
 	}
 	if v15, ok = u21(p); !ok {
@@ -5384,6 +5388,7 @@ func i53(p *rt.TParser) (any, bool) {
 	x3 = k2
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 91 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(91, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 16)
+		p.SkipCall(rules[72], 16)
 		goto L5
 	}
 	if v8, ok = u72(p); !ok {
@@ -5637,6 +5642,7 @@ func i56(p *rt.TParser) (any, bool) {
 	x3 = k2
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 46 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(46, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 29)
+		p.SkipCall(rules[54], 29)
 		goto L5
 	}
 	if v8, ok = u54(p); !ok {
@@ -6643,6 +6649,7 @@ func i69(p *rt.TParser) (any, bool) {
 	x3 = k2
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 126 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(126, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 23)
+		p.SkipCall(rules[71], 23)
 		goto L5
 	}
 	if v8, ok = u71(p); !ok {
@@ -6656,6 +6663,7 @@ L6:
 L5:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 91 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(91, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 16)
+		p.SkipCall(rules[72], 16)
 		goto L9
 	}
 	if v12, ok = u72(p); !ok {
@@ -6749,6 +6757,7 @@ func v70(p *rt.TParser) (any, bool) {
 	x1 = p.Pos
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 126 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(126, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 23)
+		p.SkipCall(rules[71], 23)
 		goto L4
 	}
 	if v6, ok = u71(p); !ok {
@@ -7231,6 +7240,7 @@ L5:
 	k2 = x3
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 91 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(91, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 16)
+		p.SkipCall(rules[87], 16)
 		goto L8
 	}
 	if v11, ok = u87(p); !ok {
@@ -7244,6 +7254,7 @@ L9:
 L8:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 115 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(115, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 25)
+		p.SkipCalls(25, rules[96], rules[333])
 		goto L12
 	}
 	if v15, ok = u96(p); !ok {
@@ -7270,6 +7281,7 @@ L17:
 L16:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 102 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(102, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 6)
+		p.SkipCalls(6, rules[95], rules[328])
 		goto L20
 	}
 	if v23, ok = u95(p); !ok {
@@ -7283,6 +7295,7 @@ L21:
 L20:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 105 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(105, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 28)
+		p.SkipCalls(28, rules[107], rules[335])
 		goto L24
 	}
 	if v27, ok = u107(p); !ok {
@@ -7296,6 +7309,7 @@ L25:
 L24:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 109 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(109, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 26)
+		p.SkipCalls(26, rules[90], rules[331])
 		goto L28
 	}
 	if v31, ok = u90(p); !ok {
@@ -8266,6 +8280,7 @@ func v91(p *rt.TParser) (any, bool) {
 	x1 = p.Pos
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 99 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(99, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 32)
+		p.SkipCalls(32, rules[92], rules[332])
 		goto L4
 	}
 	if v6, ok = u92(p); !ok {
@@ -8278,6 +8293,7 @@ L5:
 L4:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 99 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(99, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 32)
+		p.SkipCalls(32, rules[93], rules[332])
 		goto L7
 	}
 	if v9, ok = u93(p); !ok {
@@ -8290,6 +8306,7 @@ L8:
 L7:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 60 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(60, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 24)
+		p.SkipCall(rules[94], 24)
 		goto L10
 	}
 	if v12, ok = u94(p); !ok {
@@ -11070,6 +11087,7 @@ L24:
 	p.Pos = x10
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 105 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(105, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 43)
+		p.SkipCalls(43, rules[155], rules[346])
 		goto L26
 	}
 	if v28, ok = u155(p); !ok {
@@ -11115,6 +11133,7 @@ L5:
 	k2 = x3
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 123 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(123, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 18)
+		p.SkipCall(rules[116], 18)
 		goto L36
 	}
 	if v39, ok = u116(p); !ok {
@@ -11192,6 +11211,7 @@ func i130(p *rt.TParser) (any, bool) {
 	x3 = p.Pos
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 99 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(99, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 7)
+		p.SkipCalls(7, rules[8], rules[316])
 		goto L6
 	}
 	if v8, ok = u8(p); !ok {
@@ -11204,6 +11224,7 @@ L7:
 L6:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 118 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(118, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 8)
+		p.SkipCalls(8, rules[15], rules[317])
 		goto L9
 	}
 	if v11, ok = u15(p); !ok {
@@ -11216,6 +11237,7 @@ L10:
 L9:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 116 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(116, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 9)
+		p.SkipCalls(9, rules[21], rules[318])
 		goto L12
 	}
 	if v14, ok = u21(p); !ok {
@@ -12628,6 +12650,7 @@ func i157(p *rt.TParser) (any, bool) {
 	x3 = p.Pos
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 105 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(105, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 43)
+		p.SkipCalls(43, rules[155], rules[346])
 		goto L6
 	}
 	if v8, ok = u155(p); !ok {
@@ -12640,6 +12663,7 @@ L7:
 L6:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 123 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(123, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 18)
+		p.SkipCall(rules[116], 18)
 		goto L9
 	}
 	if v11, ok = u116(p); !ok {
@@ -12679,6 +12703,7 @@ func s158(p *rt.TParser) (any, bool) {
 	x1 = p.Pos
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 115 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(115, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 49)
+		p.SkipCalls(49, rules[161], rules[349])
 		goto L4
 	}
 	if v6, ok = u161(p); !ok {
@@ -12691,6 +12716,7 @@ L5:
 L4:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 115 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(115, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 49)
+		p.SkipCalls(49, rules[160], rules[349])
 		goto L7
 	}
 	if v9, ok = u160(p); !ok {
@@ -13222,6 +13248,7 @@ func s167(p *rt.TParser) (any, bool) {
 	x1 = p.Pos
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 99 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(99, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 38)
+		p.SkipCalls(38, rules[168], rules[350])
 		goto L4
 	}
 	if v6, ok = u168(p); !ok {
@@ -13234,6 +13261,7 @@ L5:
 L4:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 100 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(100, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 39)
+		p.SkipCalls(39, rules[169], rules[351])
 		goto L7
 	}
 	if v9, ok = u169(p); !ok {
@@ -13551,6 +13579,7 @@ func s172(p *rt.TParser) (any, bool) {
 	x1 = p.Pos
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 99 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(99, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 38)
+		p.SkipCalls(38, rules[173], rules[350])
 		goto L4
 	}
 	if v6, ok = u173(p); !ok {
@@ -13563,6 +13592,7 @@ L5:
 L4:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 100 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(100, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 39)
+		p.SkipCalls(39, rules[174], rules[351])
 		goto L7
 	}
 	if v9, ok = u174(p); !ok {
@@ -13970,6 +14000,7 @@ func s177(p *rt.TParser) (any, bool) {
 	x1 = p.Pos
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 102 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(102, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 51)
+		p.SkipCalls(51, rules[178], rules[353])
 		goto L4
 	}
 	if v6, ok = u178(p); !ok {
@@ -13982,6 +14013,7 @@ L5:
 L4:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 102 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(102, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 51)
+		p.SkipCalls(51, rules[181], rules[353])
 		goto L7
 	}
 	if v9, ok = u181(p); !ok {
@@ -13994,6 +14026,7 @@ L8:
 L7:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 102 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(102, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 51)
+		p.SkipCalls(51, rules[180], rules[353])
 		goto L10
 	}
 	if v12, ok = u180(p); !ok {
@@ -14006,6 +14039,7 @@ L11:
 L10:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 102 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(102, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 51)
+		p.SkipCalls(51, rules[179], rules[353])
 		goto L13
 	}
 	if v15, ok = u179(p); !ok {
@@ -15175,6 +15209,7 @@ L8:
 	x10 = p.Pos
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 60 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(60, false)) && p.Depth+2 <= p.MaxDepth {
 		p.Expect(p.Pos, 24)
+		p.SkipCalls(24, rules[191], rules[94])
 		goto L13
 	}
 	if v15, ok = u191(p); !ok {
@@ -16861,6 +16896,7 @@ L8:
 	k2 = x3
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 91 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(91, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 16)
+		p.SkipCall(rules[87], 16)
 		goto L13
 	}
 	if v16, ok = u87(p); !ok {
@@ -16874,6 +16910,7 @@ L14:
 L13:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 115 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(115, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 25)
+		p.SkipCalls(25, rules[96], rules[333])
 		goto L17
 	}
 	if v20, ok = u96(p); !ok {
@@ -16887,6 +16924,7 @@ L18:
 L17:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 109 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(109, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 26)
+		p.SkipCalls(26, rules[90], rules[331])
 		goto L21
 	}
 	if v24, ok = u90(p); !ok {
@@ -16933,6 +16971,7 @@ L4:
 	p.Pos = x1
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 40 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(40, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 10)
+		p.SkipCall(rules[201], 10)
 		goto L6
 	}
 	if v8, ok = u201(p); !ok {
@@ -16945,6 +16984,7 @@ L7:
 L6:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 102 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(102, false)) && p.Depth+2 <= p.MaxDepth {
 		p.Expect(p.Pos, 6)
+		p.SkipCalls(6, rules[202], rules[95], rules[328])
 		goto L9
 	}
 	if v11, ok = u202(p); !ok {
@@ -16957,6 +16997,7 @@ L10:
 L9:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 102 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(102, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 6)
+		p.SkipCalls(6, rules[95], rules[328])
 		goto L12
 	}
 	if v14, ok = u95(p); !ok {
@@ -16976,6 +17017,7 @@ L15:
 	p.Pos = x1
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 105 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(105, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 28)
+		p.SkipCalls(28, rules[107], rules[335])
 		goto L17
 	}
 	if v19, ok = u107(p); !ok {
@@ -17581,6 +17623,7 @@ func v207(p *rt.TParser) (any, bool) {
 	x1 = p.Pos
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 123 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(123, false)) && p.Depth+2 <= p.MaxDepth {
 		p.Expect(p.Pos, 18)
+		p.SkipCalls(18, rules[208], rules[203])
 		goto L4
 	}
 	if v6, ok = u208(p); !ok {
@@ -19468,6 +19511,7 @@ L8:
 	x10 = p.Pos
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 60 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(60, false)) && p.Depth+2 <= p.MaxDepth {
 		p.Expect(p.Pos, 24)
+		p.SkipCalls(24, rules[191], rules[94])
 		goto L13
 	}
 	if v15, ok = u191(p); !ok {
@@ -20750,6 +20794,7 @@ L11:
 	k2 = x3
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 102 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(102, false)) && p.Depth+2 <= p.MaxDepth {
 		p.Expect(p.Pos, 6)
+		p.SkipCalls(6, rules[202], rules[95], rules[328])
 		goto L16
 	}
 	if v19, ok = u202(p); !ok {
@@ -20763,6 +20808,7 @@ L17:
 L16:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 102 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(102, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 6)
+		p.SkipCalls(6, rules[95], rules[328])
 		goto L20
 	}
 	if v23, ok = u95(p); !ok {
@@ -20784,6 +20830,7 @@ L24:
 	k2 = x3
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 91 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(91, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 16)
+		p.SkipCall(rules[87], 16)
 		goto L27
 	}
 	if v30, ok = u87(p); !ok {
@@ -20819,6 +20866,7 @@ L28:
 L27:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 115 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(115, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 25)
+		p.SkipCalls(25, rules[96], rules[333])
 		goto L33
 	}
 	if v36, ok = u96(p); !ok {
@@ -20854,6 +20902,7 @@ L34:
 L33:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 109 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(109, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 26)
+		p.SkipCalls(26, rules[90], rules[331])
 		goto L39
 	}
 	if v42, ok = u90(p); !ok {
@@ -20897,6 +20946,7 @@ L45:
 	k2 = x3
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 105 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(105, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 28)
+		p.SkipCalls(28, rules[107], rules[335])
 		goto L48
 	}
 	if v51, ok = u107(p); !ok {
@@ -20947,6 +20997,7 @@ func i225(p *rt.TParser) (any, bool) {
 	x3 = p.Pos
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 91 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(91, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 16)
+		p.SkipCall(rules[87], 16)
 		goto L6
 	}
 	if v8, ok = u87(p); !ok {
@@ -20959,6 +21010,7 @@ L7:
 L6:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 115 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(115, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 25)
+		p.SkipCalls(25, rules[96], rules[333])
 		goto L9
 	}
 	if v11, ok = u96(p); !ok {
@@ -20971,6 +21023,7 @@ L10:
 L9:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 109 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(109, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 26)
+		p.SkipCalls(26, rules[90], rules[331])
 		goto L12
 	}
 	if v14, ok = u90(p); !ok {
@@ -23570,6 +23623,7 @@ L4:
 	p.Pos = x2
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 48 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(48, false)) && p.Depth <= p.MaxDepth {
 		p.Expect(p.Pos, 111)
+		p.SkipCall(rules[369], 111)
 		goto L5
 	}
 	if _, ok = u369(p); !ok {
@@ -23639,6 +23693,7 @@ L4:
 	p.Pos = x2
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 48 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(48, false)) && p.Depth <= p.MaxDepth {
 		p.Expect(p.Pos, 111)
+		p.SkipCall(rules[369], 111)
 		goto L5
 	}
 	if _, ok = u369(p); !ok {
@@ -30412,6 +30467,7 @@ L6:
 L5:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 47 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(47, false)) && p.Depth <= p.MaxDepth {
 		p.Expect(p.Pos, 99)
+		p.SkipCall(rules[376], 99)
 		goto L7
 	}
 	if _, ok = u376(p); !ok {
@@ -30666,6 +30722,7 @@ L4:
 L3:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 91 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(91, false)) && p.Depth <= p.MaxDepth {
 		p.Expect(p.Pos, 16)
+		p.SkipCall(rules[323], 16)
 		goto L5
 	}
 	if _, ok = u323(p); !ok {
@@ -31460,6 +31517,7 @@ L4:
 L3:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 60 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(60, false)) && p.Depth+2 <= p.MaxDepth {
 		p.Expect(p.Pos, 24)
+		p.SkipCalls(24, rules[191], rules[94])
 		goto L5
 	}
 	if _, ok = u191(p); !ok {
@@ -31472,6 +31530,7 @@ L5:
 	x8 = p.Pos
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 91 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(91, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 16)
+		p.SkipCall(rules[87], 16)
 		goto L10
 	}
 	if _, ok = u87(p); !ok {
@@ -31483,6 +31542,7 @@ L11:
 L10:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 115 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(115, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 25)
+		p.SkipCalls(25, rules[96], rules[333])
 		goto L12
 	}
 	if _, ok = u96(p); !ok {
@@ -31494,6 +31554,7 @@ L13:
 L12:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 102 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(102, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 6)
+		p.SkipCalls(6, rules[95], rules[328])
 		goto L14
 	}
 	if _, ok = u95(p); !ok {
@@ -31505,6 +31566,7 @@ L15:
 L14:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 109 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(109, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 26)
+		p.SkipCalls(26, rules[90], rules[331])
 		goto L16
 	}
 	if _, ok = u90(p); !ok {
@@ -31546,6 +31608,7 @@ L7:
 	x21 = p.Pos
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 105 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(105, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 28)
+		p.SkipCalls(28, rules[107], rules[335])
 		goto L23
 	}
 	if _, ok = u107(p); !ok {
@@ -31822,6 +31885,7 @@ L5:
 L4:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 115 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(115, false)) && p.Depth <= p.MaxDepth {
 		p.Expect(p.Pos, 25)
+		p.SkipCall(rules[333], 25)
 		goto L6
 	}
 	if _, ok = u333(p); !ok {
@@ -31868,6 +31932,7 @@ L9:
 L8:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 102 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(102, false)) && p.Depth <= p.MaxDepth {
 		p.Expect(p.Pos, 6)
+		p.SkipCall(rules[328], 6)
 		goto L12
 	}
 	if _, ok = u328(p); !ok {
@@ -31879,6 +31944,7 @@ L13:
 L12:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 105 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(105, false)) && p.Depth <= p.MaxDepth {
 		p.Expect(p.Pos, 28)
+		p.SkipCall(rules[335], 28)
 		goto L14
 	}
 	if _, ok = u335(p); !ok {
@@ -31890,6 +31956,7 @@ L15:
 L14:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 109 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(109, false)) && p.Depth <= p.MaxDepth {
 		p.Expect(p.Pos, 26)
+		p.SkipCall(rules[331], 26)
 		goto L16
 	}
 	if _, ok = u331(p); !ok {
@@ -31901,6 +31968,7 @@ L17:
 L16:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 99 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(99, false)) && p.Depth <= p.MaxDepth {
 		p.Expect(p.Pos, 32)
+		p.SkipCall(rules[332], 32)
 		goto L18
 	}
 	if _, ok = u332(p); !ok {
@@ -32274,6 +32342,7 @@ func s337(p *rt.TParser) (any, bool) {
 	x1 = p.Pos
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 99 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(99, false)) && p.Depth <= p.MaxDepth {
 		p.Expect(p.Pos, 38)
+		p.SkipCall(rules[350], 38)
 		goto L3
 	}
 	if _, ok = u350(p); !ok {
@@ -32285,6 +32354,7 @@ L4:
 L3:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 100 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(100, false)) && p.Depth <= p.MaxDepth {
 		p.Expect(p.Pos, 39)
+		p.SkipCall(rules[351], 39)
 		goto L5
 	}
 	if _, ok = u351(p); !ok {
@@ -32651,6 +32721,7 @@ L6:
 L5:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 47 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(47, false)) && p.Depth <= p.MaxDepth {
 		p.Expect(p.Pos, 99)
+		p.SkipCall(rules[376], 99)
 		goto L7
 	}
 	if _, ok = u376(p); !ok {
@@ -32936,6 +33007,7 @@ func v355(p *rt.TParser) (any, bool) {
 	x1 = p.Pos
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 99 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(99, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 32)
+		p.SkipCalls(32, rules[92], rules[332])
 		goto L3
 	}
 	if _, ok = u92(p); !ok {
@@ -32947,6 +33019,7 @@ L4:
 L3:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 99 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(99, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 32)
+		p.SkipCalls(32, rules[93], rules[332])
 		goto L5
 	}
 	if _, ok = u93(p); !ok {
@@ -32958,6 +33031,7 @@ L6:
 L5:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 60 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(60, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 24)
+		p.SkipCall(rules[94], 24)
 		goto L7
 	}
 	if _, ok = u94(p); !ok {
@@ -33118,6 +33192,7 @@ func v358(p *rt.TParser) (any, bool) {
 	x1 = p.Pos
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 40 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(40, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 10)
+		p.SkipCall(rules[358], 10)
 		goto L3
 	}
 	if _, ok = u358(p); !ok {
@@ -33129,6 +33204,7 @@ L4:
 L3:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 91 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(91, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 16)
+		p.SkipCall(rules[87], 16)
 		goto L5
 	}
 	if _, ok = u87(p); !ok {
@@ -33140,6 +33216,7 @@ L6:
 L5:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 115 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(115, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 25)
+		p.SkipCalls(25, rules[96], rules[333])
 		goto L7
 	}
 	if _, ok = u96(p); !ok {
@@ -33151,6 +33228,7 @@ L8:
 L7:
 	if (uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80 && p.Src[p.Pos] != 109 || !(uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] < 0x80) && !p.HasCharOrdinary(109, false)) && p.Depth+1 <= p.MaxDepth {
 		p.Expect(p.Pos, 26)
+		p.SkipCalls(26, rules[90], rules[331])
 		goto L9
 	}
 	if _, ok = u90(p); !ok {
