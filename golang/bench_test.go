@@ -5,7 +5,6 @@ import (
 	"go/token"
 	"os"
 	"path/filepath"
-	"runtime"
 	"testing"
 
 	"syntaxir.dev/alpha-parsers/golang"
@@ -18,9 +17,9 @@ var benchFiles = []string{"go/parser/parser.go", "net/http/server.go", "runtime/
 func benchInputs(b *testing.B) []string {
 	var srcs []string
 	for _, name := range benchFiles {
-		data, err := os.ReadFile(filepath.Join(runtime.GOROOT(), "src", filepath.FromSlash(name)))
+		data, err := os.ReadFile(filepath.Join(gorootSrc(b), filepath.FromSlash(name)))
 		if err != nil {
-			b.Skipf("GOROOT sources are not available: %v", err)
+			b.Fatal(err)
 		}
 		srcs = append(srcs, string(data))
 	}

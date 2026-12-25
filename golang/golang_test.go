@@ -128,10 +128,7 @@ func describe(tf *token.File, p token.Pos) string {
 
 // corpus returns the .go files under GOROOT/src, sorted.
 func corpus(t *testing.T) []string {
-	root := filepath.Join(runtime.GOROOT(), "src")
-	if _, err := os.Stat(filepath.Join(root, "go", "parser", "parser.go")); err != nil {
-		t.Skipf("GOROOT sources are not available: %v", err)
-	}
+	root := gorootSrc(t)
 	var files []string
 	filepath.WalkDir(root, func(p string, d fs.DirEntry, err error) error {
 		if err == nil && !d.IsDir() && strings.HasSuffix(p, ".go") {

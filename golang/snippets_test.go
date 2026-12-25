@@ -111,7 +111,7 @@ func TestEmbeddedSources(t *testing.T) {
 // that do not end in .go: the .go2 and .src files of go/parser and the inputs and golden files of
 // go/printer and gofmt.
 func TestOtherSources(t *testing.T) {
-	root := filepath.Join(runtime.GOROOT(), "src")
+	root := gorootSrc(t)
 	var files []string
 	for _, dir := range []string{"go/parser/testdata", "go/printer/testdata", "cmd/gofmt/testdata", "go/format/testdata"} {
 		filepath.Walk(filepath.Join(root, dir), func(p string, info os.FileInfo, err error) error {
@@ -122,7 +122,7 @@ func TestOtherSources(t *testing.T) {
 		})
 	}
 	if len(files) == 0 {
-		t.Skip("GOROOT sources are not available")
+		t.Fatalf("no sources under the testdata directories of %s", root)
 	}
 	checkFiles(t, files, 0)
 }
