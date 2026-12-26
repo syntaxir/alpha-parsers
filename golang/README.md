@@ -70,7 +70,8 @@ the whole tree (every node, every position, the line table and the comments). Me
 | `TestInvalidUTF8`, `TestNesting`, `TestLiterals`, `TestGolden*` | invalid UTF-8, the depth limit, literal decoding, the tree shapes in `testdata/` | pass |
 | `FuzzParseFile` | arbitrary input, with and without `ParseComments` | see below |
 
-The tests that need `GOROOT/src` skip when it is absent (`runtime.GOROOT()` locates it); the others run with Go alone.
+The tests that need the sources under `GOROOT/src` locate them with `go env GOROOT` and fail when they are missing;
+the others run with Go alone.
 
 More than the default run:
 
