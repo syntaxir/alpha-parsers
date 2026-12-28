@@ -1144,7 +1144,7 @@ func init() {
 			return nil, tf2
 		}
 		tj3 := 0
-		for ; tj3 < len(ti2); tj3++ {
+		for ; tj3 < ti2.Len(); tj3++ {
 			c.P.Units++
 			tbs5, tbe5 := c.P.ActionEnter(c, ti2, tj3)
 			tp6 := c.P.ActionItemAt(ti2, tj3, false)
@@ -1159,7 +1159,7 @@ func init() {
 			}
 			c.ActionSetSpan(tbs5, tbe5)
 		}
-		tk10 := c.P.Kids(tm1)
+		tk10 := c.P.ActionElemsAbove(tm1)
 		tn11 := c.P.ActionHullLogical(c, false, tk10)
 		tm12 := len(c.P.KidStack)
 		tf13 := c.P.ActionPushItems(c, "concat", c.Cap(0))
@@ -1170,7 +1170,7 @@ func init() {
 		if tf14 != nil {
 			return nil, tf14
 		}
-		tk15 := c.P.Kids(tm12)
+		tk15 := c.P.ActionElemsAbove(tm12)
 		tn16 := c.P.ActionHullLogical(c, false, tk15)
 		tf17 := any(tn16)
 		tn18 := c.ActionStruct(structKind193, 1)
@@ -1206,7 +1206,7 @@ func init() {
 	rules[9].Body = e13
 	rules[9].Action = func(c *rt.ActCtx) (any, any) {
 		tm1 := len(c.P.KidStack)
-		tk2 := c.P.Kids(tm1)
+		tk2 := c.P.ActionElemsAbove(tm1)
 		tn3 := c.P.ActionHullLogical(c, false, tk2)
 		tf4 := any(tn3)
 		tf5 := c.Cap(0)
@@ -1229,7 +1229,7 @@ func init() {
 	rules[11].Body = e15
 	rules[11].Action = func(c *rt.ActCtx) (any, any) {
 		tm1 := len(c.P.KidStack)
-		tk2 := c.P.Kids(tm1)
+		tk2 := c.P.ActionElemsAbove(tm1)
 		tn3 := c.P.ActionHullLogical(c, false, tk2)
 		tf4 := any(tn3)
 		tf5 := c.Cap(0)
@@ -1265,7 +1265,7 @@ func init() {
 		if tf3 != nil {
 			return nil, tf3
 		}
-		tk4 := c.P.Kids(tm2)
+		tk4 := c.P.ActionElemsAbove(tm2)
 		tn5 := c.P.ActionHullLogical(c, false, tk4)
 		tf6 := any(tn5)
 		tn7 := c.ActionStruct(structKind196, 2)
@@ -1289,7 +1289,7 @@ func init() {
 		if tf4 != nil {
 			return nil, tf4
 		}
-		tk5 := c.P.Kids(tm2)
+		tk5 := c.P.ActionElemsAbove(tm2)
 		tn6 := c.P.ActionHullLogical(c, false, tk5)
 		tf7 := any(tn6)
 		tn8 := c.ActionStruct(structKind196, 2)
@@ -1425,7 +1425,7 @@ func init() {
 			return nil, tf2
 		}
 		tj3 := 0
-		for ; tj3 < len(ti2); tj3++ {
+		for ; tj3 < ti2.Len(); tj3++ {
 			c.P.Units++
 			tbs5, tbe5 := c.P.ActionEnter(c, ti2, tj3)
 			tp6 := c.P.ActionItemAt(ti2, tj3, false)
@@ -1440,7 +1440,7 @@ func init() {
 			}
 			c.ActionSetSpan(tbs5, tbe5)
 		}
-		tk10 := c.P.Kids(tm1)
+		tk10 := c.P.ActionElemsAbove(tm1)
 		tn11 := c.P.ActionHullLogical(c, false, tk10)
 		return any(tn11), nil
 	}
@@ -1466,7 +1466,7 @@ func init() {
 			return nil, tf3
 		}
 		tj4 := 0
-		for ; tj4 < len(ti3); tj4++ {
+		for ; tj4 < ti3.Len(); tj4++ {
 			c.P.Units++
 			tbs6, tbe6 := c.P.ActionEnter(c, ti3, tj4)
 			tp7 := c.P.ActionItemAt(ti3, tj4, false)
@@ -1482,7 +1482,7 @@ func init() {
 			}
 			c.ActionSetSpan(tbs6, tbe6)
 		}
-		tk11 := c.P.Kids(tm1)
+		tk11 := c.P.ActionElemsAbove(tm1)
 		tn12 := c.P.ActionHullLogical(c, false, tk11)
 		tf13 := any(tn12)
 		tn14 := c.ActionStruct(structKind201, 1)
@@ -1514,7 +1514,7 @@ func init() {
 		if tf3 != nil {
 			return nil, tf3
 		}
-		tk4 := c.P.Kids(tm1)
+		tk4 := c.P.ActionElemsAbove(tm1)
 		tn5 := c.P.ActionHullLogical(c, false, tk4)
 		tf6 := any(tn5)
 		tn7 := c.ActionStruct(structKind202, 1)
@@ -1661,7 +1661,7 @@ func init() {
 		if tf3 != nil {
 			return nil, tf3
 		}
-		tk4 := c.P.Kids(tm2)
+		tk4 := c.P.ActionElemsAbove(tm2)
 		tn5 := c.P.ActionHullLogical(c, false, tk4)
 		tf6 := any(tn5)
 		tn7 := c.ActionStruct(structKind207, 3)
@@ -1688,7 +1688,7 @@ func init() {
 			return nil, tf3
 		}
 		tj4 := 0
-		for ; tj4 < len(ti3); tj4++ {
+		for ; tj4 < ti3.Len(); tj4++ {
 			c.P.Units++
 			tbs6, tbe6 := c.P.ActionEnter(c, ti3, tj4)
 			tp7 := c.P.ActionItemAt(ti3, tj4, false)
@@ -1704,7 +1704,7 @@ func init() {
 			}
 			c.ActionSetSpan(tbs6, tbe6)
 		}
-		tk11 := c.P.Kids(tm1)
+		tk11 := c.P.ActionElemsAbove(tm1)
 		tn12 := c.P.ActionHullLogical(c, false, tk11)
 		return any(tn12), nil
 	}
@@ -1717,7 +1717,7 @@ func init() {
 		if tf3 != nil {
 			return nil, tf3
 		}
-		tk4 := c.P.Kids(tm2)
+		tk4 := c.P.ActionElemsAbove(tm2)
 		tn5 := c.P.ActionHullLogical(c, false, tk4)
 		tf6 := any(tn5)
 		tn7 := c.ActionStruct(structKind208, 3)
@@ -1744,7 +1744,7 @@ func init() {
 		if tf3 != nil {
 			return nil, tf3
 		}
-		tk4 := c.P.Kids(tm1)
+		tk4 := c.P.ActionElemsAbove(tm1)
 		tn5 := c.P.ActionHullLogical(c, false, tk4)
 		return any(tn5), nil
 	}
@@ -1837,7 +1837,7 @@ func init() {
 		if tf2 != nil {
 			return nil, tf2
 		}
-		tk3 := c.P.Kids(tm1)
+		tk3 := c.P.ActionElemsAbove(tm1)
 		tn4 := c.P.ActionHullLogical(c, false, tk3)
 		tf5 := any(tn4)
 		tn6 := c.ActionStruct(structKind209, 2)
@@ -35722,4 +35722,4 @@ func v185(p *rt.TParser) (any, bool) {
 
 const _ = types.SXIRSchema_9bd25dbe6db9f004
 
-const _ = rt.Protocol78
+const _ = rt.Protocol80
