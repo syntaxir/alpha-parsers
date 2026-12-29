@@ -20570,7 +20570,7 @@ func longestLedOfTyped175(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
 		if !matched && cut {
 			cutFailed = true
 		}
-		p.Saved = append(p.Saved[:0], f.Vals...)
+		p.SaveFrame(f)
 		p.Reset(m0)
 		copy(f.Vals, p.Saved)
 	}
@@ -20592,7 +20592,7 @@ func longestLedOfTyped175(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
 		if !matched && cut {
 			cutFailed = true
 		}
-		p.Saved = append(p.Saved[:0], f.Vals...)
+		p.SaveFrame(f)
 		p.Reset(m0)
 		copy(f.Vals, p.Saved)
 	}
@@ -20614,7 +20614,7 @@ func longestLedOfTyped175(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
 		if !matched && cut {
 			cutFailed = true
 		}
-		p.Saved = append(p.Saved[:0], f.Vals...)
+		p.SaveFrame(f)
 		p.Reset(m0)
 		copy(f.Vals, p.Saved)
 	}
@@ -20636,7 +20636,7 @@ func longestLedOfTyped175(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
 		if !matched && cut {
 			cutFailed = true
 		}
-		p.Saved = append(p.Saved[:0], f.Vals...)
+		p.SaveFrame(f)
 		p.Reset(m0)
 		copy(f.Vals, p.Saved)
 	}
@@ -20658,7 +20658,7 @@ func longestLedOfTyped175(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
 		if !matched && cut {
 			cutFailed = true
 		}
-		p.Saved = append(p.Saved[:0], f.Vals...)
+		p.SaveFrame(f)
 		p.Reset(m0)
 		copy(f.Vals, p.Saved)
 	}
@@ -20680,7 +20680,7 @@ func longestLedOfTyped175(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
 		if !matched && cut {
 			cutFailed = true
 		}
-		p.Saved = append(p.Saved[:0], f.Vals...)
+		p.SaveFrame(f)
 		p.Reset(m0)
 		copy(f.Vals, p.Saved)
 	}
@@ -20702,7 +20702,7 @@ func longestLedOfTyped175(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
 		if !matched && cut {
 			cutFailed = true
 		}
-		p.Saved = append(p.Saved[:0], f.Vals...)
+		p.SaveFrame(f)
 		p.Reset(m0)
 		copy(f.Vals, p.Saved)
 	}
@@ -20733,7 +20733,7 @@ func longestPrefixOfTyped175(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttemp
 		if !matched && cut {
 			cutFailed = true
 		}
-		p.Saved = append(p.Saved[:0], f.Vals...)
+		p.SaveFrame(f)
 		p.Reset(m0)
 		copy(f.Vals, p.Saved)
 	}
@@ -20749,7 +20749,7 @@ func skipTriviaOfTyped175(p *rt.TParser, r *rt.TRule) {
 	if !ok {
 		p.Reset(m)
 	} else {
-		p.Recovered = p.Recovered[:m.Recovered]
+		p.CutRecovered(m.Recovered)
 	}
 }
 
@@ -21914,7 +21914,7 @@ func longestLedOfTyped187(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
 			if !matched && cut {
 				cutFailed = true
 			}
-			p.Saved = append(p.Saved[:0], f.Vals...)
+			p.SaveFrame(f)
 			p.Reset(m0)
 			copy(f.Vals, p.Saved)
 		} else {
@@ -21941,7 +21941,7 @@ func longestLedOfTyped187(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
 		if !matched && cut {
 			cutFailed = true
 		}
-		p.Saved = append(p.Saved[:0], f.Vals...)
+		p.SaveFrame(f)
 		p.Reset(m0)
 		copy(f.Vals, p.Saved)
 	}
@@ -21963,7 +21963,7 @@ func longestLedOfTyped187(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
 		if !matched && cut {
 			cutFailed = true
 		}
-		p.Saved = append(p.Saved[:0], f.Vals...)
+		p.SaveFrame(f)
 		p.Reset(m0)
 		copy(f.Vals, p.Saved)
 	}
@@ -21985,7 +21985,7 @@ func longestLedOfTyped187(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
 		if !matched && cut {
 			cutFailed = true
 		}
-		p.Saved = append(p.Saved[:0], f.Vals...)
+		p.SaveFrame(f)
 		p.Reset(m0)
 		copy(f.Vals, p.Saved)
 	}
@@ -22010,7 +22010,7 @@ func skipTriviaOfTyped187(p *rt.TParser, r *rt.TRule) {
 	if !ok {
 		p.Reset(m)
 	} else {
-		p.Recovered = p.Recovered[:m.Recovered]
+		p.CutRecovered(m.Recovered)
 	}
 }
 
@@ -28236,7 +28236,7 @@ func longestLedOfTyped239(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
 			if !matched && cut {
 				cutFailed = true
 			}
-			p.Saved = append(p.Saved[:0], f.Vals...)
+			p.SaveFrame(f)
 			p.Reset(m0)
 			copy(f.Vals, p.Saved)
 		} else {
@@ -28263,7 +28263,7 @@ func longestLedOfTyped239(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
 		if !matched && cut {
 			cutFailed = true
 		}
-		p.Saved = append(p.Saved[:0], f.Vals...)
+		p.SaveFrame(f)
 		p.Reset(m0)
 		copy(f.Vals, p.Saved)
 	}
@@ -28285,7 +28285,7 @@ func longestLedOfTyped239(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
 		if !matched && cut {
 			cutFailed = true
 		}
-		p.Saved = append(p.Saved[:0], f.Vals...)
+		p.SaveFrame(f)
 		p.Reset(m0)
 		copy(f.Vals, p.Saved)
 	}
@@ -28307,7 +28307,7 @@ func longestLedOfTyped239(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
 		if !matched && cut {
 			cutFailed = true
 		}
-		p.Saved = append(p.Saved[:0], f.Vals...)
+		p.SaveFrame(f)
 		p.Reset(m0)
 		copy(f.Vals, p.Saved)
 	}
@@ -28332,7 +28332,7 @@ func skipTriviaOfTyped239(p *rt.TParser, r *rt.TRule) {
 	if !ok {
 		p.Reset(m)
 	} else {
-		p.Recovered = p.Recovered[:m.Recovered]
+		p.CutRecovered(m.Recovered)
 	}
 }
 
@@ -39423,4 +39423,4 @@ fail:
 
 const _ = types.SXIRSchema_3b929e076e1bb2bd
 
-const _ = rt.Protocol87
+const _ = rt.Protocol108

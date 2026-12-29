@@ -1486,7 +1486,7 @@ func longestLedOfTyped1(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
 			if !matched && cut {
 				cutFailed = true
 			}
-			p.Saved = append(p.Saved[:0], f.Vals...)
+			p.SaveFrame(f)
 			p.Reset(m0)
 			copy(f.Vals, p.Saved)
 		} else {
@@ -1646,7 +1646,7 @@ func skipTriviaOfTyped1(p *rt.TParser, r *rt.TRule) {
 	if !ok {
 		p.Reset(m)
 	} else {
-		p.Recovered = p.Recovered[:m.Recovered]
+		p.CutRecovered(m.Recovered)
 	}
 }
 
@@ -2348,7 +2348,7 @@ func longestLedOfTyped5(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
 			if !matched && cut {
 				cutFailed = true
 			}
-			p.Saved = append(p.Saved[:0], f.Vals...)
+			p.SaveFrame(f)
 			p.Reset(m0)
 			copy(f.Vals, p.Saved)
 		} else {
@@ -2376,7 +2376,7 @@ func longestLedOfTyped5(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
 			if !matched && cut {
 				cutFailed = true
 			}
-			p.Saved = append(p.Saved[:0], f.Vals...)
+			p.SaveFrame(f)
 			p.Reset(m0)
 			copy(f.Vals, p.Saved)
 		} else {
@@ -2404,7 +2404,7 @@ func longestLedOfTyped5(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
 			if !matched && cut {
 				cutFailed = true
 			}
-			p.Saved = append(p.Saved[:0], f.Vals...)
+			p.SaveFrame(f)
 			p.Reset(m0)
 			copy(f.Vals, p.Saved)
 		} else {
@@ -2434,7 +2434,7 @@ func skipTriviaOfTyped5(p *rt.TParser, r *rt.TRule) {
 	if !ok {
 		p.Reset(m)
 	} else {
-		p.Recovered = p.Recovered[:m.Recovered]
+		p.CutRecovered(m.Recovered)
 	}
 }
 
@@ -7740,4 +7740,4 @@ fail:
 
 const _ = types.SXIRSchema_342ffe79c8e18498
 
-const _ = rt.Protocol87
+const _ = rt.Protocol108
