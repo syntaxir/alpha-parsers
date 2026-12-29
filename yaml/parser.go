@@ -95,15 +95,15 @@ func tinit() {
 		}
 		switch x.TName() {
 		case "Alias":
-			return tv0(s, x)
+			return conv0(s, x)
 		case "Anchor":
-			return tv1(s, x)
+			return conv1(s, x)
 		case "Marker":
-			return tv2(s, x)
+			return conv2(s, x)
 		case "Tag":
-			return tv3(s, x)
+			return conv3(s, x)
 		case "Word":
-			return tv4(s, x)
+			return conv4(s, x)
 		}
 		return nil
 	}
@@ -128,8 +128,8 @@ func tinit() {
 func tmk_Directive(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tDirective)
-	v.Name = tv4(a, f0)
-	v.Params = tl0(a, f1)
+	v.Name = conv4(a, f0)
+	v.Params = convList0(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -141,10 +141,10 @@ func tmk_Directive(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_Document(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tDocument)
-	v.Directives = tl1(a, f0)
-	v.Start_ = tv2(a, f1)
-	v.Root = tv5(a, f2)
-	v.End_ = tv2(a, f3)
+	v.Directives = convList1(a, f0)
+	v.Start_ = conv2(a, f1)
+	v.Root = conv5(a, f2)
+	v.End_ = conv2(a, f3)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -158,7 +158,7 @@ func tmk_Mapping(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	v := rt.Alloc(&a.tMapping)
 	v.Props = rt.TAs[*types.Properties](f0)
 	v.Flow = astBool(f1)
-	v.Pairs = tl2(a, f2)
+	v.Pairs = convList2(a, f2)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -170,8 +170,8 @@ func tmk_Mapping(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_Pair(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tPair)
-	v.Key = tv5(a, f0)
-	v.Value = tv5(a, f1)
+	v.Key = conv5(a, f0)
+	v.Value = conv5(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -183,8 +183,8 @@ func tmk_Pair(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_Properties(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tProperties)
-	v.Tag = tv3(a, f0)
-	v.Anchor = tv1(a, f1)
+	v.Tag = conv3(a, f0)
+	v.Anchor = conv1(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -213,7 +213,7 @@ func tmk_Sequence(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	v := rt.Alloc(&a.tSequence)
 	v.Props = rt.TAs[*types.Properties](f0)
 	v.Flow = astBool(f1)
-	v.Items = tl3(a, f2)
+	v.Items = convList3(a, f2)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -225,7 +225,7 @@ func tmk_Sequence(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_Stream(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tStream)
-	v.Documents = tl4(a, f0)
+	v.Documents = convList4(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -234,65 +234,65 @@ func tmk_Stream(c *rt.TActCtx, final bool, f0 any) any {
 	return c.MadeOf(v, f0)
 }
 
-func tmk_Directive_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+func tmk_e2_Directive(c *rt.TActCtx, f0 any, f1 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tDirective)
-	v.Name = tv4(a, f0)
+	v.Name = conv4(a, f0)
 	a.spend()
-	v.Params = tl0e(a, f1)
+	v.Params = convList0e(a, f1)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_Document_e1(c *rt.TActCtx, f0 []any, f1 any, f2 any, f3 any) any {
+func tmk_e1_Document(c *rt.TActCtx, f0 []any, f1 any, f2 any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tDocument)
 	a.spend()
-	v.Directives = tl1e(a, f0)
-	v.Start_ = tv2(a, f1)
-	v.Root = tv5(a, f2)
-	v.End_ = tv2(a, f3)
+	v.Directives = convList1e(a, f0)
+	v.Start_ = conv2(a, f1)
+	v.Root = conv5(a, f2)
+	v.End_ = conv2(a, f3)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_Mapping_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any) any {
+func tmk_e4_Mapping(c *rt.TActCtx, f0 any, f1 any, f2 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tMapping)
 	v.Props = rt.TAs[*types.Properties](f0)
 	v.Flow = astBool(f1)
 	a.spend()
-	v.Pairs = tl2e(a, f2)
+	v.Pairs = convList2e(a, f2)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_Sequence_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any) any {
+func tmk_e4_Sequence(c *rt.TActCtx, f0 any, f1 any, f2 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tSequence)
 	v.Props = rt.TAs[*types.Properties](f0)
 	v.Flow = astBool(f1)
 	a.spend()
-	v.Items = tl3e(a, f2)
+	v.Items = convList3e(a, f2)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_Stream_e1(c *rt.TActCtx, f0 []any) any {
+func tmk_e1_Stream(c *rt.TActCtx, f0 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tStream)
 	a.spend()
-	v.Documents = tl4e(a, f0)
+	v.Documents = convList4e(a, f0)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tl0(a *tslabs, v any) []*types.Word {
+func convList0(a *tslabs, v any) []*types.Word {
 	a.spend()
 	if v == nil {
 		return nil
@@ -301,19 +301,19 @@ func tl0(a *tslabs, v any) []*types.Word {
 	if n == nil {
 		return []*types.Word{}
 	}
-	return tl0e(a, n.Kids)
+	return convList0e(a, n.Kids)
 }
 
-func tl0e(a *tslabs, kids []any) []*types.Word {
-	out := rt.AllocSlice(&a.tl0Chunk, len(kids))
+func convList0e(a *tslabs, kids []any) []*types.Word {
+	out := rt.AllocSlice(&a.convList0Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
-		out[i] = tv4(a, c)
+		out[i] = conv4(a, c)
 	}
 	return out
 }
 
-func tl1(a *tslabs, v any) []*types.Directive {
+func convList1(a *tslabs, v any) []*types.Directive {
 	a.spend()
 	if v == nil {
 		return nil
@@ -322,11 +322,11 @@ func tl1(a *tslabs, v any) []*types.Directive {
 	if n == nil {
 		return []*types.Directive{}
 	}
-	return tl1e(a, n.Kids)
+	return convList1e(a, n.Kids)
 }
 
-func tl1e(a *tslabs, kids []any) []*types.Directive {
-	out := rt.AllocSlice(&a.tl1Chunk, len(kids))
+func convList1e(a *tslabs, kids []any) []*types.Directive {
+	out := rt.AllocSlice(&a.convList1Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.Directive](c)
@@ -334,7 +334,7 @@ func tl1e(a *tslabs, kids []any) []*types.Directive {
 	return out
 }
 
-func tl2(a *tslabs, v any) []*types.Pair {
+func convList2(a *tslabs, v any) []*types.Pair {
 	a.spend()
 	if v == nil {
 		return nil
@@ -343,11 +343,11 @@ func tl2(a *tslabs, v any) []*types.Pair {
 	if n == nil {
 		return []*types.Pair{}
 	}
-	return tl2e(a, n.Kids)
+	return convList2e(a, n.Kids)
 }
 
-func tl2e(a *tslabs, kids []any) []*types.Pair {
-	out := rt.AllocSlice(&a.tl2Chunk, len(kids))
+func convList2e(a *tslabs, kids []any) []*types.Pair {
+	out := rt.AllocSlice(&a.convList2Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.Pair](c)
@@ -355,7 +355,7 @@ func tl2e(a *tslabs, kids []any) []*types.Pair {
 	return out
 }
 
-func tl3(a *tslabs, v any) []types.Value {
+func convList3(a *tslabs, v any) []types.Value {
 	a.spend()
 	if v == nil {
 		return nil
@@ -364,19 +364,19 @@ func tl3(a *tslabs, v any) []types.Value {
 	if n == nil {
 		return []types.Value{}
 	}
-	return tl3e(a, n.Kids)
+	return convList3e(a, n.Kids)
 }
 
-func tl3e(a *tslabs, kids []any) []types.Value {
-	out := rt.AllocSlice(&a.tl3Chunk, len(kids))
+func convList3e(a *tslabs, kids []any) []types.Value {
+	out := rt.AllocSlice(&a.convList3Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
-		out[i] = tv5(a, c)
+		out[i] = conv5(a, c)
 	}
 	return out
 }
 
-func tl4(a *tslabs, v any) []*types.Document {
+func convList4(a *tslabs, v any) []*types.Document {
 	a.spend()
 	if v == nil {
 		return nil
@@ -385,11 +385,11 @@ func tl4(a *tslabs, v any) []*types.Document {
 	if n == nil {
 		return []*types.Document{}
 	}
-	return tl4e(a, n.Kids)
+	return convList4e(a, n.Kids)
 }
 
-func tl4e(a *tslabs, kids []any) []*types.Document {
-	out := rt.AllocSlice(&a.tl4Chunk, len(kids))
+func convList4e(a *tslabs, kids []any) []*types.Document {
+	out := rt.AllocSlice(&a.convList4Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.Document](c)
@@ -397,7 +397,7 @@ func tl4e(a *tslabs, kids []any) []*types.Document {
 	return out
 }
 
-func tv0(a *tslabs, v any) *types.Alias {
+func conv0(a *tslabs, v any) *types.Alias {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[1] {
@@ -406,7 +406,7 @@ func tv0(a *tslabs, v any) *types.Alias {
 	return rt.TMatchAs[types.Alias](a, x)
 }
 
-func tv1(a *tslabs, v any) *types.Anchor {
+func conv1(a *tslabs, v any) *types.Anchor {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[2] {
@@ -415,7 +415,7 @@ func tv1(a *tslabs, v any) *types.Anchor {
 	return rt.TMatchAs[types.Anchor](a, x)
 }
 
-func tv2(a *tslabs, v any) *types.Marker {
+func conv2(a *tslabs, v any) *types.Marker {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[3] {
@@ -424,7 +424,7 @@ func tv2(a *tslabs, v any) *types.Marker {
 	return rt.TMatchAs[types.Marker](a, x)
 }
 
-func tv3(a *tslabs, v any) *types.Tag {
+func conv3(a *tslabs, v any) *types.Tag {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[4] {
@@ -433,7 +433,7 @@ func tv3(a *tslabs, v any) *types.Tag {
 	return rt.TMatchAs[types.Tag](a, x)
 }
 
-func tv4(a *tslabs, v any) *types.Word {
+func conv4(a *tslabs, v any) *types.Word {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[5] {
@@ -442,7 +442,7 @@ func tv4(a *tslabs, v any) *types.Word {
 	return rt.TMatchAs[types.Word](a, x)
 }
 
-func tv5(a *tslabs, v any) types.Value {
+func conv5(a *tslabs, v any) types.Value {
 	switch x := v.(type) {
 	case *types.Mapping:
 		return x
@@ -453,31 +453,31 @@ func tv5(a *tslabs, v any) types.Value {
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[1]:
-			return tv0(a, v)
+			return conv0(a, v)
 		}
 	}
 	return rt.TAs[types.Value](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
 type tslabs struct {
-	control     *rt.BudgetControl
-	result      bool
-	steps       uint64
-	tDirective  rt.Chunk[types.Directive]
-	tDocument   rt.Chunk[types.Document]
-	tMapping    rt.Chunk[types.Mapping]
-	tPair       rt.Chunk[types.Pair]
-	tProperties rt.Chunk[types.Properties]
-	tScalar     rt.Chunk[types.Scalar]
-	tSequence   rt.Chunk[types.Sequence]
-	tStream     rt.Chunk[types.Stream]
-	pubMatch    rt.Chunk[rt.TNode[string]]
-	pubMatchV   rt.Chunk[rt.TValue[string]]
-	tl0Chunk    rt.Chunk[*types.Word]
-	tl1Chunk    rt.Chunk[*types.Directive]
-	tl2Chunk    rt.Chunk[*types.Pair]
-	tl3Chunk    rt.Chunk[types.Value]
-	tl4Chunk    rt.Chunk[*types.Document]
+	control        *rt.BudgetControl
+	result         bool
+	steps          uint64
+	tDirective     rt.Chunk[types.Directive]
+	tDocument      rt.Chunk[types.Document]
+	tMapping       rt.Chunk[types.Mapping]
+	tPair          rt.Chunk[types.Pair]
+	tProperties    rt.Chunk[types.Properties]
+	tScalar        rt.Chunk[types.Scalar]
+	tSequence      rt.Chunk[types.Sequence]
+	tStream        rt.Chunk[types.Stream]
+	pubMatch       rt.Chunk[rt.TNode[string]]
+	pubMatchV      rt.Chunk[rt.TValue[string]]
+	convList0Chunk rt.Chunk[*types.Word]
+	convList1Chunk rt.Chunk[*types.Directive]
+	convList2Chunk rt.Chunk[*types.Pair]
+	convList3Chunk rt.Chunk[types.Value]
+	convList4Chunk rt.Chunk[*types.Document]
 }
 
 func (a *tslabs) SetBudgetControl(c *rt.BudgetControl) { a.control = c }
@@ -509,7 +509,7 @@ func (a *tslabs) spend() {
 }
 
 func (a *tslabs) MemoryBytes() uint64 {
-	return a.pubMatch.MemoryBytes() + a.pubMatchV.MemoryBytes() + a.tDirective.MemoryBytes() + a.tDocument.MemoryBytes() + a.tMapping.MemoryBytes() + a.tPair.MemoryBytes() + a.tProperties.MemoryBytes() + a.tScalar.MemoryBytes() + a.tSequence.MemoryBytes() + a.tStream.MemoryBytes() + a.tl0Chunk.MemoryBytes() + a.tl1Chunk.MemoryBytes() + a.tl2Chunk.MemoryBytes() + a.tl3Chunk.MemoryBytes() + a.tl4Chunk.MemoryBytes()
+	return a.pubMatch.MemoryBytes() + a.pubMatchV.MemoryBytes() + a.tDirective.MemoryBytes() + a.tDocument.MemoryBytes() + a.tMapping.MemoryBytes() + a.tPair.MemoryBytes() + a.tProperties.MemoryBytes() + a.tScalar.MemoryBytes() + a.tSequence.MemoryBytes() + a.tStream.MemoryBytes() + a.convList0Chunk.MemoryBytes() + a.convList1Chunk.MemoryBytes() + a.convList2Chunk.MemoryBytes() + a.convList3Chunk.MemoryBytes() + a.convList4Chunk.MemoryBytes()
 }
 
 // ParseValue parses the input like Parse and returns the result as typed values. If the parse recovered
@@ -22938,7 +22938,7 @@ func i1(p *rt.TParser) (any, bool) {
 			}
 			c.P.UnitsSized(len(c.P.KidStack) - tm12)
 			tk15 := c.P.Kids(tm12)
-			tv16 := tmk_Stream_e1(c, tk15)
+			tv16 := tmk_e1_Stream(c, tk15)
 			tr206 = tv16
 		}
 		v = tr206
@@ -23011,12 +23011,12 @@ func u7(p *rt.TParser) (any, bool) {
 	p.Units++
 	p.KeyUnits(rules[7])
 	if !p.FirstCall(rules[7]) {
-		return p.CallMemo(trules[7], v7)
+		return p.CallMemo(trules[7], inv7)
 	}
-	return v7(p)
+	return inv7(p)
 }
 
-func v7(p *rt.TParser) (any, bool) {
+func inv7(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v8, v10 any
 	var ok bool
@@ -23218,7 +23218,7 @@ L12:
 			tm1 := len(c.P.KidStack)
 			c.P.UnitsSized(len(c.P.KidStack) - tm1)
 			tk2 := c.P.Kids(tm1)
-			tv3 := tmk_Document_e1(c, tk2, k1, k4, k7)
+			tv3 := tmk_e1_Document(c, tk2, k1, k4, k7)
 			tr208 = tv3
 		}
 		v = tr208
@@ -23233,12 +23233,12 @@ func u10(p *rt.TParser) (any, bool) {
 	p.Units++
 	p.KeyUnits(rules[10])
 	if !p.FirstCall(rules[10]) {
-		return p.CallMemo(trules[10], v10)
+		return p.CallMemo(trules[10], inv10)
 	}
-	return v10(p)
+	return inv10(p)
 }
 
-func v10(p *rt.TParser) (any, bool) {
+func inv10(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7 any
 	var ok bool
@@ -23310,7 +23310,7 @@ L9:
 			tm1 := len(c.P.KidStack)
 			c.P.UnitsSized(len(c.P.KidStack) - tm1)
 			tk2 := c.P.Kids(tm1)
-			tv3 := tmk_Document_e1(c, tk2, any(nil), k1, k4)
+			tv3 := tmk_e1_Document(c, tk2, any(nil), k1, k4)
 			tr209 = tv3
 		}
 		v = tr209
@@ -23549,7 +23549,7 @@ func i15(p *rt.TParser) (any, bool) {
 			}
 			c.P.UnitsSized(len(c.P.KidStack) - tm1)
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_Directive_e2(c, k1, tk3)
+			tv4 := tmk_e2_Directive(c, k1, tk3)
 			tr215 = tv4
 		}
 		v = tr215
@@ -23725,7 +23725,7 @@ func i18(p *rt.TParser) (any, bool) {
 			}
 			c.P.UnitsSized(len(c.P.KidStack) - tm1)
 			tk4 := c.P.Kids(tm1)
-			tv5 := tmk_Directive_e2(c, k1, tk4)
+			tv5 := tmk_e2_Directive(c, k1, tk4)
 			tr216 = tv5
 		}
 		v = tr216
@@ -24288,12 +24288,12 @@ fail:
 func u26(p *rt.TParser) (any, bool) {
 	p.Units++
 	if !p.FirstCall(rules[26]) {
-		return p.CallMemo(trules[26], v26)
+		return p.CallMemo(trules[26], inv26)
 	}
-	return v26(p)
+	return inv26(p)
 }
 
-func v26(p *rt.TParser) (any, bool) {
+func inv26(p *rt.TParser) (any, bool) {
 	var start, x1, x2, x7, x8, x9, x13, x14, x15 int
 	var v, v19, bv any
 	var ok, x6, x12 bool
@@ -24456,12 +24456,12 @@ fail:
 func u28(p *rt.TParser) (any, bool) {
 	p.Units++
 	if !p.FirstCall(rules[28]) {
-		return p.CallMemo(trules[28], v28)
+		return p.CallMemo(trules[28], inv28)
 	}
-	return v28(p)
+	return inv28(p)
 }
 
-func v28(p *rt.TParser) (any, bool) {
+func inv28(p *rt.TParser) (any, bool) {
 	var start, x1, x3, x4, x5 int
 	var v, v7, bv any
 	var ok, x2 bool
@@ -25129,12 +25129,12 @@ func u38(p *rt.TParser) (any, bool) {
 	}
 	p.KeyUnits(rules[38])
 	if !p.FirstCall(rules[38]) {
-		return p.CallMemo(trules[38], v38)
+		return p.CallMemo(trules[38], inv38)
 	}
-	return v38(p)
+	return inv38(p)
 }
 
-func v38(p *rt.TParser) (any, bool) {
+func inv38(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7 any
 	var ok bool
@@ -26076,12 +26076,12 @@ func u48(p *rt.TParser) (any, bool) {
 	}
 	p.KeyUnits(rules[48])
 	if !p.FirstCall(rules[48]) {
-		return p.CallMemo(trules[48], v48)
+		return p.CallMemo(trules[48], inv48)
 	}
-	return v48(p)
+	return inv48(p)
 }
 
-func v48(p *rt.TParser) (any, bool) {
+func inv48(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7, v9 any
 	var ok bool
@@ -26362,7 +26362,7 @@ func i50(p *rt.TParser) (any, bool) {
 			}
 			c.P.UnitsSized(len(c.P.KidStack) - tm1)
 			tk11 := c.P.Kids(tm1)
-			tv12 := tmk_Sequence_e4(c, any(nil), any(nil), tk11)
+			tv12 := tmk_e4_Sequence(c, any(nil), any(nil), tk11)
 			tr244 = tv12
 		}
 		v = tr244
@@ -26589,7 +26589,7 @@ func i52(p *rt.TParser) (any, bool) {
 			}
 			c.P.UnitsSized(len(c.P.KidStack) - tm1)
 			tk4 := c.P.Kids(tm1)
-			tv5 := tmk_Mapping_e4(c, any(nil), any(nil), tk4)
+			tv5 := tmk_e4_Mapping(c, any(nil), any(nil), tk4)
 			tr248 = tv5
 		}
 		v = tr248
@@ -26609,12 +26609,12 @@ func u53(p *rt.TParser) (any, bool) {
 	}
 	p.KeyUnits(rules[53])
 	if !p.FirstCall(rules[53]) {
-		return p.CallMemo(trules[53], v53)
+		return p.CallMemo(trules[53], inv53)
 	}
-	return v53(p)
+	return inv53(p)
 }
 
-func v53(p *rt.TParser) (any, bool) {
+func inv53(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v6, v8 any
 	var ok bool
@@ -28992,12 +28992,12 @@ func u70(p *rt.TParser) (any, bool) {
 	p.Units++
 	p.KeyUnits(rules[70])
 	if !p.FirstCall(rules[70]) {
-		return p.CallMemo(trules[70], v70)
+		return p.CallMemo(trules[70], inv70)
 	}
-	return v70(p)
+	return inv70(p)
 }
 
-func v70(p *rt.TParser) (any, bool) {
+func inv70(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v6, v8, v10 any
 	var ok bool
@@ -29050,12 +29050,12 @@ func u71(p *rt.TParser) (any, bool) {
 	}
 	p.KeyUnits(rules[71])
 	if !p.FirstCall(rules[71]) {
-		return p.CallMemo(trules[71], v71)
+		return p.CallMemo(trules[71], inv71)
 	}
-	return v71(p)
+	return inv71(p)
 }
 
-func v71(p *rt.TParser) (any, bool) {
+func inv71(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7, v9, v11 any
 	var ok bool
@@ -29440,7 +29440,7 @@ L25:
 			}
 			c.P.UnitsSized(len(c.P.KidStack) - tm1)
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_Sequence_e4(c, k2, any(true), tk3)
+			tv4 := tmk_e4_Sequence(c, k2, any(true), tk3)
 			tr293 = tv4
 		}
 		v = tr293
@@ -29638,12 +29638,12 @@ func u78(p *rt.TParser) (any, bool) {
 	}
 	p.KeyUnits(rules[78])
 	if !p.FirstCall(rules[78]) {
-		return p.CallMemo(trules[78], v78)
+		return p.CallMemo(trules[78], inv78)
 	}
-	return v78(p)
+	return inv78(p)
 }
 
-func v78(p *rt.TParser) (any, bool) {
+func inv78(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7 any
 	var ok bool
@@ -29849,7 +29849,7 @@ L25:
 			}
 			c.P.UnitsSized(len(c.P.KidStack) - tm1)
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_Mapping_e4(c, k2, any(true), tk3)
+			tv4 := tmk_e4_Mapping(c, k2, any(true), tk3)
 			tr299 = tv4
 		}
 		v = tr299
@@ -30003,12 +30003,12 @@ func u81(p *rt.TParser) (any, bool) {
 	}
 	p.KeyUnits(rules[81])
 	if !p.FirstCall(rules[81]) {
-		return p.CallMemo(trules[81], v81)
+		return p.CallMemo(trules[81], inv81)
 	}
-	return v81(p)
+	return inv81(p)
 }
 
-func v81(p *rt.TParser) (any, bool) {
+func inv81(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v6, v8 any
 	var ok bool
@@ -30194,12 +30194,12 @@ func u85(p *rt.TParser) (any, bool) {
 	}
 	p.KeyUnits(rules[85])
 	if !p.FirstCall(rules[85]) {
-		return p.CallMemo(trules[85], v85)
+		return p.CallMemo(trules[85], inv85)
 	}
-	return v85(p)
+	return inv85(p)
 }
 
-func v85(p *rt.TParser) (any, bool) {
+func inv85(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7, v9 any
 	var ok bool
@@ -30840,7 +30840,7 @@ L5:
 			}
 			c.P.UnitsSized(len(c.P.KidStack) - tm1)
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_Mapping_e4(c, any(nil), any(true), tk3)
+			tv4 := tmk_e4_Mapping(c, any(nil), any(true), tk3)
 			tr312 = tv4
 		}
 		v = tr312
@@ -31477,12 +31477,12 @@ fail:
 func u132(p *rt.TParser) (any, bool) {
 	p.Units++
 	if !p.FirstCall(rules[132]) {
-		return p.CallMemo(trules[132], v132)
+		return p.CallMemo(trules[132], inv132)
 	}
-	return v132(p)
+	return inv132(p)
 }
 
-func v132(p *rt.TParser) (any, bool) {
+func inv132(p *rt.TParser) (any, bool) {
 	var start, x1, x3, x7, x10 int
 	var v, v4, v9, v11, v14, v15, v16, v17, v18 any
 	var x2, x8 []any
@@ -31798,12 +31798,12 @@ fail:
 func u140(p *rt.TParser) (any, bool) {
 	p.Units++
 	if !p.FirstCall(rules[140]) {
-		return p.CallMemo(trules[140], v140)
+		return p.CallMemo(trules[140], inv140)
 	}
-	return v140(p)
+	return inv140(p)
 }
 
-func v140(p *rt.TParser) (any, bool) {
+func inv140(p *rt.TParser) (any, bool) {
 	var start, x1, x6, x8, x12, x13, x14 int
 	var v any
 	var ok, x5, x11 bool
@@ -31920,12 +31920,12 @@ fail:
 func u141(p *rt.TParser) (any, bool) {
 	p.Units++
 	if !p.FirstCall(rules[141]) {
-		return p.CallMemo(trules[141], v141)
+		return p.CallMemo(trules[141], inv141)
 	}
-	return v141(p)
+	return inv141(p)
 }
 
-func v141(p *rt.TParser) (any, bool) {
+func inv141(p *rt.TParser) (any, bool) {
 	var start int
 	var v any
 	var ok bool
@@ -31947,12 +31947,12 @@ fail:
 func u142(p *rt.TParser) (any, bool) {
 	p.Units++
 	if !p.FirstCall(rules[142]) {
-		return p.CallMemo(trules[142], v142)
+		return p.CallMemo(trules[142], inv142)
 	}
-	return v142(p)
+	return inv142(p)
 }
 
-func v142(p *rt.TParser) (any, bool) {
+func inv142(p *rt.TParser) (any, bool) {
 	var start, x1, size, x4, x8, x13, x15 int
 	var v any
 	var ch rune
@@ -32247,12 +32247,12 @@ fail:
 func u145(p *rt.TParser) (any, bool) {
 	p.Units++
 	if !p.FirstCall(rules[145]) {
-		return p.CallMemo(trules[145], v145)
+		return p.CallMemo(trules[145], inv145)
 	}
-	return v145(p)
+	return inv145(p)
 }
 
-func v145(p *rt.TParser) (any, bool) {
+func inv145(p *rt.TParser) (any, bool) {
 	var start, x1, x9 int
 	var v any
 	var ok, x6 bool
@@ -32308,12 +32308,12 @@ fail:
 func u146(p *rt.TParser) (any, bool) {
 	p.Units++
 	if !p.FirstCall(rules[146]) {
-		return p.CallMemo(trules[146], v146)
+		return p.CallMemo(trules[146], inv146)
 	}
-	return v146(p)
+	return inv146(p)
 }
 
-func v146(p *rt.TParser) (any, bool) {
+func inv146(p *rt.TParser) (any, bool) {
 	var start, x1, x9 int
 	var v any
 	var ok, x6 bool
@@ -32395,12 +32395,12 @@ func u148(p *rt.TParser) (any, bool) {
 	p.Units++
 	p.KeyUnits(rules[148])
 	if !p.FirstCall(rules[148]) {
-		return p.CallMemo(trules[148], v148)
+		return p.CallMemo(trules[148], inv148)
 	}
-	return v148(p)
+	return inv148(p)
 }
 
-func v148(p *rt.TParser) (any, bool) {
+func inv148(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v any
 	var ok bool
@@ -32511,12 +32511,12 @@ func u150(p *rt.TParser) (any, bool) {
 	p.Units++
 	p.KeyUnits(rules[150])
 	if !p.FirstCall(rules[150]) {
-		return p.CallMemo(trules[150], v150)
+		return p.CallMemo(trules[150], inv150)
 	}
-	return v150(p)
+	return inv150(p)
 }
 
-func v150(p *rt.TParser) (any, bool) {
+func inv150(p *rt.TParser) (any, bool) {
 	var start, x1, size, x4, x5, x7 int
 	var v any
 	var ch rune
@@ -32680,12 +32680,12 @@ func u152(p *rt.TParser) (any, bool) {
 	p.Units++
 	p.KeyUnits(rules[152])
 	if !p.FirstCall(rules[152]) {
-		return p.CallMemo(trules[152], v152)
+		return p.CallMemo(trules[152], inv152)
 	}
-	return v152(p)
+	return inv152(p)
 }
 
-func v152(p *rt.TParser) (any, bool) {
+func inv152(p *rt.TParser) (any, bool) {
 	var start, x2, x4, x6, x8, x19, x16 int
 	var v any
 	var ok, x1, x11 bool
@@ -32883,12 +32883,12 @@ fail:
 func u154(p *rt.TParser) (any, bool) {
 	p.Units++
 	if !p.FirstCall(rules[154]) {
-		return p.CallMemo(trules[154], v154)
+		return p.CallMemo(trules[154], inv154)
 	}
-	return v154(p)
+	return inv154(p)
 }
 
-func v154(p *rt.TParser) (any, bool) {
+func inv154(p *rt.TParser) (any, bool) {
 	var start, x1, x3, x14, x11 int
 	var v any
 	var ok, x6 bool
@@ -32994,12 +32994,12 @@ fail:
 func u156(p *rt.TParser) (any, bool) {
 	p.Units++
 	if !p.FirstCall(rules[156]) {
-		return p.CallMemo(trules[156], v156)
+		return p.CallMemo(trules[156], inv156)
 	}
-	return v156(p)
+	return inv156(p)
 }
 
-func v156(p *rt.TParser) (any, bool) {
+func inv156(p *rt.TParser) (any, bool) {
 	var start, x1, x4 int
 	var v any
 	var ok bool
@@ -33517,12 +33517,12 @@ fail:
 func u163(p *rt.TParser) (any, bool) {
 	p.Units++
 	if !p.FirstCall(rules[163]) {
-		return p.CallMemo(trules[163], v163)
+		return p.CallMemo(trules[163], inv163)
 	}
-	return v163(p)
+	return inv163(p)
 }
 
-func v163(p *rt.TParser) (any, bool) {
+func inv163(p *rt.TParser) (any, bool) {
 	var start, x1, x9 int
 	var v any
 	var x3 rune
@@ -33714,12 +33714,12 @@ fail:
 func u166(p *rt.TParser) (any, bool) {
 	p.Units++
 	if !p.FirstCall(rules[166]) {
-		return p.CallMemo(trules[166], v166)
+		return p.CallMemo(trules[166], inv166)
 	}
-	return v166(p)
+	return inv166(p)
 }
 
-func v166(p *rt.TParser) (any, bool) {
+func inv166(p *rt.TParser) (any, bool) {
 	var start, x1, x3 int
 	var v any
 	var ok bool
@@ -33916,12 +33916,12 @@ func u170(p *rt.TParser) (any, bool) {
 	p.Units++
 	p.KeyUnits(rules[170])
 	if !p.FirstCall(rules[170]) {
-		return p.CallMemo(trules[170], v170)
+		return p.CallMemo(trules[170], inv170)
 	}
-	return v170(p)
+	return inv170(p)
 }
 
-func v170(p *rt.TParser) (any, bool) {
+func inv170(p *rt.TParser) (any, bool) {
 	var start, size, x2, x4 int
 	var v any
 	var ch rune
@@ -33994,12 +33994,12 @@ fail:
 func u171(p *rt.TParser) (any, bool) {
 	p.Units++
 	if !p.FirstCall(rules[171]) {
-		return p.CallMemo(trules[171], v171)
+		return p.CallMemo(trules[171], inv171)
 	}
-	return v171(p)
+	return inv171(p)
 }
 
-func v171(p *rt.TParser) (any, bool) {
+func inv171(p *rt.TParser) (any, bool) {
 	var v any
 	var x1, ok, x20 bool
 	var x2, x4, x6, size, x9, x12, x16, x17, x28, x25 int
@@ -34415,12 +34415,12 @@ fail:
 func u175(p *rt.TParser) (any, bool) {
 	p.Units++
 	if !p.FirstCall(rules[175]) {
-		return p.CallMemo(trules[175], v175)
+		return p.CallMemo(trules[175], inv175)
 	}
-	return v175(p)
+	return inv175(p)
 }
 
-func v175(p *rt.TParser) (any, bool) {
+func inv175(p *rt.TParser) (any, bool) {
 	var start, x1, x3, x14, x11 int
 	var v any
 	var ok, x6 bool
@@ -34694,12 +34694,12 @@ func s177(p *rt.TParser) (any, bool) {
 func u178(p *rt.TParser) (any, bool) {
 	p.Units++
 	if !p.FirstCall(rules[178]) {
-		return p.CallMemo(trules[178], v178)
+		return p.CallMemo(trules[178], inv178)
 	}
-	return v178(p)
+	return inv178(p)
 }
 
-func v178(p *rt.TParser) (any, bool) {
+func inv178(p *rt.TParser) (any, bool) {
 	var start, x1, x25, x9, x10, x11, x15, x16, x17, x21, x22, x23 int
 	var v any
 	var ok, x4 bool
@@ -35190,12 +35190,12 @@ fail:
 func u182(p *rt.TParser) (any, bool) {
 	p.Units++
 	if !p.FirstCall(rules[182]) {
-		return p.CallMemo(trules[182], v182)
+		return p.CallMemo(trules[182], inv182)
 	}
-	return v182(p)
+	return inv182(p)
 }
 
-func v182(p *rt.TParser) (any, bool) {
+func inv182(p *rt.TParser) (any, bool) {
 	var v any
 	var x1, ok, x20 bool
 	var x2, x4, x6, size, x9, x12, x16, x17, x28, x25 int
@@ -35372,12 +35372,12 @@ func v182(p *rt.TParser) (any, bool) {
 func u183(p *rt.TParser) (any, bool) {
 	p.Units++
 	if !p.FirstCall(rules[183]) {
-		return p.CallMemo(trules[183], v183)
+		return p.CallMemo(trules[183], inv183)
 	}
-	return v183(p)
+	return inv183(p)
 }
 
-func v183(p *rt.TParser) (any, bool) {
+func inv183(p *rt.TParser) (any, bool) {
 	var v any
 	var x1, ok bool
 	var x2, x4, x6, size, x9, x13, x14 int
@@ -35591,12 +35591,12 @@ fail:
 func u185(p *rt.TParser) (any, bool) {
 	p.Units++
 	if !p.FirstCall(rules[185]) {
-		return p.CallMemo(trules[185], v185)
+		return p.CallMemo(trules[185], inv185)
 	}
-	return v185(p)
+	return inv185(p)
 }
 
-func v185(p *rt.TParser) (any, bool) {
+func inv185(p *rt.TParser) (any, bool) {
 	var v any
 	var x1, ok bool
 	var x2, x4, x6, size, x9, x13, x14 int
@@ -35720,6 +35720,6 @@ func v185(p *rt.TParser) (any, bool) {
 	return v, true
 }
 
-const _ = types.SXIRSchema_9bd25dbe6db9f004
+const _ = types.SXIRSchema_e1ed23d5d297df82
 
 const _ = rt.Protocol84

@@ -1750,7 +1750,7 @@ func (v *ArrowFunction) TField(name string) (any, bool) {
 	case "Type":
 		return rt.TBack(SXIRHooks, v.Type), true
 	case "EqualsGreaterThanToken":
-		return tb0(v.EqualsGreaterThanToken), true
+		return back0(v.EqualsGreaterThanToken), true
 	case "Body":
 		return rt.TBack(SXIRHooks, v.Body), true
 	}
@@ -1828,7 +1828,7 @@ func (v *BinaryExpression) TField(name string) (any, bool) {
 	case "Left":
 		return rt.TBack(SXIRHooks, v.Left), true
 	case "OperatorToken":
-		return tb0(v.OperatorToken), true
+		return back0(v.OperatorToken), true
 	case "Right":
 		return rt.TBack(SXIRHooks, v.Right), true
 	}
@@ -1852,7 +1852,7 @@ func (v *BindingElement) TSetFresh(bool)          {}
 func (v *BindingElement) TField(name string) (any, bool) {
 	switch name {
 	case "DotDotDotToken":
-		return tb0(v.DotDotDotToken), true
+		return back0(v.DotDotDotToken), true
 	case "PropertyName":
 		return rt.TBack(SXIRHooks, v.PropertyName), true
 	case "Name":
@@ -1916,7 +1916,7 @@ func (v *BreakStatement) TSetFresh(bool)          {}
 func (v *BreakStatement) TField(name string) (any, bool) {
 	switch name {
 	case "Label":
-		return tb1(v.Label), true
+		return back1(v.Label), true
 	}
 	return nil, false
 }
@@ -1940,7 +1940,7 @@ func (v *CallExpression) TField(name string) (any, bool) {
 	case "Expression":
 		return rt.TBack(SXIRHooks, v.Expression), true
 	case "QuestionDotToken":
-		return tb0(v.QuestionDotToken), true
+		return back0(v.QuestionDotToken), true
 	case "TypeArguments":
 		if v.TypeArguments == nil {
 			return nil, false
@@ -2165,7 +2165,7 @@ func (v *ClassDeclaration) TField(name string) (any, bool) {
 			return rt.TListOf(kids)
 		}(), true
 	case "Name":
-		return tb1(v.Name), true
+		return back1(v.Name), true
 	case "TypeParameters":
 		if v.TypeParameters == nil {
 			return nil, false
@@ -2251,7 +2251,7 @@ func (v *ClassExpression) TField(name string) (any, bool) {
 			return rt.TListOf(kids)
 		}(), true
 	case "Name":
-		return tb1(v.Name), true
+		return back1(v.Name), true
 	case "TypeParameters":
 		if v.TypeParameters == nil {
 			return nil, false
@@ -2392,11 +2392,11 @@ func (v *ConditionalExpression) TField(name string) (any, bool) {
 	case "Condition":
 		return rt.TBack(SXIRHooks, v.Condition), true
 	case "QuestionToken":
-		return tb0(v.QuestionToken), true
+		return back0(v.QuestionToken), true
 	case "WhenTrue":
 		return rt.TBack(SXIRHooks, v.WhenTrue), true
 	case "ColonToken":
-		return tb0(v.ColonToken), true
+		return back0(v.ColonToken), true
 	case "WhenFalse":
 		return rt.TBack(SXIRHooks, v.WhenFalse), true
 	}
@@ -2644,7 +2644,7 @@ func (v *ContinueStatement) TSetFresh(bool)          {}
 func (v *ContinueStatement) TField(name string) (any, bool) {
 	switch name {
 	case "Label":
-		return tb1(v.Label), true
+		return back1(v.Label), true
 	}
 	return nil, false
 }
@@ -2772,7 +2772,7 @@ func (v *ElementAccessExpression) TField(name string) (any, bool) {
 	case "Expression":
 		return rt.TBack(SXIRHooks, v.Expression), true
 	case "QuestionDotToken":
-		return tb0(v.QuestionDotToken), true
+		return back0(v.QuestionDotToken), true
 	case "ArgumentExpression":
 		return rt.TBack(SXIRHooks, v.ArgumentExpression), true
 	}
@@ -2810,7 +2810,7 @@ func (v *EnumDeclaration) TField(name string) (any, bool) {
 			return rt.TListOf(kids)
 		}(), true
 	case "Name":
-		return tb1(v.Name), true
+		return back1(v.Name), true
 	case "Members":
 		if v.Members == nil {
 			return nil, false
@@ -3094,7 +3094,7 @@ func (v *ForOfStatement) TSetFresh(bool)          {}
 func (v *ForOfStatement) TField(name string) (any, bool) {
 	switch name {
 	case "AwaitModifier":
-		return tb0(v.AwaitModifier), true
+		return back0(v.AwaitModifier), true
 	case "Initializer":
 		return rt.TBack(SXIRHooks, v.Initializer), true
 	case "Expression":
@@ -3164,9 +3164,9 @@ func (v *FunctionDeclaration) TField(name string) (any, bool) {
 			return rt.TListOf(kids)
 		}(), true
 	case "AsteriskToken":
-		return tb0(v.AsteriskToken), true
+		return back0(v.AsteriskToken), true
 	case "Name":
-		return tb1(v.Name), true
+		return back1(v.Name), true
 	case "TypeParameters":
 		if v.TypeParameters == nil {
 			return nil, false
@@ -3240,9 +3240,9 @@ func (v *FunctionExpression) TField(name string) (any, bool) {
 			return rt.TListOf(kids)
 		}(), true
 	case "AsteriskToken":
-		return tb0(v.AsteriskToken), true
+		return back0(v.AsteriskToken), true
 	case "Name":
-		return tb1(v.Name), true
+		return back1(v.Name), true
 	case "TypeParameters":
 		if v.TypeParameters == nil {
 			return nil, false
@@ -3577,7 +3577,7 @@ func (v *ImportClause) TSetFresh(bool)          {}
 func (v *ImportClause) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb1(v.Name), true
+		return back1(v.Name), true
 	case "NamedBindings":
 		return rt.TBack(SXIRHooks, v.NamedBindings), true
 	case "PhaseModifier":
@@ -3667,7 +3667,7 @@ func (v *ImportEqualsDeclaration) TField(name string) (any, bool) {
 			return rt.TListOf(kids)
 		}(), true
 	case "Name":
-		return tb1(v.Name), true
+		return back1(v.Name), true
 	case "ModuleReference":
 		return rt.TBack(SXIRHooks, v.ModuleReference), true
 	case "IsTypeOnly":
@@ -3697,7 +3697,7 @@ func (v *ImportSpecifier) TField(name string) (any, bool) {
 	case "PropertyName":
 		return rt.TBack(SXIRHooks, v.PropertyName), true
 	case "Name":
-		return tb1(v.Name), true
+		return back1(v.Name), true
 	case "IsTypeOnly":
 		return any(v.IsTypeOnly), true
 	}
@@ -3884,7 +3884,7 @@ func (v *InterfaceDeclaration) TField(name string) (any, bool) {
 			return rt.TListOf(kids)
 		}(), true
 	case "Name":
-		return tb1(v.Name), true
+		return back1(v.Name), true
 	case "TypeParameters":
 		if v.TypeParameters == nil {
 			return nil, false
@@ -4210,7 +4210,7 @@ func (v *JsxExpression) TSetFresh(bool)          {}
 func (v *JsxExpression) TField(name string) (any, bool) {
 	switch name {
 	case "DotDotDotToken":
-		return tb0(v.DotDotDotToken), true
+		return back0(v.DotDotDotToken), true
 	case "Expression":
 		return rt.TBack(SXIRHooks, v.Expression), true
 	}
@@ -4234,7 +4234,7 @@ func (v *JsxFragment) TSetFresh(bool)          {}
 func (v *JsxFragment) TField(name string) (any, bool) {
 	switch name {
 	case "OpeningFragment":
-		return tb2(v.OpeningFragment), true
+		return back2(v.OpeningFragment), true
 	case "Children":
 		if v.Children == nil {
 			return nil, false
@@ -4250,7 +4250,7 @@ func (v *JsxFragment) TField(name string) (any, bool) {
 			return rt.TListOf(kids)
 		}(), true
 	case "ClosingFragment":
-		return tb3(v.ClosingFragment), true
+		return back3(v.ClosingFragment), true
 	}
 	return nil, false
 }
@@ -4274,9 +4274,9 @@ func (v *JsxNamespacedName) TSetFresh(bool)          {}
 func (v *JsxNamespacedName) TField(name string) (any, bool) {
 	switch name {
 	case "Namespace":
-		return tb1(v.Namespace), true
+		return back1(v.Namespace), true
 	case "Name":
-		return tb1(v.Name), true
+		return back1(v.Name), true
 	}
 	return nil, false
 }
@@ -4410,7 +4410,7 @@ func (v *LabeledStatement) TSetFresh(bool)          {}
 func (v *LabeledStatement) TField(name string) (any, bool) {
 	switch name {
 	case "Label":
-		return tb1(v.Label), true
+		return back1(v.Label), true
 	case "Statement":
 		return rt.TBack(SXIRHooks, v.Statement), true
 	}
@@ -4456,7 +4456,7 @@ func (v *MappedType) TSetFresh(bool)          {}
 func (v *MappedType) TField(name string) (any, bool) {
 	switch name {
 	case "ReadonlyToken":
-		return tb0(v.ReadonlyToken), true
+		return back0(v.ReadonlyToken), true
 	case "TypeParameter":
 		if v.TypeParameter == nil {
 			return nil, false
@@ -4465,7 +4465,7 @@ func (v *MappedType) TField(name string) (any, bool) {
 	case "NameType":
 		return rt.TBack(SXIRHooks, v.NameType), true
 	case "QuestionToken":
-		return tb0(v.QuestionToken), true
+		return back0(v.QuestionToken), true
 	case "Type":
 		return rt.TBack(SXIRHooks, v.Type), true
 	case "Members":
@@ -4509,7 +4509,7 @@ func (v *MetaProperty) TField(name string) (any, bool) {
 	case "KeywordToken":
 		return any(v.KeywordToken), true
 	case "Name":
-		return tb1(v.Name), true
+		return back1(v.Name), true
 	}
 	return nil, false
 }
@@ -4553,13 +4553,13 @@ func (v *MethodDeclaration) TField(name string) (any, bool) {
 			return rt.TListOf(kids)
 		}(), true
 	case "AsteriskToken":
-		return tb0(v.AsteriskToken), true
+		return back0(v.AsteriskToken), true
 	case "Name":
 		return rt.TBack(SXIRHooks, v.Name), true
 	case "QuestionToken":
-		return tb0(v.QuestionToken), true
+		return back0(v.QuestionToken), true
 	case "ExclamationToken":
-		return tb0(v.ExclamationToken), true
+		return back0(v.ExclamationToken), true
 	case "TypeParameters":
 		if v.TypeParameters == nil {
 			return nil, false
@@ -4635,7 +4635,7 @@ func (v *MethodSignature) TField(name string) (any, bool) {
 	case "Name":
 		return rt.TBack(SXIRHooks, v.Name), true
 	case "QuestionToken":
-		return tb0(v.QuestionToken), true
+		return back0(v.QuestionToken), true
 	case "TypeParameters":
 		if v.TypeParameters == nil {
 			return nil, false
@@ -4841,11 +4841,11 @@ func (v *NamedTupleMember) TSetFresh(bool)          {}
 func (v *NamedTupleMember) TField(name string) (any, bool) {
 	switch name {
 	case "DotDotDotToken":
-		return tb0(v.DotDotDotToken), true
+		return back0(v.DotDotDotToken), true
 	case "Name":
-		return tb1(v.Name), true
+		return back1(v.Name), true
 	case "QuestionToken":
-		return tb0(v.QuestionToken), true
+		return back0(v.QuestionToken), true
 	case "Type":
 		return rt.TBack(SXIRHooks, v.Type), true
 	}
@@ -4907,7 +4907,7 @@ func (v *NamespaceExportDeclaration) TField(name string) (any, bool) {
 			return rt.TListOf(kids)
 		}(), true
 	case "Name":
-		return tb1(v.Name), true
+		return back1(v.Name), true
 	}
 	return nil, false
 }
@@ -4931,7 +4931,7 @@ func (v *NamespaceImport) TSetFresh(bool)          {}
 func (v *NamespaceImport) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb1(v.Name), true
+		return back1(v.Name), true
 	}
 	return nil, false
 }
@@ -5132,11 +5132,11 @@ func (v *Parameter) TField(name string) (any, bool) {
 			return rt.TListOf(kids)
 		}(), true
 	case "DotDotDotToken":
-		return tb0(v.DotDotDotToken), true
+		return back0(v.DotDotDotToken), true
 	case "Name":
 		return rt.TBack(SXIRHooks, v.Name), true
 	case "QuestionToken":
-		return tb0(v.QuestionToken), true
+		return back0(v.QuestionToken), true
 	case "Type":
 		return rt.TBack(SXIRHooks, v.Type), true
 	case "Initializer":
@@ -5276,7 +5276,7 @@ func (v *PropertyAccessExpression) TField(name string) (any, bool) {
 	case "Expression":
 		return rt.TBack(SXIRHooks, v.Expression), true
 	case "QuestionDotToken":
-		return tb0(v.QuestionDotToken), true
+		return back0(v.QuestionDotToken), true
 	case "Name":
 		return rt.TBack(SXIRHooks, v.Name), true
 	}
@@ -5316,9 +5316,9 @@ func (v *PropertyAssignment) TField(name string) (any, bool) {
 	case "Name":
 		return rt.TBack(SXIRHooks, v.Name), true
 	case "QuestionToken":
-		return tb0(v.QuestionToken), true
+		return back0(v.QuestionToken), true
 	case "ExclamationToken":
-		return tb0(v.ExclamationToken), true
+		return back0(v.ExclamationToken), true
 	case "Initializer":
 		return rt.TBack(SXIRHooks, v.Initializer), true
 	}
@@ -5360,9 +5360,9 @@ func (v *PropertyDeclaration) TField(name string) (any, bool) {
 	case "Name":
 		return rt.TBack(SXIRHooks, v.Name), true
 	case "QuestionToken":
-		return tb0(v.QuestionToken), true
+		return back0(v.QuestionToken), true
 	case "ExclamationToken":
-		return tb0(v.ExclamationToken), true
+		return back0(v.ExclamationToken), true
 	case "Type":
 		return rt.TBack(SXIRHooks, v.Type), true
 	case "Initializer":
@@ -5406,7 +5406,7 @@ func (v *PropertySignature) TField(name string) (any, bool) {
 	case "Name":
 		return rt.TBack(SXIRHooks, v.Name), true
 	case "QuestionToken":
-		return tb0(v.QuestionToken), true
+		return back0(v.QuestionToken), true
 	case "Type":
 		return rt.TBack(SXIRHooks, v.Type), true
 	case "Initializer":
@@ -5436,7 +5436,7 @@ func (v *QualifiedName) TField(name string) (any, bool) {
 	case "Left":
 		return rt.TBack(SXIRHooks, v.Left), true
 	case "Right":
-		return tb1(v.Right), true
+		return back1(v.Right), true
 	}
 	return nil, false
 }
@@ -5616,13 +5616,13 @@ func (v *ShorthandPropertyAssignment) TField(name string) (any, bool) {
 			return rt.TListOf(kids)
 		}(), true
 	case "Name":
-		return tb1(v.Name), true
+		return back1(v.Name), true
 	case "QuestionToken":
-		return tb0(v.QuestionToken), true
+		return back0(v.QuestionToken), true
 	case "ExclamationToken":
-		return tb0(v.ExclamationToken), true
+		return back0(v.ExclamationToken), true
 	case "EqualsToken":
-		return tb0(v.EqualsToken), true
+		return back0(v.EqualsToken), true
 	case "ObjectAssignmentInitializer":
 		return rt.TBack(SXIRHooks, v.ObjectAssignmentInitializer), true
 	}
@@ -5662,7 +5662,7 @@ func (v *SourceFile) TField(name string) (any, bool) {
 			return rt.TListOf(kids)
 		}(), true
 	case "EndOfFileToken":
-		return tb4(v.EndOfFileToken), true
+		return back4(v.EndOfFileToken), true
 	}
 	return nil, false
 }
@@ -5763,7 +5763,7 @@ func (v *TaggedTemplateExpression) TField(name string) (any, bool) {
 	case "Tag":
 		return rt.TBack(SXIRHooks, v.Tag), true
 	case "QuestionDotToken":
-		return tb0(v.QuestionDotToken), true
+		return back0(v.QuestionDotToken), true
 	case "TypeArguments":
 		if v.TypeArguments == nil {
 			return nil, false
@@ -5803,7 +5803,7 @@ func (v *TemplateExpression) TSetFresh(bool)          {}
 func (v *TemplateExpression) TField(name string) (any, bool) {
 	switch name {
 	case "Head":
-		return tb5(v.Head), true
+		return back5(v.Head), true
 	case "TemplateSpans":
 		if v.TemplateSpans == nil {
 			return nil, false
@@ -5841,7 +5841,7 @@ func (v *TemplateLiteralType) TSetFresh(bool)          {}
 func (v *TemplateLiteralType) TField(name string) (any, bool) {
 	switch name {
 	case "Head":
-		return tb5(v.Head), true
+		return back5(v.Head), true
 	case "TemplateSpans":
 		if v.TemplateSpans == nil {
 			return nil, false
@@ -6030,7 +6030,7 @@ func (v *TypeAliasDeclaration) TField(name string) (any, bool) {
 			return rt.TListOf(kids)
 		}(), true
 	case "Name":
-		return tb1(v.Name), true
+		return back1(v.Name), true
 	case "TypeParameters":
 		if v.TypeParameters == nil {
 			return nil, false
@@ -6200,7 +6200,7 @@ func (v *TypeParameter) TField(name string) (any, bool) {
 			return rt.TListOf(kids)
 		}(), true
 	case "Name":
-		return tb1(v.Name), true
+		return back1(v.Name), true
 	case "Constraint":
 		return rt.TBack(SXIRHooks, v.Constraint), true
 	case "Default":
@@ -6230,7 +6230,7 @@ func (v *TypePredicate) TSetFresh(bool)          {}
 func (v *TypePredicate) TField(name string) (any, bool) {
 	switch name {
 	case "AssertsModifier":
-		return tb0(v.AssertsModifier), true
+		return back0(v.AssertsModifier), true
 	case "ParameterName":
 		return rt.TBack(SXIRHooks, v.ParameterName), true
 	case "Type":
@@ -6370,7 +6370,7 @@ func (v *VariableDeclaration) TField(name string) (any, bool) {
 	case "Name":
 		return rt.TBack(SXIRHooks, v.Name), true
 	case "ExclamationToken":
-		return tb0(v.ExclamationToken), true
+		return back0(v.ExclamationToken), true
 	case "Type":
 		return rt.TBack(SXIRHooks, v.Type), true
 	case "Initializer":
@@ -6555,7 +6555,7 @@ func (v *YieldExpression) TSetFresh(bool)          {}
 func (v *YieldExpression) TField(name string) (any, bool) {
 	switch name {
 	case "AsteriskToken":
-		return tb0(v.AsteriskToken), true
+		return back0(v.AsteriskToken), true
 	case "Expression":
 		return rt.TBack(SXIRHooks, v.Expression), true
 	}
@@ -6573,274 +6573,274 @@ func init() {
 	SXIRHooks.Back = func(v any) any {
 		switch x := v.(type) {
 		case *BigIntLiteral:
-			return tb6(x)
+			return back6(x)
 		case *BooleanLiteral:
-			return tb7(x)
+			return back7(x)
 		case *DebuggerStatement:
-			return tb8(x)
+			return back8(x)
 		case *EmptyStatement:
-			return tb9(x)
+			return back9(x)
 		case *EndOfFileToken:
-			return tb4(x)
+			return back4(x)
 		case *Identifier:
-			return tb1(x)
+			return back1(x)
 		case *ImportExpression:
-			return tb10(x)
+			return back10(x)
 		case *JSDocAllType:
-			return tb11(x)
+			return back11(x)
 		case *JSDocUnknownType:
-			return tb12(x)
+			return back12(x)
 		case *JsxClosingFragment:
-			return tb3(x)
+			return back3(x)
 		case *JsxOpeningFragment:
-			return tb2(x)
+			return back2(x)
 		case *JsxText:
-			return tb13(x)
+			return back13(x)
 		case *KeywordTypeNode:
-			return tb14(x)
+			return back14(x)
 		case *Modifier:
-			return tb15(x)
+			return back15(x)
 		case *NoSubstitutionTemplateLiteral:
-			return tb16(x)
+			return back16(x)
 		case *NullLiteral:
-			return tb17(x)
+			return back17(x)
 		case *NumericLiteral:
-			return tb18(x)
+			return back18(x)
 		case *OmittedExpression:
-			return tb19(x)
+			return back19(x)
 		case *PrivateIdentifier:
-			return tb20(x)
+			return back20(x)
 		case *RegularExpressionLiteral:
-			return tb21(x)
+			return back21(x)
 		case *SemicolonClassElement:
-			return tb22(x)
+			return back22(x)
 		case *StringLiteral:
-			return tb23(x)
+			return back23(x)
 		case *SuperExpression:
-			return tb24(x)
+			return back24(x)
 		case *TemplateHead:
-			return tb5(x)
+			return back5(x)
 		case *TemplateMiddle:
-			return tb25(x)
+			return back25(x)
 		case *TemplateTail:
-			return tb26(x)
+			return back26(x)
 		case *ThisExpression:
-			return tb27(x)
+			return back27(x)
 		case *ThisTypeNode:
-			return tb28(x)
+			return back28(x)
 		case *Token:
-			return tb0(x)
+			return back0(x)
 		case *TNode[Tuple1[*TNode[string]]]:
-			return tb29(x)
+			return back29(x)
 		}
 		return back(v)
 	}
 }
 
-func tb0(v *Token) any {
+func back0(v *Token) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[29])
 }
 
-func tb1(v *Identifier) any {
+func back1(v *Identifier) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[6])
 }
 
-func tb2(v *JsxOpeningFragment) any {
+func back2(v *JsxOpeningFragment) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[11])
 }
 
-func tb3(v *JsxClosingFragment) any {
+func back3(v *JsxClosingFragment) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[10])
 }
 
-func tb4(v *EndOfFileToken) any {
+func back4(v *EndOfFileToken) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[5])
 }
 
-func tb5(v *TemplateHead) any {
+func back5(v *TemplateHead) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[24])
 }
 
-func tb6(v *BigIntLiteral) any {
+func back6(v *BigIntLiteral) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[1])
 }
 
-func tb7(v *BooleanLiteral) any {
+func back7(v *BooleanLiteral) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[2])
 }
 
-func tb8(v *DebuggerStatement) any {
+func back8(v *DebuggerStatement) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[3])
 }
 
-func tb9(v *EmptyStatement) any {
+func back9(v *EmptyStatement) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[4])
 }
 
-func tb10(v *ImportExpression) any {
+func back10(v *ImportExpression) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[7])
 }
 
-func tb11(v *JSDocAllType) any {
+func back11(v *JSDocAllType) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[8])
 }
 
-func tb12(v *JSDocUnknownType) any {
+func back12(v *JSDocUnknownType) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[9])
 }
 
-func tb13(v *JsxText) any {
+func back13(v *JsxText) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[12])
 }
 
-func tb14(v *KeywordTypeNode) any {
+func back14(v *KeywordTypeNode) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[13])
 }
 
-func tb15(v *Modifier) any {
+func back15(v *Modifier) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[14])
 }
 
-func tb16(v *NoSubstitutionTemplateLiteral) any {
+func back16(v *NoSubstitutionTemplateLiteral) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[15])
 }
 
-func tb17(v *NullLiteral) any {
+func back17(v *NullLiteral) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[16])
 }
 
-func tb18(v *NumericLiteral) any {
+func back18(v *NumericLiteral) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[17])
 }
 
-func tb19(v *OmittedExpression) any {
+func back19(v *OmittedExpression) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[18])
 }
 
-func tb20(v *PrivateIdentifier) any {
+func back20(v *PrivateIdentifier) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[19])
 }
 
-func tb21(v *RegularExpressionLiteral) any {
+func back21(v *RegularExpressionLiteral) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[20])
 }
 
-func tb22(v *SemicolonClassElement) any {
+func back22(v *SemicolonClassElement) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[21])
 }
 
-func tb23(v *StringLiteral) any {
+func back23(v *StringLiteral) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[22])
 }
 
-func tb24(v *SuperExpression) any {
+func back24(v *SuperExpression) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[23])
 }
 
-func tb25(v *TemplateMiddle) any {
+func back25(v *TemplateMiddle) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[25])
 }
 
-func tb26(v *TemplateTail) any {
+func back26(v *TemplateTail) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[26])
 }
 
-func tb27(v *ThisExpression) any {
+func back27(v *ThisExpression) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[27])
 }
 
-func tb28(v *ThisTypeNode) any {
+func back28(v *ThisTypeNode) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[28])
 }
 
-func tb29(v *TNode[Tuple1[*TNode[string]]]) any {
+func back29(v *TNode[Tuple1[*TNode[string]]]) any {
 	if v == nil {
 		return nil
 	}
@@ -6856,7 +6856,7 @@ type Tuple1[E0 any] struct {
 	E0 E0
 }
 
-// SXIRSchema_d92aa00b2bdca216 ties the parser package to this package: the parser refers to it once, so a
+// SXIRSchema_d5581bbf218f22b7 ties the parser package to this package: the parser refers to it once, so a
 // parser and a types package generated from different schemas do not compile together.
 // It is for generated parsers; not a stable API.
-const SXIRSchema_d92aa00b2bdca216 = 0
+const SXIRSchema_d5581bbf218f22b7 = 0

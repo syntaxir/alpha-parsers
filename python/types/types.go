@@ -1214,7 +1214,7 @@ func (v *AugAssign) TField(name string) (any, bool) {
 	case "Target":
 		return rt.TBack(SXIRHooks, v.Target), true
 	case "Op":
-		return tb0(v.Op), true
+		return back0(v.Op), true
 	case "Value":
 		return rt.TBack(SXIRHooks, v.Value), true
 	}
@@ -1262,7 +1262,7 @@ func (v *BinOp) TField(name string) (any, bool) {
 	case "Left":
 		return rt.TBack(SXIRHooks, v.Left), true
 	case "Op":
-		return tb0(v.Op), true
+		return back0(v.Op), true
 	case "Right":
 		return rt.TBack(SXIRHooks, v.Right), true
 	}
@@ -1286,7 +1286,7 @@ func (v *BoolOp) TSetFresh(bool)          {}
 func (v *BoolOp) TField(name string) (any, bool) {
 	switch name {
 	case "Op":
-		return tb0(v.Op), true
+		return back0(v.Op), true
 	case "Values":
 		if v.Values == nil {
 			return nil, false
@@ -1519,7 +1519,7 @@ func (v *Compare) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Ops))
 			for i, x := range v.Ops {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -2054,7 +2054,7 @@ func (v *Global) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Names))
 			for i, x := range v.Names {
-				kids[i] = tb1(x)
+				kids[i] = back1(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -2565,7 +2565,7 @@ func (v *MatchClass) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.KwdAttrs))
 			for i, x := range v.KwdAttrs {
-				kids[i] = tb1(x)
+				kids[i] = back1(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -2744,7 +2744,7 @@ func (v *MatchSingleton) TSetFresh(bool)          {}
 func (v *MatchSingleton) TField(name string) (any, bool) {
 	switch name {
 	case "Value":
-		return tb2(v.Value), true
+		return back2(v.Value), true
 	}
 	return nil, false
 }
@@ -2964,7 +2964,7 @@ func (v *Nonlocal) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Names))
 			for i, x := range v.Names {
-				kids[i] = tb1(x)
+				kids[i] = back1(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -3616,7 +3616,7 @@ func (v *UnaryOp) TSetFresh(bool)          {}
 func (v *UnaryOp) TField(name string) (any, bool) {
 	switch name {
 	case "Op":
-		return tb0(v.Op), true
+		return back0(v.Op), true
 	case "Operand":
 		return rt.TBack(SXIRHooks, v.Operand), true
 	}
@@ -3808,49 +3808,49 @@ func init() {
 	SXIRHooks.Back = func(v any) any {
 		switch x := v.(type) {
 		case *Constant:
-			return tb2(x)
+			return back2(x)
 		case *FStringMiddle:
-			return tb3(x)
+			return back3(x)
 		case *FStringRawMiddle:
-			return tb4(x)
+			return back4(x)
 		case *Identifier:
-			return tb1(x)
+			return back1(x)
 		case *Op:
-			return tb0(x)
+			return back0(x)
 		}
 		return back(v)
 	}
 }
 
-func tb0(v *Op) any {
+func back0(v *Op) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[5])
 }
 
-func tb1(v *Identifier) any {
+func back1(v *Identifier) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[4])
 }
 
-func tb2(v *Constant) any {
+func back2(v *Constant) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[1])
 }
 
-func tb3(v *FStringMiddle) any {
+func back3(v *FStringMiddle) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[2])
 }
 
-func tb4(v *FStringRawMiddle) any {
+func back4(v *FStringRawMiddle) any {
 	if v == nil {
 		return nil
 	}
@@ -3861,7 +3861,7 @@ func tb4(v *FStringRawMiddle) any {
 // is no named node type. It is for generated parsers.
 var SXIRNodeTypes [6]uint16
 
-// SXIRSchema_7ada6ce0aa7fcd84 ties the parser package to this package: the parser refers to it once, so a
+// SXIRSchema_3b929e076e1bb2bd ties the parser package to this package: the parser refers to it once, so a
 // parser and a types package generated from different schemas do not compile together.
 // It is for generated parsers; not a stable API.
-const SXIRSchema_7ada6ce0aa7fcd84 = 0
+const SXIRSchema_3b929e076e1bb2bd = 0

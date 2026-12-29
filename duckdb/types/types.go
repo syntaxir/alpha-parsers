@@ -1659,7 +1659,7 @@ func (v *AlterCmd) TField(name string) (any, bool) {
 	case "Constraint":
 		return rt.TPtr(v.Constraint), true
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Expr":
 		return rt.TBack(SXIRHooks, v.Expr), true
 	case "Exprs":
@@ -1791,11 +1791,11 @@ func (v *AlterDatabaseStmt) TField(name string) (any, bool) {
 	case "IfExists":
 		return any(v.IfExists), true
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Setting":
-		return tb0(v.Setting), true
+		return back0(v.Setting), true
 	case "Value":
-		return tb0(v.Value), true
+		return back0(v.Value), true
 	}
 	return nil, false
 }
@@ -1826,7 +1826,7 @@ func (v *AlterObjectSchemaStmt) TField(name string) (any, bool) {
 		}
 		return rt.TPtr(v.Name), true
 	case "Schema":
-		return tb0(v.Schema), true
+		return back0(v.Schema), true
 	}
 	return nil, false
 }
@@ -1975,7 +1975,7 @@ func (v *AnalyzeStmt) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Columns))
 			for i, x := range v.Columns {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -2187,9 +2187,9 @@ func (v *AttachStmt) TField(name string) (any, bool) {
 	case "Database":
 		return any(v.Database), true
 	case "Path":
-		return tb1(v.Path), true
+		return back1(v.Path), true
 	case "Alias":
-		return tb0(v.Alias), true
+		return back0(v.Alias), true
 	case "Options":
 		if v.Options == nil {
 			return nil, false
@@ -2227,7 +2227,7 @@ func (v *BaseTable) TSetFresh(bool)          {}
 func (v *BaseTable) TField(name string) (any, bool) {
 	switch name {
 	case "Prefix":
-		return tb0(v.Prefix), true
+		return back0(v.Prefix), true
 	case "Name":
 		if v.Name == nil {
 			return nil, false
@@ -2322,7 +2322,7 @@ func (v *CTE) TSetFresh(bool)          {}
 func (v *CTE) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Columns":
 		if v.Columns == nil {
 			return nil, false
@@ -2333,7 +2333,7 @@ func (v *CTE) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Columns))
 			for i, x := range v.Columns {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -2347,7 +2347,7 @@ func (v *CTE) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.UsingKey))
 			for i, x := range v.UsingKey {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -2482,7 +2482,7 @@ func (v *CheckpointStmt) TField(name string) (any, bool) {
 	case "Force":
 		return any(v.Force), true
 	case "Database":
-		return tb0(v.Database), true
+		return back0(v.Database), true
 	}
 	return nil, false
 }
@@ -2504,7 +2504,7 @@ func (v *ColDef) TSetFresh(bool)          {}
 func (v *ColDef) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Type":
 		if v.Type == nil {
 			return nil, false
@@ -2564,7 +2564,7 @@ func (v *ColumnConstraint) TSetFresh(bool)          {}
 func (v *ColumnConstraint) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Kind":
 		return any(v.Kind), true
 	case "Expr":
@@ -2574,7 +2574,7 @@ func (v *ColumnConstraint) TField(name string) (any, bool) {
 	case "Collation":
 		return rt.TPtr(v.Collation), true
 	case "Compression":
-		return tb0(v.Compression), true
+		return back0(v.Compression), true
 	case "Options":
 		if v.Options == nil {
 			return nil, false
@@ -2620,7 +2620,7 @@ func (v *ColumnDef) TSetFresh(bool)          {}
 func (v *ColumnDef) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Type":
 		return rt.TPtr(v.Type), true
 	case "Generated":
@@ -2671,7 +2671,7 @@ func (v *ColumnRef) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Parts))
 			for i, x := range v.Parts {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -2728,7 +2728,7 @@ func (v *CommentStmt) TField(name string) (any, bool) {
 	case "Column":
 		return rt.TBack(SXIRHooks, v.Column), true
 	case "Comment":
-		return tb1(v.Comment), true
+		return back1(v.Comment), true
 	}
 	return nil, false
 }
@@ -2758,9 +2758,9 @@ func (v *CopyDatabaseStmt) TSetFresh(bool)          {}
 func (v *CopyDatabaseStmt) TField(name string) (any, bool) {
 	switch name {
 	case "From":
-		return tb0(v.From), true
+		return back0(v.From), true
 	case "To":
-		return tb0(v.To), true
+		return back0(v.To), true
 	case "Flag":
 		return any(v.Flag), true
 	}
@@ -2805,7 +2805,7 @@ func (v *CopyOption) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Columns))
 			for i, x := range v.Columns {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -2855,7 +2855,7 @@ func (v *CopyStmt) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Columns))
 			for i, x := range v.Columns {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -2870,7 +2870,7 @@ func (v *CopyStmt) TField(name string) (any, bool) {
 	case "Std":
 		return any(v.Std), true
 	case "Delimiters":
-		return tb1(v.Delimiters), true
+		return back1(v.Delimiters), true
 	case "Legacy":
 		if v.Legacy == nil {
 			return nil, false
@@ -2942,14 +2942,14 @@ func (v *CreateIndexStmt) TField(name string) (any, bool) {
 	case "IfNotExists":
 		return any(v.IfNotExists), true
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Table":
 		if v.Table == nil {
 			return nil, false
 		}
 		return rt.TPtr(v.Table), true
 	case "Method":
-		return tb0(v.Method), true
+		return back0(v.Method), true
 	case "Params":
 		if v.Params == nil {
 			return nil, false
@@ -3119,9 +3119,9 @@ func (v *CreateSecretStmt) TField(name string) (any, bool) {
 	case "IfNotExists":
 		return any(v.IfNotExists), true
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Storage":
-		return tb0(v.Storage), true
+		return back0(v.Storage), true
 	case "Options":
 		if v.Options == nil {
 			return nil, false
@@ -3244,7 +3244,7 @@ func (v *CreateTableAsStmt) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Columns))
 			for i, x := range v.Columns {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -3438,7 +3438,7 @@ func (v *CreateTypeStmt) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Values))
 			for i, x := range v.Values {
-				kids[i] = tb1(x)
+				kids[i] = back1(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -3501,7 +3501,7 @@ func (v *CreateViewStmt) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Columns))
 			for i, x := range v.Columns {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -3565,7 +3565,7 @@ func (v *DeallocateStmt) TSetFresh(bool)          {}
 func (v *DeallocateStmt) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "All":
 		return any(v.All), true
 	}
@@ -3589,7 +3589,7 @@ func (v *DefElem) TSetFresh(bool)          {}
 func (v *DefElem) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Value":
 		return any(v.Value), true
 	}
@@ -3690,7 +3690,7 @@ func (v *DetachStmt) TField(name string) (any, bool) {
 	case "IfExists":
 		return any(v.IfExists), true
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	}
 	return nil, false
 }
@@ -3778,9 +3778,9 @@ func (v *DropSecretStmt) TField(name string) (any, bool) {
 	case "IfExists":
 		return any(v.IfExists), true
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Storage":
-		return tb0(v.Storage), true
+		return back0(v.Storage), true
 	}
 	return nil, false
 }
@@ -3864,7 +3864,7 @@ func (v *ExecuteStmt) TSetFresh(bool)          {}
 func (v *ExecuteStmt) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Params":
 		if v.Params == nil {
 			return nil, false
@@ -4013,9 +4013,9 @@ func (v *ExportStmt) TSetFresh(bool)          {}
 func (v *ExportStmt) TField(name string) (any, bool) {
 	switch name {
 	case "Database":
-		return tb0(v.Database), true
+		return back0(v.Database), true
 	case "Path":
-		return tb1(v.Path), true
+		return back1(v.Path), true
 	case "Legacy":
 		if v.Legacy == nil {
 			return nil, false
@@ -4069,7 +4069,7 @@ func (v *FieldStep) TSetFresh(bool)          {}
 func (v *FieldStep) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Call":
 		return any(v.Call), true
 	case "Args":
@@ -4253,7 +4253,7 @@ func (v *FuncTable) TSetFresh(bool)          {}
 func (v *FuncTable) TField(name string) (any, bool) {
 	switch name {
 	case "Prefix":
-		return tb0(v.Prefix), true
+		return back0(v.Prefix), true
 	case "Func":
 		return rt.TBack(SXIRHooks, v.Func), true
 	case "RowsFrom":
@@ -4357,9 +4357,9 @@ func (v *GenericAlterOption) TField(name string) (any, bool) {
 	case "Action":
 		return any(v.Action), true
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Value":
-		return tb1(v.Value), true
+		return back1(v.Value), true
 	}
 	return nil, false
 }
@@ -4389,7 +4389,7 @@ func (v *GenericOption) TSetFresh(bool)          {}
 func (v *GenericOption) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Value":
 		return rt.TBack(SXIRHooks, v.Value), true
 	}
@@ -4543,7 +4543,7 @@ func (v *ImportStmt) TSetFresh(bool)          {}
 func (v *ImportStmt) TField(name string) (any, bool) {
 	switch name {
 	case "Path":
-		return tb1(v.Path), true
+		return back1(v.Path), true
 	}
 	return nil, false
 }
@@ -4704,7 +4704,7 @@ func (v *InsertStmt) TField(name string) (any, bool) {
 		}
 		return rt.TPtr(v.Table), true
 	case "Alias":
-		return tb0(v.Alias), true
+		return back0(v.Alias), true
 	case "By":
 		return any(v.By), true
 	case "Columns":
@@ -4784,7 +4784,7 @@ func (v *IntervalLit) TField(name string) (any, bool) {
 	case "Value":
 		return rt.TBack(SXIRHooks, v.Value), true
 	case "Unit":
-		return tb2(v.Unit), true
+		return back2(v.Unit), true
 	}
 	return nil, false
 }
@@ -4934,7 +4934,7 @@ func (v *Join) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Using))
 			for i, x := range v.Using {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -4978,7 +4978,7 @@ func (v *Lambda) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Params))
 			for i, x := range v.Params {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -5098,7 +5098,7 @@ func (v *ListComp) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Vars))
 			for i, x := range v.Vars {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -5169,11 +5169,11 @@ func (v *LoadStmt) TField(name string) (any, bool) {
 	case "Force":
 		return any(v.Force), true
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Source":
-		return tb0(v.Source), true
+		return back0(v.Source), true
 	case "Version":
-		return tb0(v.Version), true
+		return back0(v.Version), true
 	}
 	return nil, false
 }
@@ -5285,7 +5285,7 @@ func (v *MacroParam) TSetFresh(bool)          {}
 func (v *MacroParam) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Type":
 		return rt.TPtr(v.Type), true
 	case "Default":
@@ -5402,7 +5402,7 @@ func (v *MergeAction) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Columns))
 			for i, x := range v.Columns {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -5481,7 +5481,7 @@ func (v *MergeStmt) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Using))
 			for i, x := range v.Using {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -5592,7 +5592,7 @@ func (v *Name) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Parts))
 			for i, x := range v.Parts {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -5619,7 +5619,7 @@ func (v *NamedArg) TSetFresh(bool)          {}
 func (v *NamedArg) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Value":
 		return rt.TBack(SXIRHooks, v.Value), true
 	case "Arrow":
@@ -5745,7 +5745,7 @@ func (v *OnConflict) TField(name string) (any, bool) {
 	case "TargetWhere":
 		return rt.TBack(SXIRHooks, v.TargetWhere), true
 	case "Constraint":
-		return tb0(v.Constraint), true
+		return back0(v.Constraint), true
 	case "Nothing":
 		return any(v.Nothing), true
 	case "Set":
@@ -5885,7 +5885,7 @@ func (v *ParenTable) TSetFresh(bool)          {}
 func (v *ParenTable) TField(name string) (any, bool) {
 	switch name {
 	case "Prefix":
-		return tb0(v.Prefix), true
+		return back0(v.Prefix), true
 	case "Table":
 		return rt.TBack(SXIRHooks, v.Table), true
 	case "Alias":
@@ -5967,7 +5967,7 @@ func (v *PivotColumn) TField(name string) (any, bool) {
 	case "Query":
 		return rt.TPtr(v.Query), true
 	case "Enum":
-		return tb0(v.Enum), true
+		return back0(v.Enum), true
 	}
 	return nil, false
 }
@@ -6030,7 +6030,7 @@ func (v *PivotQuery) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.GroupBy))
 			for i, x := range v.GroupBy {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -6100,7 +6100,7 @@ func (v *PivotRef) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.GroupBy))
 			for i, x := range v.GroupBy {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -6161,7 +6161,7 @@ func (v *PivotValue) TField(name string) (any, bool) {
 			return rt.TListOf(kids)
 		}(), true
 	case "Enum":
-		return tb0(v.Enum), true
+		return back0(v.Enum), true
 	}
 	return nil, false
 }
@@ -6238,7 +6238,7 @@ func (v *PragmaStmt) TSetFresh(bool)          {}
 func (v *PragmaStmt) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Values":
 		if v.Values == nil {
 			return nil, false
@@ -6294,7 +6294,7 @@ func (v *PrepareStmt) TSetFresh(bool)          {}
 func (v *PrepareStmt) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Types":
 		if v.Types == nil {
 			return nil, false
@@ -6348,7 +6348,7 @@ func (v *Reference) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Columns))
 			for i, x := range v.Columns {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -6419,7 +6419,7 @@ func (v *RenameItem) TField(name string) (any, bool) {
 		}
 		return rt.TPtr(v.From), true
 	case "To":
-		return tb0(v.To), true
+		return back0(v.To), true
 	}
 	return nil, false
 }
@@ -6454,9 +6454,9 @@ func (v *RenameStmt) TField(name string) (any, bool) {
 	case "Column":
 		return rt.TPtr(v.Column), true
 	case "Constraint":
-		return tb0(v.Constraint), true
+		return back0(v.Constraint), true
 	case "NewName":
-		return tb0(v.NewName), true
+		return back0(v.NewName), true
 	}
 	return nil, false
 }
@@ -6490,7 +6490,7 @@ func (v *ReplaceItem) TField(name string) (any, bool) {
 	case "Expr":
 		return rt.TBack(SXIRHooks, v.Expr), true
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	}
 	return nil, false
 }
@@ -6626,7 +6626,7 @@ func (v *SampleClause) TSetFresh(bool)          {}
 func (v *SampleClause) TField(name string) (any, bool) {
 	switch name {
 	case "Method":
-		return tb0(v.Method), true
+		return back0(v.Method), true
 	case "Value":
 		return rt.TBack(SXIRHooks, v.Value), true
 	case "Unit":
@@ -6700,7 +6700,7 @@ func (v *SecretOption) TSetFresh(bool)          {}
 func (v *SecretOption) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Value":
 		return rt.TBack(SXIRHooks, v.Value), true
 	}
@@ -6856,7 +6856,7 @@ func (v *SelectItem) TField(name string) (any, bool) {
 	case "Expr":
 		return rt.TBack(SXIRHooks, v.Expr), true
 	case "Alias":
-		return tb0(v.Alias), true
+		return back0(v.Alias), true
 	case "As":
 		return any(v.As), true
 	case "Prefix":
@@ -7022,7 +7022,7 @@ func (v *SetStmt) TField(name string) (any, bool) {
 	case "FromCurrent":
 		return any(v.FromCurrent), true
 	case "Schema":
-		return tb1(v.Schema), true
+		return back1(v.Schema), true
 	}
 	return nil, false
 }
@@ -7242,7 +7242,7 @@ func (v *Star) TSetFresh(bool)          {}
 func (v *Star) TField(name string) (any, bool) {
 	switch name {
 	case "Qualifier":
-		return tb0(v.Qualifier), true
+		return back0(v.Qualifier), true
 	case "Exclude":
 		if v.Exclude == nil {
 			return nil, false
@@ -7312,7 +7312,7 @@ func (v *StructField) TSetFresh(bool)          {}
 func (v *StructField) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Value":
 		return rt.TBack(SXIRHooks, v.Value), true
 	}
@@ -7399,7 +7399,7 @@ func (v *SubqueryRef) TSetFresh(bool)          {}
 func (v *SubqueryRef) TField(name string) (any, bool) {
 	switch name {
 	case "Prefix":
-		return tb0(v.Prefix), true
+		return back0(v.Prefix), true
 	case "Query":
 		if v.Query == nil {
 			return nil, false
@@ -7434,7 +7434,7 @@ func (v *TableAlias) TSetFresh(bool)          {}
 func (v *TableAlias) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Columns":
 		if v.Columns == nil {
 			return nil, false
@@ -7445,7 +7445,7 @@ func (v *TableAlias) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Columns))
 			for i, x := range v.Columns {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -7490,7 +7490,7 @@ func (v *TableConstraint) TSetFresh(bool)          {}
 func (v *TableConstraint) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Kind":
 		return any(v.Kind), true
 	case "Columns":
@@ -7503,7 +7503,7 @@ func (v *TableConstraint) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Columns))
 			for i, x := range v.Columns {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -7512,7 +7512,7 @@ func (v *TableConstraint) TField(name string) (any, bool) {
 	case "Reference":
 		return rt.TPtr(v.Reference), true
 	case "Index":
-		return tb0(v.Index), true
+		return back0(v.Index), true
 	case "Options":
 		if v.Options == nil {
 			return nil, false
@@ -7655,7 +7655,7 @@ func (v *TargetTable) TField(name string) (any, bool) {
 	case "Star":
 		return any(v.Star), true
 	case "Alias":
-		return tb0(v.Alias), true
+		return back0(v.Alias), true
 	case "As":
 		return any(v.As), true
 	}
@@ -7817,7 +7817,7 @@ func (v *TypeField) TSetFresh(bool)          {}
 func (v *TypeField) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Type":
 		if v.Type == nil {
 			return nil, false
@@ -7851,7 +7851,7 @@ func (v *TypedLit) TField(name string) (any, bool) {
 		}
 		return rt.TPtr(v.Type), true
 	case "Value":
-		return tb1(v.Value), true
+		return back1(v.Value), true
 	}
 	return nil, false
 }
@@ -7937,7 +7937,7 @@ func (v *UnpivotQuery) TField(name string) (any, bool) {
 			return rt.TListOf(kids)
 		}(), true
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Values":
 		if v.Values == nil {
 			return nil, false
@@ -7948,7 +7948,7 @@ func (v *UnpivotQuery) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Values))
 			for i, x := range v.Values {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -7990,7 +7990,7 @@ func (v *UnpivotRef) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Header))
 			for i, x := range v.Header {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -8044,7 +8044,7 @@ func (v *UnpivotValue) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Header))
 			for i, x := range v.Header {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -8098,7 +8098,7 @@ func (v *UpdateExtensionsStmt) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Names))
 			for i, x := range v.Names {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -8264,7 +8264,7 @@ func (v *VacuumStmt) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Columns))
 			for i, x := range v.Columns {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -8329,7 +8329,7 @@ func (v *ValuesRef) TSetFresh(bool)          {}
 func (v *ValuesRef) TField(name string) (any, bool) {
 	switch name {
 	case "Prefix":
-		return tb0(v.Prefix), true
+		return back0(v.Prefix), true
 	case "Values":
 		if v.Values == nil {
 			return nil, false
@@ -8427,7 +8427,7 @@ func (v *WindowDef) TSetFresh(bool)          {}
 func (v *WindowDef) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Spec":
 		if v.Spec == nil {
 			return nil, false
@@ -8456,7 +8456,7 @@ func (v *WindowOver) TSetFresh(bool)          {}
 func (v *WindowOver) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Spec":
 		return rt.TPtr(v.Spec), true
 	}
@@ -8480,7 +8480,7 @@ func (v *WindowSpec) TSetFresh(bool)          {}
 func (v *WindowSpec) TField(name string) (any, bool) {
 	switch name {
 	case "Base":
-		return tb0(v.Base), true
+		return back0(v.Base), true
 	case "PartitionBy":
 		if v.PartitionBy == nil {
 			return nil, false
@@ -8554,76 +8554,76 @@ func init() {
 	SXIRHooks.Back = func(v any) any {
 		switch x := v.(type) {
 		case *BitLit:
-			return tb3(x)
+			return back3(x)
 		case *BoolLit:
-			return tb4(x)
+			return back4(x)
 		case *DefaultExpr:
-			return tb5(x)
+			return back5(x)
 		case *Ident:
-			return tb0(x)
+			return back0(x)
 		case *IntervalUnit:
-			return tb2(x)
+			return back2(x)
 		case *NullLit:
-			return tb6(x)
+			return back6(x)
 		case *Param:
-			return tb7(x)
+			return back7(x)
 		case *StringLit:
-			return tb1(x)
+			return back1(x)
 		}
 		return back(v)
 	}
 }
 
-func tb0(v *Ident) any {
+func back0(v *Ident) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[4])
 }
 
-func tb1(v *StringLit) any {
+func back1(v *StringLit) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[8])
 }
 
-func tb2(v *IntervalUnit) any {
+func back2(v *IntervalUnit) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[5])
 }
 
-func tb3(v *BitLit) any {
+func back3(v *BitLit) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[1])
 }
 
-func tb4(v *BoolLit) any {
+func back4(v *BoolLit) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[2])
 }
 
-func tb5(v *DefaultExpr) any {
+func back5(v *DefaultExpr) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[3])
 }
 
-func tb6(v *NullLit) any {
+func back6(v *NullLit) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[6])
 }
 
-func tb7(v *Param) any {
+func back7(v *Param) any {
 	if v == nil {
 		return nil
 	}
@@ -8634,7 +8634,7 @@ func tb7(v *Param) any {
 // is no named node type. It is for generated parsers.
 var SXIRNodeTypes [9]uint16
 
-// SXIRSchema_187e8c50eed69248 ties the parser package to this package: the parser refers to it once, so a
+// SXIRSchema_d403ef6cd08d146d ties the parser package to this package: the parser refers to it once, so a
 // parser and a types package generated from different schemas do not compile together.
 // It is for generated parsers; not a stable API.
-const SXIRSchema_187e8c50eed69248 = 0
+const SXIRSchema_d403ef6cd08d146d = 0

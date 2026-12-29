@@ -24,19 +24,19 @@ func tinit() {
 		}
 		switch x.TName() {
 		case "Attribute":
-			return tv0(s, x)
+			return conv0(s, x)
 		case "Bool":
-			return tv1(s, x)
+			return conv1(s, x)
 		case "Bottom":
-			return tv2(s, x)
+			return conv2(s, x)
 		case "Float":
-			return tv3(s, x)
+			return conv3(s, x)
 		case "Ident":
-			return tv4(s, x)
+			return conv4(s, x)
 		case "Int":
-			return tv5(s, x)
+			return conv5(s, x)
 		case "Null":
-			return tv6(s, x)
+			return conv6(s, x)
 		}
 		return nil
 	}
@@ -73,8 +73,8 @@ func tinit() {
 func tmk_Alias(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tAlias)
-	v.Ident = tv4(a, f0)
-	v.Expr = tv7(a, f1)
+	v.Ident = conv4(a, f0)
+	v.Expr = conv7(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -86,9 +86,9 @@ func tmk_Alias(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_BinaryExpr(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tBinaryExpr)
-	v.X = tv7(a, f0)
+	v.X = conv7(a, f0)
 	v.Op = (*types.TNode[string])(rt.TPubMatch(a, f1))
-	v.Y = tv7(a, f2)
+	v.Y = conv7(a, f2)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -100,8 +100,8 @@ func tmk_BinaryExpr(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_CallExpr(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tCallExpr)
-	v.Fun = tv7(a, f0)
-	v.Args = tl0(a, f1)
+	v.Fun = conv7(a, f0)
+	v.Args = convList0(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -113,7 +113,7 @@ func tmk_CallExpr(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_Comprehension(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tComprehension)
-	v.Clauses = tl1(a, f0)
+	v.Clauses = convList1(a, f0)
 	v.Value = rt.TAs[*types.StructLit](f1)
 	v.Fallback = rt.TAs[*types.FallbackClause](f2)
 	if final {
@@ -127,7 +127,7 @@ func tmk_Comprehension(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_Ellipsis(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tEllipsis)
-	v.Type = tv7(a, f0)
+	v.Type = conv7(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -139,7 +139,7 @@ func tmk_Ellipsis(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_EmbedDecl(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tEmbedDecl)
-	v.Expr = tv7(a, f0)
+	v.Expr = conv7(a, f0)
 	v.Alias = rt.TAs[*types.PostfixAlias](f1)
 	if final {
 		s, e := c.Range()
@@ -164,11 +164,11 @@ func tmk_FallbackClause(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_Field(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tField)
-	v.Label = tv8(a, f0)
+	v.Label = conv8(a, f0)
 	v.Alias = rt.TAs[*types.PostfixAlias](f1)
 	v.Constraint = (*types.TNode[string])(rt.TPubMatch(a, f2))
-	v.Value = tv7(a, f3)
-	v.Attrs = tl2(a, f4)
+	v.Value = conv7(a, f3)
+	v.Attrs = convList2(a, f4)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -180,7 +180,7 @@ func tmk_Field(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any
 func tmk_File(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tFile)
-	v.Decls = tl3(a, f0)
+	v.Decls = convList3(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -192,9 +192,9 @@ func tmk_File(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_ForClause(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tForClause)
-	v.Key = tv4(a, f0)
-	v.Value = tv4(a, f1)
-	v.Source = tv7(a, f2)
+	v.Key = conv4(a, f0)
+	v.Value = conv4(a, f1)
+	v.Source = conv7(a, f2)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -206,7 +206,7 @@ func tmk_ForClause(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_IfClause(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tIfClause)
-	v.Condition = tv7(a, f0)
+	v.Condition = conv7(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -219,7 +219,7 @@ func tmk_ImportDecl(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tImportDecl)
 	v.Lparen = (*types.TNode[string])(rt.TPubMatch(a, f0))
-	v.Specs = tl4(a, f1)
+	v.Specs = convList4(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -231,7 +231,7 @@ func tmk_ImportDecl(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_ImportSpec(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tImportSpec)
-	v.Name = tv4(a, f0)
+	v.Name = conv4(a, f0)
 	v.Path = rt.TAs[*types.String](f1)
 	if final {
 		s, e := c.Range()
@@ -244,8 +244,8 @@ func tmk_ImportSpec(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_IndexExpr(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tIndexExpr)
-	v.X = tv7(a, f0)
-	v.Index = tv7(a, f1)
+	v.X = conv7(a, f0)
+	v.Index = conv7(a, f1)
 	v.Rbrack = (*types.TNode[string])(rt.TPubMatch(a, f2))
 	if final {
 		s, e := c.Range()
@@ -258,7 +258,7 @@ func tmk_IndexExpr(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_Interpolation(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tInterpolation)
-	v.Elts = tl0(a, f0)
+	v.Elts = convList0(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -270,8 +270,8 @@ func tmk_Interpolation(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_LetClause(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tLetClause)
-	v.Ident = tv4(a, f0)
-	v.Expr = tv7(a, f1)
+	v.Ident = conv4(a, f0)
+	v.Expr = conv7(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -283,7 +283,7 @@ func tmk_LetClause(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_ListLit(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tListLit)
-	v.Elts = tl0(a, f0)
+	v.Elts = convList0(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -295,7 +295,7 @@ func tmk_ListLit(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_Package(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tPackage)
-	v.Name = tv4(a, f0)
+	v.Name = conv4(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -307,7 +307,7 @@ func tmk_Package(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_ParenExpr(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tParenExpr)
-	v.X = tv7(a, f0)
+	v.X = conv7(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -319,8 +319,8 @@ func tmk_ParenExpr(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_PostfixAlias(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tPostfixAlias)
-	v.Label = tv4(a, f0)
-	v.Field = tv4(a, f1)
+	v.Label = conv4(a, f0)
+	v.Field = conv4(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -332,7 +332,7 @@ func tmk_PostfixAlias(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_PostfixExpr(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tPostfixExpr)
-	v.X = tv7(a, f0)
+	v.X = conv7(a, f0)
 	v.Op = (*types.TNode[string])(rt.TPubMatch(a, f1))
 	if final {
 		s, e := c.Range()
@@ -345,8 +345,8 @@ func tmk_PostfixExpr(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_SelectorExpr(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tSelectorExpr)
-	v.X = tv7(a, f0)
-	v.Sel = tv9(a, f1)
+	v.X = conv7(a, f0)
+	v.Sel = conv9(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -358,9 +358,9 @@ func tmk_SelectorExpr(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_SliceExpr(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tSliceExpr)
-	v.X = tv7(a, f0)
-	v.Low = tv7(a, f1)
-	v.High = tv7(a, f2)
+	v.X = conv7(a, f0)
+	v.Low = conv7(a, f1)
+	v.High = conv7(a, f2)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -384,7 +384,7 @@ func tmk_String(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_StructLit(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tStructLit)
-	v.Elts = tl3(a, f0)
+	v.Elts = convList3(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -396,8 +396,8 @@ func tmk_StructLit(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_TryClause(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTryClause)
-	v.Ident = tv4(a, f0)
-	v.Expr = tv7(a, f1)
+	v.Ident = conv4(a, f0)
+	v.Expr = conv7(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -410,7 +410,7 @@ func tmk_UnaryExpr(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tUnaryExpr)
 	v.Op = (*types.TNode[string])(rt.TPubMatch(a, f0))
-	v.X = tv7(a, f1)
+	v.X = conv7(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -419,22 +419,22 @@ func tmk_UnaryExpr(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	return c.MadeOf(v, f0, f1)
 }
 
-func tmk_CallExpr_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+func tmk_e2_CallExpr(c *rt.TActCtx, f0 any, f1 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tCallExpr)
-	v.Fun = tv7(a, f0)
+	v.Fun = conv7(a, f0)
 	a.spend()
-	v.Args = tl0e(a, f1)
+	v.Args = convList0e(a, f1)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_Comprehension_e1(c *rt.TActCtx, f0 []any, f1 any, f2 any) any {
+func tmk_e1_Comprehension(c *rt.TActCtx, f0 []any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tComprehension)
 	a.spend()
-	v.Clauses = tl1e(a, f0)
+	v.Clauses = convList1e(a, f0)
 	v.Value = rt.TAs[*types.StructLit](f1)
 	v.Fallback = rt.TAs[*types.FallbackClause](f2)
 	s, e := c.Range()
@@ -442,58 +442,58 @@ func tmk_Comprehension_e1(c *rt.TActCtx, f0 []any, f1 any, f2 any) any {
 	return v
 }
 
-func tmk_File_e1(c *rt.TActCtx, f0 []any) any {
+func tmk_e1_File(c *rt.TActCtx, f0 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tFile)
 	a.spend()
-	v.Decls = tl3e(a, f0)
+	v.Decls = convList3e(a, f0)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_ImportDecl_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+func tmk_e2_ImportDecl(c *rt.TActCtx, f0 any, f1 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tImportDecl)
 	v.Lparen = (*types.TNode[string])(rt.TPubMatch(a, f0))
 	a.spend()
-	v.Specs = tl4e(a, f1)
+	v.Specs = convList4e(a, f1)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_Interpolation_e1(c *rt.TActCtx, f0 []any) any {
+func tmk_e1_Interpolation(c *rt.TActCtx, f0 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tInterpolation)
 	a.spend()
-	v.Elts = tl0e(a, f0)
+	v.Elts = convList0e(a, f0)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_ListLit_e1(c *rt.TActCtx, f0 []any) any {
+func tmk_e1_ListLit(c *rt.TActCtx, f0 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tListLit)
 	a.spend()
-	v.Elts = tl0e(a, f0)
+	v.Elts = convList0e(a, f0)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_StructLit_e1(c *rt.TActCtx, f0 []any) any {
+func tmk_e1_StructLit(c *rt.TActCtx, f0 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tStructLit)
 	a.spend()
-	v.Elts = tl3e(a, f0)
+	v.Elts = convList3e(a, f0)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tl0(a *tslabs, v any) []types.Expr {
+func convList0(a *tslabs, v any) []types.Expr {
 	a.spend()
 	if v == nil {
 		return nil
@@ -502,19 +502,19 @@ func tl0(a *tslabs, v any) []types.Expr {
 	if n == nil {
 		return []types.Expr{}
 	}
-	return tl0e(a, n.Kids)
+	return convList0e(a, n.Kids)
 }
 
-func tl0e(a *tslabs, kids []any) []types.Expr {
-	out := rt.AllocSlice(&a.tl0Chunk, len(kids))
+func convList0e(a *tslabs, kids []any) []types.Expr {
+	out := rt.AllocSlice(&a.convList0Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
-		out[i] = tv7(a, c)
+		out[i] = conv7(a, c)
 	}
 	return out
 }
 
-func tl1(a *tslabs, v any) []types.Clause {
+func convList1(a *tslabs, v any) []types.Clause {
 	a.spend()
 	if v == nil {
 		return nil
@@ -523,19 +523,19 @@ func tl1(a *tslabs, v any) []types.Clause {
 	if n == nil {
 		return []types.Clause{}
 	}
-	return tl1e(a, n.Kids)
+	return convList1e(a, n.Kids)
 }
 
-func tl1e(a *tslabs, kids []any) []types.Clause {
-	out := rt.AllocSlice(&a.tl1Chunk, len(kids))
+func convList1e(a *tslabs, kids []any) []types.Clause {
+	out := rt.AllocSlice(&a.convList1Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
-		out[i] = tv10(a, c)
+		out[i] = conv10(a, c)
 	}
 	return out
 }
 
-func tl2(a *tslabs, v any) []*types.Attribute {
+func convList2(a *tslabs, v any) []*types.Attribute {
 	a.spend()
 	if v == nil {
 		return nil
@@ -544,15 +544,15 @@ func tl2(a *tslabs, v any) []*types.Attribute {
 	if n == nil {
 		return []*types.Attribute{}
 	}
-	out := rt.AllocSlice(&a.tl2Chunk, len(n.Kids))
+	out := rt.AllocSlice(&a.convList2Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = tv0(a, c)
+		out[i] = conv0(a, c)
 	}
 	return out
 }
 
-func tl3(a *tslabs, v any) []types.Decl {
+func convList3(a *tslabs, v any) []types.Decl {
 	a.spend()
 	if v == nil {
 		return nil
@@ -561,19 +561,19 @@ func tl3(a *tslabs, v any) []types.Decl {
 	if n == nil {
 		return []types.Decl{}
 	}
-	return tl3e(a, n.Kids)
+	return convList3e(a, n.Kids)
 }
 
-func tl3e(a *tslabs, kids []any) []types.Decl {
-	out := rt.AllocSlice(&a.tl3Chunk, len(kids))
+func convList3e(a *tslabs, kids []any) []types.Decl {
+	out := rt.AllocSlice(&a.convList3Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
-		out[i] = tv11(a, c)
+		out[i] = conv11(a, c)
 	}
 	return out
 }
 
-func tl4(a *tslabs, v any) []*types.ImportSpec {
+func convList4(a *tslabs, v any) []*types.ImportSpec {
 	a.spend()
 	if v == nil {
 		return nil
@@ -582,11 +582,11 @@ func tl4(a *tslabs, v any) []*types.ImportSpec {
 	if n == nil {
 		return []*types.ImportSpec{}
 	}
-	return tl4e(a, n.Kids)
+	return convList4e(a, n.Kids)
 }
 
-func tl4e(a *tslabs, kids []any) []*types.ImportSpec {
-	out := rt.AllocSlice(&a.tl4Chunk, len(kids))
+func convList4e(a *tslabs, kids []any) []*types.ImportSpec {
+	out := rt.AllocSlice(&a.convList4Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.ImportSpec](c)
@@ -594,7 +594,7 @@ func tl4e(a *tslabs, kids []any) []*types.ImportSpec {
 	return out
 }
 
-func tv0(a *tslabs, v any) *types.Attribute {
+func conv0(a *tslabs, v any) *types.Attribute {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[1] {
@@ -603,7 +603,7 @@ func tv0(a *tslabs, v any) *types.Attribute {
 	return rt.TMatchAs[types.Attribute](a, x)
 }
 
-func tv1(a *tslabs, v any) *types.Bool {
+func conv1(a *tslabs, v any) *types.Bool {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[2] {
@@ -612,7 +612,7 @@ func tv1(a *tslabs, v any) *types.Bool {
 	return rt.TMatchAs[types.Bool](a, x)
 }
 
-func tv2(a *tslabs, v any) *types.Bottom {
+func conv2(a *tslabs, v any) *types.Bottom {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[3] {
@@ -621,7 +621,7 @@ func tv2(a *tslabs, v any) *types.Bottom {
 	return rt.TMatchAs[types.Bottom](a, x)
 }
 
-func tv3(a *tslabs, v any) *types.Float {
+func conv3(a *tslabs, v any) *types.Float {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[4] {
@@ -630,7 +630,7 @@ func tv3(a *tslabs, v any) *types.Float {
 	return rt.TMatchAs[types.Float](a, x)
 }
 
-func tv4(a *tslabs, v any) *types.Ident {
+func conv4(a *tslabs, v any) *types.Ident {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[5] {
@@ -639,7 +639,7 @@ func tv4(a *tslabs, v any) *types.Ident {
 	return rt.TMatchAs[types.Ident](a, x)
 }
 
-func tv5(a *tslabs, v any) *types.Int {
+func conv5(a *tslabs, v any) *types.Int {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[6] {
@@ -648,7 +648,7 @@ func tv5(a *tslabs, v any) *types.Int {
 	return rt.TMatchAs[types.Int](a, x)
 }
 
-func tv6(a *tslabs, v any) *types.Null {
+func conv6(a *tslabs, v any) *types.Null {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[7] {
@@ -657,7 +657,7 @@ func tv6(a *tslabs, v any) *types.Null {
 	return rt.TMatchAs[types.Null](a, x)
 }
 
-func tv7(a *tslabs, v any) types.Expr {
+func conv7(a *tslabs, v any) types.Expr {
 	switch x := v.(type) {
 	case *types.String:
 		return x
@@ -692,23 +692,23 @@ func tv7(a *tslabs, v any) types.Expr {
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[5]:
-			return tv4(a, v)
+			return conv4(a, v)
 		case types.SXIRNodeTypes[6]:
-			return tv5(a, v)
+			return conv5(a, v)
 		case types.SXIRNodeTypes[4]:
-			return tv3(a, v)
+			return conv3(a, v)
 		case types.SXIRNodeTypes[2]:
-			return tv1(a, v)
+			return conv1(a, v)
 		case types.SXIRNodeTypes[7]:
-			return tv6(a, v)
+			return conv6(a, v)
 		case types.SXIRNodeTypes[3]:
-			return tv2(a, v)
+			return conv2(a, v)
 		}
 	}
 	return rt.TAs[types.Expr](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv8(a *tslabs, v any) types.Label {
+func conv8(a *tslabs, v any) types.Label {
 	switch x := v.(type) {
 	case *types.String:
 		return x
@@ -723,30 +723,30 @@ func tv8(a *tslabs, v any) types.Label {
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[5]:
-			return tv4(a, v)
+			return conv4(a, v)
 		case types.SXIRNodeTypes[2]:
-			return tv1(a, v)
+			return conv1(a, v)
 		case types.SXIRNodeTypes[7]:
-			return tv6(a, v)
+			return conv6(a, v)
 		}
 	}
 	return rt.TAs[types.Label](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv9(a *tslabs, v any) types.Selector {
+func conv9(a *tslabs, v any) types.Selector {
 	switch x := v.(type) {
 	case *types.String:
 		return x
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[5]:
-			return tv4(a, v)
+			return conv4(a, v)
 		}
 	}
 	return rt.TAs[types.Selector](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv10(a *tslabs, v any) types.Clause {
+func conv10(a *tslabs, v any) types.Clause {
 	switch x := v.(type) {
 	case *types.ForClause:
 		return x
@@ -760,7 +760,7 @@ func tv10(a *tslabs, v any) types.Clause {
 	return rt.TAs[types.Clause](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv11(a *tslabs, v any) types.Decl {
+func conv11(a *tslabs, v any) types.Decl {
 	switch x := v.(type) {
 	case *types.Package:
 		return x
@@ -779,7 +779,7 @@ func tv11(a *tslabs, v any) types.Decl {
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[1]:
-			return tv0(a, v)
+			return conv0(a, v)
 		}
 	}
 	return rt.TAs[types.Decl](rt.TPubIn(types.SXIRHooks, a, v))
@@ -818,11 +818,11 @@ type tslabs struct {
 	tUnaryExpr      rt.Chunk[types.UnaryExpr]
 	pubMatch        rt.Chunk[rt.TNode[string]]
 	pubMatchV       rt.Chunk[rt.TValue[string]]
-	tl0Chunk        rt.Chunk[types.Expr]
-	tl1Chunk        rt.Chunk[types.Clause]
-	tl2Chunk        rt.Chunk[*types.Attribute]
-	tl3Chunk        rt.Chunk[types.Decl]
-	tl4Chunk        rt.Chunk[*types.ImportSpec]
+	convList0Chunk  rt.Chunk[types.Expr]
+	convList1Chunk  rt.Chunk[types.Clause]
+	convList2Chunk  rt.Chunk[*types.Attribute]
+	convList3Chunk  rt.Chunk[types.Decl]
+	convList4Chunk  rt.Chunk[*types.ImportSpec]
 }
 
 func (a *tslabs) SetBudgetControl(c *rt.BudgetControl) { a.control = c }
@@ -854,7 +854,7 @@ func (a *tslabs) spend() {
 }
 
 func (a *tslabs) MemoryBytes() uint64 {
-	return a.pubMatch.MemoryBytes() + a.pubMatchV.MemoryBytes() + a.tAlias.MemoryBytes() + a.tBinaryExpr.MemoryBytes() + a.tCallExpr.MemoryBytes() + a.tComprehension.MemoryBytes() + a.tEllipsis.MemoryBytes() + a.tEmbedDecl.MemoryBytes() + a.tFallbackClause.MemoryBytes() + a.tField.MemoryBytes() + a.tFile.MemoryBytes() + a.tForClause.MemoryBytes() + a.tIfClause.MemoryBytes() + a.tImportDecl.MemoryBytes() + a.tImportSpec.MemoryBytes() + a.tIndexExpr.MemoryBytes() + a.tInterpolation.MemoryBytes() + a.tLetClause.MemoryBytes() + a.tListLit.MemoryBytes() + a.tPackage.MemoryBytes() + a.tParenExpr.MemoryBytes() + a.tPostfixAlias.MemoryBytes() + a.tPostfixExpr.MemoryBytes() + a.tSelectorExpr.MemoryBytes() + a.tSliceExpr.MemoryBytes() + a.tString.MemoryBytes() + a.tStructLit.MemoryBytes() + a.tTryClause.MemoryBytes() + a.tUnaryExpr.MemoryBytes() + a.tl0Chunk.MemoryBytes() + a.tl1Chunk.MemoryBytes() + a.tl2Chunk.MemoryBytes() + a.tl3Chunk.MemoryBytes() + a.tl4Chunk.MemoryBytes()
+	return a.pubMatch.MemoryBytes() + a.pubMatchV.MemoryBytes() + a.tAlias.MemoryBytes() + a.tBinaryExpr.MemoryBytes() + a.tCallExpr.MemoryBytes() + a.tComprehension.MemoryBytes() + a.tEllipsis.MemoryBytes() + a.tEmbedDecl.MemoryBytes() + a.tFallbackClause.MemoryBytes() + a.tField.MemoryBytes() + a.tFile.MemoryBytes() + a.tForClause.MemoryBytes() + a.tIfClause.MemoryBytes() + a.tImportDecl.MemoryBytes() + a.tImportSpec.MemoryBytes() + a.tIndexExpr.MemoryBytes() + a.tInterpolation.MemoryBytes() + a.tLetClause.MemoryBytes() + a.tListLit.MemoryBytes() + a.tPackage.MemoryBytes() + a.tParenExpr.MemoryBytes() + a.tPostfixAlias.MemoryBytes() + a.tPostfixExpr.MemoryBytes() + a.tSelectorExpr.MemoryBytes() + a.tSliceExpr.MemoryBytes() + a.tString.MemoryBytes() + a.tStructLit.MemoryBytes() + a.tTryClause.MemoryBytes() + a.tUnaryExpr.MemoryBytes() + a.convList0Chunk.MemoryBytes() + a.convList1Chunk.MemoryBytes() + a.convList2Chunk.MemoryBytes() + a.convList3Chunk.MemoryBytes() + a.convList4Chunk.MemoryBytes()
 }
 
 // ParseValue parses the input like Parse and returns the result as typed values. If the parse recovered
@@ -1547,7 +1547,7 @@ func init() {
 					c.ActionSetSpan(tbs5, tbe5)
 				}
 				tk10 := c.P.Kids(tm1)
-				tv11 := tmk_CallExpr_e2(c, (c.Lhs), tk10)
+				tv11 := tmk_e2_CallExpr(c, (c.Lhs), tk10)
 				return tv11, nil
 			}, Value: sh35}},
 			{Id: 14, Kind: "postfix", Assoc: "", Level: 9, Line: &rt.TOperatorsRuleLine{Scope: []string{"o"}, M: e380, Action: func(c *rt.TActCtx) (any, any) {
@@ -1978,7 +1978,7 @@ L75:
 				c.ActionRaise(tf41)
 			}
 			tk42 := c.P.Kids(tm36)
-			tv43 := tmk_File_e1(c, tk42)
+			tv43 := tmk_e1_File(c, tk42)
 			tr54 = tv43
 		}
 		v = tr54
@@ -2317,7 +2317,7 @@ L2:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_ImportDecl_e2(c, any(nil), tk3)
+			tv4 := tmk_e2_ImportDecl(c, any(nil), tk3)
 			tr58 = tv4
 		}
 		v = tr58
@@ -2682,12 +2682,12 @@ func s13(p *rt.TParser) (any, bool) {
 // rule ws
 func u14(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[14]) {
-		return p.CallMemo(trules[14], v14)
+		return p.CallMemo(trules[14], inv14)
 	}
-	return v14(p)
+	return inv14(p)
 }
 
-func v14(p *rt.TParser) (any, bool) {
+func inv14(p *rt.TParser) (any, bool) {
 	var start, x1, x2, x5, x7, x11, x12, x13, x14, size, x16 int
 	var v, v8, v17, v18, v19, v22, v23, v24 any
 	var x3, ok bool
@@ -2848,12 +2848,12 @@ fail:
 // rule comma
 func u16(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[16]) {
-		return p.CallMemo(trules[16], v16)
+		return p.CallMemo(trules[16], inv16)
 	}
-	return v16(p)
+	return inv16(p)
 }
 
-func v16(p *rt.TParser) (any, bool) {
+func inv16(p *rt.TParser) (any, bool) {
 	var start, x1, x4, x9, x11, x18, x20, x23, x29, x31, x36, x39 int
 	var v, v3, v5, v12, v13, v14, v15, v21, v22, v24, v25, v26, v27, v32, v37, v42, v44, v45, v46, v47, v48 any
 	var x2, x10, x19, x30 []any
@@ -3024,12 +3024,12 @@ fail:
 // rule sep
 func u18(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[18]) {
-		return p.CallMemo(trules[18], v18)
+		return p.CallMemo(trules[18], inv18)
 	}
-	return v18(p)
+	return inv18(p)
 }
 
-func v18(p *rt.TParser) (any, bool) {
+func inv18(p *rt.TParser) (any, bool) {
 	var start, x1, x7, x10 int
 	var v, v2, v5, v9, v13, v14 any
 	var ok bool
@@ -3091,12 +3091,12 @@ fail:
 // rule colon_ec
 func u19(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[19]) {
-		return p.CallMemo(trules[19], v19)
+		return p.CallMemo(trules[19], inv19)
 	}
-	return v19(p)
+	return inv19(p)
 }
 
-func v19(p *rt.TParser) (any, bool) {
+func inv19(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v3, v4, v5 any
 	var x2 []any
@@ -3126,12 +3126,12 @@ fail:
 // rule colon_ec0
 func u20(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[20]) {
-		return p.CallMemo(trules[20], v20)
+		return p.CallMemo(trules[20], inv20)
 	}
-	return v20(p)
+	return inv20(p)
 }
 
-func v20(p *rt.TParser) (any, bool) {
+func inv20(p *rt.TParser) (any, bool) {
 	var start, x1, x3, x7, x9, x14 int
 	var v, v4, v10, v11, v12, v13, v15, v16, v17 any
 	var x2, x8 []any
@@ -4920,12 +4920,12 @@ fail:
 // rule field_value
 func u51(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[51]) {
-		return p.CallMemo(trules[51], v51)
+		return p.CallMemo(trules[51], inv51)
 	}
-	return v51(p)
+	return inv51(p)
 }
 
-func v51(p *rt.TParser) (any, bool) {
+func inv51(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7 any
 	var ok bool
@@ -5325,7 +5325,7 @@ func i57(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_StructLit_e1(c, tk3)
+			tv4 := tmk_e1_StructLit(c, tk3)
 			tr80 = tv4
 		}
 		v = tr80
@@ -5795,12 +5795,12 @@ fail:
 // rule label_plain
 func u65(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[65]) {
-		return p.CallMemo(trules[65], v65)
+		return p.CallMemo(trules[65], inv65)
 	}
-	return v65(p)
+	return inv65(p)
 }
 
-func v65(p *rt.TParser) (any, bool) {
+func inv65(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7, v9, v12, v15, v18 any
 	var ok bool
@@ -5884,12 +5884,12 @@ fail:
 // rule ident_label
 func u66(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[66]) {
-		return p.CallMemo(trules[66], v66)
+		return p.CallMemo(trules[66], inv66)
 	}
-	return v66(p)
+	return inv66(p)
 }
 
-func v66(p *rt.TParser) (any, bool) {
+func inv66(p *rt.TParser) (any, bool) {
 	var start, x1, x2 int
 	var v, v6, bv any
 	var ok bool
@@ -6095,12 +6095,12 @@ fail:
 // rule nident_label
 func u73(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[73]) {
-		return p.CallMemo(trules[73], v73)
+		return p.CallMemo(trules[73], inv73)
 	}
-	return v73(p)
+	return inv73(p)
 }
 
-func v73(p *rt.TParser) (any, bool) {
+func inv73(p *rt.TParser) (any, bool) {
 	var start, x1, x2 int
 	var v, v6, bv any
 	var ok bool
@@ -6225,12 +6225,12 @@ fail:
 // rule alias_rhs
 func u76(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[76]) {
-		return p.CallMemo(trules[76], v76)
+		return p.CallMemo(trules[76], inv76)
 	}
-	return v76(p)
+	return inv76(p)
 }
 
-func v76(p *rt.TParser) (any, bool) {
+func inv76(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7, v9, v11, v14, v17, v20 any
 	var ok bool
@@ -6321,12 +6321,12 @@ fail:
 // rule ident_any
 func u77(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[77]) {
-		return p.CallMemo(trules[77], v77)
+		return p.CallMemo(trules[77], inv77)
 	}
-	return v77(p)
+	return inv77(p)
 }
 
-func v77(p *rt.TParser) (any, bool) {
+func inv77(p *rt.TParser) (any, bool) {
 	var start, x1, x2 int
 	var v, v6, bv any
 	var ok bool
@@ -6479,7 +6479,7 @@ L21:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_Comprehension_e1(c, tk3, k13, k16)
+			tv4 := tmk_e1_Comprehension(c, tk3, k13, k16)
 			tr92 = tv4
 		}
 		v = tr92
@@ -6567,7 +6567,7 @@ L22:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm1)
-			tv5 := tmk_Comprehension_e1(c, tk4, k14, k17)
+			tv5 := tmk_e1_Comprehension(c, tk4, k14, k17)
 			tr93 = tv5
 		}
 		v = tr93
@@ -6941,12 +6941,12 @@ fail:
 // rule for_clause
 func u89(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[89]) {
-		return p.CallMemo(trules[89], v89)
+		return p.CallMemo(trules[89], inv89)
 	}
-	return v89(p)
+	return inv89(p)
 }
 
-func v89(p *rt.TParser) (any, bool) {
+func inv89(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v6, v9 any
 	var ok bool
@@ -7368,12 +7368,12 @@ fail:
 // rule try_clause
 func u93(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[93]) {
-		return p.CallMemo(trules[93], v93)
+		return p.CallMemo(trules[93], inv93)
 	}
-	return v93(p)
+	return inv93(p)
 }
 
-func v93(p *rt.TParser) (any, bool) {
+func inv93(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v6, v9 any
 	var ok bool
@@ -7696,7 +7696,7 @@ func i97(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm1)
-			tv5 := tmk_ListLit_e1(c, tk4)
+			tv5 := tmk_e1_ListLit(c, tk4)
 			tr108 = tv5
 		}
 		v = tr108
@@ -7812,12 +7812,12 @@ fail:
 // rule bare_for_if
 func u102(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[102]) {
-		return p.CallMemo(trules[102], v102)
+		return p.CallMemo(trules[102], inv102)
 	}
-	return v102(p)
+	return inv102(p)
 }
 
-func v102(p *rt.TParser) (any, bool) {
+func inv102(p *rt.TParser) (any, bool) {
 	var start, x1, x2, x6, x8, x11, x17, size, x23, x34, x36, x39, x45 int
 	var v, v58, bv any
 	var ok bool
@@ -8519,12 +8519,12 @@ fail:
 // rule expr
 func u107(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[107]) {
-		return p.CallMemo(trules[107], v107)
+		return p.CallMemo(trules[107], inv107)
 	}
-	return v107(p)
+	return inv107(p)
 }
 
-func v107(p *rt.TParser) (any, bool) {
+func inv107(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7 any
 	var ok bool
@@ -8625,12 +8625,12 @@ fail:
 // rule operand_any
 func u109(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[109]) {
-		return p.CallMemo(trules[109], v109)
+		return p.CallMemo(trules[109], inv109)
 	}
-	return v109(p)
+	return inv109(p)
 }
 
-func v109(p *rt.TParser) (any, bool) {
+func inv109(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7, v9 any
 	var ok bool
@@ -10704,12 +10704,12 @@ fail:
 // rule selector
 func u117(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[117]) {
-		return p.CallMemo(trules[117], v117)
+		return p.CallMemo(trules[117], inv117)
 	}
-	return v117(p)
+	return inv117(p)
 }
 
-func v117(p *rt.TParser) (any, bool) {
+func inv117(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7, v9, v11 any
 	var ok bool
@@ -10993,12 +10993,12 @@ fail:
 // rule attribute
 func u121(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[121]) {
-		return p.CallMemo(trules[121], v121)
+		return p.CallMemo(trules[121], inv121)
 	}
-	return v121(p)
+	return inv121(p)
 }
 
-func v121(p *rt.TParser) (any, bool) {
+func inv121(p *rt.TParser) (any, bool) {
 	var start, x1, x2 int
 	var v, v5, bv any
 	var ok bool
@@ -11077,12 +11077,12 @@ fail:
 // rule attribute_d
 func u122(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[122]) {
-		return p.CallMemo(trules[122], v122)
+		return p.CallMemo(trules[122], inv122)
 	}
-	return v122(p)
+	return inv122(p)
 }
 
-func v122(p *rt.TParser) (any, bool) {
+func inv122(p *rt.TParser) (any, bool) {
 	var start, x1, x2 int
 	var v, v5, bv any
 	var ok bool
@@ -11158,12 +11158,12 @@ fail:
 // rule ident
 func u139(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[139]) {
-		return p.CallMemo(trules[139], v139)
+		return p.CallMemo(trules[139], inv139)
 	}
-	return v139(p)
+	return inv139(p)
 }
 
-func v139(p *rt.TParser) (any, bool) {
+func inv139(p *rt.TParser) (any, bool) {
 	var start, x1, x2, x4, size int
 	var v, v7, bv any
 	var ch rune
@@ -11226,12 +11226,12 @@ fail:
 // rule kwident
 func u141(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[141]) {
-		return p.CallMemo(trules[141], v141)
+		return p.CallMemo(trules[141], inv141)
 	}
-	return v141(p)
+	return inv141(p)
 }
 
-func v141(p *rt.TParser) (any, bool) {
+func inv141(p *rt.TParser) (any, bool) {
 	var start, x1, x2, x22 int
 	var v, v24, bv any
 	var ok bool
@@ -11404,12 +11404,12 @@ fail:
 // rule bool_lit
 func u142(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[142]) {
-		return p.CallMemo(trules[142], v142)
+		return p.CallMemo(trules[142], inv142)
 	}
-	return v142(p)
+	return inv142(p)
 }
 
-func v142(p *rt.TParser) (any, bool) {
+func inv142(p *rt.TParser) (any, bool) {
 	var start, x1, x2, x8 int
 	var v, v10, bv any
 	var ok bool
@@ -11475,12 +11475,12 @@ fail:
 // rule null_lit
 func u143(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[143]) {
-		return p.CallMemo(trules[143], v143)
+		return p.CallMemo(trules[143], inv143)
 	}
-	return v143(p)
+	return inv143(p)
 }
 
-func v143(p *rt.TParser) (any, bool) {
+func inv143(p *rt.TParser) (any, bool) {
 	var start, x1, x2 int
 	var v, v4, bv any
 	var ok bool
@@ -11707,12 +11707,12 @@ fail:
 // rule based
 func u148(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[148]) {
-		return p.CallMemo(trules[148], v148)
+		return p.CallMemo(trules[148], inv148)
 	}
-	return v148(p)
+	return inv148(p)
 }
 
-func v148(p *rt.TParser) (any, bool) {
+func inv148(p *rt.TParser) (any, bool) {
 	var start, x1, x2, x46, x8, x12, x14, x16, x21, size, x25, x27, x29, x34, x38, x40, x42 int
 	var v, v45, bv any
 	var ok, x5, x11, x24, x37 bool
@@ -12454,12 +12454,12 @@ fail:
 // rule hexd4
 func u158(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[158]) {
-		return p.CallMemo(trules[158], v158)
+		return p.CallMemo(trules[158], inv158)
 	}
-	return v158(p)
+	return inv158(p)
 }
 
-func v158(p *rt.TParser) (any, bool) {
+func inv158(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v3, v4, v5, v6, v7 any
 	var x2 []any
@@ -12497,12 +12497,12 @@ fail:
 // rule bigu
 func u159(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[159]) {
-		return p.CallMemo(trules[159], v159)
+		return p.CallMemo(trules[159], inv159)
 	}
-	return v159(p)
+	return inv159(p)
 }
 
-func v159(p *rt.TParser) (any, bool) {
+func inv159(p *rt.TParser) (any, bool) {
 	var start, x1, x6, x8, x19, x21 int
 	var v, v2, v9, v10, v11, v12, v13, v14, v15, v16, v22, v23, v24, v25, v26, v27, v28 any
 	var x7, x20 []any
@@ -12608,12 +12608,12 @@ fail:
 // rule esc_dq
 func u160(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[160]) {
-		return p.CallMemo(trules[160], v160)
+		return p.CallMemo(trules[160], inv160)
 	}
-	return v160(p)
+	return inv160(p)
 }
 
-func v160(p *rt.TParser) (any, bool) {
+func inv160(p *rt.TParser) (any, bool) {
 	var start, x1, x28, x8, x12, x14, x21, x23 int
 	var v, v2, v9, v15, v16, v17, v18, v24, v25, v26, v27 any
 	var x4 rune
@@ -12707,12 +12707,12 @@ fail:
 // rule esc_sq
 func u161(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[161]) {
-		return p.CallMemo(trules[161], v161)
+		return p.CallMemo(trules[161], inv161)
 	}
-	return v161(p)
+	return inv161(p)
 }
 
-func v161(p *rt.TParser) (any, bool) {
+func inv161(p *rt.TParser) (any, bool) {
 	var start, x1, x50, x8, x12, x14, x21, x23, x30, x32, x40, x42, size, x44, x46 int
 	var v, v2, v9, v15, v16, v17, v18, v24, v25, v26, v27, v33, v34, v35, v36, v37, v43, v45, v47, v48, v49 any
 	var x4, ch rune
@@ -13194,7 +13194,7 @@ func i167(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf7)
 			}
 			tk8 := c.P.Kids(tm5)
-			tv9 := tmk_Interpolation_e1(c, tk8)
+			tv9 := tmk_e1_Interpolation(c, tk8)
 			tr127 = tv9
 		}
 		v = tr127
@@ -13209,12 +13209,12 @@ fail:
 // rule dq_rest
 func u168(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[168]) {
-		return p.CallMemo(trules[168], v168)
+		return p.CallMemo(trules[168], inv168)
 	}
-	return v168(p)
+	return inv168(p)
 }
 
-func v168(p *rt.TParser) (any, bool) {
+func inv168(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7 any
 	var ok bool
@@ -13686,7 +13686,7 @@ func i176(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf7)
 			}
 			tk8 := c.P.Kids(tm5)
-			tv9 := tmk_Interpolation_e1(c, tk8)
+			tv9 := tmk_e1_Interpolation(c, tk8)
 			tr134 = tv9
 		}
 		v = tr134
@@ -13701,12 +13701,12 @@ fail:
 // rule sq_rest
 func u177(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[177]) {
-		return p.CallMemo(trules[177], v177)
+		return p.CallMemo(trules[177], inv177)
 	}
-	return v177(p)
+	return inv177(p)
 }
 
-func v177(p *rt.TParser) (any, bool) {
+func inv177(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7 any
 	var ok bool
@@ -14020,12 +14020,12 @@ fail:
 // rule hq
 func u182(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[182]) {
-		return p.CallMemo(trules[182], v182)
+		return p.CallMemo(trules[182], inv182)
 	}
-	return v182(p)
+	return inv182(p)
 }
 
-func v182(p *rt.TParser) (any, bool) {
+func inv182(p *rt.TParser) (any, bool) {
 	var start, x1, x8, x10 int
 	var v, v3, v6, v11, v12, v13, v14 any
 	var prevEnv, x2 *rt.Env
@@ -14703,12 +14703,12 @@ fail:
 // rule gs_body
 func u190(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[190]) {
-		return p.CallMemo(trules[190], v190)
+		return p.CallMemo(trules[190], inv190)
 	}
-	return v190(p)
+	return inv190(p)
 }
 
-func v190(p *rt.TParser) (any, bool) {
+func inv190(p *rt.TParser) (any, bool) {
 	var start, x1, x2, x5, x7, x11, x12, x13, x14, size, x16 int
 	var v, v8, v17, v18, v19, v21, v24, v25, v26 any
 	var x3, ok bool
@@ -15676,7 +15676,7 @@ L3:
 				c.ActionRaise(tf7)
 			}
 			tk8 := c.P.Kids(tm5)
-			tv9 := tmk_Interpolation_e1(c, tk8)
+			tv9 := tmk_e1_Interpolation(c, tk8)
 			tr161 = tv9
 		}
 		v = tr161
@@ -15813,7 +15813,7 @@ L3:
 				c.ActionRaise(tf7)
 			}
 			tk8 := c.P.Kids(tm5)
-			tv9 := tmk_Interpolation_e1(c, tk8)
+			tv9 := tmk_e1_Interpolation(c, tk8)
 			tr163 = tv9
 		}
 		v = tr163
@@ -15830,12 +15830,12 @@ fail:
 // rule gsl_rest
 func u198(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[198]) {
-		return p.CallMemo(trules[198], v198)
+		return p.CallMemo(trules[198], inv198)
 	}
-	return v198(p)
+	return inv198(p)
 }
 
-func v198(p *rt.TParser) (any, bool) {
+func inv198(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7 any
 	var ok bool
@@ -16878,7 +16878,7 @@ L3:
 				c.ActionRaise(tf7)
 			}
 			tk8 := c.P.Kids(tm5)
-			tv9 := tmk_Interpolation_e1(c, tk8)
+			tv9 := tmk_e1_Interpolation(c, tk8)
 			tr175 = tv9
 		}
 		v = tr175
@@ -17015,7 +17015,7 @@ L3:
 				c.ActionRaise(tf7)
 			}
 			tk8 := c.P.Kids(tm5)
-			tv9 := tmk_Interpolation_e1(c, tk8)
+			tv9 := tmk_e1_Interpolation(c, tk8)
 			tr177 = tv9
 		}
 		v = tr177
@@ -17032,12 +17032,12 @@ fail:
 // rule gml_rest
 func u211(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[211]) {
-		return p.CallMemo(trules[211], v211)
+		return p.CallMemo(trules[211], inv211)
 	}
-	return v211(p)
+	return inv211(p)
 }
 
-func v211(p *rt.TParser) (any, bool) {
+func inv211(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7 any
 	var ok bool
@@ -17258,12 +17258,12 @@ fail:
 // rule ws
 func u217(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[217]) {
-		return p.CallMemo(trules[217], v217)
+		return p.CallMemo(trules[217], inv217)
 	}
-	return v217(p)
+	return inv217(p)
 }
 
-func v217(p *rt.TParser) (any, bool) {
+func inv217(p *rt.TParser) (any, bool) {
 	var v any
 	var x1, ok bool
 	var x2, x4, x6, size, x9 int
@@ -17345,12 +17345,12 @@ func v217(p *rt.TParser) (any, bool) {
 // rule idchar
 func u218(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[218]) {
-		return p.CallMemo(trules[218], v218)
+		return p.CallMemo(trules[218], inv218)
 	}
-	return v218(p)
+	return inv218(p)
 }
 
-func v218(p *rt.TParser) (any, bool) {
+func inv218(p *rt.TParser) (any, bool) {
 	var start, x1, x8 int
 	var v any
 	var x3 rune
@@ -17387,12 +17387,12 @@ fail:
 // rule sep
 func u219(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[219]) {
-		return p.CallMemo(trules[219], v219)
+		return p.CallMemo(trules[219], inv219)
 	}
-	return v219(p)
+	return inv219(p)
 }
 
-func v219(p *rt.TParser) (any, bool) {
+func inv219(p *rt.TParser) (any, bool) {
 	var start, x1, x5 int
 	var v any
 	var ok bool
@@ -18235,12 +18235,12 @@ fail:
 // rule ident
 func u228(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[228]) {
-		return p.CallMemo(trules[228], v228)
+		return p.CallMemo(trules[228], inv228)
 	}
-	return v228(p)
+	return inv228(p)
 }
 
-func v228(p *rt.TParser) (any, bool) {
+func inv228(p *rt.TParser) (any, bool) {
 	var start, x1, x3, size int
 	var v any
 	var ch rune
@@ -18296,12 +18296,12 @@ fail:
 // rule colon_ec
 func u229(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[229]) {
-		return p.CallMemo(trules[229], v229)
+		return p.CallMemo(trules[229], inv229)
 	}
-	return v229(p)
+	return inv229(p)
 }
 
-func v229(p *rt.TParser) (any, bool) {
+func inv229(p *rt.TParser) (any, bool) {
 	var start int
 	var v any
 	var ok bool
@@ -18322,12 +18322,12 @@ fail:
 // rule colon_ne
 func u230(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[230]) {
-		return p.CallMemo(trules[230], v230)
+		return p.CallMemo(trules[230], inv230)
 	}
-	return v230(p)
+	return inv230(p)
 }
 
-func v230(p *rt.TParser) (any, bool) {
+func inv230(p *rt.TParser) (any, bool) {
 	var start int
 	var v any
 	var ok bool
@@ -18356,12 +18356,12 @@ fail:
 // rule colon_ec0
 func u231(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[231]) {
-		return p.CallMemo(trules[231], v231)
+		return p.CallMemo(trules[231], inv231)
 	}
-	return v231(p)
+	return inv231(p)
 }
 
-func v231(p *rt.TParser) (any, bool) {
+func inv231(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v any
 	var ok bool
@@ -18403,12 +18403,12 @@ fail:
 // rule comma
 func u232(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[232]) {
-		return p.CallMemo(trules[232], v232)
+		return p.CallMemo(trules[232], inv232)
 	}
-	return v232(p)
+	return inv232(p)
 }
 
-func v232(p *rt.TParser) (any, bool) {
+func inv232(p *rt.TParser) (any, bool) {
 	var start, x1, x8, x13 int
 	var v any
 	var ok bool
@@ -19093,12 +19093,12 @@ fail:
 // rule let_label
 func u236(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[236]) {
-		return p.CallMemo(trules[236], v236)
+		return p.CallMemo(trules[236], inv236)
 	}
-	return v236(p)
+	return inv236(p)
 }
 
-func v236(p *rt.TParser) (any, bool) {
+func inv236(p *rt.TParser) (any, bool) {
 	var start, x1, x3 int
 	var v any
 	var ok bool
@@ -19317,12 +19317,12 @@ fail:
 // rule kwident
 func u238(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[238]) {
-		return p.CallMemo(trules[238], v238)
+		return p.CallMemo(trules[238], inv238)
 	}
-	return v238(p)
+	return inv238(p)
 }
 
-func v238(p *rt.TParser) (any, bool) {
+func inv238(p *rt.TParser) (any, bool) {
 	var start, x1, x21 int
 	var v any
 	var ok bool
@@ -19488,12 +19488,12 @@ fail:
 // rule gate_for_if
 func u239(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[239]) {
-		return p.CallMemo(trules[239], v239)
+		return p.CallMemo(trules[239], inv239)
 	}
-	return v239(p)
+	return inv239(p)
 }
 
-func v239(p *rt.TParser) (any, bool) {
+func inv239(p *rt.TParser) (any, bool) {
 	var start, x1, x5, x7, x10, x16, size, x22, x33, x35, x38, x44 int
 	var v any
 	var ok bool
@@ -19922,12 +19922,12 @@ fail:
 // rule clause_gap
 func u240(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[240]) {
-		return p.CallMemo(trules[240], v240)
+		return p.CallMemo(trules[240], inv240)
 	}
-	return v240(p)
+	return inv240(p)
 }
 
-func v240(p *rt.TParser) (any, bool) {
+func inv240(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v any
 	var ok bool
@@ -19957,12 +19957,12 @@ fail:
 // rule esep
 func u241(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[241]) {
-		return p.CallMemo(trules[241], v241)
+		return p.CallMemo(trules[241], inv241)
 	}
-	return v241(p)
+	return inv241(p)
 }
 
-func v241(p *rt.TParser) (any, bool) {
+func inv241(p *rt.TParser) (any, bool) {
 	var start, x1, x5 int
 	var v any
 	var ok bool
@@ -20129,12 +20129,12 @@ fail:
 // rule dqbody
 func u244(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[244]) {
-		return p.CallMemo(trules[244], v244)
+		return p.CallMemo(trules[244], inv244)
 	}
-	return v244(p)
+	return inv244(p)
 }
 
-func v244(p *rt.TParser) (any, bool) {
+func inv244(p *rt.TParser) (any, bool) {
 	var v any
 	var x1, ok bool
 	var x2, x4, x6, size, x9 int
@@ -20292,12 +20292,12 @@ fail:
 // rule idchars
 func u246(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[246]) {
-		return p.CallMemo(trules[246], v246)
+		return p.CallMemo(trules[246], inv246)
 	}
-	return v246(p)
+	return inv246(p)
 }
 
-func v246(p *rt.TParser) (any, bool) {
+func inv246(p *rt.TParser) (any, bool) {
 	var v any
 	var ch rune
 	var size, x2, x4 int
@@ -20378,12 +20378,12 @@ func v246(p *rt.TParser) (any, bool) {
 // rule attr_body
 func u247(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[247]) {
-		return p.CallMemo(trules[247], v247)
+		return p.CallMemo(trules[247], inv247)
 	}
-	return v247(p)
+	return inv247(p)
 }
 
-func v247(p *rt.TParser) (any, bool) {
+func inv247(p *rt.TParser) (any, bool) {
 	var v any
 	var x1, ok bool
 	var x2, x4, x6, size, x9 int
@@ -20565,12 +20565,12 @@ fail:
 // rule based
 func u249(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[249]) {
-		return p.CallMemo(trules[249], v249)
+		return p.CallMemo(trules[249], inv249)
 	}
-	return v249(p)
+	return inv249(p)
 }
 
-func v249(p *rt.TParser) (any, bool) {
+func inv249(p *rt.TParser) (any, bool) {
 	var start, x1, x44, x7, x11, x13, x15, x20, size, x24, x26, x28, x33, x37, x39, x41 int
 	var v any
 	var ok, x4, x10, x23, x36 bool
@@ -21201,12 +21201,12 @@ fail:
 // rule ident_text
 func u253(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[253]) {
-		return p.CallMemo(trules[253], v253)
+		return p.CallMemo(trules[253], inv253)
 	}
-	return v253(p)
+	return inv253(p)
 }
 
-func v253(p *rt.TParser) (any, bool) {
+func inv253(p *rt.TParser) (any, bool) {
 	var start, x1, x7, x9, x14 int
 	var v any
 	var ok bool
@@ -21772,12 +21772,12 @@ fail:
 // rule sqbody
 func u260(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[260]) {
-		return p.CallMemo(trules[260], v260)
+		return p.CallMemo(trules[260], inv260)
 	}
-	return v260(p)
+	return inv260(p)
 }
 
-func v260(p *rt.TParser) (any, bool) {
+func inv260(p *rt.TParser) (any, bool) {
 	var v any
 	var x1, ok bool
 	var x2, x4, x6, size, x9 int
@@ -21932,12 +21932,12 @@ fail:
 // rule gs_body
 func u262(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[262]) {
-		return p.CallMemo(trules[262], v262)
+		return p.CallMemo(trules[262], inv262)
 	}
-	return v262(p)
+	return inv262(p)
 }
 
-func v262(p *rt.TParser) (any, bool) {
+func inv262(p *rt.TParser) (any, bool) {
 	var v any
 	var x1, ok bool
 	var x2, x4, x6, size, x9 int
@@ -22119,12 +22119,12 @@ fail:
 // rule hq
 func u264(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[264]) {
-		return p.CallMemo(trules[264], v264)
+		return p.CallMemo(trules[264], inv264)
 	}
-	return v264(p)
+	return inv264(p)
 }
 
-func v264(p *rt.TParser) (any, bool) {
+func inv264(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v any
 	var prevEnv, x2 *rt.Env
@@ -22199,12 +22199,12 @@ fail:
 // rule ml_close_tail
 func u265(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[265]) {
-		return p.CallMemo(trules[265], v265)
+		return p.CallMemo(trules[265], inv265)
 	}
-	return v265(p)
+	return inv265(p)
 }
 
-func v265(p *rt.TParser) (any, bool) {
+func inv265(p *rt.TParser) (any, bool) {
 	var start int
 	var v any
 	var ok bool
@@ -22420,12 +22420,12 @@ fail:
 // rule ml_frag
 func u268(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[268]) {
-		return p.CallMemo(trules[268], v268)
+		return p.CallMemo(trules[268], inv268)
 	}
-	return v268(p)
+	return inv268(p)
 }
 
-func v268(p *rt.TParser) (any, bool) {
+func inv268(p *rt.TParser) (any, bool) {
 	var v any
 	var x1, ok bool
 	var x2, x4, x6, size, x9, x14 int
@@ -22599,12 +22599,12 @@ fail:
 // rule uidchar
 func u270(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[270]) {
-		return p.CallMemo(trules[270], v270)
+		return p.CallMemo(trules[270], inv270)
 	}
-	return v270(p)
+	return inv270(p)
 }
 
-func v270(p *rt.TParser) (any, bool) {
+func inv270(p *rt.TParser) (any, bool) {
 	var start, x1, size, x3 int
 	var v any
 	var ch, x5 rune
@@ -22671,12 +22671,12 @@ fail:
 // rule after_ec
 func u271(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[271]) {
-		return p.CallMemo(trules[271], v271)
+		return p.CallMemo(trules[271], inv271)
 	}
-	return v271(p)
+	return inv271(p)
 }
 
-func v271(p *rt.TParser) (any, bool) {
+func inv271(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v any
 	var ok bool
@@ -22768,12 +22768,12 @@ fail:
 // rule after_ne
 func u272(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[272]) {
-		return p.CallMemo(trules[272], v272)
+		return p.CallMemo(trules[272], inv272)
 	}
-	return v272(p)
+	return inv272(p)
 }
 
-func v272(p *rt.TParser) (any, bool) {
+func inv272(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v any
 	var ok bool
@@ -22863,12 +22863,12 @@ func s273(p *rt.TParser) (any, bool) {
 // rule esc_dq
 func u274(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[274]) {
-		return p.CallMemo(trules[274], v274)
+		return p.CallMemo(trules[274], inv274)
 	}
-	return v274(p)
+	return inv274(p)
 }
 
-func v274(p *rt.TParser) (any, bool) {
+func inv274(p *rt.TParser) (any, bool) {
 	var start, x1, x11 int
 	var v any
 	var x3 rune
@@ -23251,12 +23251,12 @@ fail:
 // rule hashrest
 func u278(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[278]) {
-		return p.CallMemo(trules[278], v278)
+		return p.CallMemo(trules[278], inv278)
 	}
-	return v278(p)
+	return inv278(p)
 }
 
-func v278(p *rt.TParser) (any, bool) {
+func inv278(p *rt.TParser) (any, bool) {
 	var start, x1, x4, x9, x10, x11, x14, size int
 	var v any
 	var ok, x8 bool
@@ -23417,12 +23417,12 @@ fail:
 // rule esc_sq
 func u280(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[280]) {
-		return p.CallMemo(trules[280], v280)
+		return p.CallMemo(trules[280], inv280)
 	}
-	return v280(p)
+	return inv280(p)
 }
 
-func v280(p *rt.TParser) (any, bool) {
+func inv280(p *rt.TParser) (any, bool) {
 	var start, x1, x15 int
 	var v any
 	var x3 rune
@@ -23983,12 +23983,12 @@ fail:
 // rule hexd4
 func u285(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[285]) {
-		return p.CallMemo(trules[285], v285)
+		return p.CallMemo(trules[285], inv285)
 	}
-	return v285(p)
+	return inv285(p)
 }
 
-func v285(p *rt.TParser) (any, bool) {
+func inv285(p *rt.TParser) (any, bool) {
 	var start int
 	var v any
 	var ok bool
@@ -24015,12 +24015,12 @@ fail:
 // rule bigu
 func u286(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[286]) {
-		return p.CallMemo(trules[286], v286)
+		return p.CallMemo(trules[286], inv286)
 	}
-	return v286(p)
+	return inv286(p)
 }
 
-func v286(p *rt.TParser) (any, bool) {
+func inv286(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v any
 	var ok bool
@@ -24290,12 +24290,12 @@ fail:
 // rule attribute
 func u289(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[289]) {
-		return p.CallMemo(trules[289], v289)
+		return p.CallMemo(trules[289], inv289)
 	}
-	return v289(p)
+	return inv289(p)
 }
 
-func v289(p *rt.TParser) (any, bool) {
+func inv289(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v any
 	var ok bool
@@ -24645,6 +24645,6 @@ fail:
 	return nil, false
 }
 
-const _ = types.SXIRSchema_e83e4699b9cf4ee4
+const _ = types.SXIRSchema_733c047c1a5f1abf
 
 const _ = rt.Protocol84

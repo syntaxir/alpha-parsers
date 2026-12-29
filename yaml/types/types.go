@@ -135,7 +135,7 @@ func (v *Directive) TSetFresh(bool)          {}
 func (v *Directive) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Params":
 		if v.Params == nil {
 			return nil, false
@@ -146,7 +146,7 @@ func (v *Directive) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Params))
 			for i, x := range v.Params {
-				kids[i] = tb0(x)
+				kids[i] = back0(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -187,11 +187,11 @@ func (v *Document) TField(name string) (any, bool) {
 			return rt.TListOf(kids)
 		}(), true
 	case "Start":
-		return tb1(v.Start_), true
+		return back1(v.Start_), true
 	case "Root":
 		return rt.TBack(SXIRHooks, v.Root), true
 	case "End":
-		return tb1(v.End_), true
+		return back1(v.End_), true
 	}
 	return nil, false
 }
@@ -279,9 +279,9 @@ func (v *Properties) TSetFresh(bool)          {}
 func (v *Properties) TField(name string) (any, bool) {
 	switch name {
 	case "Tag":
-		return tb2(v.Tag), true
+		return back2(v.Tag), true
 	case "Anchor":
-		return tb3(v.Anchor), true
+		return back3(v.Anchor), true
 	}
 	return nil, false
 }
@@ -409,49 +409,49 @@ func init() {
 	SXIRHooks.Back = func(v any) any {
 		switch x := v.(type) {
 		case *Alias:
-			return tb4(x)
+			return back4(x)
 		case *Anchor:
-			return tb3(x)
+			return back3(x)
 		case *Marker:
-			return tb1(x)
+			return back1(x)
 		case *Tag:
-			return tb2(x)
+			return back2(x)
 		case *Word:
-			return tb0(x)
+			return back0(x)
 		}
 		return back(v)
 	}
 }
 
-func tb0(v *Word) any {
+func back0(v *Word) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[5])
 }
 
-func tb1(v *Marker) any {
+func back1(v *Marker) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[3])
 }
 
-func tb2(v *Tag) any {
+func back2(v *Tag) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[4])
 }
 
-func tb3(v *Anchor) any {
+func back3(v *Anchor) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[2])
 }
 
-func tb4(v *Alias) any {
+func back4(v *Alias) any {
 	if v == nil {
 		return nil
 	}
@@ -462,7 +462,7 @@ func tb4(v *Alias) any {
 // is no named node type. It is for generated parsers.
 var SXIRNodeTypes [6]uint16
 
-// SXIRSchema_9bd25dbe6db9f004 ties the parser package to this package: the parser refers to it once, so a
+// SXIRSchema_e1ed23d5d297df82 ties the parser package to this package: the parser refers to it once, so a
 // parser and a types package generated from different schemas do not compile together.
 // It is for generated parsers; not a stable API.
-const SXIRSchema_9bd25dbe6db9f004 = 0
+const SXIRSchema_e1ed23d5d297df82 = 0

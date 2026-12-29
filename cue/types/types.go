@@ -334,7 +334,7 @@ func (v *Alias) TSetFresh(bool)          {}
 func (v *Alias) TField(name string) (any, bool) {
 	switch name {
 	case "Ident":
-		return tb0(v.Ident), true
+		return back0(v.Ident), true
 	case "Expr":
 		return rt.TBack(SXIRHooks, v.Expr), true
 	}
@@ -557,7 +557,7 @@ func (v *Field) TField(name string) (any, bool) {
 			}
 			kids := make([]any, len(v.Attrs))
 			for i, x := range v.Attrs {
-				kids[i] = tb1(x)
+				kids[i] = back1(x)
 			}
 			return rt.TListOf(kids)
 		}(), true
@@ -620,9 +620,9 @@ func (v *ForClause) TSetFresh(bool)          {}
 func (v *ForClause) TField(name string) (any, bool) {
 	switch name {
 	case "Key":
-		return tb0(v.Key), true
+		return back0(v.Key), true
 	case "Value":
-		return tb0(v.Value), true
+		return back0(v.Value), true
 	case "Source":
 		return rt.TBack(SXIRHooks, v.Source), true
 	}
@@ -706,7 +706,7 @@ func (v *ImportSpec) TSetFresh(bool)          {}
 func (v *ImportSpec) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	case "Path":
 		if v.Path == nil {
 			return nil, false
@@ -797,7 +797,7 @@ func (v *LetClause) TSetFresh(bool)          {}
 func (v *LetClause) TField(name string) (any, bool) {
 	switch name {
 	case "Ident":
-		return tb0(v.Ident), true
+		return back0(v.Ident), true
 	case "Expr":
 		return rt.TBack(SXIRHooks, v.Expr), true
 	}
@@ -857,7 +857,7 @@ func (v *Package) TSetFresh(bool)          {}
 func (v *Package) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb0(v.Name), true
+		return back0(v.Name), true
 	}
 	return nil, false
 }
@@ -901,9 +901,9 @@ func (v *PostfixAlias) TSetFresh(bool)          {}
 func (v *PostfixAlias) TField(name string) (any, bool) {
 	switch name {
 	case "Label":
-		return tb0(v.Label), true
+		return back0(v.Label), true
 	case "Field":
-		return tb0(v.Field), true
+		return back0(v.Field), true
 	}
 	return nil, false
 }
@@ -1065,7 +1065,7 @@ func (v *TryClause) TSetFresh(bool)          {}
 func (v *TryClause) TField(name string) (any, bool) {
 	switch name {
 	case "Ident":
-		return tb0(v.Ident), true
+		return back0(v.Ident), true
 	case "Expr":
 		return rt.TBack(SXIRHooks, v.Expr), true
 	}
@@ -1107,67 +1107,67 @@ func init() {
 	SXIRHooks.Back = func(v any) any {
 		switch x := v.(type) {
 		case *Attribute:
-			return tb1(x)
+			return back1(x)
 		case *Bool:
-			return tb2(x)
+			return back2(x)
 		case *Bottom:
-			return tb3(x)
+			return back3(x)
 		case *Float:
-			return tb4(x)
+			return back4(x)
 		case *Ident:
-			return tb0(x)
+			return back0(x)
 		case *Int:
-			return tb5(x)
+			return back5(x)
 		case *Null:
-			return tb6(x)
+			return back6(x)
 		}
 		return back(v)
 	}
 }
 
-func tb0(v *Ident) any {
+func back0(v *Ident) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[5])
 }
 
-func tb1(v *Attribute) any {
+func back1(v *Attribute) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[1])
 }
 
-func tb2(v *Bool) any {
+func back2(v *Bool) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[2])
 }
 
-func tb3(v *Bottom) any {
+func back3(v *Bottom) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[3])
 }
 
-func tb4(v *Float) any {
+func back4(v *Float) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[4])
 }
 
-func tb5(v *Int) any {
+func back5(v *Int) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[6])
 }
 
-func tb6(v *Null) any {
+func back6(v *Null) any {
 	if v == nil {
 		return nil
 	}
@@ -1178,7 +1178,7 @@ func tb6(v *Null) any {
 // is no named node type. It is for generated parsers.
 var SXIRNodeTypes [8]uint16
 
-// SXIRSchema_e83e4699b9cf4ee4 ties the parser package to this package: the parser refers to it once, so a
+// SXIRSchema_733c047c1a5f1abf ties the parser package to this package: the parser refers to it once, so a
 // parser and a types package generated from different schemas do not compile together.
 // It is for generated parsers; not a stable API.
-const SXIRSchema_e83e4699b9cf4ee4 = 0
+const SXIRSchema_733c047c1a5f1abf = 0

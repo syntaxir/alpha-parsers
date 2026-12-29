@@ -223,7 +223,7 @@ func (v *Call) TField(name string) (any, bool) {
 	case "Target":
 		return rt.TBack(SXIRHooks, v.Target), true
 	case "Func":
-		return tb0(v.Func), true
+		return back0(v.Func), true
 	case "Args":
 		if v.Args == nil {
 			return nil, false
@@ -313,7 +313,7 @@ func (v *Field) TSetFresh(bool)          {}
 func (v *Field) TField(name string) (any, bool) {
 	switch name {
 	case "Name":
-		return tb1(v.Name), true
+		return back1(v.Name), true
 	case "Value":
 		return rt.TBack(SXIRHooks, v.Value), true
 	case "Optional":
@@ -437,7 +437,7 @@ func (v *MessageLit) TSetFresh(bool)          {}
 func (v *MessageLit) TField(name string) (any, bool) {
 	switch name {
 	case "Type":
-		return tb0(v.Type), true
+		return back0(v.Type), true
 	case "Fields":
 		if v.Fields == nil {
 			return nil, false
@@ -521,7 +521,7 @@ func (v *Select) TField(name string) (any, bool) {
 	case "X":
 		return rt.TBack(SXIRHooks, v.X), true
 	case "Field":
-		return tb1(v.Field), true
+		return back1(v.Field), true
 	case "Optional":
 		return any(v.Optional), true
 	}
@@ -563,85 +563,85 @@ func init() {
 	SXIRHooks.Back = func(v any) any {
 		switch x := v.(type) {
 		case *BoolLit:
-			return tb2(x)
+			return back2(x)
 		case *BytesLit:
-			return tb3(x)
+			return back3(x)
 		case *DoubleLit:
-			return tb4(x)
+			return back4(x)
 		case *Ident:
-			return tb0(x)
+			return back0(x)
 		case *IntLit:
-			return tb5(x)
+			return back5(x)
 		case *Name:
-			return tb1(x)
+			return back1(x)
 		case *NullLit:
-			return tb6(x)
+			return back6(x)
 		case *StringLit:
-			return tb7(x)
+			return back7(x)
 		case *UintLit:
-			return tb8(x)
+			return back8(x)
 		}
 		return back(v)
 	}
 }
 
-func tb0(v *Ident) any {
+func back0(v *Ident) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[4])
 }
 
-func tb1(v *Name) any {
+func back1(v *Name) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[6])
 }
 
-func tb2(v *BoolLit) any {
+func back2(v *BoolLit) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[1])
 }
 
-func tb3(v *BytesLit) any {
+func back3(v *BytesLit) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[2])
 }
 
-func tb4(v *DoubleLit) any {
+func back4(v *DoubleLit) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[3])
 }
 
-func tb5(v *IntLit) any {
+func back5(v *IntLit) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[5])
 }
 
-func tb6(v *NullLit) any {
+func back6(v *NullLit) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[7])
 }
 
-func tb7(v *StringLit) any {
+func back7(v *StringLit) any {
 	if v == nil {
 		return nil
 	}
 	return rt.TSetNodeType(rt.TBack(SXIRHooks, &v.TNode), SXIRNodeTypes[8])
 }
 
-func tb8(v *UintLit) any {
+func back8(v *UintLit) any {
 	if v == nil {
 		return nil
 	}
@@ -652,7 +652,7 @@ func tb8(v *UintLit) any {
 // is no named node type. It is for generated parsers.
 var SXIRNodeTypes [10]uint16
 
-// SXIRSchema_c6643e7a73972e17 ties the parser package to this package: the parser refers to it once, so a
+// SXIRSchema_342ffe79c8e18498 ties the parser package to this package: the parser refers to it once, so a
 // parser and a types package generated from different schemas do not compile together.
 // It is for generated parsers; not a stable API.
-const SXIRSchema_c6643e7a73972e17 = 0
+const SXIRSchema_342ffe79c8e18498 = 0

@@ -26,63 +26,63 @@ func tinit() {
 		}
 		switch x.TName() {
 		case "BigIntLiteral":
-			return tv0(s, x)
+			return conv0(s, x)
 		case "BooleanLiteral":
-			return tv1(s, x)
+			return conv1(s, x)
 		case "DebuggerStatement":
-			return tv2(s, x)
+			return conv2(s, x)
 		case "EmptyStatement":
-			return tv3(s, x)
+			return conv3(s, x)
 		case "EndOfFileToken":
-			return tv4(s, x)
+			return conv4(s, x)
 		case "Identifier":
-			return tv5(s, x)
+			return conv5(s, x)
 		case "ImportExpression":
-			return tv6(s, x)
+			return conv6(s, x)
 		case "JSDocAllType":
-			return tv7(s, x)
+			return conv7(s, x)
 		case "JSDocUnknownType":
-			return tv8(s, x)
+			return conv8(s, x)
 		case "JsxClosingFragment":
-			return tv9(s, x)
+			return conv9(s, x)
 		case "JsxOpeningFragment":
-			return tv10(s, x)
+			return conv10(s, x)
 		case "JsxText":
-			return tv11(s, x)
+			return conv11(s, x)
 		case "KeywordTypeNode":
-			return tv12(s, x)
+			return conv12(s, x)
 		case "Modifier":
-			return tv13(s, x)
+			return conv13(s, x)
 		case "NoSubstitutionTemplateLiteral":
-			return tv14(s, x)
+			return conv14(s, x)
 		case "NullLiteral":
-			return tv15(s, x)
+			return conv15(s, x)
 		case "NumericLiteral":
-			return tv16(s, x)
+			return conv16(s, x)
 		case "OmittedExpression":
-			return tv17(s, x)
+			return conv17(s, x)
 		case "PrivateIdentifier":
-			return tv18(s, x)
+			return conv18(s, x)
 		case "RegularExpressionLiteral":
-			return tv19(s, x)
+			return conv19(s, x)
 		case "SemicolonClassElement":
-			return tv20(s, x)
+			return conv20(s, x)
 		case "StringLiteral":
-			return tv21(s, x)
+			return conv21(s, x)
 		case "SuperExpression":
-			return tv22(s, x)
+			return conv22(s, x)
 		case "TemplateHead":
-			return tv23(s, x)
+			return conv23(s, x)
 		case "TemplateMiddle":
-			return tv24(s, x)
+			return conv24(s, x)
 		case "TemplateTail":
-			return tv25(s, x)
+			return conv25(s, x)
 		case "ThisExpression":
-			return tv26(s, x)
+			return conv26(s, x)
 		case "ThisTypeNode":
-			return tv27(s, x)
+			return conv27(s, x)
 		case "Token":
-			return tv28(s, x)
+			return conv28(s, x)
 		}
 		return nil
 	}
@@ -180,7 +180,7 @@ func tinit() {
 func tmk_ArrayBindingPattern(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tArrayBindingPattern)
-	v.Elements = tl0(a, f0)
+	v.Elements = convList0(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -192,7 +192,7 @@ func tmk_ArrayBindingPattern(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_ArrayLiteralExpression(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tArrayLiteralExpression)
-	v.Elements = tl1(a, f0)
+	v.Elements = convList1(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -204,7 +204,7 @@ func tmk_ArrayLiteralExpression(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_ArrayType(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tArrayType)
-	v.ElementType = tv29(a, f0)
+	v.ElementType = conv29(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -216,12 +216,12 @@ func tmk_ArrayType(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_ArrowFunction(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any, f5 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tArrowFunction)
-	v.Modifiers = tl2(a, f0)
-	v.TypeParameters = tl3(a, f1)
-	v.Parameters = tl4(a, f2)
-	v.Type = tv29(a, f3)
-	v.EqualsGreaterThanToken = tv28(a, f4)
-	v.Body = tv30(a, f5)
+	v.Modifiers = convList2(a, f0)
+	v.TypeParameters = convList3(a, f1)
+	v.Parameters = convList4(a, f2)
+	v.Type = conv29(a, f3)
+	v.EqualsGreaterThanToken = conv28(a, f4)
+	v.Body = conv30(a, f5)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -233,8 +233,8 @@ func tmk_ArrowFunction(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any
 func tmk_AsExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tAsExpression)
-	v.Expression = tv31(a, f0)
-	v.Type = tv29(a, f1)
+	v.Expression = conv31(a, f0)
+	v.Type = conv29(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -246,7 +246,7 @@ func tmk_AsExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_AwaitExpression(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tAwaitExpression)
-	v.Expression = tv31(a, f0)
+	v.Expression = conv31(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -258,9 +258,9 @@ func tmk_AwaitExpression(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_BinaryExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tBinaryExpression)
-	v.Left = tv31(a, f0)
-	v.OperatorToken = tv28(a, f1)
-	v.Right = tv31(a, f2)
+	v.Left = conv31(a, f0)
+	v.OperatorToken = conv28(a, f1)
+	v.Right = conv31(a, f2)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -272,10 +272,10 @@ func tmk_BinaryExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any
 func tmk_BindingElement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tBindingElement)
-	v.DotDotDotToken = tv28(a, f0)
-	v.PropertyName = tv32(a, f1)
-	v.Name = tv33(a, f2)
-	v.Initializer = tv31(a, f3)
+	v.DotDotDotToken = conv28(a, f0)
+	v.PropertyName = conv32(a, f1)
+	v.Name = conv33(a, f2)
+	v.Initializer = conv31(a, f3)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -287,7 +287,7 @@ func tmk_BindingElement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 an
 func tmk_Block(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tBlock)
-	v.Statements = tl5(a, f0)
+	v.Statements = convList5(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -299,7 +299,7 @@ func tmk_Block(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_BreakStatement(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tBreakStatement)
-	v.Label = tv5(a, f0)
+	v.Label = conv5(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -311,10 +311,10 @@ func tmk_BreakStatement(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_CallExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tCallExpression)
-	v.Expression = tv31(a, f0)
-	v.QuestionDotToken = tv28(a, f1)
-	v.TypeArguments = tl6(a, f2)
-	v.Arguments = tl1(a, f3)
+	v.Expression = conv31(a, f0)
+	v.QuestionDotToken = conv28(a, f1)
+	v.TypeArguments = convList6(a, f2)
+	v.Arguments = convList1(a, f3)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -326,9 +326,9 @@ func tmk_CallExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 an
 func tmk_CallSignature(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tCallSignature)
-	v.TypeParameters = tl3(a, f0)
-	v.Parameters = tl4(a, f1)
-	v.Type = tv29(a, f2)
+	v.TypeParameters = convList3(a, f0)
+	v.Parameters = convList4(a, f1)
+	v.Type = conv29(a, f2)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -340,7 +340,7 @@ func tmk_CallSignature(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_CaseBlock(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tCaseBlock)
-	v.Clauses = tl7(a, f0)
+	v.Clauses = convList7(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -352,8 +352,8 @@ func tmk_CaseBlock(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_CaseClause(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tCaseClause)
-	v.Expression = tv31(a, f0)
-	v.Statements = tl5(a, f1)
+	v.Expression = conv31(a, f0)
+	v.Statements = convList5(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -378,11 +378,11 @@ func tmk_CatchClause(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_ClassDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tClassDeclaration)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv5(a, f1)
-	v.TypeParameters = tl3(a, f2)
-	v.HeritageClauses = tl8(a, f3)
-	v.Members = tl9(a, f4)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv5(a, f1)
+	v.TypeParameters = convList3(a, f2)
+	v.HeritageClauses = convList8(a, f3)
+	v.Members = convList9(a, f4)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -394,11 +394,11 @@ func tmk_ClassDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 
 func tmk_ClassExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tClassExpression)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv5(a, f1)
-	v.TypeParameters = tl3(a, f2)
-	v.HeritageClauses = tl8(a, f3)
-	v.Members = tl9(a, f4)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv5(a, f1)
+	v.TypeParameters = convList3(a, f2)
+	v.HeritageClauses = convList8(a, f3)
+	v.Members = convList9(a, f4)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -410,7 +410,7 @@ func tmk_ClassExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 a
 func tmk_ClassStaticBlockDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tClassStaticBlockDeclaration)
-	v.Modifiers = tl2(a, f0)
+	v.Modifiers = convList2(a, f0)
 	v.Body = rt.TAs[*types.Block](f1)
 	if final {
 		s, e := c.Range()
@@ -423,7 +423,7 @@ func tmk_ClassStaticBlockDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any) 
 func tmk_ComputedPropertyName(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tComputedPropertyName)
-	v.Expression = tv31(a, f0)
+	v.Expression = conv31(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -435,11 +435,11 @@ func tmk_ComputedPropertyName(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_ConditionalExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tConditionalExpression)
-	v.Condition = tv31(a, f0)
-	v.QuestionToken = tv28(a, f1)
-	v.WhenTrue = tv31(a, f2)
-	v.ColonToken = tv28(a, f3)
-	v.WhenFalse = tv31(a, f4)
+	v.Condition = conv31(a, f0)
+	v.QuestionToken = conv28(a, f1)
+	v.WhenTrue = conv31(a, f2)
+	v.ColonToken = conv28(a, f3)
+	v.WhenFalse = conv31(a, f4)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -451,10 +451,10 @@ func tmk_ConditionalExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any
 func tmk_ConditionalType(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tConditionalType)
-	v.CheckType = tv29(a, f0)
-	v.ExtendsType = tv29(a, f1)
-	v.TrueType = tv29(a, f2)
-	v.FalseType = tv29(a, f3)
+	v.CheckType = conv29(a, f0)
+	v.ExtendsType = conv29(a, f1)
+	v.TrueType = conv29(a, f2)
+	v.FalseType = conv29(a, f3)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -466,9 +466,9 @@ func tmk_ConditionalType(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 a
 func tmk_ConstructSignature(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tConstructSignature)
-	v.TypeParameters = tl3(a, f0)
-	v.Parameters = tl4(a, f1)
-	v.Type = tv29(a, f2)
+	v.TypeParameters = convList3(a, f0)
+	v.Parameters = convList4(a, f1)
+	v.Type = conv29(a, f2)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -480,10 +480,10 @@ func tmk_ConstructSignature(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) a
 func tmk_Constructor(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tConstructor)
-	v.Modifiers = tl2(a, f0)
-	v.TypeParameters = tl3(a, f1)
-	v.Parameters = tl4(a, f2)
-	v.Type = tv29(a, f3)
+	v.Modifiers = convList2(a, f0)
+	v.TypeParameters = convList3(a, f1)
+	v.Parameters = convList4(a, f2)
+	v.Type = conv29(a, f3)
 	v.Body = rt.TAs[*types.Block](f4)
 	if final {
 		s, e := c.Range()
@@ -496,10 +496,10 @@ func tmk_Constructor(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, 
 func tmk_ConstructorType(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tConstructorType)
-	v.Modifiers = tl2(a, f0)
-	v.TypeParameters = tl3(a, f1)
-	v.Parameters = tl4(a, f2)
-	v.Type = tv29(a, f3)
+	v.Modifiers = convList2(a, f0)
+	v.TypeParameters = convList3(a, f1)
+	v.Parameters = convList4(a, f2)
+	v.Type = conv29(a, f3)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -511,7 +511,7 @@ func tmk_ConstructorType(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 a
 func tmk_ContinueStatement(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tContinueStatement)
-	v.Label = tv5(a, f0)
+	v.Label = conv5(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -523,7 +523,7 @@ func tmk_ContinueStatement(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_Decorator(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tDecorator)
-	v.Expression = tv31(a, f0)
+	v.Expression = conv31(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -535,7 +535,7 @@ func tmk_Decorator(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_DefaultClause(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tDefaultClause)
-	v.Statements = tl5(a, f0)
+	v.Statements = convList5(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -547,7 +547,7 @@ func tmk_DefaultClause(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_DeleteExpression(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tDeleteExpression)
-	v.Expression = tv31(a, f0)
+	v.Expression = conv31(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -559,8 +559,8 @@ func tmk_DeleteExpression(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_DoStatement(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tDoStatement)
-	v.Statement = tv34(a, f0)
-	v.Expression = tv31(a, f1)
+	v.Statement = conv34(a, f0)
+	v.Expression = conv31(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -572,9 +572,9 @@ func tmk_DoStatement(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_ElementAccessExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tElementAccessExpression)
-	v.Expression = tv31(a, f0)
-	v.QuestionDotToken = tv28(a, f1)
-	v.ArgumentExpression = tv31(a, f2)
+	v.Expression = conv31(a, f0)
+	v.QuestionDotToken = conv28(a, f1)
+	v.ArgumentExpression = conv31(a, f2)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -586,9 +586,9 @@ func tmk_ElementAccessExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 a
 func tmk_EnumDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tEnumDeclaration)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv5(a, f1)
-	v.Members = tl10(a, f2)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv5(a, f1)
+	v.Members = convList10(a, f2)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -600,8 +600,8 @@ func tmk_EnumDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any 
 func tmk_EnumMember(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tEnumMember)
-	v.Name = tv32(a, f0)
-	v.Initializer = tv31(a, f1)
+	v.Name = conv32(a, f0)
+	v.Initializer = conv31(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -613,8 +613,8 @@ func tmk_EnumMember(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_ExportAssignment(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tExportAssignment)
-	v.Modifiers = tl2(a, f0)
-	v.Expression = tv31(a, f1)
+	v.Modifiers = convList2(a, f0)
+	v.Expression = conv31(a, f1)
 	v.IsExportEquals = astBool(f2)
 	if final {
 		s, e := c.Range()
@@ -627,9 +627,9 @@ func tmk_ExportAssignment(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any
 func tmk_ExportDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tExportDeclaration)
-	v.Modifiers = tl2(a, f0)
-	v.ExportClause = tv35(a, f1)
-	v.ModuleSpecifier = tv31(a, f2)
+	v.Modifiers = convList2(a, f0)
+	v.ExportClause = conv35(a, f1)
+	v.ModuleSpecifier = conv31(a, f2)
 	v.Attributes = rt.TAs[*types.ImportAttributes](f3)
 	v.IsTypeOnly = astBool(f4)
 	if final {
@@ -643,8 +643,8 @@ func tmk_ExportDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3
 func tmk_ExportSpecifier(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tExportSpecifier)
-	v.PropertyName = tv36(a, f0)
-	v.Name = tv36(a, f1)
+	v.PropertyName = conv36(a, f0)
+	v.Name = conv36(a, f1)
 	v.IsTypeOnly = astBool(f2)
 	if final {
 		s, e := c.Range()
@@ -657,7 +657,7 @@ func tmk_ExportSpecifier(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any 
 func tmk_ExpressionStatement(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tExpressionStatement)
-	v.Expression = tv31(a, f0)
+	v.Expression = conv31(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -669,8 +669,8 @@ func tmk_ExpressionStatement(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_ExpressionWithTypeArguments(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tExpressionWithTypeArguments)
-	v.Expression = tv31(a, f0)
-	v.TypeArguments = tl6(a, f1)
+	v.Expression = conv31(a, f0)
+	v.TypeArguments = convList6(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -682,7 +682,7 @@ func tmk_ExpressionWithTypeArguments(c *rt.TActCtx, final bool, f0 any, f1 any) 
 func tmk_ExternalModuleReference(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tExternalModuleReference)
-	v.Expression = tv31(a, f0)
+	v.Expression = conv31(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -694,9 +694,9 @@ func tmk_ExternalModuleReference(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_ForInStatement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tForInStatement)
-	v.Initializer = tv37(a, f0)
-	v.Expression = tv31(a, f1)
-	v.Statement = tv34(a, f2)
+	v.Initializer = conv37(a, f0)
+	v.Expression = conv31(a, f1)
+	v.Statement = conv34(a, f2)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -708,10 +708,10 @@ func tmk_ForInStatement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_ForOfStatement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tForOfStatement)
-	v.AwaitModifier = tv28(a, f0)
-	v.Initializer = tv37(a, f1)
-	v.Expression = tv31(a, f2)
-	v.Statement = tv34(a, f3)
+	v.AwaitModifier = conv28(a, f0)
+	v.Initializer = conv37(a, f1)
+	v.Expression = conv31(a, f2)
+	v.Statement = conv34(a, f3)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -723,10 +723,10 @@ func tmk_ForOfStatement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 an
 func tmk_ForStatement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tForStatement)
-	v.Initializer = tv37(a, f0)
-	v.Condition = tv31(a, f1)
-	v.Incrementor = tv31(a, f2)
-	v.Statement = tv34(a, f3)
+	v.Initializer = conv37(a, f0)
+	v.Condition = conv31(a, f1)
+	v.Incrementor = conv31(a, f2)
+	v.Statement = conv34(a, f3)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -738,12 +738,12 @@ func tmk_ForStatement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any)
 func tmk_FunctionDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any, f5 any, f6 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tFunctionDeclaration)
-	v.Modifiers = tl2(a, f0)
-	v.AsteriskToken = tv28(a, f1)
-	v.Name = tv5(a, f2)
-	v.TypeParameters = tl3(a, f3)
-	v.Parameters = tl4(a, f4)
-	v.Type = tv29(a, f5)
+	v.Modifiers = convList2(a, f0)
+	v.AsteriskToken = conv28(a, f1)
+	v.Name = conv5(a, f2)
+	v.TypeParameters = convList3(a, f3)
+	v.Parameters = convList4(a, f4)
+	v.Type = conv29(a, f5)
 	v.Body = rt.TAs[*types.Block](f6)
 	if final {
 		s, e := c.Range()
@@ -756,12 +756,12 @@ func tmk_FunctionDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, 
 func tmk_FunctionExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any, f5 any, f6 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tFunctionExpression)
-	v.Modifiers = tl2(a, f0)
-	v.AsteriskToken = tv28(a, f1)
-	v.Name = tv5(a, f2)
-	v.TypeParameters = tl3(a, f3)
-	v.Parameters = tl4(a, f4)
-	v.Type = tv29(a, f5)
+	v.Modifiers = convList2(a, f0)
+	v.AsteriskToken = conv28(a, f1)
+	v.Name = conv5(a, f2)
+	v.TypeParameters = convList3(a, f3)
+	v.Parameters = convList4(a, f4)
+	v.Type = conv29(a, f5)
 	v.Body = rt.TAs[*types.Block](f6)
 	if final {
 		s, e := c.Range()
@@ -774,9 +774,9 @@ func tmk_FunctionExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f
 func tmk_FunctionType(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tFunctionType)
-	v.TypeParameters = tl3(a, f0)
-	v.Parameters = tl4(a, f1)
-	v.Type = tv29(a, f2)
+	v.TypeParameters = convList3(a, f0)
+	v.Parameters = convList4(a, f1)
+	v.Type = conv29(a, f2)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -788,11 +788,11 @@ func tmk_FunctionType(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_GetAccessor(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any, f5 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tGetAccessor)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv32(a, f1)
-	v.TypeParameters = tl3(a, f2)
-	v.Parameters = tl4(a, f3)
-	v.Type = tv29(a, f4)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv32(a, f1)
+	v.TypeParameters = convList3(a, f2)
+	v.Parameters = convList4(a, f3)
+	v.Type = conv29(a, f4)
 	v.Body = rt.TAs[*types.Block](f5)
 	if final {
 		s, e := c.Range()
@@ -806,7 +806,7 @@ func tmk_HeritageClause(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tHeritageClause)
 	v.Token = astString(f0)
-	v.Types = tl11(a, f1)
+	v.Types = convList11(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -818,9 +818,9 @@ func tmk_HeritageClause(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_IfStatement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tIfStatement)
-	v.Expression = tv31(a, f0)
-	v.ThenStatement = tv34(a, f1)
-	v.ElseStatement = tv34(a, f2)
+	v.Expression = conv31(a, f0)
+	v.ThenStatement = conv34(a, f1)
+	v.ElseStatement = conv34(a, f2)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -832,8 +832,8 @@ func tmk_IfStatement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_ImportAttribute(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tImportAttribute)
-	v.Name = tv36(a, f0)
-	v.Value = tv31(a, f1)
+	v.Name = conv36(a, f0)
+	v.Value = conv31(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -845,7 +845,7 @@ func tmk_ImportAttribute(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_ImportAttributes(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tImportAttributes)
-	v.Elements = tl12(a, f0)
+	v.Elements = convList12(a, f0)
 	v.Token = astString(f1)
 	if final {
 		s, e := c.Range()
@@ -858,8 +858,8 @@ func tmk_ImportAttributes(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_ImportClause(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tImportClause)
-	v.Name = tv5(a, f0)
-	v.NamedBindings = tv38(a, f1)
+	v.Name = conv5(a, f0)
+	v.NamedBindings = conv38(a, f1)
 	v.PhaseModifier = astString(f2)
 	if final {
 		s, e := c.Range()
@@ -872,9 +872,9 @@ func tmk_ImportClause(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_ImportDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tImportDeclaration)
-	v.Modifiers = tl2(a, f0)
+	v.Modifiers = convList2(a, f0)
 	v.ImportClause = rt.TAs[*types.ImportClause](f1)
-	v.ModuleSpecifier = tv31(a, f2)
+	v.ModuleSpecifier = conv31(a, f2)
 	v.Attributes = rt.TAs[*types.ImportAttributes](f3)
 	if final {
 		s, e := c.Range()
@@ -887,9 +887,9 @@ func tmk_ImportDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3
 func tmk_ImportEqualsDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tImportEqualsDeclaration)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv5(a, f1)
-	v.ModuleReference = tv39(a, f2)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv5(a, f1)
+	v.ModuleReference = conv39(a, f2)
 	v.IsTypeOnly = astBool(f3)
 	if final {
 		s, e := c.Range()
@@ -902,8 +902,8 @@ func tmk_ImportEqualsDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 a
 func tmk_ImportSpecifier(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tImportSpecifier)
-	v.PropertyName = tv36(a, f0)
-	v.Name = tv5(a, f1)
+	v.PropertyName = conv36(a, f0)
+	v.Name = conv5(a, f1)
 	v.IsTypeOnly = astBool(f2)
 	if final {
 		s, e := c.Range()
@@ -916,10 +916,10 @@ func tmk_ImportSpecifier(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any 
 func tmk_ImportType(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tImportType)
-	v.Argument = tv29(a, f0)
+	v.Argument = conv29(a, f0)
 	v.Attributes = rt.TAs[*types.ImportAttributes](f1)
-	v.Qualifier = tv40(a, f2)
-	v.TypeArguments = tl6(a, f3)
+	v.Qualifier = conv40(a, f2)
+	v.TypeArguments = convList6(a, f3)
 	v.IsTypeOf = astBool(f4)
 	if final {
 		s, e := c.Range()
@@ -932,9 +932,9 @@ func tmk_ImportType(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f
 func tmk_IndexSignature(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tIndexSignature)
-	v.Modifiers = tl2(a, f0)
-	v.Parameters = tl4(a, f1)
-	v.Type = tv29(a, f2)
+	v.Modifiers = convList2(a, f0)
+	v.Parameters = convList4(a, f1)
+	v.Type = conv29(a, f2)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -946,8 +946,8 @@ func tmk_IndexSignature(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_IndexedAccessType(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tIndexedAccessType)
-	v.ObjectType = tv29(a, f0)
-	v.IndexType = tv29(a, f1)
+	v.ObjectType = conv29(a, f0)
+	v.IndexType = conv29(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -971,11 +971,11 @@ func tmk_InferType(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_InterfaceDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tInterfaceDeclaration)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv5(a, f1)
-	v.TypeParameters = tl3(a, f2)
-	v.HeritageClauses = tl8(a, f3)
-	v.Members = tl13(a, f4)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv5(a, f1)
+	v.TypeParameters = convList3(a, f2)
+	v.HeritageClauses = convList8(a, f3)
+	v.Members = convList13(a, f4)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -987,7 +987,7 @@ func tmk_InterfaceDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any,
 func tmk_IntersectionType(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tIntersectionType)
-	v.Types = tl6(a, f0)
+	v.Types = convList6(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -999,8 +999,8 @@ func tmk_IntersectionType(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_JSDocFunctionType(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJSDocFunctionType)
-	v.Parameters = tl4(a, f0)
-	v.Type = tv29(a, f1)
+	v.Parameters = convList4(a, f0)
+	v.Type = conv29(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1012,7 +1012,7 @@ func tmk_JSDocFunctionType(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_JSDocNonNullableType(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJSDocNonNullableType)
-	v.Type = tv29(a, f0)
+	v.Type = conv29(a, f0)
 	v.Postfix = astBool(f1)
 	if final {
 		s, e := c.Range()
@@ -1025,7 +1025,7 @@ func tmk_JSDocNonNullableType(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_JSDocNullableType(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJSDocNullableType)
-	v.Type = tv29(a, f0)
+	v.Type = conv29(a, f0)
 	v.Postfix = astBool(f1)
 	if final {
 		s, e := c.Range()
@@ -1038,8 +1038,8 @@ func tmk_JSDocNullableType(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_JsxAttribute(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJsxAttribute)
-	v.Name = tv41(a, f0)
-	v.Initializer = tv42(a, f1)
+	v.Name = conv41(a, f0)
+	v.Initializer = conv42(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1051,7 +1051,7 @@ func tmk_JsxAttribute(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_JsxAttributes(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJsxAttributes)
-	v.Properties = tl14(a, f0)
+	v.Properties = convList14(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1063,7 +1063,7 @@ func tmk_JsxAttributes(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_JsxClosingElement(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJsxClosingElement)
-	v.TagName = tv43(a, f0)
+	v.TagName = conv43(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1076,7 +1076,7 @@ func tmk_JsxElement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJsxElement)
 	v.OpeningElement = rt.TAs[*types.JsxOpeningElement](f0)
-	v.Children = tl15(a, f1)
+	v.Children = convList15(a, f1)
 	v.ClosingElement = rt.TAs[*types.JsxClosingElement](f2)
 	if final {
 		s, e := c.Range()
@@ -1089,8 +1089,8 @@ func tmk_JsxElement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_JsxExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJsxExpression)
-	v.DotDotDotToken = tv28(a, f0)
-	v.Expression = tv31(a, f1)
+	v.DotDotDotToken = conv28(a, f0)
+	v.Expression = conv31(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1102,9 +1102,9 @@ func tmk_JsxExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_JsxFragment(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJsxFragment)
-	v.OpeningFragment = tv10(a, f0)
-	v.Children = tl15(a, f1)
-	v.ClosingFragment = tv9(a, f2)
+	v.OpeningFragment = conv10(a, f0)
+	v.Children = convList15(a, f1)
+	v.ClosingFragment = conv9(a, f2)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1116,8 +1116,8 @@ func tmk_JsxFragment(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_JsxNamespacedName(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJsxNamespacedName)
-	v.Namespace = tv5(a, f0)
-	v.Name = tv5(a, f1)
+	v.Namespace = conv5(a, f0)
+	v.Name = conv5(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1129,8 +1129,8 @@ func tmk_JsxNamespacedName(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_JsxOpeningElement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJsxOpeningElement)
-	v.TagName = tv43(a, f0)
-	v.TypeArguments = tl6(a, f1)
+	v.TagName = conv43(a, f0)
+	v.TypeArguments = convList6(a, f1)
 	v.Attributes = rt.TAs[*types.JsxAttributes](f2)
 	if final {
 		s, e := c.Range()
@@ -1143,8 +1143,8 @@ func tmk_JsxOpeningElement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) an
 func tmk_JsxSelfClosingElement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJsxSelfClosingElement)
-	v.TagName = tv43(a, f0)
-	v.TypeArguments = tl6(a, f1)
+	v.TagName = conv43(a, f0)
+	v.TypeArguments = convList6(a, f1)
 	v.Attributes = rt.TAs[*types.JsxAttributes](f2)
 	if final {
 		s, e := c.Range()
@@ -1157,7 +1157,7 @@ func tmk_JsxSelfClosingElement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any
 func tmk_JsxSpreadAttribute(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJsxSpreadAttribute)
-	v.Expression = tv31(a, f0)
+	v.Expression = conv31(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1169,8 +1169,8 @@ func tmk_JsxSpreadAttribute(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_LabeledStatement(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tLabeledStatement)
-	v.Label = tv5(a, f0)
-	v.Statement = tv34(a, f1)
+	v.Label = conv5(a, f0)
+	v.Statement = conv34(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1182,7 +1182,7 @@ func tmk_LabeledStatement(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_LiteralType(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tLiteralType)
-	v.Literal = tv44(a, f0)
+	v.Literal = conv44(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1194,12 +1194,12 @@ func tmk_LiteralType(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_MappedType(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any, f5 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tMappedType)
-	v.ReadonlyToken = tv28(a, f0)
+	v.ReadonlyToken = conv28(a, f0)
 	v.TypeParameter = rt.TAs[*types.TypeParameter](f1)
-	v.NameType = tv29(a, f2)
-	v.QuestionToken = tv28(a, f3)
-	v.Type = tv29(a, f4)
-	v.Members = tl13(a, f5)
+	v.NameType = conv29(a, f2)
+	v.QuestionToken = conv28(a, f3)
+	v.Type = conv29(a, f4)
+	v.Members = convList13(a, f5)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1212,7 +1212,7 @@ func tmk_MetaProperty(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tMetaProperty)
 	v.KeywordToken = astString(f0)
-	v.Name = tv5(a, f1)
+	v.Name = conv5(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1224,14 +1224,14 @@ func tmk_MetaProperty(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_MethodDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any, f5 any, f6 any, f7 any, f8 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tMethodDeclaration)
-	v.Modifiers = tl2(a, f0)
-	v.AsteriskToken = tv28(a, f1)
-	v.Name = tv32(a, f2)
-	v.QuestionToken = tv28(a, f3)
-	v.ExclamationToken = tv28(a, f4)
-	v.TypeParameters = tl3(a, f5)
-	v.Parameters = tl4(a, f6)
-	v.Type = tv29(a, f7)
+	v.Modifiers = convList2(a, f0)
+	v.AsteriskToken = conv28(a, f1)
+	v.Name = conv32(a, f2)
+	v.QuestionToken = conv28(a, f3)
+	v.ExclamationToken = conv28(a, f4)
+	v.TypeParameters = convList3(a, f5)
+	v.Parameters = convList4(a, f6)
+	v.Type = conv29(a, f7)
 	v.Body = rt.TAs[*types.Block](f8)
 	if final {
 		s, e := c.Range()
@@ -1244,12 +1244,12 @@ func tmk_MethodDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3
 func tmk_MethodSignature(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any, f5 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tMethodSignature)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv32(a, f1)
-	v.QuestionToken = tv28(a, f2)
-	v.TypeParameters = tl3(a, f3)
-	v.Parameters = tl4(a, f4)
-	v.Type = tv29(a, f5)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv32(a, f1)
+	v.QuestionToken = conv28(a, f2)
+	v.TypeParameters = convList3(a, f3)
+	v.Parameters = convList4(a, f4)
+	v.Type = conv29(a, f5)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1261,7 +1261,7 @@ func tmk_MethodSignature(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 a
 func tmk_ModuleBlock(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tModuleBlock)
-	v.Statements = tl5(a, f0)
+	v.Statements = convList5(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1273,9 +1273,9 @@ func tmk_ModuleBlock(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_ModuleDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tModuleDeclaration)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv36(a, f1)
-	v.Body = tv45(a, f2)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv36(a, f1)
+	v.Body = conv45(a, f2)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1287,7 +1287,7 @@ func tmk_ModuleDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) an
 func tmk_NamedExports(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tNamedExports)
-	v.Elements = tl16(a, f0)
+	v.Elements = convList16(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1299,7 +1299,7 @@ func tmk_NamedExports(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_NamedImports(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tNamedImports)
-	v.Elements = tl17(a, f0)
+	v.Elements = convList17(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1311,10 +1311,10 @@ func tmk_NamedImports(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_NamedTupleMember(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tNamedTupleMember)
-	v.DotDotDotToken = tv28(a, f0)
-	v.Name = tv5(a, f1)
-	v.QuestionToken = tv28(a, f2)
-	v.Type = tv29(a, f3)
+	v.DotDotDotToken = conv28(a, f0)
+	v.Name = conv5(a, f1)
+	v.QuestionToken = conv28(a, f2)
+	v.Type = conv29(a, f3)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1326,7 +1326,7 @@ func tmk_NamedTupleMember(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 
 func tmk_NamespaceExport(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tNamespaceExport)
-	v.Name = tv36(a, f0)
+	v.Name = conv36(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1338,8 +1338,8 @@ func tmk_NamespaceExport(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_NamespaceExportDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tNamespaceExportDeclaration)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv5(a, f1)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv5(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1351,7 +1351,7 @@ func tmk_NamespaceExportDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any) a
 func tmk_NamespaceImport(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tNamespaceImport)
-	v.Name = tv5(a, f0)
+	v.Name = conv5(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1363,9 +1363,9 @@ func tmk_NamespaceImport(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_NewExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tNewExpression)
-	v.Expression = tv31(a, f0)
-	v.TypeArguments = tl6(a, f1)
-	v.Arguments = tl1(a, f2)
+	v.Expression = conv31(a, f0)
+	v.TypeArguments = convList6(a, f1)
+	v.Arguments = convList1(a, f2)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1377,7 +1377,7 @@ func tmk_NewExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_NonNullExpression(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tNonNullExpression)
-	v.Expression = tv31(a, f0)
+	v.Expression = conv31(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1389,7 +1389,7 @@ func tmk_NonNullExpression(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_ObjectBindingPattern(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tObjectBindingPattern)
-	v.Elements = tl18(a, f0)
+	v.Elements = convList18(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1401,7 +1401,7 @@ func tmk_ObjectBindingPattern(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_ObjectLiteralExpression(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tObjectLiteralExpression)
-	v.Properties = tl19(a, f0)
+	v.Properties = convList19(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1413,7 +1413,7 @@ func tmk_ObjectLiteralExpression(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_OptionalType(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tOptionalType)
-	v.Type = tv29(a, f0)
+	v.Type = conv29(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1425,12 +1425,12 @@ func tmk_OptionalType(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_Parameter(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any, f5 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tParameter)
-	v.Modifiers = tl2(a, f0)
-	v.DotDotDotToken = tv28(a, f1)
-	v.Name = tv33(a, f2)
-	v.QuestionToken = tv28(a, f3)
-	v.Type = tv29(a, f4)
-	v.Initializer = tv31(a, f5)
+	v.Modifiers = convList2(a, f0)
+	v.DotDotDotToken = conv28(a, f1)
+	v.Name = conv33(a, f2)
+	v.QuestionToken = conv28(a, f3)
+	v.Type = conv29(a, f4)
+	v.Initializer = conv31(a, f5)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1442,7 +1442,7 @@ func tmk_Parameter(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4
 func tmk_ParenthesizedExpression(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tParenthesizedExpression)
-	v.Expression = tv31(a, f0)
+	v.Expression = conv31(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1454,7 +1454,7 @@ func tmk_ParenthesizedExpression(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_ParenthesizedType(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tParenthesizedType)
-	v.Type = tv29(a, f0)
+	v.Type = conv29(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1466,7 +1466,7 @@ func tmk_ParenthesizedType(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_PostfixUnaryExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tPostfixUnaryExpression)
-	v.Operand = tv31(a, f0)
+	v.Operand = conv31(a, f0)
 	v.Operator = astString(f1)
 	if final {
 		s, e := c.Range()
@@ -1480,7 +1480,7 @@ func tmk_PrefixUnaryExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tPrefixUnaryExpression)
 	v.Operator = astString(f0)
-	v.Operand = tv31(a, f1)
+	v.Operand = conv31(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1492,9 +1492,9 @@ func tmk_PrefixUnaryExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_PropertyAccessExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tPropertyAccessExpression)
-	v.Expression = tv31(a, f0)
-	v.QuestionDotToken = tv28(a, f1)
-	v.Name = tv46(a, f2)
+	v.Expression = conv31(a, f0)
+	v.QuestionDotToken = conv28(a, f1)
+	v.Name = conv46(a, f2)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1506,11 +1506,11 @@ func tmk_PropertyAccessExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 
 func tmk_PropertyAssignment(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tPropertyAssignment)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv32(a, f1)
-	v.QuestionToken = tv28(a, f2)
-	v.ExclamationToken = tv28(a, f3)
-	v.Initializer = tv31(a, f4)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv32(a, f1)
+	v.QuestionToken = conv28(a, f2)
+	v.ExclamationToken = conv28(a, f3)
+	v.Initializer = conv31(a, f4)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1522,12 +1522,12 @@ func tmk_PropertyAssignment(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f
 func tmk_PropertyDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any, f5 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tPropertyDeclaration)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv32(a, f1)
-	v.QuestionToken = tv28(a, f2)
-	v.ExclamationToken = tv28(a, f3)
-	v.Type = tv29(a, f4)
-	v.Initializer = tv31(a, f5)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv32(a, f1)
+	v.QuestionToken = conv28(a, f2)
+	v.ExclamationToken = conv28(a, f3)
+	v.Type = conv29(a, f4)
+	v.Initializer = conv31(a, f5)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1539,11 +1539,11 @@ func tmk_PropertyDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, 
 func tmk_PropertySignature(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tPropertySignature)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv32(a, f1)
-	v.QuestionToken = tv28(a, f2)
-	v.Type = tv29(a, f3)
-	v.Initializer = tv31(a, f4)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv32(a, f1)
+	v.QuestionToken = conv28(a, f2)
+	v.Type = conv29(a, f3)
+	v.Initializer = conv31(a, f4)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1555,8 +1555,8 @@ func tmk_PropertySignature(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3
 func tmk_QualifiedName(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tQualifiedName)
-	v.Left = tv40(a, f0)
-	v.Right = tv5(a, f1)
+	v.Left = conv40(a, f0)
+	v.Right = conv5(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1568,7 +1568,7 @@ func tmk_QualifiedName(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_RestType(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tRestType)
-	v.Type = tv29(a, f0)
+	v.Type = conv29(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1580,7 +1580,7 @@ func tmk_RestType(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_ReturnStatement(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tReturnStatement)
-	v.Expression = tv31(a, f0)
+	v.Expression = conv31(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1592,8 +1592,8 @@ func tmk_ReturnStatement(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_SatisfiesExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tSatisfiesExpression)
-	v.Expression = tv31(a, f0)
-	v.Type = tv29(a, f1)
+	v.Expression = conv31(a, f0)
+	v.Type = conv29(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1605,11 +1605,11 @@ func tmk_SatisfiesExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_SetAccessor(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any, f5 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tSetAccessor)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv32(a, f1)
-	v.TypeParameters = tl3(a, f2)
-	v.Parameters = tl4(a, f3)
-	v.Type = tv29(a, f4)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv32(a, f1)
+	v.TypeParameters = convList3(a, f2)
+	v.Parameters = convList4(a, f3)
+	v.Type = conv29(a, f4)
 	v.Body = rt.TAs[*types.Block](f5)
 	if final {
 		s, e := c.Range()
@@ -1622,12 +1622,12 @@ func tmk_SetAccessor(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, 
 func tmk_ShorthandPropertyAssignment(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any, f5 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tShorthandPropertyAssignment)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv5(a, f1)
-	v.QuestionToken = tv28(a, f2)
-	v.ExclamationToken = tv28(a, f3)
-	v.EqualsToken = tv28(a, f4)
-	v.ObjectAssignmentInitializer = tv31(a, f5)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv5(a, f1)
+	v.QuestionToken = conv28(a, f2)
+	v.ExclamationToken = conv28(a, f3)
+	v.EqualsToken = conv28(a, f4)
+	v.ObjectAssignmentInitializer = conv31(a, f5)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1639,8 +1639,8 @@ func tmk_ShorthandPropertyAssignment(c *rt.TActCtx, final bool, f0 any, f1 any, 
 func tmk_SourceFile(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tSourceFile)
-	v.Statements = tl5(a, f0)
-	v.EndOfFileToken = tv4(a, f1)
+	v.Statements = convList5(a, f0)
+	v.EndOfFileToken = conv4(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1652,7 +1652,7 @@ func tmk_SourceFile(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_SpreadAssignment(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tSpreadAssignment)
-	v.Expression = tv31(a, f0)
+	v.Expression = conv31(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1664,7 +1664,7 @@ func tmk_SpreadAssignment(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_SpreadElement(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tSpreadElement)
-	v.Expression = tv31(a, f0)
+	v.Expression = conv31(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1676,7 +1676,7 @@ func tmk_SpreadElement(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_SwitchStatement(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tSwitchStatement)
-	v.Expression = tv31(a, f0)
+	v.Expression = conv31(a, f0)
 	v.CaseBlock = rt.TAs[*types.CaseBlock](f1)
 	if final {
 		s, e := c.Range()
@@ -1689,10 +1689,10 @@ func tmk_SwitchStatement(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_TaggedTemplateExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTaggedTemplateExpression)
-	v.Tag = tv31(a, f0)
-	v.QuestionDotToken = tv28(a, f1)
-	v.TypeArguments = tl6(a, f2)
-	v.Template = tv47(a, f3)
+	v.Tag = conv31(a, f0)
+	v.QuestionDotToken = conv28(a, f1)
+	v.TypeArguments = convList6(a, f2)
+	v.Template = conv47(a, f3)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1704,8 +1704,8 @@ func tmk_TaggedTemplateExpression(c *rt.TActCtx, final bool, f0 any, f1 any, f2 
 func tmk_TemplateExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTemplateExpression)
-	v.Head = tv23(a, f0)
-	v.TemplateSpans = tl20(a, f1)
+	v.Head = conv23(a, f0)
+	v.TemplateSpans = convList20(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1717,8 +1717,8 @@ func tmk_TemplateExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_TemplateLiteralType(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTemplateLiteralType)
-	v.Head = tv23(a, f0)
-	v.TemplateSpans = tl21(a, f1)
+	v.Head = conv23(a, f0)
+	v.TemplateSpans = convList21(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1730,8 +1730,8 @@ func tmk_TemplateLiteralType(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_TemplateLiteralTypeSpan(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTemplateLiteralTypeSpan)
-	v.Type = tv29(a, f0)
-	v.Literal = tv48(a, f1)
+	v.Type = conv29(a, f0)
+	v.Literal = conv48(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1743,8 +1743,8 @@ func tmk_TemplateLiteralTypeSpan(c *rt.TActCtx, final bool, f0 any, f1 any) any 
 func tmk_TemplateSpan(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTemplateSpan)
-	v.Expression = tv31(a, f0)
-	v.Literal = tv48(a, f1)
+	v.Expression = conv31(a, f0)
+	v.Literal = conv48(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1756,7 +1756,7 @@ func tmk_TemplateSpan(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_ThrowStatement(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tThrowStatement)
-	v.Expression = tv31(a, f0)
+	v.Expression = conv31(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1782,7 +1782,7 @@ func tmk_TryStatement(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_TupleType(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTupleType)
-	v.Elements = tl6(a, f0)
+	v.Elements = convList6(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1794,10 +1794,10 @@ func tmk_TupleType(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_TypeAliasDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTypeAliasDeclaration)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv5(a, f1)
-	v.TypeParameters = tl3(a, f2)
-	v.Type = tv29(a, f3)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv5(a, f1)
+	v.TypeParameters = convList3(a, f2)
+	v.Type = conv29(a, f3)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1809,8 +1809,8 @@ func tmk_TypeAliasDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any,
 func tmk_TypeAssertionExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTypeAssertionExpression)
-	v.Type = tv29(a, f0)
-	v.Expression = tv31(a, f1)
+	v.Type = conv29(a, f0)
+	v.Expression = conv31(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1822,7 +1822,7 @@ func tmk_TypeAssertionExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any 
 func tmk_TypeLiteral(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTypeLiteral)
-	v.Members = tl13(a, f0)
+	v.Members = convList13(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1834,7 +1834,7 @@ func tmk_TypeLiteral(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_TypeOfExpression(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTypeOfExpression)
-	v.Expression = tv31(a, f0)
+	v.Expression = conv31(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1847,7 +1847,7 @@ func tmk_TypeOperator(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTypeOperator)
 	v.Operator = astString(f0)
-	v.Type = tv29(a, f1)
+	v.Type = conv29(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1859,11 +1859,11 @@ func tmk_TypeOperator(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_TypeParameter(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any, f4 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTypeParameter)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv5(a, f1)
-	v.Constraint = tv29(a, f2)
-	v.Default = tv29(a, f3)
-	v.Expression = tv31(a, f4)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv5(a, f1)
+	v.Constraint = conv29(a, f2)
+	v.Default = conv29(a, f3)
+	v.Expression = conv31(a, f4)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1875,9 +1875,9 @@ func tmk_TypeParameter(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any
 func tmk_TypePredicate(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTypePredicate)
-	v.AssertsModifier = tv28(a, f0)
-	v.ParameterName = tv49(a, f1)
-	v.Type = tv29(a, f2)
+	v.AssertsModifier = conv28(a, f0)
+	v.ParameterName = conv49(a, f1)
+	v.Type = conv29(a, f2)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1889,8 +1889,8 @@ func tmk_TypePredicate(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any) any {
 func tmk_TypeQuery(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTypeQuery)
-	v.ExprName = tv40(a, f0)
-	v.TypeArguments = tl6(a, f1)
+	v.ExprName = conv40(a, f0)
+	v.TypeArguments = convList6(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1902,8 +1902,8 @@ func tmk_TypeQuery(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_TypeReference(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTypeReference)
-	v.TypeName = tv40(a, f0)
-	v.TypeArguments = tl6(a, f1)
+	v.TypeName = conv40(a, f0)
+	v.TypeArguments = convList6(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1915,7 +1915,7 @@ func tmk_TypeReference(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_UnionType(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tUnionType)
-	v.Types = tl6(a, f0)
+	v.Types = convList6(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1927,10 +1927,10 @@ func tmk_UnionType(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_VariableDeclaration(c *rt.TActCtx, final bool, f0 any, f1 any, f2 any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tVariableDeclaration)
-	v.Name = tv33(a, f0)
-	v.ExclamationToken = tv28(a, f1)
-	v.Type = tv29(a, f2)
-	v.Initializer = tv31(a, f3)
+	v.Name = conv33(a, f0)
+	v.ExclamationToken = conv28(a, f1)
+	v.Type = conv29(a, f2)
+	v.Initializer = conv31(a, f3)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1943,7 +1943,7 @@ func tmk_VariableDeclarationList(c *rt.TActCtx, final bool, f0 any, f1 any) any 
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tVariableDeclarationList)
 	v.Keyword = astString(f0)
-	v.Declarations = tl22(a, f1)
+	v.Declarations = convList22(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1955,7 +1955,7 @@ func tmk_VariableDeclarationList(c *rt.TActCtx, final bool, f0 any, f1 any) any 
 func tmk_VariableStatement(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tVariableStatement)
-	v.Modifiers = tl2(a, f0)
+	v.Modifiers = convList2(a, f0)
 	v.DeclarationList = rt.TAs[*types.VariableDeclarationList](f1)
 	if final {
 		s, e := c.Range()
@@ -1968,7 +1968,7 @@ func tmk_VariableStatement(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_VoidExpression(c *rt.TActCtx, final bool, f0 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tVoidExpression)
-	v.Expression = tv31(a, f0)
+	v.Expression = conv31(a, f0)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1980,8 +1980,8 @@ func tmk_VoidExpression(c *rt.TActCtx, final bool, f0 any) any {
 func tmk_WhileStatement(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tWhileStatement)
-	v.Expression = tv31(a, f0)
-	v.Statement = tv34(a, f1)
+	v.Expression = conv31(a, f0)
+	v.Statement = conv34(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -1993,8 +1993,8 @@ func tmk_WhileStatement(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_WithStatement(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tWithStatement)
-	v.Expression = tv31(a, f0)
-	v.Statement = tv34(a, f1)
+	v.Expression = conv31(a, f0)
+	v.Statement = conv34(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -2006,8 +2006,8 @@ func tmk_WithStatement(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 func tmk_YieldExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tYieldExpression)
-	v.AsteriskToken = tv28(a, f0)
-	v.Expression = tv31(a, f1)
+	v.AsteriskToken = conv28(a, f0)
+	v.Expression = conv31(a, f1)
 	if final {
 		s, e := c.Range()
 		v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
@@ -2016,590 +2016,590 @@ func tmk_YieldExpression(c *rt.TActCtx, final bool, f0 any, f1 any) any {
 	return c.MadeOf(v, f0, f1)
 }
 
-func tmk_ArrayBindingPattern_e1(c *rt.TActCtx, f0 []any) any {
+func tmk_e1_ArrayBindingPattern(c *rt.TActCtx, f0 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tArrayBindingPattern)
 	a.spend()
-	v.Elements = tl0e(a, f0)
+	v.Elements = convList0e(a, f0)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_ArrayLiteralExpression_e1(c *rt.TActCtx, f0 []any) any {
+func tmk_e1_ArrayLiteralExpression(c *rt.TActCtx, f0 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tArrayLiteralExpression)
 	a.spend()
-	v.Elements = tl1e(a, f0)
+	v.Elements = convList1e(a, f0)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_ArrowFunction_e3(c *rt.TActCtx, f0 []any, f1 []any, f2 any, f3 any, f4 any, f5 any) any {
+func tmk_e3_ArrowFunction(c *rt.TActCtx, f0 []any, f1 []any, f2 any, f3 any, f4 any, f5 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tArrowFunction)
 	a.spend()
-	v.Modifiers = tl2e(a, f0)
+	v.Modifiers = convList2e(a, f0)
 	a.spend()
-	v.TypeParameters = tl3e(a, f1)
-	v.Parameters = tl4(a, f2)
-	v.Type = tv29(a, f3)
-	v.EqualsGreaterThanToken = tv28(a, f4)
-	v.Body = tv30(a, f5)
+	v.TypeParameters = convList3e(a, f1)
+	v.Parameters = convList4(a, f2)
+	v.Type = conv29(a, f3)
+	v.EqualsGreaterThanToken = conv28(a, f4)
+	v.Body = conv30(a, f5)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_ArrowFunction_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any, f4 any, f5 any) any {
+func tmk_e4_ArrowFunction(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any, f4 any, f5 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tArrowFunction)
-	v.Modifiers = tl2(a, f0)
-	v.TypeParameters = tl3(a, f1)
+	v.Modifiers = convList2(a, f0)
+	v.TypeParameters = convList3(a, f1)
 	a.spend()
-	v.Parameters = tl4e(a, f2)
-	v.Type = tv29(a, f3)
-	v.EqualsGreaterThanToken = tv28(a, f4)
-	v.Body = tv30(a, f5)
+	v.Parameters = convList4e(a, f2)
+	v.Type = conv29(a, f3)
+	v.EqualsGreaterThanToken = conv28(a, f4)
+	v.Body = conv30(a, f5)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_ArrowFunction_e5(c *rt.TActCtx, f0 []any, f1 any, f2 []any, f3 any, f4 any, f5 any) any {
+func tmk_e5_ArrowFunction(c *rt.TActCtx, f0 []any, f1 any, f2 []any, f3 any, f4 any, f5 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tArrowFunction)
 	a.spend()
-	v.Modifiers = tl2e(a, f0)
-	v.TypeParameters = tl3(a, f1)
+	v.Modifiers = convList2e(a, f0)
+	v.TypeParameters = convList3(a, f1)
 	a.spend()
-	v.Parameters = tl4e(a, f2)
-	v.Type = tv29(a, f3)
-	v.EqualsGreaterThanToken = tv28(a, f4)
-	v.Body = tv30(a, f5)
+	v.Parameters = convList4e(a, f2)
+	v.Type = conv29(a, f3)
+	v.EqualsGreaterThanToken = conv28(a, f4)
+	v.Body = conv30(a, f5)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_Block_e1(c *rt.TActCtx, f0 []any) any {
+func tmk_e1_Block(c *rt.TActCtx, f0 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tBlock)
 	a.spend()
-	v.Statements = tl5e(a, f0)
+	v.Statements = convList5e(a, f0)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_CallExpression_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any) any {
+func tmk_e4_CallExpression(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tCallExpression)
-	v.Expression = tv31(a, f0)
-	v.QuestionDotToken = tv28(a, f1)
+	v.Expression = conv31(a, f0)
+	v.QuestionDotToken = conv28(a, f1)
 	a.spend()
-	v.TypeArguments = tl6e(a, f2)
-	v.Arguments = tl1(a, f3)
+	v.TypeArguments = convList6e(a, f2)
+	v.Arguments = convList1(a, f3)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_CallSignature_e1(c *rt.TActCtx, f0 []any, f1 any, f2 any) any {
+func tmk_e1_CallSignature(c *rt.TActCtx, f0 []any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tCallSignature)
 	a.spend()
-	v.TypeParameters = tl3e(a, f0)
-	v.Parameters = tl4(a, f1)
-	v.Type = tv29(a, f2)
+	v.TypeParameters = convList3e(a, f0)
+	v.Parameters = convList4(a, f1)
+	v.Type = conv29(a, f2)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_CaseClause_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+func tmk_e2_CaseClause(c *rt.TActCtx, f0 any, f1 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tCaseClause)
-	v.Expression = tv31(a, f0)
+	v.Expression = conv31(a, f0)
 	a.spend()
-	v.Statements = tl5e(a, f1)
+	v.Statements = convList5e(a, f1)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_ClassDeclaration_ec(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 []any, f4 any) any {
+func tmk_ec_ClassDeclaration(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 []any, f4 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tClassDeclaration)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv5(a, f1)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv5(a, f1)
 	a.spend()
-	v.TypeParameters = tl3e(a, f2)
+	v.TypeParameters = convList3e(a, f2)
 	a.spend()
-	v.HeritageClauses = tl8e(a, f3)
-	v.Members = tl9(a, f4)
+	v.HeritageClauses = convList8e(a, f3)
+	v.Members = convList9(a, f4)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_ClassExpression_ec(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 []any, f4 any) any {
+func tmk_ec_ClassExpression(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 []any, f4 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tClassExpression)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv5(a, f1)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv5(a, f1)
 	a.spend()
-	v.TypeParameters = tl3e(a, f2)
+	v.TypeParameters = convList3e(a, f2)
 	a.spend()
-	v.HeritageClauses = tl8e(a, f3)
-	v.Members = tl9(a, f4)
+	v.HeritageClauses = convList8e(a, f3)
+	v.Members = convList9(a, f4)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_ConstructSignature_e1(c *rt.TActCtx, f0 []any, f1 any, f2 any) any {
+func tmk_e1_ConstructSignature(c *rt.TActCtx, f0 []any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tConstructSignature)
 	a.spend()
-	v.TypeParameters = tl3e(a, f0)
-	v.Parameters = tl4(a, f1)
-	v.Type = tv29(a, f2)
+	v.TypeParameters = convList3e(a, f0)
+	v.Parameters = convList4(a, f1)
+	v.Type = conv29(a, f2)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_Constructor_e2(c *rt.TActCtx, f0 any, f1 []any, f2 any, f3 any, f4 any) any {
+func tmk_e2_Constructor(c *rt.TActCtx, f0 any, f1 []any, f2 any, f3 any, f4 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tConstructor)
-	v.Modifiers = tl2(a, f0)
+	v.Modifiers = convList2(a, f0)
 	a.spend()
-	v.TypeParameters = tl3e(a, f1)
-	v.Parameters = tl4(a, f2)
-	v.Type = tv29(a, f3)
+	v.TypeParameters = convList3e(a, f1)
+	v.Parameters = convList4(a, f2)
+	v.Type = conv29(a, f3)
 	v.Body = rt.TAs[*types.Block](f4)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_ConstructorType_e3(c *rt.TActCtx, f0 []any, f1 []any, f2 any, f3 any) any {
+func tmk_e3_ConstructorType(c *rt.TActCtx, f0 []any, f1 []any, f2 any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tConstructorType)
 	a.spend()
-	v.Modifiers = tl2e(a, f0)
+	v.Modifiers = convList2e(a, f0)
 	a.spend()
-	v.TypeParameters = tl3e(a, f1)
-	v.Parameters = tl4(a, f2)
-	v.Type = tv29(a, f3)
+	v.TypeParameters = convList3e(a, f1)
+	v.Parameters = convList4(a, f2)
+	v.Type = conv29(a, f3)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_DefaultClause_e1(c *rt.TActCtx, f0 []any) any {
+func tmk_e1_DefaultClause(c *rt.TActCtx, f0 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tDefaultClause)
 	a.spend()
-	v.Statements = tl5e(a, f0)
+	v.Statements = convList5e(a, f0)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_EnumDeclaration_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any) any {
+func tmk_e4_EnumDeclaration(c *rt.TActCtx, f0 any, f1 any, f2 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tEnumDeclaration)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv5(a, f1)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv5(a, f1)
 	a.spend()
-	v.Members = tl10e(a, f2)
+	v.Members = convList10e(a, f2)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_ExpressionWithTypeArguments_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+func tmk_e2_ExpressionWithTypeArguments(c *rt.TActCtx, f0 any, f1 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tExpressionWithTypeArguments)
-	v.Expression = tv31(a, f0)
+	v.Expression = conv31(a, f0)
 	a.spend()
-	v.TypeArguments = tl6e(a, f1)
+	v.TypeArguments = convList6e(a, f1)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_FunctionDeclaration_e8(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 []any, f4 any, f5 any, f6 any) any {
+func tmk_e8_FunctionDeclaration(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 []any, f4 any, f5 any, f6 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tFunctionDeclaration)
-	v.Modifiers = tl2(a, f0)
-	v.AsteriskToken = tv28(a, f1)
-	v.Name = tv5(a, f2)
+	v.Modifiers = convList2(a, f0)
+	v.AsteriskToken = conv28(a, f1)
+	v.Name = conv5(a, f2)
 	a.spend()
-	v.TypeParameters = tl3e(a, f3)
-	v.Parameters = tl4(a, f4)
-	v.Type = tv29(a, f5)
+	v.TypeParameters = convList3e(a, f3)
+	v.Parameters = convList4(a, f4)
+	v.Type = conv29(a, f5)
 	v.Body = rt.TAs[*types.Block](f6)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_FunctionExpression_e9(c *rt.TActCtx, f0 []any, f1 any, f2 any, f3 []any, f4 any, f5 any, f6 any) any {
+func tmk_e9_FunctionExpression(c *rt.TActCtx, f0 []any, f1 any, f2 any, f3 []any, f4 any, f5 any, f6 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tFunctionExpression)
 	a.spend()
-	v.Modifiers = tl2e(a, f0)
-	v.AsteriskToken = tv28(a, f1)
-	v.Name = tv5(a, f2)
+	v.Modifiers = convList2e(a, f0)
+	v.AsteriskToken = conv28(a, f1)
+	v.Name = conv5(a, f2)
 	a.spend()
-	v.TypeParameters = tl3e(a, f3)
-	v.Parameters = tl4(a, f4)
-	v.Type = tv29(a, f5)
+	v.TypeParameters = convList3e(a, f3)
+	v.Parameters = convList4(a, f4)
+	v.Type = conv29(a, f5)
 	v.Body = rt.TAs[*types.Block](f6)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_FunctionType_e1(c *rt.TActCtx, f0 []any, f1 any, f2 any) any {
+func tmk_e1_FunctionType(c *rt.TActCtx, f0 []any, f1 any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tFunctionType)
 	a.spend()
-	v.TypeParameters = tl3e(a, f0)
-	v.Parameters = tl4(a, f1)
-	v.Type = tv29(a, f2)
+	v.TypeParameters = convList3e(a, f0)
+	v.Parameters = convList4(a, f1)
+	v.Type = conv29(a, f2)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_GetAccessor_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any, f4 any, f5 any) any {
+func tmk_e4_GetAccessor(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any, f4 any, f5 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tGetAccessor)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv32(a, f1)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv32(a, f1)
 	a.spend()
-	v.TypeParameters = tl3e(a, f2)
-	v.Parameters = tl4(a, f3)
-	v.Type = tv29(a, f4)
+	v.TypeParameters = convList3e(a, f2)
+	v.Parameters = convList4(a, f3)
+	v.Type = conv29(a, f4)
 	v.Body = rt.TAs[*types.Block](f5)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_HeritageClause_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+func tmk_e2_HeritageClause(c *rt.TActCtx, f0 any, f1 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tHeritageClause)
 	v.Token = astString(f0)
 	a.spend()
-	v.Types = tl11e(a, f1)
+	v.Types = convList11e(a, f1)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_ImportType_e8(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 []any, f4 any) any {
+func tmk_e8_ImportType(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 []any, f4 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tImportType)
-	v.Argument = tv29(a, f0)
+	v.Argument = conv29(a, f0)
 	v.Attributes = rt.TAs[*types.ImportAttributes](f1)
-	v.Qualifier = tv40(a, f2)
+	v.Qualifier = conv40(a, f2)
 	a.spend()
-	v.TypeArguments = tl6e(a, f3)
+	v.TypeArguments = convList6e(a, f3)
 	v.IsTypeOf = astBool(f4)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_IndexSignature_e2(c *rt.TActCtx, f0 any, f1 []any, f2 any) any {
+func tmk_e2_IndexSignature(c *rt.TActCtx, f0 any, f1 []any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tIndexSignature)
-	v.Modifiers = tl2(a, f0)
+	v.Modifiers = convList2(a, f0)
 	a.spend()
-	v.Parameters = tl4e(a, f1)
-	v.Type = tv29(a, f2)
+	v.Parameters = convList4e(a, f1)
+	v.Type = conv29(a, f2)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_InterfaceDeclaration_ec(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 []any, f4 any) any {
+func tmk_ec_InterfaceDeclaration(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 []any, f4 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tInterfaceDeclaration)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv5(a, f1)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv5(a, f1)
 	a.spend()
-	v.TypeParameters = tl3e(a, f2)
+	v.TypeParameters = convList3e(a, f2)
 	a.spend()
-	v.HeritageClauses = tl8e(a, f3)
-	v.Members = tl13(a, f4)
+	v.HeritageClauses = convList8e(a, f3)
+	v.Members = convList13(a, f4)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_IntersectionType_e1(c *rt.TActCtx, f0 []any) any {
+func tmk_e1_IntersectionType(c *rt.TActCtx, f0 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tIntersectionType)
 	a.spend()
-	v.Types = tl6e(a, f0)
+	v.Types = convList6e(a, f0)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_JSDocFunctionType_e1(c *rt.TActCtx, f0 []any, f1 any) any {
+func tmk_e1_JSDocFunctionType(c *rt.TActCtx, f0 []any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJSDocFunctionType)
 	a.spend()
-	v.Parameters = tl4e(a, f0)
-	v.Type = tv29(a, f1)
+	v.Parameters = convList4e(a, f0)
+	v.Type = conv29(a, f1)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_JsxAttributes_e1(c *rt.TActCtx, f0 []any) any {
+func tmk_e1_JsxAttributes(c *rt.TActCtx, f0 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJsxAttributes)
 	a.spend()
-	v.Properties = tl14e(a, f0)
+	v.Properties = convList14e(a, f0)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_JsxOpeningElement_e2(c *rt.TActCtx, f0 any, f1 []any, f2 any) any {
+func tmk_e2_JsxOpeningElement(c *rt.TActCtx, f0 any, f1 []any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJsxOpeningElement)
-	v.TagName = tv43(a, f0)
+	v.TagName = conv43(a, f0)
 	a.spend()
-	v.TypeArguments = tl6e(a, f1)
+	v.TypeArguments = convList6e(a, f1)
 	v.Attributes = rt.TAs[*types.JsxAttributes](f2)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_JsxSelfClosingElement_e2(c *rt.TActCtx, f0 any, f1 []any, f2 any) any {
+func tmk_e2_JsxSelfClosingElement(c *rt.TActCtx, f0 any, f1 []any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tJsxSelfClosingElement)
-	v.TagName = tv43(a, f0)
+	v.TagName = conv43(a, f0)
 	a.spend()
-	v.TypeArguments = tl6e(a, f1)
+	v.TypeArguments = convList6e(a, f1)
 	v.Attributes = rt.TAs[*types.JsxAttributes](f2)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_MethodDeclaration_e20(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 any, f4 any, f5 []any, f6 any, f7 any, f8 any) any {
+func tmk_e20_MethodDeclaration(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 any, f4 any, f5 []any, f6 any, f7 any, f8 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tMethodDeclaration)
-	v.Modifiers = tl2(a, f0)
-	v.AsteriskToken = tv28(a, f1)
-	v.Name = tv32(a, f2)
-	v.QuestionToken = tv28(a, f3)
-	v.ExclamationToken = tv28(a, f4)
+	v.Modifiers = convList2(a, f0)
+	v.AsteriskToken = conv28(a, f1)
+	v.Name = conv32(a, f2)
+	v.QuestionToken = conv28(a, f3)
+	v.ExclamationToken = conv28(a, f4)
 	a.spend()
-	v.TypeParameters = tl3e(a, f5)
-	v.Parameters = tl4(a, f6)
-	v.Type = tv29(a, f7)
+	v.TypeParameters = convList3e(a, f5)
+	v.Parameters = convList4(a, f6)
+	v.Type = conv29(a, f7)
 	v.Body = rt.TAs[*types.Block](f8)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_MethodSignature_e8(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 []any, f4 any, f5 any) any {
+func tmk_e8_MethodSignature(c *rt.TActCtx, f0 any, f1 any, f2 any, f3 []any, f4 any, f5 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tMethodSignature)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv32(a, f1)
-	v.QuestionToken = tv28(a, f2)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv32(a, f1)
+	v.QuestionToken = conv28(a, f2)
 	a.spend()
-	v.TypeParameters = tl3e(a, f3)
-	v.Parameters = tl4(a, f4)
-	v.Type = tv29(a, f5)
+	v.TypeParameters = convList3e(a, f3)
+	v.Parameters = convList4(a, f4)
+	v.Type = conv29(a, f5)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_ModuleBlock_e1(c *rt.TActCtx, f0 []any) any {
+func tmk_e1_ModuleBlock(c *rt.TActCtx, f0 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tModuleBlock)
 	a.spend()
-	v.Statements = tl5e(a, f0)
+	v.Statements = convList5e(a, f0)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_NamedExports_e1(c *rt.TActCtx, f0 []any) any {
+func tmk_e1_NamedExports(c *rt.TActCtx, f0 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tNamedExports)
 	a.spend()
-	v.Elements = tl16e(a, f0)
+	v.Elements = convList16e(a, f0)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_NamedImports_e1(c *rt.TActCtx, f0 []any) any {
+func tmk_e1_NamedImports(c *rt.TActCtx, f0 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tNamedImports)
 	a.spend()
-	v.Elements = tl17e(a, f0)
+	v.Elements = convList17e(a, f0)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_NewExpression_e2(c *rt.TActCtx, f0 any, f1 []any, f2 any) any {
+func tmk_e2_NewExpression(c *rt.TActCtx, f0 any, f1 []any, f2 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tNewExpression)
-	v.Expression = tv31(a, f0)
+	v.Expression = conv31(a, f0)
 	a.spend()
-	v.TypeArguments = tl6e(a, f1)
-	v.Arguments = tl1(a, f2)
+	v.TypeArguments = convList6e(a, f1)
+	v.Arguments = convList1(a, f2)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_ObjectBindingPattern_e1(c *rt.TActCtx, f0 []any) any {
+func tmk_e1_ObjectBindingPattern(c *rt.TActCtx, f0 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tObjectBindingPattern)
 	a.spend()
-	v.Elements = tl18e(a, f0)
+	v.Elements = convList18e(a, f0)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_ObjectLiteralExpression_e1(c *rt.TActCtx, f0 []any) any {
+func tmk_e1_ObjectLiteralExpression(c *rt.TActCtx, f0 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tObjectLiteralExpression)
 	a.spend()
-	v.Properties = tl19e(a, f0)
+	v.Properties = convList19e(a, f0)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_SetAccessor_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any, f4 any, f5 any) any {
+func tmk_e4_SetAccessor(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any, f4 any, f5 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tSetAccessor)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv32(a, f1)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv32(a, f1)
 	a.spend()
-	v.TypeParameters = tl3e(a, f2)
-	v.Parameters = tl4(a, f3)
-	v.Type = tv29(a, f4)
+	v.TypeParameters = convList3e(a, f2)
+	v.Parameters = convList4(a, f3)
+	v.Type = conv29(a, f4)
 	v.Body = rt.TAs[*types.Block](f5)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_SourceFile_e1(c *rt.TActCtx, f0 []any, f1 any) any {
+func tmk_e1_SourceFile(c *rt.TActCtx, f0 []any, f1 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tSourceFile)
 	a.spend()
-	v.Statements = tl5e(a, f0)
-	v.EndOfFileToken = tv4(a, f1)
+	v.Statements = convList5e(a, f0)
+	v.EndOfFileToken = conv4(a, f1)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_TaggedTemplateExpression_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any) any {
+func tmk_e4_TaggedTemplateExpression(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTaggedTemplateExpression)
-	v.Tag = tv31(a, f0)
-	v.QuestionDotToken = tv28(a, f1)
+	v.Tag = conv31(a, f0)
+	v.QuestionDotToken = conv28(a, f1)
 	a.spend()
-	v.TypeArguments = tl6e(a, f2)
-	v.Template = tv47(a, f3)
+	v.TypeArguments = convList6e(a, f2)
+	v.Template = conv47(a, f3)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_TupleType_e1(c *rt.TActCtx, f0 []any) any {
+func tmk_e1_TupleType(c *rt.TActCtx, f0 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTupleType)
 	a.spend()
-	v.Elements = tl6e(a, f0)
+	v.Elements = convList6e(a, f0)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_TypeAliasDeclaration_e4(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any) any {
+func tmk_e4_TypeAliasDeclaration(c *rt.TActCtx, f0 any, f1 any, f2 []any, f3 any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTypeAliasDeclaration)
-	v.Modifiers = tl2(a, f0)
-	v.Name = tv5(a, f1)
+	v.Modifiers = convList2(a, f0)
+	v.Name = conv5(a, f1)
 	a.spend()
-	v.TypeParameters = tl3e(a, f2)
-	v.Type = tv29(a, f3)
+	v.TypeParameters = convList3e(a, f2)
+	v.Type = conv29(a, f3)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_TypeQuery_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+func tmk_e2_TypeQuery(c *rt.TActCtx, f0 any, f1 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTypeQuery)
-	v.ExprName = tv40(a, f0)
+	v.ExprName = conv40(a, f0)
 	a.spend()
-	v.TypeArguments = tl6e(a, f1)
+	v.TypeArguments = convList6e(a, f1)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_TypeReference_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+func tmk_e2_TypeReference(c *rt.TActCtx, f0 any, f1 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tTypeReference)
-	v.TypeName = tv40(a, f0)
+	v.TypeName = conv40(a, f0)
 	a.spend()
-	v.TypeArguments = tl6e(a, f1)
+	v.TypeArguments = convList6e(a, f1)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_UnionType_e1(c *rt.TActCtx, f0 []any) any {
+func tmk_e1_UnionType(c *rt.TActCtx, f0 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tUnionType)
 	a.spend()
-	v.Types = tl6e(a, f0)
+	v.Types = convList6e(a, f0)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tmk_VariableDeclarationList_e2(c *rt.TActCtx, f0 any, f1 []any) any {
+func tmk_e2_VariableDeclarationList(c *rt.TActCtx, f0 any, f1 []any) any {
 	a := c.P.Ext.(*tslabs)
 	v := rt.Alloc(&a.tVariableDeclarationList)
 	v.Keyword = astString(f0)
 	a.spend()
-	v.Declarations = tl22e(a, f1)
+	v.Declarations = convList22e(a, f1)
 	s, e := c.Range()
 	v.Span = sxirinput.Span{Start: int32(s), End: int32(e)}
 	return v
 }
 
-func tl0(a *tslabs, v any) []types.ArrayBindingElement {
+func convList0(a *tslabs, v any) []types.ArrayBindingElement {
 	a.spend()
 	if v == nil {
 		return nil
@@ -2608,19 +2608,19 @@ func tl0(a *tslabs, v any) []types.ArrayBindingElement {
 	if n == nil {
 		return []types.ArrayBindingElement{}
 	}
-	return tl0e(a, n.Kids)
+	return convList0e(a, n.Kids)
 }
 
-func tl0e(a *tslabs, kids []any) []types.ArrayBindingElement {
-	out := rt.AllocSlice(&a.tl0Chunk, len(kids))
+func convList0e(a *tslabs, kids []any) []types.ArrayBindingElement {
+	out := rt.AllocSlice(&a.convList0Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
-		out[i] = tv50(a, c)
+		out[i] = conv50(a, c)
 	}
 	return out
 }
 
-func tl1(a *tslabs, v any) []types.Expression {
+func convList1(a *tslabs, v any) []types.Expression {
 	a.spend()
 	if v == nil {
 		return nil
@@ -2629,19 +2629,19 @@ func tl1(a *tslabs, v any) []types.Expression {
 	if n == nil {
 		return []types.Expression{}
 	}
-	return tl1e(a, n.Kids)
+	return convList1e(a, n.Kids)
 }
 
-func tl1e(a *tslabs, kids []any) []types.Expression {
-	out := rt.AllocSlice(&a.tl1Chunk, len(kids))
+func convList1e(a *tslabs, kids []any) []types.Expression {
+	out := rt.AllocSlice(&a.convList1Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
-		out[i] = tv31(a, c)
+		out[i] = conv31(a, c)
 	}
 	return out
 }
 
-func tl2(a *tslabs, v any) []types.ModifierLike {
+func convList2(a *tslabs, v any) []types.ModifierLike {
 	a.spend()
 	if v == nil {
 		return nil
@@ -2650,19 +2650,19 @@ func tl2(a *tslabs, v any) []types.ModifierLike {
 	if n == nil {
 		return []types.ModifierLike{}
 	}
-	return tl2e(a, n.Kids)
+	return convList2e(a, n.Kids)
 }
 
-func tl2e(a *tslabs, kids []any) []types.ModifierLike {
-	out := rt.AllocSlice(&a.tl2Chunk, len(kids))
+func convList2e(a *tslabs, kids []any) []types.ModifierLike {
+	out := rt.AllocSlice(&a.convList2Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
-		out[i] = tv51(a, c)
+		out[i] = conv51(a, c)
 	}
 	return out
 }
 
-func tl3(a *tslabs, v any) []*types.TypeParameter {
+func convList3(a *tslabs, v any) []*types.TypeParameter {
 	a.spend()
 	if v == nil {
 		return nil
@@ -2671,11 +2671,11 @@ func tl3(a *tslabs, v any) []*types.TypeParameter {
 	if n == nil {
 		return []*types.TypeParameter{}
 	}
-	return tl3e(a, n.Kids)
+	return convList3e(a, n.Kids)
 }
 
-func tl3e(a *tslabs, kids []any) []*types.TypeParameter {
-	out := rt.AllocSlice(&a.tl3Chunk, len(kids))
+func convList3e(a *tslabs, kids []any) []*types.TypeParameter {
+	out := rt.AllocSlice(&a.convList3Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.TypeParameter](c)
@@ -2683,7 +2683,7 @@ func tl3e(a *tslabs, kids []any) []*types.TypeParameter {
 	return out
 }
 
-func tl4(a *tslabs, v any) []*types.Parameter {
+func convList4(a *tslabs, v any) []*types.Parameter {
 	a.spend()
 	if v == nil {
 		return nil
@@ -2692,11 +2692,11 @@ func tl4(a *tslabs, v any) []*types.Parameter {
 	if n == nil {
 		return []*types.Parameter{}
 	}
-	return tl4e(a, n.Kids)
+	return convList4e(a, n.Kids)
 }
 
-func tl4e(a *tslabs, kids []any) []*types.Parameter {
-	out := rt.AllocSlice(&a.tl4Chunk, len(kids))
+func convList4e(a *tslabs, kids []any) []*types.Parameter {
+	out := rt.AllocSlice(&a.convList4Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.Parameter](c)
@@ -2704,7 +2704,7 @@ func tl4e(a *tslabs, kids []any) []*types.Parameter {
 	return out
 }
 
-func tl5(a *tslabs, v any) []types.Statement {
+func convList5(a *tslabs, v any) []types.Statement {
 	a.spend()
 	if v == nil {
 		return nil
@@ -2713,19 +2713,19 @@ func tl5(a *tslabs, v any) []types.Statement {
 	if n == nil {
 		return []types.Statement{}
 	}
-	return tl5e(a, n.Kids)
+	return convList5e(a, n.Kids)
 }
 
-func tl5e(a *tslabs, kids []any) []types.Statement {
-	out := rt.AllocSlice(&a.tl5Chunk, len(kids))
+func convList5e(a *tslabs, kids []any) []types.Statement {
+	out := rt.AllocSlice(&a.convList5Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
-		out[i] = tv34(a, c)
+		out[i] = conv34(a, c)
 	}
 	return out
 }
 
-func tl6(a *tslabs, v any) []types.TypeNode {
+func convList6(a *tslabs, v any) []types.TypeNode {
 	a.spend()
 	if v == nil {
 		return nil
@@ -2734,19 +2734,19 @@ func tl6(a *tslabs, v any) []types.TypeNode {
 	if n == nil {
 		return []types.TypeNode{}
 	}
-	return tl6e(a, n.Kids)
+	return convList6e(a, n.Kids)
 }
 
-func tl6e(a *tslabs, kids []any) []types.TypeNode {
-	out := rt.AllocSlice(&a.tl6Chunk, len(kids))
+func convList6e(a *tslabs, kids []any) []types.TypeNode {
+	out := rt.AllocSlice(&a.convList6Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
-		out[i] = tv29(a, c)
+		out[i] = conv29(a, c)
 	}
 	return out
 }
 
-func tl7(a *tslabs, v any) []types.CaseOrDefaultClause {
+func convList7(a *tslabs, v any) []types.CaseOrDefaultClause {
 	a.spend()
 	if v == nil {
 		return nil
@@ -2755,15 +2755,15 @@ func tl7(a *tslabs, v any) []types.CaseOrDefaultClause {
 	if n == nil {
 		return []types.CaseOrDefaultClause{}
 	}
-	out := rt.AllocSlice(&a.tl7Chunk, len(n.Kids))
+	out := rt.AllocSlice(&a.convList7Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = tv52(a, c)
+		out[i] = conv52(a, c)
 	}
 	return out
 }
 
-func tl8(a *tslabs, v any) []*types.HeritageClause {
+func convList8(a *tslabs, v any) []*types.HeritageClause {
 	a.spend()
 	if v == nil {
 		return nil
@@ -2772,11 +2772,11 @@ func tl8(a *tslabs, v any) []*types.HeritageClause {
 	if n == nil {
 		return []*types.HeritageClause{}
 	}
-	return tl8e(a, n.Kids)
+	return convList8e(a, n.Kids)
 }
 
-func tl8e(a *tslabs, kids []any) []*types.HeritageClause {
-	out := rt.AllocSlice(&a.tl8Chunk, len(kids))
+func convList8e(a *tslabs, kids []any) []*types.HeritageClause {
+	out := rt.AllocSlice(&a.convList8Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.HeritageClause](c)
@@ -2784,7 +2784,7 @@ func tl8e(a *tslabs, kids []any) []*types.HeritageClause {
 	return out
 }
 
-func tl9(a *tslabs, v any) []types.ClassElement {
+func convList9(a *tslabs, v any) []types.ClassElement {
 	a.spend()
 	if v == nil {
 		return nil
@@ -2793,15 +2793,15 @@ func tl9(a *tslabs, v any) []types.ClassElement {
 	if n == nil {
 		return []types.ClassElement{}
 	}
-	out := rt.AllocSlice(&a.tl9Chunk, len(n.Kids))
+	out := rt.AllocSlice(&a.convList9Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = tv53(a, c)
+		out[i] = conv53(a, c)
 	}
 	return out
 }
 
-func tl10(a *tslabs, v any) []*types.EnumMember {
+func convList10(a *tslabs, v any) []*types.EnumMember {
 	a.spend()
 	if v == nil {
 		return nil
@@ -2810,11 +2810,11 @@ func tl10(a *tslabs, v any) []*types.EnumMember {
 	if n == nil {
 		return []*types.EnumMember{}
 	}
-	return tl10e(a, n.Kids)
+	return convList10e(a, n.Kids)
 }
 
-func tl10e(a *tslabs, kids []any) []*types.EnumMember {
-	out := rt.AllocSlice(&a.tl10Chunk, len(kids))
+func convList10e(a *tslabs, kids []any) []*types.EnumMember {
+	out := rt.AllocSlice(&a.convList10Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.EnumMember](c)
@@ -2822,7 +2822,7 @@ func tl10e(a *tslabs, kids []any) []*types.EnumMember {
 	return out
 }
 
-func tl11(a *tslabs, v any) []*types.ExpressionWithTypeArguments {
+func convList11(a *tslabs, v any) []*types.ExpressionWithTypeArguments {
 	a.spend()
 	if v == nil {
 		return nil
@@ -2831,11 +2831,11 @@ func tl11(a *tslabs, v any) []*types.ExpressionWithTypeArguments {
 	if n == nil {
 		return []*types.ExpressionWithTypeArguments{}
 	}
-	return tl11e(a, n.Kids)
+	return convList11e(a, n.Kids)
 }
 
-func tl11e(a *tslabs, kids []any) []*types.ExpressionWithTypeArguments {
-	out := rt.AllocSlice(&a.tl11Chunk, len(kids))
+func convList11e(a *tslabs, kids []any) []*types.ExpressionWithTypeArguments {
+	out := rt.AllocSlice(&a.convList11Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.ExpressionWithTypeArguments](c)
@@ -2843,7 +2843,7 @@ func tl11e(a *tslabs, kids []any) []*types.ExpressionWithTypeArguments {
 	return out
 }
 
-func tl12(a *tslabs, v any) []*types.ImportAttribute {
+func convList12(a *tslabs, v any) []*types.ImportAttribute {
 	a.spend()
 	if v == nil {
 		return nil
@@ -2852,7 +2852,7 @@ func tl12(a *tslabs, v any) []*types.ImportAttribute {
 	if n == nil {
 		return []*types.ImportAttribute{}
 	}
-	out := rt.AllocSlice(&a.tl12Chunk, len(n.Kids))
+	out := rt.AllocSlice(&a.convList12Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
 		out[i] = rt.TAs[*types.ImportAttribute](c)
@@ -2860,7 +2860,7 @@ func tl12(a *tslabs, v any) []*types.ImportAttribute {
 	return out
 }
 
-func tl13(a *tslabs, v any) []types.TypeElement {
+func convList13(a *tslabs, v any) []types.TypeElement {
 	a.spend()
 	if v == nil {
 		return nil
@@ -2869,15 +2869,15 @@ func tl13(a *tslabs, v any) []types.TypeElement {
 	if n == nil {
 		return []types.TypeElement{}
 	}
-	out := rt.AllocSlice(&a.tl13Chunk, len(n.Kids))
+	out := rt.AllocSlice(&a.convList13Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = tv54(a, c)
+		out[i] = conv54(a, c)
 	}
 	return out
 }
 
-func tl14(a *tslabs, v any) []types.JsxAttributeLike {
+func convList14(a *tslabs, v any) []types.JsxAttributeLike {
 	a.spend()
 	if v == nil {
 		return nil
@@ -2886,19 +2886,19 @@ func tl14(a *tslabs, v any) []types.JsxAttributeLike {
 	if n == nil {
 		return []types.JsxAttributeLike{}
 	}
-	return tl14e(a, n.Kids)
+	return convList14e(a, n.Kids)
 }
 
-func tl14e(a *tslabs, kids []any) []types.JsxAttributeLike {
-	out := rt.AllocSlice(&a.tl14Chunk, len(kids))
+func convList14e(a *tslabs, kids []any) []types.JsxAttributeLike {
+	out := rt.AllocSlice(&a.convList14Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
-		out[i] = tv55(a, c)
+		out[i] = conv55(a, c)
 	}
 	return out
 }
 
-func tl15(a *tslabs, v any) []types.JsxChild {
+func convList15(a *tslabs, v any) []types.JsxChild {
 	a.spend()
 	if v == nil {
 		return nil
@@ -2907,15 +2907,15 @@ func tl15(a *tslabs, v any) []types.JsxChild {
 	if n == nil {
 		return []types.JsxChild{}
 	}
-	out := rt.AllocSlice(&a.tl15Chunk, len(n.Kids))
+	out := rt.AllocSlice(&a.convList15Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
-		out[i] = tv56(a, c)
+		out[i] = conv56(a, c)
 	}
 	return out
 }
 
-func tl16(a *tslabs, v any) []*types.ExportSpecifier {
+func convList16(a *tslabs, v any) []*types.ExportSpecifier {
 	a.spend()
 	if v == nil {
 		return nil
@@ -2924,11 +2924,11 @@ func tl16(a *tslabs, v any) []*types.ExportSpecifier {
 	if n == nil {
 		return []*types.ExportSpecifier{}
 	}
-	return tl16e(a, n.Kids)
+	return convList16e(a, n.Kids)
 }
 
-func tl16e(a *tslabs, kids []any) []*types.ExportSpecifier {
-	out := rt.AllocSlice(&a.tl16Chunk, len(kids))
+func convList16e(a *tslabs, kids []any) []*types.ExportSpecifier {
+	out := rt.AllocSlice(&a.convList16Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.ExportSpecifier](c)
@@ -2936,7 +2936,7 @@ func tl16e(a *tslabs, kids []any) []*types.ExportSpecifier {
 	return out
 }
 
-func tl17(a *tslabs, v any) []*types.ImportSpecifier {
+func convList17(a *tslabs, v any) []*types.ImportSpecifier {
 	a.spend()
 	if v == nil {
 		return nil
@@ -2945,11 +2945,11 @@ func tl17(a *tslabs, v any) []*types.ImportSpecifier {
 	if n == nil {
 		return []*types.ImportSpecifier{}
 	}
-	return tl17e(a, n.Kids)
+	return convList17e(a, n.Kids)
 }
 
-func tl17e(a *tslabs, kids []any) []*types.ImportSpecifier {
-	out := rt.AllocSlice(&a.tl17Chunk, len(kids))
+func convList17e(a *tslabs, kids []any) []*types.ImportSpecifier {
+	out := rt.AllocSlice(&a.convList17Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.ImportSpecifier](c)
@@ -2957,7 +2957,7 @@ func tl17e(a *tslabs, kids []any) []*types.ImportSpecifier {
 	return out
 }
 
-func tl18(a *tslabs, v any) []*types.BindingElement {
+func convList18(a *tslabs, v any) []*types.BindingElement {
 	a.spend()
 	if v == nil {
 		return nil
@@ -2966,11 +2966,11 @@ func tl18(a *tslabs, v any) []*types.BindingElement {
 	if n == nil {
 		return []*types.BindingElement{}
 	}
-	return tl18e(a, n.Kids)
+	return convList18e(a, n.Kids)
 }
 
-func tl18e(a *tslabs, kids []any) []*types.BindingElement {
-	out := rt.AllocSlice(&a.tl18Chunk, len(kids))
+func convList18e(a *tslabs, kids []any) []*types.BindingElement {
+	out := rt.AllocSlice(&a.convList18Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.BindingElement](c)
@@ -2978,7 +2978,7 @@ func tl18e(a *tslabs, kids []any) []*types.BindingElement {
 	return out
 }
 
-func tl19(a *tslabs, v any) []types.ObjectLiteralElement {
+func convList19(a *tslabs, v any) []types.ObjectLiteralElement {
 	a.spend()
 	if v == nil {
 		return nil
@@ -2987,19 +2987,19 @@ func tl19(a *tslabs, v any) []types.ObjectLiteralElement {
 	if n == nil {
 		return []types.ObjectLiteralElement{}
 	}
-	return tl19e(a, n.Kids)
+	return convList19e(a, n.Kids)
 }
 
-func tl19e(a *tslabs, kids []any) []types.ObjectLiteralElement {
-	out := rt.AllocSlice(&a.tl19Chunk, len(kids))
+func convList19e(a *tslabs, kids []any) []types.ObjectLiteralElement {
+	out := rt.AllocSlice(&a.convList19Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
-		out[i] = tv57(a, c)
+		out[i] = conv57(a, c)
 	}
 	return out
 }
 
-func tl20(a *tslabs, v any) []*types.TemplateSpan {
+func convList20(a *tslabs, v any) []*types.TemplateSpan {
 	a.spend()
 	if v == nil {
 		return nil
@@ -3008,7 +3008,7 @@ func tl20(a *tslabs, v any) []*types.TemplateSpan {
 	if n == nil {
 		return []*types.TemplateSpan{}
 	}
-	out := rt.AllocSlice(&a.tl20Chunk, len(n.Kids))
+	out := rt.AllocSlice(&a.convList20Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
 		out[i] = rt.TAs[*types.TemplateSpan](c)
@@ -3016,7 +3016,7 @@ func tl20(a *tslabs, v any) []*types.TemplateSpan {
 	return out
 }
 
-func tl21(a *tslabs, v any) []*types.TemplateLiteralTypeSpan {
+func convList21(a *tslabs, v any) []*types.TemplateLiteralTypeSpan {
 	a.spend()
 	if v == nil {
 		return nil
@@ -3025,7 +3025,7 @@ func tl21(a *tslabs, v any) []*types.TemplateLiteralTypeSpan {
 	if n == nil {
 		return []*types.TemplateLiteralTypeSpan{}
 	}
-	out := rt.AllocSlice(&a.tl21Chunk, len(n.Kids))
+	out := rt.AllocSlice(&a.convList21Chunk, len(n.Kids))
 	for i, c := range n.Kids {
 		a.spend()
 		out[i] = rt.TAs[*types.TemplateLiteralTypeSpan](c)
@@ -3033,7 +3033,7 @@ func tl21(a *tslabs, v any) []*types.TemplateLiteralTypeSpan {
 	return out
 }
 
-func tl22(a *tslabs, v any) []*types.VariableDeclaration {
+func convList22(a *tslabs, v any) []*types.VariableDeclaration {
 	a.spend()
 	if v == nil {
 		return nil
@@ -3042,11 +3042,11 @@ func tl22(a *tslabs, v any) []*types.VariableDeclaration {
 	if n == nil {
 		return []*types.VariableDeclaration{}
 	}
-	return tl22e(a, n.Kids)
+	return convList22e(a, n.Kids)
 }
 
-func tl22e(a *tslabs, kids []any) []*types.VariableDeclaration {
-	out := rt.AllocSlice(&a.tl22Chunk, len(kids))
+func convList22e(a *tslabs, kids []any) []*types.VariableDeclaration {
+	out := rt.AllocSlice(&a.convList22Chunk, len(kids))
 	for i, c := range kids {
 		a.spend()
 		out[i] = rt.TAs[*types.VariableDeclaration](c)
@@ -3054,7 +3054,7 @@ func tl22e(a *tslabs, kids []any) []*types.VariableDeclaration {
 	return out
 }
 
-func tv0(a *tslabs, v any) *types.BigIntLiteral {
+func conv0(a *tslabs, v any) *types.BigIntLiteral {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[1] {
@@ -3063,7 +3063,7 @@ func tv0(a *tslabs, v any) *types.BigIntLiteral {
 	return rt.TMatchAs[types.BigIntLiteral](a, x)
 }
 
-func tv1(a *tslabs, v any) *types.BooleanLiteral {
+func conv1(a *tslabs, v any) *types.BooleanLiteral {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[2] {
@@ -3072,7 +3072,7 @@ func tv1(a *tslabs, v any) *types.BooleanLiteral {
 	return rt.TMatchAs[types.BooleanLiteral](a, x)
 }
 
-func tv2(a *tslabs, v any) *types.DebuggerStatement {
+func conv2(a *tslabs, v any) *types.DebuggerStatement {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[3] {
@@ -3081,7 +3081,7 @@ func tv2(a *tslabs, v any) *types.DebuggerStatement {
 	return rt.TMatchAs[types.DebuggerStatement](a, x)
 }
 
-func tv3(a *tslabs, v any) *types.EmptyStatement {
+func conv3(a *tslabs, v any) *types.EmptyStatement {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[4] {
@@ -3090,7 +3090,7 @@ func tv3(a *tslabs, v any) *types.EmptyStatement {
 	return rt.TMatchAs[types.EmptyStatement](a, x)
 }
 
-func tv4(a *tslabs, v any) *types.EndOfFileToken {
+func conv4(a *tslabs, v any) *types.EndOfFileToken {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[5] {
@@ -3099,7 +3099,7 @@ func tv4(a *tslabs, v any) *types.EndOfFileToken {
 	return rt.TMatchAs[types.EndOfFileToken](a, x)
 }
 
-func tv5(a *tslabs, v any) *types.Identifier {
+func conv5(a *tslabs, v any) *types.Identifier {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[6] {
@@ -3108,7 +3108,7 @@ func tv5(a *tslabs, v any) *types.Identifier {
 	return rt.TMatchAs[types.Identifier](a, x)
 }
 
-func tv6(a *tslabs, v any) *types.ImportExpression {
+func conv6(a *tslabs, v any) *types.ImportExpression {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[7] {
@@ -3117,7 +3117,7 @@ func tv6(a *tslabs, v any) *types.ImportExpression {
 	return rt.TMatchAs[types.ImportExpression](a, x)
 }
 
-func tv7(a *tslabs, v any) *types.JSDocAllType {
+func conv7(a *tslabs, v any) *types.JSDocAllType {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[8] {
@@ -3126,7 +3126,7 @@ func tv7(a *tslabs, v any) *types.JSDocAllType {
 	return rt.TMatchAs[types.JSDocAllType](a, x)
 }
 
-func tv8(a *tslabs, v any) *types.JSDocUnknownType {
+func conv8(a *tslabs, v any) *types.JSDocUnknownType {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[9] {
@@ -3135,7 +3135,7 @@ func tv8(a *tslabs, v any) *types.JSDocUnknownType {
 	return rt.TMatchAs[types.JSDocUnknownType](a, x)
 }
 
-func tv9(a *tslabs, v any) *types.JsxClosingFragment {
+func conv9(a *tslabs, v any) *types.JsxClosingFragment {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[10] {
@@ -3144,7 +3144,7 @@ func tv9(a *tslabs, v any) *types.JsxClosingFragment {
 	return rt.TMatchAs[types.JsxClosingFragment](a, x)
 }
 
-func tv10(a *tslabs, v any) *types.JsxOpeningFragment {
+func conv10(a *tslabs, v any) *types.JsxOpeningFragment {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[11] {
@@ -3153,7 +3153,7 @@ func tv10(a *tslabs, v any) *types.JsxOpeningFragment {
 	return rt.TMatchAs[types.JsxOpeningFragment](a, x)
 }
 
-func tv11(a *tslabs, v any) *types.JsxText {
+func conv11(a *tslabs, v any) *types.JsxText {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[12] {
@@ -3162,7 +3162,7 @@ func tv11(a *tslabs, v any) *types.JsxText {
 	return rt.TMatchAs[types.JsxText](a, x)
 }
 
-func tv12(a *tslabs, v any) *types.KeywordTypeNode {
+func conv12(a *tslabs, v any) *types.KeywordTypeNode {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[13] {
@@ -3171,7 +3171,7 @@ func tv12(a *tslabs, v any) *types.KeywordTypeNode {
 	return rt.TMatchAs[types.KeywordTypeNode](a, x)
 }
 
-func tv13(a *tslabs, v any) *types.Modifier {
+func conv13(a *tslabs, v any) *types.Modifier {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[14] {
@@ -3180,7 +3180,7 @@ func tv13(a *tslabs, v any) *types.Modifier {
 	return rt.TMatchAs[types.Modifier](a, x)
 }
 
-func tv14(a *tslabs, v any) *types.NoSubstitutionTemplateLiteral {
+func conv14(a *tslabs, v any) *types.NoSubstitutionTemplateLiteral {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[15] {
@@ -3189,7 +3189,7 @@ func tv14(a *tslabs, v any) *types.NoSubstitutionTemplateLiteral {
 	return rt.TMatchAs[types.NoSubstitutionTemplateLiteral](a, x)
 }
 
-func tv15(a *tslabs, v any) *types.NullLiteral {
+func conv15(a *tslabs, v any) *types.NullLiteral {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[16] {
@@ -3198,7 +3198,7 @@ func tv15(a *tslabs, v any) *types.NullLiteral {
 	return rt.TMatchAs[types.NullLiteral](a, x)
 }
 
-func tv16(a *tslabs, v any) *types.NumericLiteral {
+func conv16(a *tslabs, v any) *types.NumericLiteral {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[17] {
@@ -3207,7 +3207,7 @@ func tv16(a *tslabs, v any) *types.NumericLiteral {
 	return rt.TMatchAs[types.NumericLiteral](a, x)
 }
 
-func tv17(a *tslabs, v any) *types.OmittedExpression {
+func conv17(a *tslabs, v any) *types.OmittedExpression {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[18] {
@@ -3216,7 +3216,7 @@ func tv17(a *tslabs, v any) *types.OmittedExpression {
 	return rt.TMatchAs[types.OmittedExpression](a, x)
 }
 
-func tv18(a *tslabs, v any) *types.PrivateIdentifier {
+func conv18(a *tslabs, v any) *types.PrivateIdentifier {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[19] {
@@ -3225,7 +3225,7 @@ func tv18(a *tslabs, v any) *types.PrivateIdentifier {
 	return rt.TMatchAs[types.PrivateIdentifier](a, x)
 }
 
-func tv19(a *tslabs, v any) *types.RegularExpressionLiteral {
+func conv19(a *tslabs, v any) *types.RegularExpressionLiteral {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[20] {
@@ -3234,7 +3234,7 @@ func tv19(a *tslabs, v any) *types.RegularExpressionLiteral {
 	return rt.TMatchAs[types.RegularExpressionLiteral](a, x)
 }
 
-func tv20(a *tslabs, v any) *types.SemicolonClassElement {
+func conv20(a *tslabs, v any) *types.SemicolonClassElement {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[21] {
@@ -3243,7 +3243,7 @@ func tv20(a *tslabs, v any) *types.SemicolonClassElement {
 	return rt.TMatchAs[types.SemicolonClassElement](a, x)
 }
 
-func tv21(a *tslabs, v any) *types.StringLiteral {
+func conv21(a *tslabs, v any) *types.StringLiteral {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[22] {
@@ -3252,7 +3252,7 @@ func tv21(a *tslabs, v any) *types.StringLiteral {
 	return rt.TMatchAs[types.StringLiteral](a, x)
 }
 
-func tv22(a *tslabs, v any) *types.SuperExpression {
+func conv22(a *tslabs, v any) *types.SuperExpression {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[23] {
@@ -3261,7 +3261,7 @@ func tv22(a *tslabs, v any) *types.SuperExpression {
 	return rt.TMatchAs[types.SuperExpression](a, x)
 }
 
-func tv23(a *tslabs, v any) *types.TemplateHead {
+func conv23(a *tslabs, v any) *types.TemplateHead {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[24] {
@@ -3270,7 +3270,7 @@ func tv23(a *tslabs, v any) *types.TemplateHead {
 	return rt.TMatchAs[types.TemplateHead](a, x)
 }
 
-func tv24(a *tslabs, v any) *types.TemplateMiddle {
+func conv24(a *tslabs, v any) *types.TemplateMiddle {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[25] {
@@ -3279,7 +3279,7 @@ func tv24(a *tslabs, v any) *types.TemplateMiddle {
 	return rt.TMatchAs[types.TemplateMiddle](a, x)
 }
 
-func tv25(a *tslabs, v any) *types.TemplateTail {
+func conv25(a *tslabs, v any) *types.TemplateTail {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[26] {
@@ -3288,7 +3288,7 @@ func tv25(a *tslabs, v any) *types.TemplateTail {
 	return rt.TMatchAs[types.TemplateTail](a, x)
 }
 
-func tv26(a *tslabs, v any) *types.ThisExpression {
+func conv26(a *tslabs, v any) *types.ThisExpression {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[27] {
@@ -3297,7 +3297,7 @@ func tv26(a *tslabs, v any) *types.ThisExpression {
 	return rt.TMatchAs[types.ThisExpression](a, x)
 }
 
-func tv27(a *tslabs, v any) *types.ThisTypeNode {
+func conv27(a *tslabs, v any) *types.ThisTypeNode {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[28] {
@@ -3306,7 +3306,7 @@ func tv27(a *tslabs, v any) *types.ThisTypeNode {
 	return rt.TMatchAs[types.ThisTypeNode](a, x)
 }
 
-func tv28(a *tslabs, v any) *types.Token {
+func conv28(a *tslabs, v any) *types.Token {
 	a.spend()
 	x, _ := v.(*rt.TMatch)
 	if x == nil || x.Nt != types.SXIRNodeTypes[29] {
@@ -3315,7 +3315,7 @@ func tv28(a *tslabs, v any) *types.Token {
 	return rt.TMatchAs[types.Token](a, x)
 }
 
-func tv29(a *tslabs, v any) types.TypeNode {
+func conv29(a *tslabs, v any) types.TypeNode {
 	switch x := v.(type) {
 	case *types.TypePredicate:
 		return x
@@ -3370,19 +3370,19 @@ func tv29(a *tslabs, v any) types.TypeNode {
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[13]:
-			return tv12(a, v)
+			return conv12(a, v)
 		case types.SXIRNodeTypes[28]:
-			return tv27(a, v)
+			return conv27(a, v)
 		case types.SXIRNodeTypes[8]:
-			return tv7(a, v)
+			return conv7(a, v)
 		case types.SXIRNodeTypes[9]:
-			return tv8(a, v)
+			return conv8(a, v)
 		}
 	}
 	return rt.TAs[types.TypeNode](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv30(a *tslabs, v any) types.ConciseBody {
+func conv30(a *tslabs, v any) types.ConciseBody {
 	switch x := v.(type) {
 	case *types.Block:
 		return x
@@ -3451,37 +3451,37 @@ func tv30(a *tslabs, v any) types.ConciseBody {
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[6]:
-			return tv5(a, v)
+			return conv5(a, v)
 		case types.SXIRNodeTypes[19]:
-			return tv18(a, v)
+			return conv18(a, v)
 		case types.SXIRNodeTypes[17]:
-			return tv16(a, v)
+			return conv16(a, v)
 		case types.SXIRNodeTypes[1]:
-			return tv0(a, v)
+			return conv0(a, v)
 		case types.SXIRNodeTypes[22]:
-			return tv21(a, v)
+			return conv21(a, v)
 		case types.SXIRNodeTypes[20]:
-			return tv19(a, v)
+			return conv19(a, v)
 		case types.SXIRNodeTypes[15]:
-			return tv14(a, v)
+			return conv14(a, v)
 		case types.SXIRNodeTypes[27]:
-			return tv26(a, v)
+			return conv26(a, v)
 		case types.SXIRNodeTypes[23]:
-			return tv22(a, v)
+			return conv22(a, v)
 		case types.SXIRNodeTypes[16]:
-			return tv15(a, v)
+			return conv15(a, v)
 		case types.SXIRNodeTypes[2]:
-			return tv1(a, v)
+			return conv1(a, v)
 		case types.SXIRNodeTypes[7]:
-			return tv6(a, v)
+			return conv6(a, v)
 		case types.SXIRNodeTypes[18]:
-			return tv17(a, v)
+			return conv17(a, v)
 		}
 	}
 	return rt.TAs[types.ConciseBody](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv31(a *tslabs, v any) types.Expression {
+func conv31(a *tslabs, v any) types.Expression {
 	switch x := v.(type) {
 	case *types.TemplateExpression:
 		return x
@@ -3548,60 +3548,60 @@ func tv31(a *tslabs, v any) types.Expression {
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[6]:
-			return tv5(a, v)
+			return conv5(a, v)
 		case types.SXIRNodeTypes[19]:
-			return tv18(a, v)
+			return conv18(a, v)
 		case types.SXIRNodeTypes[17]:
-			return tv16(a, v)
+			return conv16(a, v)
 		case types.SXIRNodeTypes[1]:
-			return tv0(a, v)
+			return conv0(a, v)
 		case types.SXIRNodeTypes[22]:
-			return tv21(a, v)
+			return conv21(a, v)
 		case types.SXIRNodeTypes[20]:
-			return tv19(a, v)
+			return conv19(a, v)
 		case types.SXIRNodeTypes[15]:
-			return tv14(a, v)
+			return conv14(a, v)
 		case types.SXIRNodeTypes[27]:
-			return tv26(a, v)
+			return conv26(a, v)
 		case types.SXIRNodeTypes[23]:
-			return tv22(a, v)
+			return conv22(a, v)
 		case types.SXIRNodeTypes[16]:
-			return tv15(a, v)
+			return conv15(a, v)
 		case types.SXIRNodeTypes[2]:
-			return tv1(a, v)
+			return conv1(a, v)
 		case types.SXIRNodeTypes[7]:
-			return tv6(a, v)
+			return conv6(a, v)
 		case types.SXIRNodeTypes[18]:
-			return tv17(a, v)
+			return conv17(a, v)
 		}
 	}
 	return rt.TAs[types.Expression](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv32(a *tslabs, v any) types.PropertyName {
+func conv32(a *tslabs, v any) types.PropertyName {
 	switch x := v.(type) {
 	case *types.ComputedPropertyName:
 		return x
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[6]:
-			return tv5(a, v)
+			return conv5(a, v)
 		case types.SXIRNodeTypes[22]:
-			return tv21(a, v)
+			return conv21(a, v)
 		case types.SXIRNodeTypes[17]:
-			return tv16(a, v)
+			return conv16(a, v)
 		case types.SXIRNodeTypes[1]:
-			return tv0(a, v)
+			return conv0(a, v)
 		case types.SXIRNodeTypes[19]:
-			return tv18(a, v)
+			return conv18(a, v)
 		case types.SXIRNodeTypes[15]:
-			return tv14(a, v)
+			return conv14(a, v)
 		}
 	}
 	return rt.TAs[types.PropertyName](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv33(a *tslabs, v any) types.BindingName {
+func conv33(a *tslabs, v any) types.BindingName {
 	switch x := v.(type) {
 	case *types.ObjectBindingPattern:
 		return x
@@ -3610,13 +3610,13 @@ func tv33(a *tslabs, v any) types.BindingName {
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[6]:
-			return tv5(a, v)
+			return conv5(a, v)
 		}
 	}
 	return rt.TAs[types.BindingName](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv34(a *tslabs, v any) types.Statement {
+func conv34(a *tslabs, v any) types.Statement {
 	switch x := v.(type) {
 	case *types.Block:
 		return x
@@ -3677,15 +3677,15 @@ func tv34(a *tslabs, v any) types.Statement {
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[4]:
-			return tv3(a, v)
+			return conv3(a, v)
 		case types.SXIRNodeTypes[3]:
-			return tv2(a, v)
+			return conv2(a, v)
 		}
 	}
 	return rt.TAs[types.Statement](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv35(a *tslabs, v any) types.NamedExportBindings {
+func conv35(a *tslabs, v any) types.NamedExportBindings {
 	switch x := v.(type) {
 	case *types.NamedExports:
 		return x
@@ -3695,20 +3695,20 @@ func tv35(a *tslabs, v any) types.NamedExportBindings {
 	return rt.TAs[types.NamedExportBindings](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv36(a *tslabs, v any) types.ImportAttributeName {
+func conv36(a *tslabs, v any) types.ImportAttributeName {
 	switch x := v.(type) {
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[6]:
-			return tv5(a, v)
+			return conv5(a, v)
 		case types.SXIRNodeTypes[22]:
-			return tv21(a, v)
+			return conv21(a, v)
 		}
 	}
 	return rt.TAs[types.ImportAttributeName](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv37(a *tslabs, v any) types.ForInitializer {
+func conv37(a *tslabs, v any) types.ForInitializer {
 	switch x := v.(type) {
 	case *types.VariableDeclarationList:
 		return x
@@ -3777,37 +3777,37 @@ func tv37(a *tslabs, v any) types.ForInitializer {
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[6]:
-			return tv5(a, v)
+			return conv5(a, v)
 		case types.SXIRNodeTypes[19]:
-			return tv18(a, v)
+			return conv18(a, v)
 		case types.SXIRNodeTypes[17]:
-			return tv16(a, v)
+			return conv16(a, v)
 		case types.SXIRNodeTypes[1]:
-			return tv0(a, v)
+			return conv0(a, v)
 		case types.SXIRNodeTypes[22]:
-			return tv21(a, v)
+			return conv21(a, v)
 		case types.SXIRNodeTypes[20]:
-			return tv19(a, v)
+			return conv19(a, v)
 		case types.SXIRNodeTypes[15]:
-			return tv14(a, v)
+			return conv14(a, v)
 		case types.SXIRNodeTypes[27]:
-			return tv26(a, v)
+			return conv26(a, v)
 		case types.SXIRNodeTypes[23]:
-			return tv22(a, v)
+			return conv22(a, v)
 		case types.SXIRNodeTypes[16]:
-			return tv15(a, v)
+			return conv15(a, v)
 		case types.SXIRNodeTypes[2]:
-			return tv1(a, v)
+			return conv1(a, v)
 		case types.SXIRNodeTypes[7]:
-			return tv6(a, v)
+			return conv6(a, v)
 		case types.SXIRNodeTypes[18]:
-			return tv17(a, v)
+			return conv17(a, v)
 		}
 	}
 	return rt.TAs[types.ForInitializer](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv38(a *tslabs, v any) types.NamedImportBindings {
+func conv38(a *tslabs, v any) types.NamedImportBindings {
 	switch x := v.(type) {
 	case *types.NamespaceImport:
 		return x
@@ -3817,7 +3817,7 @@ func tv38(a *tslabs, v any) types.NamedImportBindings {
 	return rt.TAs[types.NamedImportBindings](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv39(a *tslabs, v any) types.ModuleReference {
+func conv39(a *tslabs, v any) types.ModuleReference {
 	switch x := v.(type) {
 	case *types.QualifiedName:
 		return x
@@ -3826,39 +3826,39 @@ func tv39(a *tslabs, v any) types.ModuleReference {
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[6]:
-			return tv5(a, v)
+			return conv5(a, v)
 		}
 	}
 	return rt.TAs[types.ModuleReference](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv40(a *tslabs, v any) types.EntityName {
+func conv40(a *tslabs, v any) types.EntityName {
 	switch x := v.(type) {
 	case *types.QualifiedName:
 		return x
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[6]:
-			return tv5(a, v)
+			return conv5(a, v)
 		}
 	}
 	return rt.TAs[types.EntityName](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv41(a *tslabs, v any) types.JsxAttributeName {
+func conv41(a *tslabs, v any) types.JsxAttributeName {
 	switch x := v.(type) {
 	case *types.JsxNamespacedName:
 		return x
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[6]:
-			return tv5(a, v)
+			return conv5(a, v)
 		}
 	}
 	return rt.TAs[types.JsxAttributeName](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv42(a *tslabs, v any) types.JsxAttributeValue {
+func conv42(a *tslabs, v any) types.JsxAttributeValue {
 	switch x := v.(type) {
 	case *types.JsxExpression:
 		return x
@@ -3871,13 +3871,13 @@ func tv42(a *tslabs, v any) types.JsxAttributeValue {
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[22]:
-			return tv21(a, v)
+			return conv21(a, v)
 		}
 	}
 	return rt.TAs[types.JsxAttributeValue](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv43(a *tslabs, v any) types.JsxTagName {
+func conv43(a *tslabs, v any) types.JsxTagName {
 	switch x := v.(type) {
 	case *types.JsxNamespacedName:
 		return x
@@ -3886,38 +3886,38 @@ func tv43(a *tslabs, v any) types.JsxTagName {
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[6]:
-			return tv5(a, v)
+			return conv5(a, v)
 		case types.SXIRNodeTypes[27]:
-			return tv26(a, v)
+			return conv26(a, v)
 		}
 	}
 	return rt.TAs[types.JsxTagName](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv44(a *tslabs, v any) types.LiteralTypeLiteral {
+func conv44(a *tslabs, v any) types.LiteralTypeLiteral {
 	switch x := v.(type) {
 	case *types.PrefixUnaryExpression:
 		return x
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[22]:
-			return tv21(a, v)
+			return conv21(a, v)
 		case types.SXIRNodeTypes[17]:
-			return tv16(a, v)
+			return conv16(a, v)
 		case types.SXIRNodeTypes[1]:
-			return tv0(a, v)
+			return conv0(a, v)
 		case types.SXIRNodeTypes[2]:
-			return tv1(a, v)
+			return conv1(a, v)
 		case types.SXIRNodeTypes[16]:
-			return tv15(a, v)
+			return conv15(a, v)
 		case types.SXIRNodeTypes[15]:
-			return tv14(a, v)
+			return conv14(a, v)
 		}
 	}
 	return rt.TAs[types.LiteralTypeLiteral](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv45(a *tslabs, v any) types.ModuleBody {
+func conv45(a *tslabs, v any) types.ModuleBody {
 	switch x := v.(type) {
 	case *types.ModuleBlock:
 		return x
@@ -3927,85 +3927,85 @@ func tv45(a *tslabs, v any) types.ModuleBody {
 	return rt.TAs[types.ModuleBody](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv46(a *tslabs, v any) types.MemberName {
+func conv46(a *tslabs, v any) types.MemberName {
 	switch x := v.(type) {
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[6]:
-			return tv5(a, v)
+			return conv5(a, v)
 		case types.SXIRNodeTypes[19]:
-			return tv18(a, v)
+			return conv18(a, v)
 		}
 	}
 	return rt.TAs[types.MemberName](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv47(a *tslabs, v any) types.TemplateLiteral {
+func conv47(a *tslabs, v any) types.TemplateLiteral {
 	switch x := v.(type) {
 	case *types.TemplateExpression:
 		return x
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[15]:
-			return tv14(a, v)
+			return conv14(a, v)
 		}
 	}
 	return rt.TAs[types.TemplateLiteral](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv48(a *tslabs, v any) types.TemplateMiddleOrTail {
+func conv48(a *tslabs, v any) types.TemplateMiddleOrTail {
 	switch x := v.(type) {
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[25]:
-			return tv24(a, v)
+			return conv24(a, v)
 		case types.SXIRNodeTypes[26]:
-			return tv25(a, v)
+			return conv25(a, v)
 		}
 	}
 	return rt.TAs[types.TemplateMiddleOrTail](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv49(a *tslabs, v any) types.TypePredicateParameterName {
+func conv49(a *tslabs, v any) types.TypePredicateParameterName {
 	switch x := v.(type) {
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[6]:
-			return tv5(a, v)
+			return conv5(a, v)
 		case types.SXIRNodeTypes[28]:
-			return tv27(a, v)
+			return conv27(a, v)
 		}
 	}
 	return rt.TAs[types.TypePredicateParameterName](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv50(a *tslabs, v any) types.ArrayBindingElement {
+func conv50(a *tslabs, v any) types.ArrayBindingElement {
 	switch x := v.(type) {
 	case *types.BindingElement:
 		return x
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[18]:
-			return tv17(a, v)
+			return conv17(a, v)
 		}
 	}
 	return rt.TAs[types.ArrayBindingElement](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv51(a *tslabs, v any) types.ModifierLike {
+func conv51(a *tslabs, v any) types.ModifierLike {
 	switch x := v.(type) {
 	case *types.Decorator:
 		return x
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[14]:
-			return tv13(a, v)
+			return conv13(a, v)
 		}
 	}
 	return rt.TAs[types.ModifierLike](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv52(a *tslabs, v any) types.CaseOrDefaultClause {
+func conv52(a *tslabs, v any) types.CaseOrDefaultClause {
 	switch x := v.(type) {
 	case *types.CaseClause:
 		return x
@@ -4015,7 +4015,7 @@ func tv52(a *tslabs, v any) types.CaseOrDefaultClause {
 	return rt.TAs[types.CaseOrDefaultClause](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv53(a *tslabs, v any) types.ClassElement {
+func conv53(a *tslabs, v any) types.ClassElement {
 	switch x := v.(type) {
 	case *types.PropertyDeclaration:
 		return x
@@ -4034,13 +4034,13 @@ func tv53(a *tslabs, v any) types.ClassElement {
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[21]:
-			return tv20(a, v)
+			return conv20(a, v)
 		}
 	}
 	return rt.TAs[types.ClassElement](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv54(a *tslabs, v any) types.TypeElement {
+func conv54(a *tslabs, v any) types.TypeElement {
 	switch x := v.(type) {
 	case *types.CallSignature:
 		return x
@@ -4060,7 +4060,7 @@ func tv54(a *tslabs, v any) types.TypeElement {
 	return rt.TAs[types.TypeElement](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv55(a *tslabs, v any) types.JsxAttributeLike {
+func conv55(a *tslabs, v any) types.JsxAttributeLike {
 	switch x := v.(type) {
 	case *types.JsxAttribute:
 		return x
@@ -4070,7 +4070,7 @@ func tv55(a *tslabs, v any) types.JsxAttributeLike {
 	return rt.TAs[types.JsxAttributeLike](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv56(a *tslabs, v any) types.JsxChild {
+func conv56(a *tslabs, v any) types.JsxChild {
 	switch x := v.(type) {
 	case *types.JsxExpression:
 		return x
@@ -4083,13 +4083,13 @@ func tv56(a *tslabs, v any) types.JsxChild {
 	case *rt.TMatch:
 		switch x.Nt {
 		case types.SXIRNodeTypes[12]:
-			return tv11(a, v)
+			return conv11(a, v)
 		}
 	}
 	return rt.TAs[types.JsxChild](rt.TPubIn(types.SXIRHooks, a, v))
 }
 
-func tv57(a *tslabs, v any) types.ObjectLiteralElement {
+func conv57(a *tslabs, v any) types.ObjectLiteralElement {
 	switch x := v.(type) {
 	case *types.PropertyAssignment:
 		return x
@@ -4248,29 +4248,29 @@ type tslabs struct {
 	tYieldExpression             rt.Chunk[types.YieldExpression]
 	pubMatch                     rt.Chunk[rt.TNode[string]]
 	pubMatchV                    rt.Chunk[rt.TValue[string]]
-	tl0Chunk                     rt.Chunk[types.ArrayBindingElement]
-	tl1Chunk                     rt.Chunk[types.Expression]
-	tl2Chunk                     rt.Chunk[types.ModifierLike]
-	tl3Chunk                     rt.Chunk[*types.TypeParameter]
-	tl4Chunk                     rt.Chunk[*types.Parameter]
-	tl5Chunk                     rt.Chunk[types.Statement]
-	tl6Chunk                     rt.Chunk[types.TypeNode]
-	tl7Chunk                     rt.Chunk[types.CaseOrDefaultClause]
-	tl8Chunk                     rt.Chunk[*types.HeritageClause]
-	tl9Chunk                     rt.Chunk[types.ClassElement]
-	tl10Chunk                    rt.Chunk[*types.EnumMember]
-	tl11Chunk                    rt.Chunk[*types.ExpressionWithTypeArguments]
-	tl12Chunk                    rt.Chunk[*types.ImportAttribute]
-	tl13Chunk                    rt.Chunk[types.TypeElement]
-	tl14Chunk                    rt.Chunk[types.JsxAttributeLike]
-	tl15Chunk                    rt.Chunk[types.JsxChild]
-	tl16Chunk                    rt.Chunk[*types.ExportSpecifier]
-	tl17Chunk                    rt.Chunk[*types.ImportSpecifier]
-	tl18Chunk                    rt.Chunk[*types.BindingElement]
-	tl19Chunk                    rt.Chunk[types.ObjectLiteralElement]
-	tl20Chunk                    rt.Chunk[*types.TemplateSpan]
-	tl21Chunk                    rt.Chunk[*types.TemplateLiteralTypeSpan]
-	tl22Chunk                    rt.Chunk[*types.VariableDeclaration]
+	convList0Chunk               rt.Chunk[types.ArrayBindingElement]
+	convList1Chunk               rt.Chunk[types.Expression]
+	convList2Chunk               rt.Chunk[types.ModifierLike]
+	convList3Chunk               rt.Chunk[*types.TypeParameter]
+	convList4Chunk               rt.Chunk[*types.Parameter]
+	convList5Chunk               rt.Chunk[types.Statement]
+	convList6Chunk               rt.Chunk[types.TypeNode]
+	convList7Chunk               rt.Chunk[types.CaseOrDefaultClause]
+	convList8Chunk               rt.Chunk[*types.HeritageClause]
+	convList9Chunk               rt.Chunk[types.ClassElement]
+	convList10Chunk              rt.Chunk[*types.EnumMember]
+	convList11Chunk              rt.Chunk[*types.ExpressionWithTypeArguments]
+	convList12Chunk              rt.Chunk[*types.ImportAttribute]
+	convList13Chunk              rt.Chunk[types.TypeElement]
+	convList14Chunk              rt.Chunk[types.JsxAttributeLike]
+	convList15Chunk              rt.Chunk[types.JsxChild]
+	convList16Chunk              rt.Chunk[*types.ExportSpecifier]
+	convList17Chunk              rt.Chunk[*types.ImportSpecifier]
+	convList18Chunk              rt.Chunk[*types.BindingElement]
+	convList19Chunk              rt.Chunk[types.ObjectLiteralElement]
+	convList20Chunk              rt.Chunk[*types.TemplateSpan]
+	convList21Chunk              rt.Chunk[*types.TemplateLiteralTypeSpan]
+	convList22Chunk              rt.Chunk[*types.VariableDeclaration]
 }
 
 func (a *tslabs) SetBudgetControl(c *rt.BudgetControl) { a.control = c }
@@ -4302,7 +4302,7 @@ func (a *tslabs) spend() {
 }
 
 func (a *tslabs) MemoryBytes() uint64 {
-	return a.pubMatch.MemoryBytes() + a.pubMatchV.MemoryBytes() + a.tArrayBindingPattern.MemoryBytes() + a.tArrayLiteralExpression.MemoryBytes() + a.tArrayType.MemoryBytes() + a.tArrowFunction.MemoryBytes() + a.tAsExpression.MemoryBytes() + a.tAwaitExpression.MemoryBytes() + a.tBinaryExpression.MemoryBytes() + a.tBindingElement.MemoryBytes() + a.tBlock.MemoryBytes() + a.tBreakStatement.MemoryBytes() + a.tCallExpression.MemoryBytes() + a.tCallSignature.MemoryBytes() + a.tCaseBlock.MemoryBytes() + a.tCaseClause.MemoryBytes() + a.tCatchClause.MemoryBytes() + a.tClassDeclaration.MemoryBytes() + a.tClassExpression.MemoryBytes() + a.tClassStaticBlockDeclaration.MemoryBytes() + a.tComputedPropertyName.MemoryBytes() + a.tConditionalExpression.MemoryBytes() + a.tConditionalType.MemoryBytes() + a.tConstructSignature.MemoryBytes() + a.tConstructor.MemoryBytes() + a.tConstructorType.MemoryBytes() + a.tContinueStatement.MemoryBytes() + a.tDecorator.MemoryBytes() + a.tDefaultClause.MemoryBytes() + a.tDeleteExpression.MemoryBytes() + a.tDoStatement.MemoryBytes() + a.tElementAccessExpression.MemoryBytes() + a.tEnumDeclaration.MemoryBytes() + a.tEnumMember.MemoryBytes() + a.tExportAssignment.MemoryBytes() + a.tExportDeclaration.MemoryBytes() + a.tExportSpecifier.MemoryBytes() + a.tExpressionStatement.MemoryBytes() + a.tExpressionWithTypeArguments.MemoryBytes() + a.tExternalModuleReference.MemoryBytes() + a.tForInStatement.MemoryBytes() + a.tForOfStatement.MemoryBytes() + a.tForStatement.MemoryBytes() + a.tFunctionDeclaration.MemoryBytes() + a.tFunctionExpression.MemoryBytes() + a.tFunctionType.MemoryBytes() + a.tGetAccessor.MemoryBytes() + a.tHeritageClause.MemoryBytes() + a.tIfStatement.MemoryBytes() + a.tImportAttribute.MemoryBytes() + a.tImportAttributes.MemoryBytes() + a.tImportClause.MemoryBytes() + a.tImportDeclaration.MemoryBytes() + a.tImportEqualsDeclaration.MemoryBytes() + a.tImportSpecifier.MemoryBytes() + a.tImportType.MemoryBytes() + a.tIndexSignature.MemoryBytes() + a.tIndexedAccessType.MemoryBytes() + a.tInferType.MemoryBytes() + a.tInterfaceDeclaration.MemoryBytes() + a.tIntersectionType.MemoryBytes() + a.tJSDocFunctionType.MemoryBytes() + a.tJSDocNonNullableType.MemoryBytes() + a.tJSDocNullableType.MemoryBytes() + a.tJsxAttribute.MemoryBytes() + a.tJsxAttributes.MemoryBytes() + a.tJsxClosingElement.MemoryBytes() + a.tJsxElement.MemoryBytes() + a.tJsxExpression.MemoryBytes() + a.tJsxFragment.MemoryBytes() + a.tJsxNamespacedName.MemoryBytes() + a.tJsxOpeningElement.MemoryBytes() + a.tJsxSelfClosingElement.MemoryBytes() + a.tJsxSpreadAttribute.MemoryBytes() + a.tLabeledStatement.MemoryBytes() + a.tLiteralType.MemoryBytes() + a.tMappedType.MemoryBytes() + a.tMetaProperty.MemoryBytes() + a.tMethodDeclaration.MemoryBytes() + a.tMethodSignature.MemoryBytes() + a.tModuleBlock.MemoryBytes() + a.tModuleDeclaration.MemoryBytes() + a.tNamedExports.MemoryBytes() + a.tNamedImports.MemoryBytes() + a.tNamedTupleMember.MemoryBytes() + a.tNamespaceExport.MemoryBytes() + a.tNamespaceExportDeclaration.MemoryBytes() + a.tNamespaceImport.MemoryBytes() + a.tNewExpression.MemoryBytes() + a.tNonNullExpression.MemoryBytes() + a.tObjectBindingPattern.MemoryBytes() + a.tObjectLiteralExpression.MemoryBytes() + a.tOptionalType.MemoryBytes() + a.tParameter.MemoryBytes() + a.tParenthesizedExpression.MemoryBytes() + a.tParenthesizedType.MemoryBytes() + a.tPostfixUnaryExpression.MemoryBytes() + a.tPrefixUnaryExpression.MemoryBytes() + a.tPropertyAccessExpression.MemoryBytes() + a.tPropertyAssignment.MemoryBytes() + a.tPropertyDeclaration.MemoryBytes() + a.tPropertySignature.MemoryBytes() + a.tQualifiedName.MemoryBytes() + a.tRestType.MemoryBytes() + a.tReturnStatement.MemoryBytes() + a.tSatisfiesExpression.MemoryBytes() + a.tSetAccessor.MemoryBytes() + a.tShorthandPropertyAssignment.MemoryBytes() + a.tSourceFile.MemoryBytes() + a.tSpreadAssignment.MemoryBytes() + a.tSpreadElement.MemoryBytes() + a.tSwitchStatement.MemoryBytes() + a.tTaggedTemplateExpression.MemoryBytes() + a.tTemplateExpression.MemoryBytes() + a.tTemplateLiteralType.MemoryBytes() + a.tTemplateLiteralTypeSpan.MemoryBytes() + a.tTemplateSpan.MemoryBytes() + a.tThrowStatement.MemoryBytes() + a.tTryStatement.MemoryBytes() + a.tTupleType.MemoryBytes() + a.tTypeAliasDeclaration.MemoryBytes() + a.tTypeAssertionExpression.MemoryBytes() + a.tTypeLiteral.MemoryBytes() + a.tTypeOfExpression.MemoryBytes() + a.tTypeOperator.MemoryBytes() + a.tTypeParameter.MemoryBytes() + a.tTypePredicate.MemoryBytes() + a.tTypeQuery.MemoryBytes() + a.tTypeReference.MemoryBytes() + a.tUnionType.MemoryBytes() + a.tVariableDeclaration.MemoryBytes() + a.tVariableDeclarationList.MemoryBytes() + a.tVariableStatement.MemoryBytes() + a.tVoidExpression.MemoryBytes() + a.tWhileStatement.MemoryBytes() + a.tWithStatement.MemoryBytes() + a.tYieldExpression.MemoryBytes() + a.tl0Chunk.MemoryBytes() + a.tl1Chunk.MemoryBytes() + a.tl2Chunk.MemoryBytes() + a.tl3Chunk.MemoryBytes() + a.tl4Chunk.MemoryBytes() + a.tl5Chunk.MemoryBytes() + a.tl6Chunk.MemoryBytes() + a.tl7Chunk.MemoryBytes() + a.tl8Chunk.MemoryBytes() + a.tl9Chunk.MemoryBytes() + a.tl10Chunk.MemoryBytes() + a.tl11Chunk.MemoryBytes() + a.tl12Chunk.MemoryBytes() + a.tl13Chunk.MemoryBytes() + a.tl14Chunk.MemoryBytes() + a.tl15Chunk.MemoryBytes() + a.tl16Chunk.MemoryBytes() + a.tl17Chunk.MemoryBytes() + a.tl18Chunk.MemoryBytes() + a.tl19Chunk.MemoryBytes() + a.tl20Chunk.MemoryBytes() + a.tl21Chunk.MemoryBytes() + a.tl22Chunk.MemoryBytes()
+	return a.pubMatch.MemoryBytes() + a.pubMatchV.MemoryBytes() + a.tArrayBindingPattern.MemoryBytes() + a.tArrayLiteralExpression.MemoryBytes() + a.tArrayType.MemoryBytes() + a.tArrowFunction.MemoryBytes() + a.tAsExpression.MemoryBytes() + a.tAwaitExpression.MemoryBytes() + a.tBinaryExpression.MemoryBytes() + a.tBindingElement.MemoryBytes() + a.tBlock.MemoryBytes() + a.tBreakStatement.MemoryBytes() + a.tCallExpression.MemoryBytes() + a.tCallSignature.MemoryBytes() + a.tCaseBlock.MemoryBytes() + a.tCaseClause.MemoryBytes() + a.tCatchClause.MemoryBytes() + a.tClassDeclaration.MemoryBytes() + a.tClassExpression.MemoryBytes() + a.tClassStaticBlockDeclaration.MemoryBytes() + a.tComputedPropertyName.MemoryBytes() + a.tConditionalExpression.MemoryBytes() + a.tConditionalType.MemoryBytes() + a.tConstructSignature.MemoryBytes() + a.tConstructor.MemoryBytes() + a.tConstructorType.MemoryBytes() + a.tContinueStatement.MemoryBytes() + a.tDecorator.MemoryBytes() + a.tDefaultClause.MemoryBytes() + a.tDeleteExpression.MemoryBytes() + a.tDoStatement.MemoryBytes() + a.tElementAccessExpression.MemoryBytes() + a.tEnumDeclaration.MemoryBytes() + a.tEnumMember.MemoryBytes() + a.tExportAssignment.MemoryBytes() + a.tExportDeclaration.MemoryBytes() + a.tExportSpecifier.MemoryBytes() + a.tExpressionStatement.MemoryBytes() + a.tExpressionWithTypeArguments.MemoryBytes() + a.tExternalModuleReference.MemoryBytes() + a.tForInStatement.MemoryBytes() + a.tForOfStatement.MemoryBytes() + a.tForStatement.MemoryBytes() + a.tFunctionDeclaration.MemoryBytes() + a.tFunctionExpression.MemoryBytes() + a.tFunctionType.MemoryBytes() + a.tGetAccessor.MemoryBytes() + a.tHeritageClause.MemoryBytes() + a.tIfStatement.MemoryBytes() + a.tImportAttribute.MemoryBytes() + a.tImportAttributes.MemoryBytes() + a.tImportClause.MemoryBytes() + a.tImportDeclaration.MemoryBytes() + a.tImportEqualsDeclaration.MemoryBytes() + a.tImportSpecifier.MemoryBytes() + a.tImportType.MemoryBytes() + a.tIndexSignature.MemoryBytes() + a.tIndexedAccessType.MemoryBytes() + a.tInferType.MemoryBytes() + a.tInterfaceDeclaration.MemoryBytes() + a.tIntersectionType.MemoryBytes() + a.tJSDocFunctionType.MemoryBytes() + a.tJSDocNonNullableType.MemoryBytes() + a.tJSDocNullableType.MemoryBytes() + a.tJsxAttribute.MemoryBytes() + a.tJsxAttributes.MemoryBytes() + a.tJsxClosingElement.MemoryBytes() + a.tJsxElement.MemoryBytes() + a.tJsxExpression.MemoryBytes() + a.tJsxFragment.MemoryBytes() + a.tJsxNamespacedName.MemoryBytes() + a.tJsxOpeningElement.MemoryBytes() + a.tJsxSelfClosingElement.MemoryBytes() + a.tJsxSpreadAttribute.MemoryBytes() + a.tLabeledStatement.MemoryBytes() + a.tLiteralType.MemoryBytes() + a.tMappedType.MemoryBytes() + a.tMetaProperty.MemoryBytes() + a.tMethodDeclaration.MemoryBytes() + a.tMethodSignature.MemoryBytes() + a.tModuleBlock.MemoryBytes() + a.tModuleDeclaration.MemoryBytes() + a.tNamedExports.MemoryBytes() + a.tNamedImports.MemoryBytes() + a.tNamedTupleMember.MemoryBytes() + a.tNamespaceExport.MemoryBytes() + a.tNamespaceExportDeclaration.MemoryBytes() + a.tNamespaceImport.MemoryBytes() + a.tNewExpression.MemoryBytes() + a.tNonNullExpression.MemoryBytes() + a.tObjectBindingPattern.MemoryBytes() + a.tObjectLiteralExpression.MemoryBytes() + a.tOptionalType.MemoryBytes() + a.tParameter.MemoryBytes() + a.tParenthesizedExpression.MemoryBytes() + a.tParenthesizedType.MemoryBytes() + a.tPostfixUnaryExpression.MemoryBytes() + a.tPrefixUnaryExpression.MemoryBytes() + a.tPropertyAccessExpression.MemoryBytes() + a.tPropertyAssignment.MemoryBytes() + a.tPropertyDeclaration.MemoryBytes() + a.tPropertySignature.MemoryBytes() + a.tQualifiedName.MemoryBytes() + a.tRestType.MemoryBytes() + a.tReturnStatement.MemoryBytes() + a.tSatisfiesExpression.MemoryBytes() + a.tSetAccessor.MemoryBytes() + a.tShorthandPropertyAssignment.MemoryBytes() + a.tSourceFile.MemoryBytes() + a.tSpreadAssignment.MemoryBytes() + a.tSpreadElement.MemoryBytes() + a.tSwitchStatement.MemoryBytes() + a.tTaggedTemplateExpression.MemoryBytes() + a.tTemplateExpression.MemoryBytes() + a.tTemplateLiteralType.MemoryBytes() + a.tTemplateLiteralTypeSpan.MemoryBytes() + a.tTemplateSpan.MemoryBytes() + a.tThrowStatement.MemoryBytes() + a.tTryStatement.MemoryBytes() + a.tTupleType.MemoryBytes() + a.tTypeAliasDeclaration.MemoryBytes() + a.tTypeAssertionExpression.MemoryBytes() + a.tTypeLiteral.MemoryBytes() + a.tTypeOfExpression.MemoryBytes() + a.tTypeOperator.MemoryBytes() + a.tTypeParameter.MemoryBytes() + a.tTypePredicate.MemoryBytes() + a.tTypeQuery.MemoryBytes() + a.tTypeReference.MemoryBytes() + a.tUnionType.MemoryBytes() + a.tVariableDeclaration.MemoryBytes() + a.tVariableDeclarationList.MemoryBytes() + a.tVariableStatement.MemoryBytes() + a.tVoidExpression.MemoryBytes() + a.tWhileStatement.MemoryBytes() + a.tWithStatement.MemoryBytes() + a.tYieldExpression.MemoryBytes() + a.convList0Chunk.MemoryBytes() + a.convList1Chunk.MemoryBytes() + a.convList2Chunk.MemoryBytes() + a.convList3Chunk.MemoryBytes() + a.convList4Chunk.MemoryBytes() + a.convList5Chunk.MemoryBytes() + a.convList6Chunk.MemoryBytes() + a.convList7Chunk.MemoryBytes() + a.convList8Chunk.MemoryBytes() + a.convList9Chunk.MemoryBytes() + a.convList10Chunk.MemoryBytes() + a.convList11Chunk.MemoryBytes() + a.convList12Chunk.MemoryBytes() + a.convList13Chunk.MemoryBytes() + a.convList14Chunk.MemoryBytes() + a.convList15Chunk.MemoryBytes() + a.convList16Chunk.MemoryBytes() + a.convList17Chunk.MemoryBytes() + a.convList18Chunk.MemoryBytes() + a.convList19Chunk.MemoryBytes() + a.convList20Chunk.MemoryBytes() + a.convList21Chunk.MemoryBytes() + a.convList22Chunk.MemoryBytes()
 }
 
 // ParseValue parses the input like Parse and returns the result as typed values. If the parse recovered
@@ -5727,7 +5727,7 @@ func init() {
 					return nil, tf2
 				}
 				tk3 := c.P.Kids(tm1)
-				tv4 := tmk_TaggedTemplateExpression_e4(c, (c.Lhs), any(nil), tk3, c.Cap(1))
+				tv4 := tmk_e4_TaggedTemplateExpression(c, (c.Lhs), any(nil), tk3, c.Cap(1))
 				return tv4, nil
 			}, Value: sh13}},
 			{Id: 5, Kind: "postfix", Assoc: "", Level: 1, Line: &rt.TOperatorsRuleLine{Scope: []string{"q", "t", "l"}, M: e877, Action: func(c *rt.TActCtx) (any, any) {
@@ -5737,7 +5737,7 @@ func init() {
 					return nil, tf2
 				}
 				tk3 := c.P.Kids(tm1)
-				tv4 := tmk_TaggedTemplateExpression_e4(c, (c.Lhs), c.Cap(0), tk3, c.Cap(2))
+				tv4 := tmk_e4_TaggedTemplateExpression(c, (c.Lhs), c.Cap(0), tk3, c.Cap(2))
 				return tv4, nil
 			}, Value: sh73}},
 			{Id: 6, Kind: "postfix", Assoc: "", Level: 1, Line: &rt.TOperatorsRuleLine{Scope: []string{}, M: e878, Action: func(c *rt.TActCtx) (any, any) {
@@ -5755,7 +5755,7 @@ func init() {
 					return nil, tf2
 				}
 				tk3 := c.P.Kids(tm1)
-				tv4 := tmk_CallExpression_e4(c, (c.Lhs), any(nil), tk3, c.Cap(1))
+				tv4 := tmk_e4_CallExpression(c, (c.Lhs), any(nil), tk3, c.Cap(1))
 				return tv4, nil
 			}, Value: sh13}},
 			{Id: 9, Kind: "postfix", Assoc: "", Level: 1, Line: &rt.TOperatorsRuleLine{Scope: []string{"q", "t", "a"}, M: e881, Action: func(c *rt.TActCtx) (any, any) {
@@ -5765,7 +5765,7 @@ func init() {
 					return nil, tf2
 				}
 				tk3 := c.P.Kids(tm1)
-				tv4 := tmk_CallExpression_e4(c, (c.Lhs), c.Cap(0), tk3, c.Cap(2))
+				tv4 := tmk_e4_CallExpression(c, (c.Lhs), c.Cap(0), tk3, c.Cap(2))
 				return tv4, nil
 			}, Value: sh73}}},
 	}
@@ -5802,7 +5802,7 @@ func init() {
 					return nil, tf2
 				}
 				tk3 := c.P.Kids(tm1)
-				tv4 := tmk_TaggedTemplateExpression_e4(c, (c.Lhs), any(nil), tk3, c.Cap(1))
+				tv4 := tmk_e4_TaggedTemplateExpression(c, (c.Lhs), any(nil), tk3, c.Cap(1))
 				return tv4, nil
 			}, Value: sh13}},
 			{Id: 5, Kind: "postfix", Assoc: "", Level: 1, Line: &rt.TOperatorsRuleLine{Scope: []string{"q", "t", "l"}, M: e888, Action: func(c *rt.TActCtx) (any, any) {
@@ -5812,7 +5812,7 @@ func init() {
 					return nil, tf2
 				}
 				tk3 := c.P.Kids(tm1)
-				tv4 := tmk_TaggedTemplateExpression_e4(c, (c.Lhs), c.Cap(0), tk3, c.Cap(2))
+				tv4 := tmk_e4_TaggedTemplateExpression(c, (c.Lhs), c.Cap(0), tk3, c.Cap(2))
 				return tv4, nil
 			}, Value: sh73}},
 			{Id: 6, Kind: "postfix", Assoc: "", Level: 1, Line: &rt.TOperatorsRuleLine{Scope: []string{}, M: e889, Action: func(c *rt.TActCtx) (any, any) {
@@ -5826,7 +5826,7 @@ func init() {
 					return nil, tf2
 				}
 				tk3 := c.P.Kids(tm1)
-				tv4 := tmk_CallExpression_e4(c, (c.Lhs), any(nil), tk3, c.Cap(1))
+				tv4 := tmk_e4_CallExpression(c, (c.Lhs), any(nil), tk3, c.Cap(1))
 				return tv4, nil
 			}, Value: sh13}},
 			{Id: 8, Kind: "postfix", Assoc: "", Level: 1, Line: &rt.TOperatorsRuleLine{Scope: []string{"q", "t", "a"}, M: e891, Action: func(c *rt.TActCtx) (any, any) {
@@ -5836,7 +5836,7 @@ func init() {
 					return nil, tf2
 				}
 				tk3 := c.P.Kids(tm1)
-				tv4 := tmk_CallExpression_e4(c, (c.Lhs), c.Cap(0), tk3, c.Cap(2))
+				tv4 := tmk_e4_CallExpression(c, (c.Lhs), c.Cap(0), tk3, c.Cap(2))
 				return tv4, nil
 			}, Value: sh73}}},
 	}
@@ -5863,7 +5863,7 @@ func init() {
 					return nil, tf2
 				}
 				tk3 := c.P.Kids(tm1)
-				tv4 := tmk_TaggedTemplateExpression_e4(c, (c.Lhs), any(nil), tk3, c.Cap(1))
+				tv4 := tmk_e4_TaggedTemplateExpression(c, (c.Lhs), any(nil), tk3, c.Cap(1))
 				return tv4, nil
 			}, Value: sh13}},
 			{Id: 3, Kind: "postfix", Assoc: "", Level: 1, Line: &rt.TOperatorsRuleLine{Scope: []string{}, M: e897, Action: func(c *rt.TActCtx) (any, any) {
@@ -6107,7 +6107,7 @@ L3:
 				c.ActionSetSpan(tbs5, tbe5)
 			}
 			tk10 := c.P.Kids(tm1)
-			tv11 := tmk_SourceFile_e1(c, tk10, k20)
+			tv11 := tmk_e1_SourceFile(c, tk10, k20)
 			tr84 = tv11
 		}
 		v = tr84
@@ -7104,7 +7104,7 @@ L18:
 				c.ActionSetSpan(tbs5, tbe5)
 			}
 			tk10 := c.P.Kids(tm1)
-			tv11 := tmk_Block_e1(c, tk10)
+			tv11 := tmk_e1_Block(c, tk10)
 			tr96 = tv11
 		}
 		v = tr96
@@ -9207,7 +9207,7 @@ L2:
 				c.ActionSetSpan(tbs5, tbe5)
 			}
 			tk10 := c.P.Kids(tm1)
-			tv11 := tmk_CaseClause_e2(c, k3, tk10)
+			tv11 := tmk_e2_CaseClause(c, k3, tk10)
 			tr115 = tv11
 		}
 		v = tr115
@@ -9319,7 +9319,7 @@ L2:
 				c.ActionSetSpan(tbs5, tbe5)
 			}
 			tk10 := c.P.Kids(tm1)
-			tv11 := tmk_DefaultClause_e1(c, tk10)
+			tv11 := tmk_e1_DefaultClause(c, tk10)
 			tr116 = tv11
 		}
 		v = tr116
@@ -10097,12 +10097,12 @@ fail:
 // rule declaration
 func u59(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[59]) {
-		return p.CallMemo(trules[59], v59)
+		return p.CallMemo(trules[59], inv59)
 	}
-	return v59(p)
+	return inv59(p)
 }
 
-func v59(p *rt.TParser) (any, bool) {
+func inv59(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7, v9, v11, v13, v15, v17, v19, v21, v23, v25, v27 any
 	var ok bool
@@ -10591,7 +10591,7 @@ L7:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_VariableDeclarationList_e2(c, any(p.Text(x2, x3)), tk3)
+			tv4 := tmk_e2_VariableDeclarationList(c, any(p.Text(x2, x3)), tk3)
 			tr127 = tv4
 		}
 		v = tr127
@@ -11049,12 +11049,12 @@ fail:
 // rule bindingName
 func u67(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[67]) {
-		return p.CallMemo(trules[67], v67)
+		return p.CallMemo(trules[67], inv67)
 	}
-	return v67(p)
+	return inv67(p)
 }
 
-func v67(p *rt.TParser) (any, bool) {
+func inv67(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7 any
 	var ok bool
@@ -11092,12 +11092,12 @@ fail:
 // rule bindingPattern
 func u68(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[68]) {
-		return p.CallMemo(trules[68], v68)
+		return p.CallMemo(trules[68], inv68)
 	}
-	return v68(p)
+	return inv68(p)
 }
 
-func v68(p *rt.TParser) (any, bool) {
+func inv68(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v6, v9 any
 	var ok bool
@@ -11228,7 +11228,7 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_ObjectBindingPattern_e1(c, tk3)
+			tv4 := tmk_e1_ObjectBindingPattern(c, tk3)
 			tr134 = tv4
 		}
 		v = tr134
@@ -11245,12 +11245,12 @@ fail:
 // rule bindingElement
 func u70(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[70]) {
-		return p.CallMemo(trules[70], v70)
+		return p.CallMemo(trules[70], inv70)
 	}
-	return v70(p)
+	return inv70(p)
 }
 
-func v70(p *rt.TParser) (any, bool) {
+func inv70(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7 any
 	var ok bool
@@ -11518,7 +11518,7 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_ArrayBindingPattern_e1(c, tk3)
+			tv4 := tmk_e1_ArrayBindingPattern(c, tk3)
 			tr138 = tv4
 		}
 		v = tr138
@@ -11535,12 +11535,12 @@ fail:
 // rule arrayBindingElement
 func u74(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[74]) {
-		return p.CallMemo(trules[74], v74)
+		return p.CallMemo(trules[74], inv74)
 	}
-	return v74(p)
+	return inv74(p)
 }
 
-func v74(p *rt.TParser) (any, bool) {
+func inv74(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7 any
 	var ok bool
@@ -11902,7 +11902,7 @@ L68:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_FunctionDeclaration_e8(c, k21, k29, k42, tk3, k55, k58, k66)
+			tv4 := tmk_e8_FunctionDeclaration(c, k21, k29, k42, tk3, k55, k58, k66)
 			tr141 = tv4
 		}
 		v = tr141
@@ -12356,12 +12356,12 @@ fail:
 // rule parameter
 func u81(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[81]) {
-		return p.CallMemo(trules[81], v81)
+		return p.CallMemo(trules[81], inv81)
 	}
-	return v81(p)
+	return inv81(p)
 }
 
-func v81(p *rt.TParser) (any, bool) {
+func inv81(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v6, v8 any
 	var ok bool
@@ -12791,7 +12791,7 @@ L24:
 				c.ActionRaise(tf5)
 			}
 			tk6 := c.P.Kids(tm4)
-			tv7 := tmk_ClassDeclaration_ec(c, k1, k7, tk3, tk6, k27)
+			tv7 := tmk_ec_ClassDeclaration(c, k1, k7, tk3, tk6, k27)
 			tr150 = tv7
 		}
 		v = tr150
@@ -12926,7 +12926,7 @@ L24:
 				c.ActionRaise(tf5)
 			}
 			tk6 := c.P.Kids(tm4)
-			tv7 := tmk_ClassExpression_ec(c, k1, k7, tk3, tk6, k27)
+			tv7 := tmk_ec_ClassExpression(c, k1, k7, tk3, tk6, k27)
 			tr151 = tv7
 		}
 		v = tr151
@@ -13217,7 +13217,7 @@ L16:
 				c.ActionRaise(tf3)
 			}
 			tk4 := c.P.Kids(tm2)
-			tv5 := tmk_HeritageClause_e2(c, any(ts1), tk4)
+			tv5 := tmk_e2_HeritageClause(c, any(ts1), tk4)
 			tr154 = tv5
 		}
 		v = tr154
@@ -13551,7 +13551,7 @@ L37:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_ExpressionWithTypeArguments_e2(c, k30, tk3)
+			tv4 := tmk_e2_ExpressionWithTypeArguments(c, k30, tk3)
 			tr156 = tv4
 		}
 		v = tr156
@@ -14176,7 +14176,7 @@ L32:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_GetAccessor_e4(c, k1, k9, tk3, k19, k22, k30)
+			tv4 := tmk_e4_GetAccessor(c, k1, k9, tk3, k19, k22, k30)
 			tr163 = tv4
 		}
 		v = tr163
@@ -14363,7 +14363,7 @@ L32:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_SetAccessor_e4(c, k1, k9, tk3, k19, k22, k30)
+			tv4 := tmk_e4_SetAccessor(c, k1, k9, tk3, k19, k22, k30)
 			tr165 = tv4
 		}
 		v = tr165
@@ -14505,7 +14505,7 @@ L24:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_Constructor_e2(c, k1, tk3, k11, k14, k22)
+			tv4 := tmk_e2_Constructor(c, k1, tk3, k11, k14, k22)
 			tr167 = tv4
 		}
 		v = tr167
@@ -14614,7 +14614,7 @@ L19:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_IndexSignature_e2(c, k1, tk3, k14)
+			tv4 := tmk_e2_IndexSignature(c, k1, tk3, k14)
 			tr168 = tv4
 		}
 		v = tr168
@@ -14910,7 +14910,7 @@ L68:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_MethodDeclaration_e20(c, k11, k19, k31, k35, any(nil), tk3, k55, k58, k66)
+			tv4 := tmk_e20_MethodDeclaration(c, k11, k19, k31, k35, any(nil), tk3, k55, k58, k66)
 			tr171 = tv4
 		}
 		v = tr171
@@ -15221,7 +15221,7 @@ L20:
 				c.ActionRaise(tf5)
 			}
 			tk6 := c.P.Kids(tm4)
-			tv7 := tmk_InterfaceDeclaration_ec(c, k1, k6, tk3, tk6, k23)
+			tv7 := tmk_ec_InterfaceDeclaration(c, k1, k6, tk3, tk6, k23)
 			tr174 = tv7
 		}
 		v = tr174
@@ -15362,7 +15362,7 @@ L22:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_TypeAliasDeclaration_e4(c, k1, k8, tk3, k18)
+			tv4 := tmk_e4_TypeAliasDeclaration(c, k1, k8, tk3, k18)
 			tr175 = tv4
 		}
 		v = tr175
@@ -15546,7 +15546,7 @@ L14:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_EnumDeclaration_e4(c, k1, k6, tk3)
+			tv4 := tmk_e4_EnumDeclaration(c, k1, k6, tk3)
 			tr177 = tv4
 		}
 		v = tr177
@@ -16172,7 +16172,7 @@ func i126(p *rt.TParser) (any, bool) {
 				c.ActionSetSpan(tbs5, tbe5)
 			}
 			tk10 := c.P.Kids(tm1)
-			tv11 := tmk_ModuleBlock_e1(c, tk10)
+			tv11 := tmk_e1_ModuleBlock(c, tk10)
 			tr184 = tv11
 		}
 		v = tr184
@@ -16784,12 +16784,12 @@ fail:
 // rule namedImportBindings
 func u133(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[133]) {
-		return p.CallMemo(trules[133], v133)
+		return p.CallMemo(trules[133], inv133)
 	}
-	return v133(p)
+	return inv133(p)
 }
 
-func v133(p *rt.TParser) (any, bool) {
+func inv133(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v6, v9 any
 	var ok bool
@@ -16962,7 +16962,7 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_NamedImports_e1(c, tk3)
+			tv4 := tmk_e1_NamedImports(c, tk3)
 			tr190 = tv4
 		}
 		v = tr190
@@ -16975,12 +16975,12 @@ fail:
 // rule importSpecifier
 func u136(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[136]) {
-		return p.CallMemo(trules[136], v136)
+		return p.CallMemo(trules[136], inv136)
 	}
-	return v136(p)
+	return inv136(p)
 }
 
-func v136(p *rt.TParser) (any, bool) {
+func inv136(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v6, v9, v12, v15, v17 any
 	var ok bool
@@ -17506,12 +17506,12 @@ fail:
 // rule typeIdentifier
 func u142(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[142]) {
-		return p.CallMemo(trules[142], v142)
+		return p.CallMemo(trules[142], inv142)
 	}
-	return v142(p)
+	return inv142(p)
 }
 
-func v142(p *rt.TParser) (any, bool) {
+func inv142(p *rt.TParser) (any, bool) {
 	var start, x1, x2 int
 	var v, v4, bv any
 	var ok bool
@@ -17555,12 +17555,12 @@ fail:
 // rule importedName
 func u143(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[143]) {
-		return p.CallMemo(trules[143], v143)
+		return p.CallMemo(trules[143], inv143)
 	}
-	return v143(p)
+	return inv143(p)
 }
 
-func v143(p *rt.TParser) (any, bool) {
+func inv143(p *rt.TParser) (any, bool) {
 	var start, x1, x2 int
 	var v, v7, bv any
 	var ok bool
@@ -17602,12 +17602,12 @@ fail:
 // rule asIdentifier
 func u145(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[145]) {
-		return p.CallMemo(trules[145], v145)
+		return p.CallMemo(trules[145], inv145)
 	}
-	return v145(p)
+	return inv145(p)
 }
 
-func v145(p *rt.TParser) (any, bool) {
+func inv145(p *rt.TParser) (any, bool) {
 	var start, x1, x2 int
 	var v, v4, bv any
 	var ok bool
@@ -17651,12 +17651,12 @@ fail:
 // rule moduleExportName
 func u146(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[146]) {
-		return p.CallMemo(trules[146], v146)
+		return p.CallMemo(trules[146], inv146)
 	}
-	return v146(p)
+	return inv146(p)
 }
 
-func v146(p *rt.TParser) (any, bool) {
+func inv146(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7 any
 	var ok bool
@@ -17691,12 +17691,12 @@ fail:
 // rule moduleSpecifier
 func u148(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[148]) {
-		return p.CallMemo(trules[148], v148)
+		return p.CallMemo(trules[148], inv148)
 	}
-	return v148(p)
+	return inv148(p)
 }
 
-func v148(p *rt.TParser) (any, bool) {
+func inv148(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7 any
 	var ok bool
@@ -18846,7 +18846,7 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_NamedExports_e1(c, tk3)
+			tv4 := tmk_e1_NamedExports(c, tk3)
 			tr207 = tv4
 		}
 		v = tr207
@@ -18859,12 +18859,12 @@ fail:
 // rule exportSpecifier
 func u159(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[159]) {
-		return p.CallMemo(trules[159], v159)
+		return p.CallMemo(trules[159], inv159)
 	}
-	return v159(p)
+	return inv159(p)
 }
 
-func v159(p *rt.TParser) (any, bool) {
+func inv159(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v6, v9, v12, v15, v17 any
 	var ok bool
@@ -19944,12 +19944,12 @@ fail:
 // rule modifier
 func u169(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[169]) {
-		return p.CallMemo(trules[169], v169)
+		return p.CallMemo(trules[169], inv169)
 	}
-	return v169(p)
+	return inv169(p)
 }
 
-func v169(p *rt.TParser) (any, bool) {
+func inv169(p *rt.TParser) (any, bool) {
 	var start, x1, x2, x6, x8, x13, x15, x20, x22, x25, x28, x52, x54 int
 	var v, v57, bv any
 	var ok bool
@@ -20295,12 +20295,12 @@ fail:
 // rule staticModifier
 func u170(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[170]) {
-		return p.CallMemo(trules[170], v170)
+		return p.CallMemo(trules[170], inv170)
 	}
-	return v170(p)
+	return inv170(p)
 }
 
-func v170(p *rt.TParser) (any, bool) {
+func inv170(p *rt.TParser) (any, bool) {
 	var start, x1, x2, x4 int
 	var v, v7, bv any
 	var ok bool
@@ -20840,12 +20840,12 @@ fail:
 // rule classModifier
 func u179(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[179]) {
-		return p.CallMemo(trules[179], v179)
+		return p.CallMemo(trules[179], inv179)
 	}
-	return v179(p)
+	return inv179(p)
 }
 
-func v179(p *rt.TParser) (any, bool) {
+func inv179(p *rt.TParser) (any, bool) {
 	var start, x1, x2, x6, x8 int
 	var v, v12, bv any
 	var ok bool
@@ -22722,7 +22722,7 @@ L37:
 				c.ActionRaise(tf5)
 			}
 			tk6 := c.P.Kids(tm4)
-			tv7 := tmk_ArrowFunction_e3(c, tk3, tk6, k20, k23, k30, k33)
+			tv7 := tmk_e3_ArrowFunction(c, tk3, tk6, k20, k23, k30, k33)
 			tr248 = tv7
 		}
 		v = tr248
@@ -22808,12 +22808,12 @@ fail:
 // rule asyncKeywordModifier
 func u201(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[201]) {
-		return p.CallMemo(trules[201], v201)
+		return p.CallMemo(trules[201], inv201)
 	}
-	return v201(p)
+	return inv201(p)
 }
 
-func v201(p *rt.TParser) (any, bool) {
+func inv201(p *rt.TParser) (any, bool) {
 	var start, x1, x2 int
 	var v, v4, bv any
 	var ok bool
@@ -23043,7 +23043,7 @@ func i205(p *rt.TParser) (any, bool) {
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_ArrowFunction_e4(c, any(nil), any(nil), tk3, any(nil), k4, k7)
+			tv4 := tmk_e4_ArrowFunction(c, any(nil), any(nil), tk3, any(nil), k4, k7)
 			tr253 = tv4
 		}
 		v = tr253
@@ -23197,7 +23197,7 @@ L5:
 				c.ActionRaise(tf5)
 			}
 			tk6 := c.P.Kids(tm4)
-			tv7 := tmk_ArrowFunction_e5(c, tk3, any(nil), tk6, any(nil), k9, k12)
+			tv7 := tmk_e5_ArrowFunction(c, tk3, any(nil), tk6, any(nil), k9, k12)
 			tr256 = tv7
 		}
 		v = tr256
@@ -23214,12 +23214,12 @@ fail:
 // rule arrowBody
 func u208(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[208]) {
-		return p.CallMemo(trules[208], v208)
+		return p.CallMemo(trules[208], inv208)
 	}
-	return v208(p)
+	return inv208(p)
 }
 
-func v208(p *rt.TParser) (any, bool) {
+func inv208(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v6, v8 any
 	var ok bool
@@ -24871,12 +24871,12 @@ fail:
 // rule relationalToken
 func u216(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[216]) {
-		return p.CallMemo(trules[216], v216)
+		return p.CallMemo(trules[216], inv216)
 	}
-	return v216(p)
+	return inv216(p)
 }
 
-func v216(p *rt.TParser) (any, bool) {
+func inv216(p *rt.TParser) (any, bool) {
 	var start, x1, x2, x10, size, x12, x14, x18, x22, x25 int
 	var v, v27, bv any
 	var ok bool
@@ -25702,12 +25702,12 @@ fail:
 // rule simpleUnaryExpression
 func u224(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[224]) {
-		return p.CallMemo(trules[224], v224)
+		return p.CallMemo(trules[224], inv224)
 	}
-	return v224(p)
+	return inv224(p)
 }
 
-func v224(p *rt.TParser) (any, bool) {
+func inv224(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v8, v11, v14, v16, v18, v21, v23 any
 	var ok bool
@@ -30160,12 +30160,12 @@ func skipTriviaOfTyped238(p *rt.TParser, r *rt.TRule) {
 // rule memberName
 func u239(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[239]) {
-		return p.CallMemo(trules[239], v239)
+		return p.CallMemo(trules[239], inv239)
 	}
-	return v239(p)
+	return inv239(p)
 }
 
-func v239(p *rt.TParser) (any, bool) {
+func inv239(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v6, v8 any
 	var ok bool
@@ -30616,12 +30616,12 @@ fail:
 // rule argument
 func u246(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[246]) {
-		return p.CallMemo(trules[246], v246)
+		return p.CallMemo(trules[246], inv246)
 	}
-	return v246(p)
+	return inv246(p)
 }
 
-func v246(p *rt.TParser) (any, bool) {
+func inv246(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v6, v8 any
 	var ok bool
@@ -30717,12 +30717,12 @@ fail:
 // rule superExpression
 func u248(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[248]) {
-		return p.CallMemo(trules[248], v248)
+		return p.CallMemo(trules[248], inv248)
 	}
-	return v248(p)
+	return inv248(p)
 }
 
-func v248(p *rt.TParser) (any, bool) {
+func inv248(p *rt.TParser) (any, bool) {
 	var start, x1, x2, x4, size int
 	var v, v7, bv any
 	var ok bool
@@ -30824,12 +30824,12 @@ fail:
 // rule importCallee
 func u250(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[250]) {
-		return p.CallMemo(trules[250], v250)
+		return p.CallMemo(trules[250], inv250)
 	}
-	return v250(p)
+	return inv250(p)
 }
 
-func v250(p *rt.TParser) (any, bool) {
+func inv250(p *rt.TParser) (any, bool) {
 	var start, x1, x2, x4, size int
 	var v, v7, bv any
 	var ok bool
@@ -31452,12 +31452,12 @@ fail:
 // rule nullKeyword
 func u257(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[257]) {
-		return p.CallMemo(trules[257], v257)
+		return p.CallMemo(trules[257], inv257)
 	}
-	return v257(p)
+	return inv257(p)
 }
 
-func v257(p *rt.TParser) (any, bool) {
+func inv257(p *rt.TParser) (any, bool) {
 	var start, x1, x2 int
 	var v, v4, bv any
 	var ok bool
@@ -31501,12 +31501,12 @@ fail:
 // rule booleanKeyword
 func u258(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[258]) {
-		return p.CallMemo(trules[258], v258)
+		return p.CallMemo(trules[258], inv258)
 	}
-	return v258(p)
+	return inv258(p)
 }
 
-func v258(p *rt.TParser) (any, bool) {
+func inv258(p *rt.TParser) (any, bool) {
 	var start, x1, x2, x8 int
 	var v, v10, bv any
 	var ok bool
@@ -31715,7 +31715,7 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_ArrayLiteralExpression_e1(c, tk3)
+			tv4 := tmk_e1_ArrayLiteralExpression(c, tk3)
 			tr289 = tv4
 		}
 		v = tr289
@@ -31732,12 +31732,12 @@ fail:
 // rule arrayElement
 func u261(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[261]) {
-		return p.CallMemo(trules[261], v261)
+		return p.CallMemo(trules[261], inv261)
 	}
-	return v261(p)
+	return inv261(p)
 }
 
-func v261(p *rt.TParser) (any, bool) {
+func inv261(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v6, v8, v10 any
 	var ok bool
@@ -31846,7 +31846,7 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_ObjectLiteralExpression_e1(c, tk3)
+			tv4 := tmk_e1_ObjectLiteralExpression(c, tk3)
 			tr290 = tv4
 		}
 		v = tr290
@@ -31861,12 +31861,12 @@ fail:
 // rule objectLiteralElement
 func u263(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[263]) {
-		return p.CallMemo(trules[263], v263)
+		return p.CallMemo(trules[263], inv263)
 	}
-	return v263(p)
+	return inv263(p)
 }
 
-func v263(p *rt.TParser) (any, bool) {
+func inv263(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v6, v8, v10 any
 	var ok bool
@@ -32282,7 +32282,7 @@ L32:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_GetAccessor_e4(c, k1, k9, tk3, k19, k22, k30)
+			tv4 := tmk_e4_GetAccessor(c, k1, k9, tk3, k19, k22, k30)
 			tr295 = tv4
 		}
 		v = tr295
@@ -32469,7 +32469,7 @@ L32:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_SetAccessor_e4(c, k1, k9, tk3, k19, k22, k30)
+			tv4 := tmk_e4_SetAccessor(c, k1, k9, tk3, k19, k22, k30)
 			tr297 = tv4
 		}
 		v = tr297
@@ -32767,7 +32767,7 @@ L73:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_MethodDeclaration_e20(c, k11, k17, k29, k33, k40, tk3, k60, k63, k71)
+			tv4 := tmk_e20_MethodDeclaration(c, k11, k17, k29, k33, k40, tk3, k60, k63, k71)
 			tr300 = tv4
 		}
 		v = tr300
@@ -33229,7 +33229,7 @@ L47:
 				c.ActionRaise(tf5)
 			}
 			tk6 := c.P.Kids(tm4)
-			tv7 := tmk_FunctionExpression_e9(c, tk3, k13, k26, tk6, k39, k42, k49)
+			tv7 := tmk_e9_FunctionExpression(c, tk3, k13, k26, tk6, k39, k42, k49)
 			tr306 = tv7
 		}
 		v = tr306
@@ -33661,7 +33661,7 @@ L21:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_NewExpression_e2(c, k3, tk3, k18)
+			tv4 := tmk_e2_NewExpression(c, k3, tk3, k18)
 			tr310 = tv4
 		}
 		v = tr310
@@ -33882,12 +33882,12 @@ fail:
 // rule taggedTemplate
 func u283(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[283]) {
-		return p.CallMemo(trules[283], v283)
+		return p.CallMemo(trules[283], inv283)
 	}
-	return v283(p)
+	return inv283(p)
 }
 
-func v283(p *rt.TParser) (any, bool) {
+func inv283(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v6, v9 any
 	var ok bool
@@ -34141,12 +34141,12 @@ fail:
 // rule jsxElementOrFragment
 func u288(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[288]) {
-		return p.CallMemo(trules[288], v288)
+		return p.CallMemo(trules[288], inv288)
 	}
-	return v288(p)
+	return inv288(p)
 }
 
-func v288(p *rt.TParser) (any, bool) {
+func inv288(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v6, v8, v11 any
 	var ok bool
@@ -34289,7 +34289,7 @@ L8:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_JsxSelfClosingElement_e2(c, k1, tk3, k11)
+			tv4 := tmk_e2_JsxSelfClosingElement(c, k1, tk3, k11)
 			tr319 = tv4
 		}
 		v = tr319
@@ -34510,7 +34510,7 @@ L8:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_JsxOpeningElement_e2(c, k1, tk3, k11)
+			tv4 := tmk_e2_JsxOpeningElement(c, k1, tk3, k11)
 			tr322 = tv4
 		}
 		v = tr322
@@ -34725,12 +34725,12 @@ fail:
 // rule jsxElementName
 func u296(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[296]) {
-		return p.CallMemo(trules[296], v296)
+		return p.CallMemo(trules[296], inv296)
 	}
-	return v296(p)
+	return inv296(p)
 }
 
-func v296(p *rt.TParser) (any, bool) {
+func inv296(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7 any
 	var ok bool
@@ -34981,12 +34981,12 @@ fail:
 // rule jsxIdentifier
 func u300(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[300]) {
-		return p.CallMemo(trules[300], v300)
+		return p.CallMemo(trules[300], inv300)
 	}
-	return v300(p)
+	return inv300(p)
 }
 
-func v300(p *rt.TParser) (any, bool) {
+func inv300(p *rt.TParser) (any, bool) {
 	var start, x1, x2, x6, x8, x10 int
 	var v, v15, bv any
 	var ok, x5 bool
@@ -35172,7 +35172,7 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_JsxAttributes_e1(c, tk3)
+			tv4 := tmk_e1_JsxAttributes(c, tk3)
 			tr327 = tv4
 		}
 		v = tr327
@@ -35184,12 +35184,12 @@ L6:
 // rule jsxAttributeLike
 func u303(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[303]) {
-		return p.CallMemo(trules[303], v303)
+		return p.CallMemo(trules[303], inv303)
 	}
-	return v303(p)
+	return inv303(p)
 }
 
-func v303(p *rt.TParser) (any, bool) {
+func inv303(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v6, v8 any
 	var ok bool
@@ -35679,12 +35679,12 @@ fail:
 // rule jsxChild
 func u311(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[311]) {
-		return p.CallMemo(trules[311], v311)
+		return p.CallMemo(trules[311], inv311)
 	}
-	return v311(p)
+	return inv311(p)
 }
 
-func v311(p *rt.TParser) (any, bool) {
+func inv311(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v8, v10 any
 	var ok bool
@@ -36009,12 +36009,12 @@ fail:
 // rule typeInner
 func u316(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[316]) {
-		return p.CallMemo(trules[316], v316)
+		return p.CallMemo(trules[316], inv316)
 	}
-	return v316(p)
+	return inv316(p)
 }
 
-func v316(p *rt.TParser) (any, bool) {
+func inv316(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7, v9 any
 	var ok bool
@@ -36378,12 +36378,12 @@ fail:
 // rule typeOrTypePredicate
 func u320(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[320]) {
-		return p.CallMemo(trules[320], v320)
+		return p.CallMemo(trules[320], inv320)
 	}
-	return v320(p)
+	return inv320(p)
 }
 
-func v320(p *rt.TParser) (any, bool) {
+func inv320(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7 any
 	var ok bool
@@ -36622,7 +36622,7 @@ L18:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_FunctionType_e1(c, tk3, k21, k24)
+			tv4 := tmk_e1_FunctionType(c, tk3, k21, k24)
 			tr342 = tv4
 		}
 		v = tr342
@@ -36800,7 +36800,7 @@ L25:
 				c.ActionRaise(tf5)
 			}
 			tk6 := c.P.Kids(tm4)
-			tv7 := tmk_ConstructorType_e3(c, tk3, tk6, k28, k31)
+			tv7 := tmk_e3_ConstructorType(c, tk3, tk6, k28, k31)
 			tr343 = tv7
 		}
 		v = tr343
@@ -37127,7 +37127,7 @@ L22:
 				c.ActionSetSpan(tbs6, tbe6)
 			}
 			tk11 := c.P.Kids(tm1)
-			tv12 := tmk_UnionType_e1(c, tk11)
+			tv12 := tmk_e1_UnionType(c, tk11)
 			tr348 = tv12
 		}
 		v = tr348
@@ -37468,7 +37468,7 @@ L22:
 				c.ActionSetSpan(tbs6, tbe6)
 			}
 			tk11 := c.P.Kids(tm1)
-			tv12 := tmk_IntersectionType_e1(c, tk11)
+			tv12 := tmk_e1_IntersectionType(c, tk11)
 			tr351 = tv12
 		}
 		v = tr351
@@ -39964,12 +39964,12 @@ fail:
 // rule thisType
 func u347(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[347]) {
-		return p.CallMemo(trules[347], v347)
+		return p.CallMemo(trules[347], inv347)
 	}
-	return v347(p)
+	return inv347(p)
 }
 
-func v347(p *rt.TParser) (any, bool) {
+func inv347(p *rt.TParser) (any, bool) {
 	var start, x1, x2 int
 	var v, v4, bv any
 	var ok bool
@@ -40305,7 +40305,7 @@ L10:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_TypeQuery_e2(c, k3, tk3)
+			tv4 := tmk_e2_TypeQuery(c, k3, tk3)
 			tr366 = tv4
 		}
 		v = tr366
@@ -40591,7 +40591,7 @@ L49:
 			if tf4 != nil {
 				c.ActionRaise(tf4)
 			}
-			tv5 := tmk_ImportType_e8(c, k17, k21, k39, tk3, tv4)
+			tv5 := tmk_e8_ImportType(c, k17, k21, k39, tk3, tv4)
 			tr367 = tv5
 		}
 		v = tr367
@@ -40987,7 +40987,7 @@ L49:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_TypeReference_e2(c, k37, tk3)
+			tv4 := tmk_e2_TypeReference(c, k37, tk3)
 			tr369 = tv4
 		}
 		v = tr369
@@ -41662,7 +41662,7 @@ L15:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_JSDocFunctionType_e1(c, tk3, k10)
+			tv4 := tmk_e1_JSDocFunctionType(c, tk3, k10)
 			tr378 = tv4
 		}
 		v = tr378
@@ -42616,7 +42616,7 @@ L6:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_TupleType_e1(c, tk3)
+			tv4 := tmk_e1_TupleType(c, tk3)
 			tr386 = tv4
 		}
 		v = tr386
@@ -42631,12 +42631,12 @@ fail:
 // rule tupleElement
 func u378(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[378]) {
-		return p.CallMemo(trules[378], v378)
+		return p.CallMemo(trules[378], inv378)
 	}
-	return v378(p)
+	return inv378(p)
 }
 
-func v378(p *rt.TParser) (any, bool) {
+func inv378(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7 any
 	var ok bool
@@ -42758,12 +42758,12 @@ fail:
 // rule tupleElementType
 func u380(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[380]) {
-		return p.CallMemo(trules[380], v380)
+		return p.CallMemo(trules[380], inv380)
 	}
-	return v380(p)
+	return inv380(p)
 }
 
-func v380(p *rt.TParser) (any, bool) {
+func inv380(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v6, v8, v10 any
 	var ok bool
@@ -43682,12 +43682,12 @@ fail:
 // rule typeMember
 func u397(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[397]) {
-		return p.CallMemo(trules[397], v397)
+		return p.CallMemo(trules[397], inv397)
 	}
-	return v397(p)
+	return inv397(p)
 }
 
-func v397(p *rt.TParser) (any, bool) {
+func inv397(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v8, v10, v12 any
 	var ok bool
@@ -43948,7 +43948,7 @@ L16:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_CallSignature_e1(c, tk3, k8, k11)
+			tv4 := tmk_e1_CallSignature(c, tk3, k8, k11)
 			tr400 = tv4
 		}
 		v = tr400
@@ -44069,7 +44069,7 @@ L21:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_ConstructSignature_e1(c, tk3, k13, k16)
+			tv4 := tmk_e1_ConstructSignature(c, tk3, k13, k16)
 			tr401 = tv4
 		}
 		v = tr401
@@ -44237,7 +44237,7 @@ L32:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_GetAccessor_e4(c, k1, k9, tk3, k19, k22, k30)
+			tv4 := tmk_e4_GetAccessor(c, k1, k9, tk3, k19, k22, k30)
 			tr402 = tv4
 		}
 		v = tr402
@@ -44405,7 +44405,7 @@ L32:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_SetAccessor_e4(c, k1, k9, tk3, k19, k22, k30)
+			tv4 := tmk_e4_SetAccessor(c, k1, k9, tk3, k19, k22, k30)
 			tr403 = tv4
 		}
 		v = tr403
@@ -44512,7 +44512,7 @@ L19:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_IndexSignature_e2(c, k1, tk3, k14)
+			tv4 := tmk_e2_IndexSignature(c, k1, tk3, k14)
 			tr404 = tv4
 		}
 		v = tr404
@@ -44633,7 +44633,7 @@ L32:
 				c.ActionRaise(tf2)
 			}
 			tk3 := c.P.Kids(tm1)
-			tv4 := tmk_MethodSignature_e8(c, k1, k4, k8, tk3, k24, k27)
+			tv4 := tmk_e8_MethodSignature(c, k1, k4, k8, tk3, k24, k27)
 			tr405 = tv4
 		}
 		v = tr405
@@ -44729,12 +44729,12 @@ fail:
 // rule propertyName
 func u411(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[411]) {
-		return p.CallMemo(trules[411], v411)
+		return p.CallMemo(trules[411], inv411)
 	}
-	return v411(p)
+	return inv411(p)
 }
 
-func v411(p *rt.TParser) (any, bool) {
+func inv411(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, v5, v7, v9, v12, v15, v17 any
 	var ok bool
@@ -45370,12 +45370,12 @@ fail:
 // rule identifierName
 func u423(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[423]) {
-		return p.CallMemo(trules[423], v423)
+		return p.CallMemo(trules[423], inv423)
 	}
-	return v423(p)
+	return inv423(p)
 }
 
-func v423(p *rt.TParser) (any, bool) {
+func inv423(p *rt.TParser) (any, bool) {
 	var start, x1, x2, x10 int
 	var v, v9, bv any
 	var x4 rune
@@ -45422,12 +45422,12 @@ fail:
 // rule privateIdentifier
 func u424(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[424]) {
-		return p.CallMemo(trules[424], v424)
+		return p.CallMemo(trules[424], inv424)
 	}
-	return v424(p)
+	return inv424(p)
 }
 
-func v424(p *rt.TParser) (any, bool) {
+func inv424(p *rt.TParser) (any, bool) {
 	var start, x1, x2, x10 int
 	var v, v9, bv any
 	var ok, x5 bool
@@ -45482,12 +45482,12 @@ fail:
 // rule identifierNameOrPrivate
 func u425(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[425]) {
-		return p.CallMemo(trules[425], v425)
+		return p.CallMemo(trules[425], inv425)
 	}
-	return v425(p)
+	return inv425(p)
 }
 
-func v425(p *rt.TParser) (any, bool) {
+func inv425(p *rt.TParser) (any, bool) {
 	var start, x1, x2, x5, x13 int
 	var v, v12, bv any
 	var ok, x8 bool
@@ -45547,12 +45547,12 @@ fail:
 // rule numericLiteral
 func u440(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[440]) {
-		return p.CallMemo(trules[440], v440)
+		return p.CallMemo(trules[440], inv440)
 	}
-	return v440(p)
+	return inv440(p)
 }
 
-func v440(p *rt.TParser) (any, bool) {
+func inv440(p *rt.TParser) (any, bool) {
 	var start, x1, x2, x11 int
 	var v, v13, bv any
 	var ok bool
@@ -45631,12 +45631,12 @@ fail:
 // rule bigIntLiteral
 func u441(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[441]) {
-		return p.CallMemo(trules[441], v441)
+		return p.CallMemo(trules[441], inv441)
 	}
-	return v441(p)
+	return inv441(p)
 }
 
-func v441(p *rt.TParser) (any, bool) {
+func inv441(p *rt.TParser) (any, bool) {
 	var start, x1, x2, x11 int
 	var v, v13, bv any
 	var ok bool
@@ -45723,12 +45723,12 @@ fail:
 // rule stringLiteral
 func u449(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[449]) {
-		return p.CallMemo(trules[449], v449)
+		return p.CallMemo(trules[449], inv449)
 	}
-	return v449(p)
+	return inv449(p)
 }
 
-func v449(p *rt.TParser) (any, bool) {
+func inv449(p *rt.TParser) (any, bool) {
 	var start, x1, x2, x7, x9, x11, size, x14, x20, x22, x24, x27 int
 	var v, v30, bv any
 	var ok, x6, x19 bool
@@ -45944,12 +45944,12 @@ fail:
 // rule noSubstitutionTemplateLiteral
 func u451(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[451]) {
-		return p.CallMemo(trules[451], v451)
+		return p.CallMemo(trules[451], inv451)
 	}
-	return v451(p)
+	return inv451(p)
 }
 
-func v451(p *rt.TParser) (any, bool) {
+func inv451(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, bv any
 	var ok bool
@@ -45990,12 +45990,12 @@ fail:
 // rule templateHead
 func u452(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[452]) {
-		return p.CallMemo(trules[452], v452)
+		return p.CallMemo(trules[452], inv452)
 	}
-	return v452(p)
+	return inv452(p)
 }
 
-func v452(p *rt.TParser) (any, bool) {
+func inv452(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, bv any
 	var ok bool
@@ -46036,12 +46036,12 @@ fail:
 // rule templateMiddle
 func u453(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[453]) {
-		return p.CallMemo(trules[453], v453)
+		return p.CallMemo(trules[453], inv453)
 	}
-	return v453(p)
+	return inv453(p)
 }
 
-func v453(p *rt.TParser) (any, bool) {
+func inv453(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, bv any
 	var ok bool
@@ -46082,12 +46082,12 @@ fail:
 // rule templateTail
 func u454(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[454]) {
-		return p.CallMemo(trules[454], v454)
+		return p.CallMemo(trules[454], inv454)
 	}
-	return v454(p)
+	return inv454(p)
 }
 
-func v454(p *rt.TParser) (any, bool) {
+func inv454(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v, v2, bv any
 	var ok bool
@@ -48113,12 +48113,12 @@ func s480(p *rt.TParser) (any, bool) {
 // rule topLevelAwaitFreeStart
 func u481(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[481]) {
-		return p.CallMemo(trules[481], v481)
+		return p.CallMemo(trules[481], inv481)
 	}
-	return v481(p)
+	return inv481(p)
 }
 
-func v481(p *rt.TParser) (any, bool) {
+func inv481(p *rt.TParser) (any, bool) {
 	var start, x2, x4, x6, x10, x12, size, x16, x18, x21, x24, x27, x33, x36, x46 int
 	var v any
 	var x1, ok bool
@@ -48410,12 +48410,12 @@ fail:
 // rule idPart
 func u482(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[482]) {
-		return p.CallMemo(trules[482], v482)
+		return p.CallMemo(trules[482], inv482)
 	}
-	return v482(p)
+	return inv482(p)
 }
 
-func v482(p *rt.TParser) (any, bool) {
+func inv482(p *rt.TParser) (any, bool) {
 	var start, x1, x10 int
 	var v any
 	var x3 rune
@@ -48471,12 +48471,12 @@ fail:
 // rule statementSpecialStart
 func u483(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[483]) {
-		return p.CallMemo(trules[483], v483)
+		return p.CallMemo(trules[483], inv483)
 	}
-	return v483(p)
+	return inv483(p)
 }
 
-func v483(p *rt.TParser) (any, bool) {
+func inv483(p *rt.TParser) (any, bool) {
 	var start, x1, x17, x8, size, x11, x15 int
 	var v any
 	var x3, ch rune
@@ -48576,12 +48576,12 @@ fail:
 // rule declarationStart
 func u485(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[485]) {
-		return p.CallMemo(trules[485], v485)
+		return p.CallMemo(trules[485], inv485)
 	}
-	return v485(p)
+	return inv485(p)
 }
 
-func v485(p *rt.TParser) (any, bool) {
+func inv485(p *rt.TParser) (any, bool) {
 	var start, x1, x4, x18, x22, x26, x28, x31, x39, x42, x48, x50, x148, x59, x61, x64, x82, x84, x88, x90, x95, x99, x103, x105, x149, x109, x118, x120, x123, x125, x150, x132, x138, x142, x146 int
 	var v any
 	var ok, x54, x112, x128 bool
@@ -49436,12 +49436,12 @@ fail:
 // rule variableStatementStart
 func u486(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[486]) {
-		return p.CallMemo(trules[486], v486)
+		return p.CallMemo(trules[486], inv486)
 	}
-	return v486(p)
+	return inv486(p)
 }
 
-func v486(p *rt.TParser) (any, bool) {
+func inv486(p *rt.TParser) (any, bool) {
 	var start, x1, x5, x9, x13, x17, x19 int
 	var v any
 	var ok bool
@@ -49598,12 +49598,12 @@ fail:
 // rule eos
 func u487(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[487]) {
-		return p.CallMemo(trules[487], v487)
+		return p.CallMemo(trules[487], inv487)
 	}
-	return v487(p)
+	return inv487(p)
 }
 
-func v487(p *rt.TParser) (any, bool) {
+func inv487(p *rt.TParser) (any, bool) {
 	var start, x1, x5 int
 	var v any
 	var ok bool
@@ -49775,12 +49775,12 @@ fail:
 // rule usingFollows
 func u489(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[489]) {
-		return p.CallMemo(trules[489], v489)
+		return p.CallMemo(trules[489], inv489)
 	}
-	return v489(p)
+	return inv489(p)
 }
 
-func v489(p *rt.TParser) (any, bool) {
+func inv489(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v any
 	var ok bool
@@ -49823,12 +49823,12 @@ fail:
 // rule canParseSemicolon
 func u490(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[490]) {
-		return p.CallMemo(trules[490], v490)
+		return p.CallMemo(trules[490], inv490)
 	}
-	return v490(p)
+	return inv490(p)
 }
 
-func v490(p *rt.TParser) (any, bool) {
+func inv490(p *rt.TParser) (any, bool) {
 	var start, x1, x10 int
 	var v any
 	var ok, x4 bool
@@ -49885,12 +49885,12 @@ fail:
 // rule nlAhead
 func u491(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[491]) {
-		return p.CallMemo(trules[491], v491)
+		return p.CallMemo(trules[491], inv491)
 	}
-	return v491(p)
+	return inv491(p)
 }
 
-func v491(p *rt.TParser) (any, bool) {
+func inv491(p *rt.TParser) (any, bool) {
 	var start, x1, x9 int
 	var v any
 	var ok, x4 bool
@@ -49940,12 +49940,12 @@ fail:
 // rule identifierRest
 func u492(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[492]) {
-		return p.CallMemo(trules[492], v492)
+		return p.CallMemo(trules[492], inv492)
 	}
-	return v492(p)
+	return inv492(p)
 }
 
-func v492(p *rt.TParser) (any, bool) {
+func inv492(p *rt.TParser) (any, bool) {
 	var v any
 	var ch rune
 	var size, x2, x4, x6, x9 int
@@ -50074,12 +50074,12 @@ func v492(p *rt.TParser) (any, bool) {
 // rule anyKeyword
 func u493(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[493]) {
-		return p.CallMemo(trules[493], v493)
+		return p.CallMemo(trules[493], inv493)
 	}
-	return v493(p)
+	return inv493(p)
 }
 
-func v493(p *rt.TParser) (any, bool) {
+func inv493(p *rt.TParser) (any, bool) {
 	var start, x171 int
 	var v any
 	var ok bool
@@ -50319,12 +50319,12 @@ func s494(p *rt.TParser) (any, bool) {
 // rule modifier
 func u495(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[495]) {
-		return p.CallMemo(trules[495], v495)
+		return p.CallMemo(trules[495], inv495)
 	}
-	return v495(p)
+	return inv495(p)
 }
 
-func v495(p *rt.TParser) (any, bool) {
+func inv495(p *rt.TParser) (any, bool) {
 	var start, x1, x5, x7, x12, x14, x19, x21, x24, x27, x51, x53 int
 	var v any
 	var ok bool
@@ -50663,12 +50663,12 @@ fail:
 // rule staticModifier
 func u496(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[496]) {
-		return p.CallMemo(trules[496], v496)
+		return p.CallMemo(trules[496], inv496)
 	}
-	return v496(p)
+	return inv496(p)
 }
 
-func v496(p *rt.TParser) (any, bool) {
+func inv496(p *rt.TParser) (any, bool) {
 	var start, x1, x3 int
 	var v any
 	var ok bool
@@ -50719,12 +50719,12 @@ fail:
 // rule idStart
 func u497(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[497]) {
-		return p.CallMemo(trules[497], v497)
+		return p.CallMemo(trules[497], inv497)
 	}
-	return v497(p)
+	return inv497(p)
 }
 
-func v497(p *rt.TParser) (any, bool) {
+func inv497(p *rt.TParser) (any, bool) {
 	var start, x1, x8 int
 	var v any
 	var x3 rune
@@ -50761,12 +50761,12 @@ fail:
 // rule heritageElementStart
 func u498(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[498]) {
-		return p.CallMemo(trules[498], v498)
+		return p.CallMemo(trules[498], inv498)
 	}
-	return v498(p)
+	return inv498(p)
 }
 
-func v498(p *rt.TParser) (any, bool) {
+func inv498(p *rt.TParser) (any, bool) {
 	var start, x1, x5, x7, x9, x37, x16, x22, x25, x27, x29, x35 int
 	var v any
 	var ok, x12 bool
@@ -50975,12 +50975,12 @@ fail:
 // rule expressionStart
 func u499(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[499]) {
-		return p.CallMemo(trules[499], v499)
+		return p.CallMemo(trules[499], inv499)
 	}
-	return v499(p)
+	return inv499(p)
 }
 
-func v499(p *rt.TParser) (any, bool) {
+func inv499(p *rt.TParser) (any, bool) {
 	var start, x1, x56, x9, size, x13, x17, x22, x46, x50, x53 int
 	var v any
 	var x3, ch rune
@@ -51374,12 +51374,12 @@ fail:
 // rule reservedWord
 func u500(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[500]) {
-		return p.CallMemo(trules[500], v500)
+		return p.CallMemo(trules[500], inv500)
 	}
-	return v500(p)
+	return inv500(p)
 }
 
-func v500(p *rt.TParser) (any, bool) {
+func inv500(p *rt.TParser) (any, bool) {
 	var start, x1, x4, x8, x11, x24, x27, x38, x41, x52, x55, x66, x69, x80, x83, x90, x94, x97, x104, x107, x120, x123, x130, x133, x139 int
 	var v any
 	var ok bool
@@ -52415,12 +52415,12 @@ fail:
 // rule accessorKeyword
 func u502(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[502]) {
-		return p.CallMemo(trules[502], v502)
+		return p.CallMemo(trules[502], inv502)
 	}
-	return v502(p)
+	return inv502(p)
 }
 
-func v502(p *rt.TParser) (any, bool) {
+func inv502(p *rt.TParser) (any, bool) {
 	var start, x1, x7, x9 int
 	var v any
 	var ok bool
@@ -52503,12 +52503,12 @@ fail:
 // rule canFollowGetOrSet
 func u503(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[503]) {
-		return p.CallMemo(trules[503], v503)
+		return p.CallMemo(trules[503], inv503)
 	}
-	return v503(p)
+	return inv503(p)
 }
 
-func v503(p *rt.TParser) (any, bool) {
+func inv503(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v any
 	var ok bool
@@ -52548,12 +52548,12 @@ fail:
 // rule constructorName
 func u504(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[504]) {
-		return p.CallMemo(trules[504], v504)
+		return p.CallMemo(trules[504], inv504)
 	}
-	return v504(p)
+	return inv504(p)
 }
 
-func v504(p *rt.TParser) (any, bool) {
+func inv504(p *rt.TParser) (any, bool) {
 	var start, x1, x5, x8, x14 int
 	var v any
 	var ok bool
@@ -52648,12 +52648,12 @@ fail:
 // rule indexSignatureStart
 func u505(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[505]) {
-		return p.CallMemo(trules[505], v505)
+		return p.CallMemo(trules[505], inv505)
 	}
-	return v505(p)
+	return inv505(p)
 }
 
-func v505(p *rt.TParser) (any, bool) {
+func inv505(p *rt.TParser) (any, bool) {
 	var start, x1, x9, x17, size int
 	var v any
 	var ok, x12 bool
@@ -52780,12 +52780,12 @@ fail:
 // rule typeMemberSemicolon
 func u506(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[506]) {
-		return p.CallMemo(trules[506], v506)
+		return p.CallMemo(trules[506], inv506)
 	}
-	return v506(p)
+	return inv506(p)
 }
 
-func v506(p *rt.TParser) (any, bool) {
+func inv506(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v any
 	var ok bool
@@ -52823,12 +52823,12 @@ fail:
 // rule moduleExportNameStart
 func u507(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[507]) {
-		return p.CallMemo(trules[507], v507)
+		return p.CallMemo(trules[507], inv507)
 	}
-	return v507(p)
+	return inv507(p)
 }
 
-func v507(p *rt.TParser) (any, bool) {
+func inv507(p *rt.TParser) (any, bool) {
 	var start, x1, x10 int
 	var v any
 	var ok, x7 bool
@@ -52926,12 +52926,12 @@ fail:
 // rule idStartOther
 func u509(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[509]) {
-		return p.CallMemo(trules[509], v509)
+		return p.CallMemo(trules[509], inv509)
 	}
-	return v509(p)
+	return inv509(p)
 }
 
-func v509(p *rt.TParser) (any, bool) {
+func inv509(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v any
 	var ok bool
@@ -53117,12 +53117,12 @@ fail:
 // rule defaultModifierFollows
 func u511(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[511]) {
-		return p.CallMemo(trules[511], v511)
+		return p.CallMemo(trules[511], inv511)
 	}
-	return v511(p)
+	return inv511(p)
 }
 
-func v511(p *rt.TParser) (any, bool) {
+func inv511(p *rt.TParser) (any, bool) {
 	var start, x1, x4, x12, x18, x20, x24, x26 int
 	var v any
 	var ok bool
@@ -53299,12 +53299,12 @@ fail:
 // rule canFollowModifier
 func u512(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[512]) {
-		return p.CallMemo(trules[512], v512)
+		return p.CallMemo(trules[512], inv512)
 	}
-	return v512(p)
+	return inv512(p)
 }
 
-func v512(p *rt.TParser) (any, bool) {
+func inv512(p *rt.TParser) (any, bool) {
 	var start, x1, x10 int
 	var v any
 	var x3 rune
@@ -53357,12 +53357,12 @@ fail:
 // rule identifierOrKeywordOrLiteralStart
 func u513(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[513]) {
-		return p.CallMemo(trules[513], v513)
+		return p.CallMemo(trules[513], inv513)
 	}
-	return v513(p)
+	return inv513(p)
 }
 
-func v513(p *rt.TParser) (any, bool) {
+func inv513(p *rt.TParser) (any, bool) {
 	var start, x1, x12, size int
 	var v any
 	var ok, x7 bool
@@ -53827,12 +53827,12 @@ fail:
 // rule modifierKeyword
 func u517(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[517]) {
-		return p.CallMemo(trules[517], v517)
+		return p.CallMemo(trules[517], inv517)
 	}
-	return v517(p)
+	return inv517(p)
 }
 
-func v517(p *rt.TParser) (any, bool) {
+func inv517(p *rt.TParser) (any, bool) {
 	var start, x1, x33 int
 	var v any
 	var ok bool
@@ -54039,12 +54039,12 @@ fail:
 // rule unaryOperatorStart
 func u518(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[518]) {
-		return p.CallMemo(trules[518], v518)
+		return p.CallMemo(trules[518], inv518)
 	}
-	return v518(p)
+	return inv518(p)
 }
 
-func v518(p *rt.TParser) (any, bool) {
+func inv518(p *rt.TParser) (any, bool) {
 	var start, x1, size, x4, x32, x8, x12, x19, x29 int
 	var v any
 	var ch, x14 rune
@@ -54555,12 +54555,12 @@ fail:
 // rule jsxElementName
 func u520(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[520]) {
-		return p.CallMemo(trules[520], v520)
+		return p.CallMemo(trules[520], inv520)
 	}
-	return v520(p)
+	return inv520(p)
 }
 
-func v520(p *rt.TParser) (any, bool) {
+func inv520(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v any
 	var ok bool
@@ -54590,12 +54590,12 @@ fail:
 // rule unambiguousFunctionTypeStart
 func u521(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[521]) {
-		return p.CallMemo(trules[521], v521)
+		return p.CallMemo(trules[521], inv521)
 	}
-	return v521(p)
+	return inv521(p)
 }
 
-func v521(p *rt.TParser) (any, bool) {
+func inv521(p *rt.TParser) (any, bool) {
 	var start, x1, x8, x13, x16, x24 int
 	var v any
 	var ok, x19 bool
@@ -54840,12 +54840,12 @@ fail:
 // rule typeStart
 func u524(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[524]) {
-		return p.CallMemo(trules[524], v524)
+		return p.CallMemo(trules[524], inv524)
 	}
-	return v524(p)
+	return inv524(p)
 }
 
-func v524(p *rt.TParser) (any, bool) {
+func inv524(p *rt.TParser) (any, bool) {
 	var start, x1, x86, x52, size, x64, x87, x74, x88, x84 int
 	var v any
 	var ok, x55, x67, x77 bool
@@ -55073,12 +55073,12 @@ fail:
 // rule identifierOrKeywordStart
 func u525(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[525]) {
-		return p.CallMemo(trules[525], v525)
+		return p.CallMemo(trules[525], inv525)
 	}
-	return v525(p)
+	return inv525(p)
 }
 
-func v525(p *rt.TParser) (any, bool) {
+func inv525(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v any
 	var ok bool
@@ -55118,12 +55118,12 @@ fail:
 // rule mappedTypeStart
 func u526(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[526]) {
-		return p.CallMemo(trules[526], v526)
+		return p.CallMemo(trules[526], inv526)
 	}
-	return v526(p)
+	return inv526(p)
 }
 
-func v526(p *rt.TParser) (any, bool) {
+func inv526(p *rt.TParser) (any, bool) {
 	var start, x1, x17, x7, x10, x13, x15 int
 	var v any
 	var ok, x4 bool
@@ -55254,12 +55254,12 @@ fail:
 // rule typeMemberStart
 func u527(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[527]) {
-		return p.CallMemo(trules[527], v527)
+		return p.CallMemo(trules[527], inv527)
 	}
-	return v527(p)
+	return inv527(p)
 }
 
-func v527(p *rt.TParser) (any, bool) {
+func inv527(p *rt.TParser) (any, bool) {
 	var start, x1, x34, x8, x14, x18, x20, x24, x26, x30, x32 int
 	var v any
 	var x3 rune
@@ -55487,12 +55487,12 @@ fail:
 // rule hexLiteral
 func u529(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[529]) {
-		return p.CallMemo(trules[529], v529)
+		return p.CallMemo(trules[529], inv529)
 	}
-	return v529(p)
+	return inv529(p)
 }
 
-func v529(p *rt.TParser) (any, bool) {
+func inv529(p *rt.TParser) (any, bool) {
 	var start, size, x2, x4, x6 int
 	var v any
 	var ok, x1 bool
@@ -55916,12 +55916,12 @@ fail:
 // rule escapeSequence
 func u534(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[534]) {
-		return p.CallMemo(trules[534], v534)
+		return p.CallMemo(trules[534], inv534)
 	}
-	return v534(p)
+	return inv534(p)
 }
 
-func v534(p *rt.TParser) (any, bool) {
+func inv534(p *rt.TParser) (any, bool) {
 	var start, x1, x19, x9, size int
 	var v any
 	var ok, x4 bool
@@ -56061,12 +56061,12 @@ fail:
 // rule templateCharacters
 func u535(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[535]) {
-		return p.CallMemo(trules[535], v535)
+		return p.CallMemo(trules[535], inv535)
 	}
-	return v535(p)
+	return inv535(p)
 }
 
-func v535(p *rt.TParser) (any, bool) {
+func inv535(p *rt.TParser) (any, bool) {
 	var v any
 	var x1, ok bool
 	var x2, x4, x6, size, x9, x12 int
@@ -56358,12 +56358,12 @@ fail:
 // rule objectLiteralElementStart
 func u538(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[538]) {
-		return p.CallMemo(trules[538], v538)
+		return p.CallMemo(trules[538], inv538)
 	}
-	return v538(p)
+	return inv538(p)
 }
 
-func v538(p *rt.TParser) (any, bool) {
+func inv538(p *rt.TParser) (any, bool) {
 	var start, x1, x8 int
 	var v any
 	var x3 rune
@@ -56400,12 +56400,12 @@ fail:
 // rule typeParameterStart
 func u539(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[539]) {
-		return p.CallMemo(trules[539], v539)
+		return p.CallMemo(trules[539], inv539)
 	}
-	return v539(p)
+	return inv539(p)
 }
 
-func v539(p *rt.TParser) (any, bool) {
+func inv539(p *rt.TParser) (any, bool) {
 	var start, x1, x4, x10 int
 	var v any
 	var ok bool
@@ -56476,12 +56476,12 @@ fail:
 // rule identifierPartEscape
 func u540(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[540]) {
-		return p.CallMemo(trules[540], v540)
+		return p.CallMemo(trules[540], inv540)
 	}
-	return v540(p)
+	return inv540(p)
 }
 
-func v540(p *rt.TParser) (any, bool) {
+func inv540(p *rt.TParser) (any, bool) {
 	var start, x1, x5, size, x11, x13, x20, x22, x24 int
 	var v any
 	var ok, x19 bool
@@ -56751,12 +56751,12 @@ fail:
 // rule identifierName
 func u542(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[542]) {
-		return p.CallMemo(trules[542], v542)
+		return p.CallMemo(trules[542], inv542)
 	}
-	return v542(p)
+	return inv542(p)
 }
 
-func v542(p *rt.TParser) (any, bool) {
+func inv542(p *rt.TParser) (any, bool) {
 	var start, x1, x8 int
 	var v any
 	var x3 rune
@@ -57073,12 +57073,12 @@ fail:
 // rule binaryOperatorStart
 func u545(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[545]) {
-		return p.CallMemo(trules[545], v545)
+		return p.CallMemo(trules[545], inv545)
 	}
-	return v545(p)
+	return inv545(p)
 }
 
-func v545(p *rt.TParser) (any, bool) {
+func inv545(p *rt.TParser) (any, bool) {
 	var start, x1, x20, x26 int
 	var v any
 	var ok bool
@@ -57234,12 +57234,12 @@ fail:
 // rule nonMemberModifier
 func u546(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[546]) {
-		return p.CallMemo(trules[546], v546)
+		return p.CallMemo(trules[546], inv546)
 	}
-	return v546(p)
+	return inv546(p)
 }
 
-func v546(p *rt.TParser) (any, bool) {
+func inv546(p *rt.TParser) (any, bool) {
 	var start, x1, x19 int
 	var v any
 	var ok bool
@@ -57475,12 +57475,12 @@ fail:
 // rule literalPropertyNameToken
 func u548(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[548]) {
-		return p.CallMemo(trules[548], v548)
+		return p.CallMemo(trules[548], inv548)
 	}
-	return v548(p)
+	return inv548(p)
 }
 
-func v548(p *rt.TParser) (any, bool) {
+func inv548(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v any
 	var ok bool
@@ -57534,12 +57534,12 @@ fail:
 // rule classMemberNameFollows
 func u549(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[549]) {
-		return p.CallMemo(trules[549], v549)
+		return p.CallMemo(trules[549], inv549)
 	}
-	return v549(p)
+	return inv549(p)
 }
 
-func v549(p *rt.TParser) (any, bool) {
+func inv549(p *rt.TParser) (any, bool) {
 	var start, x1, size int
 	var v any
 	var ok bool
@@ -57580,12 +57580,12 @@ fail:
 // rule literalPropertyNameStart
 func u550(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[550]) {
-		return p.CallMemo(trules[550], v550)
+		return p.CallMemo(trules[550], inv550)
 	}
-	return v550(p)
+	return inv550(p)
 }
 
-func v550(p *rt.TParser) (any, bool) {
+func inv550(p *rt.TParser) (any, bool) {
 	var start, x1, x12, size int
 	var v any
 	var ok, x7 bool
@@ -57897,12 +57897,12 @@ fail:
 // rule canFollowExportModifier
 func u553(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[553]) {
-		return p.CallMemo(trules[553], v553)
+		return p.CallMemo(trules[553], inv553)
 	}
-	return v553(p)
+	return inv553(p)
 }
 
-func v553(p *rt.TParser) (any, bool) {
+func inv553(p *rt.TParser) (any, bool) {
 	var start, x1, x6, x8, x18, x16 int
 	var v any
 	var ok, x11 bool
@@ -57999,12 +57999,12 @@ fail:
 // rule bindingPattern
 func u554(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[554]) {
-		return p.CallMemo(trules[554], v554)
+		return p.CallMemo(trules[554], inv554)
 	}
-	return v554(p)
+	return inv554(p)
 }
 
-func v554(p *rt.TParser) (any, bool) {
+func inv554(p *rt.TParser) (any, bool) {
 	var start, x1 int
 	var v any
 	var ok bool
@@ -58047,12 +58047,12 @@ fail:
 // rule typeMemberNameFollows
 func u555(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[555]) {
-		return p.CallMemo(trules[555], v555)
+		return p.CallMemo(trules[555], inv555)
 	}
-	return v555(p)
+	return inv555(p)
 }
 
-func v555(p *rt.TParser) (any, bool) {
+func inv555(p *rt.TParser) (any, bool) {
 	var start, x1, x5, x12 int
 	var v any
 	var ok, x8 bool
@@ -58202,12 +58202,12 @@ fail:
 // rule exponentPart
 func u558(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[558]) {
-		return p.CallMemo(trules[558], v558)
+		return p.CallMemo(trules[558], inv558)
 	}
-	return v558(p)
+	return inv558(p)
 }
 
-func v558(p *rt.TParser) (any, bool) {
+func inv558(p *rt.TParser) (any, bool) {
 	var start, size, x1 int
 	var v any
 	var ch rune
@@ -58465,12 +58465,12 @@ fail:
 // rule nonASCIIBraced
 func u561(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[561]) {
-		return p.CallMemo(trules[561], v561)
+		return p.CallMemo(trules[561], inv561)
 	}
-	return v561(p)
+	return inv561(p)
 }
 
-func v561(p *rt.TParser) (any, bool) {
+func inv561(p *rt.TParser) (any, bool) {
 	var start, x1, x17, x9, x12 int
 	var v any
 	var x3 rune
@@ -58831,12 +58831,12 @@ fail:
 // rule relationalToken
 func u566(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[566]) {
-		return p.CallMemo(trules[566], v566)
+		return p.CallMemo(trules[566], inv566)
 	}
-	return v566(p)
+	return inv566(p)
 }
 
-func v566(p *rt.TParser) (any, bool) {
+func inv566(p *rt.TParser) (any, bool) {
 	var start, x1, x9, size, x11, x13, x17, x21, x24 int
 	var v any
 	var ok bool
@@ -59452,12 +59452,12 @@ fail:
 // rule privateIdentifier
 func u571(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[571]) {
-		return p.CallMemo(trules[571], v571)
+		return p.CallMemo(trules[571], inv571)
 	}
-	return v571(p)
+	return inv571(p)
 }
 
-func v571(p *rt.TParser) (any, bool) {
+func inv571(p *rt.TParser) (any, bool) {
 	var start, x1, x8 int
 	var v any
 	var ok, x4 bool
@@ -59505,12 +59505,12 @@ fail:
 // rule stringLiteral
 func u572(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[572]) {
-		return p.CallMemo(trules[572], v572)
+		return p.CallMemo(trules[572], inv572)
 	}
-	return v572(p)
+	return inv572(p)
 }
 
-func v572(p *rt.TParser) (any, bool) {
+func inv572(p *rt.TParser) (any, bool) {
 	var start, x1, x6, x8, x10, size, x13, x19, x21, x23, x26 int
 	var v any
 	var ok, x5, x18 bool
@@ -59719,12 +59719,12 @@ fail:
 // rule numericLiteral
 func u573(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[573]) {
-		return p.CallMemo(trules[573], v573)
+		return p.CallMemo(trules[573], inv573)
 	}
-	return v573(p)
+	return inv573(p)
 }
 
-func v573(p *rt.TParser) (any, bool) {
+func inv573(p *rt.TParser) (any, bool) {
 	var start, x1, x10 int
 	var v any
 	var ok bool
@@ -59796,12 +59796,12 @@ fail:
 // rule bigIntLiteral
 func u574(p *rt.TParser) (any, bool) {
 	if !p.FirstCall(rules[574]) {
-		return p.CallMemo(trules[574], v574)
+		return p.CallMemo(trules[574], inv574)
 	}
-	return v574(p)
+	return inv574(p)
 }
 
-func v574(p *rt.TParser) (any, bool) {
+func inv574(p *rt.TParser) (any, bool) {
 	var start, x1, x10 int
 	var v any
 	var ok bool
@@ -60613,6 +60613,6 @@ fail:
 	return nil, false
 }
 
-const _ = types.SXIRSchema_d92aa00b2bdca216
+const _ = types.SXIRSchema_d5581bbf218f22b7
 
 const _ = rt.Protocol84
