@@ -1369,6 +1369,7 @@ L5:
 		}
 		v = tr2
 	}
+	p.DropCreated(c.Cbase)
 	return v, true
 fail:
 	return nil, false
@@ -1796,4 +1797,4 @@ fail:
 
 const _ = types.SXIRSchema_f642248a58815d5c
 
-const _ = rt.Protocol84
+const _ = rt.Protocol87

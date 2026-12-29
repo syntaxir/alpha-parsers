@@ -23165,6 +23165,7 @@ L23:
 		}
 		v = tr207
 	}
+	p.DropCreated(c.Cbase)
 	return v, true
 fail:
 	return nil, false
@@ -35722,4 +35723,4 @@ func inv185(p *rt.TParser) (any, bool) {
 
 const _ = types.SXIRSchema_e1ed23d5d297df82
 
-const _ = rt.Protocol84
+const _ = rt.Protocol87
