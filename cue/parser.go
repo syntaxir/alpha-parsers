@@ -1191,7 +1191,7 @@ var rulesSpec = [...]ruleSpec{
 	{"ml_close_tail", &sh342, rt.RuleMemo, 65, 0, 1},
 	{"gtriple", &sh340, rt.RuleMemo, 66, 38, 1},
 	{"gs_body", &sh337, rt.RuleMemo, 67, 0, 1},
-	{"gs_quote", &sh343, 0, 0, 36, 1},
+	{"gs_quote", &sh23, 0, 0, 36, 1},
 	{"gsl_plain", &sh340, rt.RuleMemo, 68, 38, 1},
 	{"gsl_open", &sh340, rt.RuleMemo, 69, 9, 1},
 	{"gsl_mid", &sh340, 0, 0, 9, 1},
@@ -15067,8 +15067,8 @@ L35:
 	goto L6
 L12:
 	x8 = append(x8, v11)
-	v39 = p.NewNodeOrdinary("tuple", x7, p.Pos, x8, false)
-	v40, _ = p.ShapeSingle(sh181, v39, x1)
+	v39 = p.NewNodeOrdinary("tuple", x7, p.Pos, x8, true)
+	v40, _ = p.ShapeSingle(sh23, v39, x1)
 	v4 = v40
 	goto L5
 L6:
@@ -15211,8 +15211,8 @@ L70:
 	goto L41
 L47:
 	x43 = append(x43, v46)
-	v74 = p.NewNodeOrdinary("tuple", x42, p.Pos, x43, false)
-	v75, _ = p.ShapeSingle(sh181, v74, x1)
+	v74 = p.NewNodeOrdinary("tuple", x42, p.Pos, x43, true)
+	v75, _ = p.ShapeSingle(sh23, v74, x1)
 	v4 = v75
 	goto L5
 L41:
@@ -15220,7 +15220,7 @@ L41:
 	k2 = x3
 	goto fail
 L5:
-	v = p.ScopeValue(sh343, v4, start)
+	v = p.ScopeValue(sh23, v4, start)
 	v = p.AttachCaptures(v, scope350, []any{k2}, start, p.Pos, true)
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
@@ -24744,4 +24744,4 @@ fail:
 
 const _ = types.SXIRSchema_733c047c1a5f1abf
 
-const _ = rt.Protocol117
+const _ = rt.Protocol123

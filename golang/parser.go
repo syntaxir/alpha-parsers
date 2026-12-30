@@ -1283,8 +1283,8 @@ var lit334 = []rune("\n")
 var sh335 = rt.Shaper{Elems: false, K: 0, Mode: 0, Tuple: true, Shared: false, Own: true}
 var lit342 = []rune("//")
 var sh344 = rt.Shaper{Elems: false, K: 1, Mode: 1, Tuple: false, Shared: false, Own: false}
-var lit345 = []rune("�")
-var sh346 = rt.Shaper{Elems: false, K: 1, Mode: 1, Tuple: true, Shared: false, Own: false}
+var sh345 = rt.Shaper{Elems: false, K: 1, Mode: 1, Tuple: true, Shared: false, Own: false}
+var lit346 = []rune("�")
 var lit347 = []rune("/*")
 var lit348 = []rune("*/")
 var lit349 = []rune("line ")
@@ -1354,26 +1354,26 @@ var rulesSpec = [...]ruleSpec{
 	{"main", &sh356, 0, 0, 1, 0},
 	{"topDecl", &sh536, 0, 0, 0, 0},
 	{"importDecl", &sh57, 0, 0, 2, 0},
-	{"importOne", &sh346, 0, 0, 3, 0},
+	{"importOne", &sh345, 0, 0, 3, 0},
 	{"importGroup", &sh358, 0, 0, 2, 0},
 	{"importSpec", &sh57, rt.RuleMemo, 1, 4, 0},
-	{"importName", &sh346, 0, 0, 5, 0},
+	{"importName", &sh345, 0, 0, 5, 0},
 	{"dotName", &sh536, 0, 0, 0, 0},
 	{"constDecl", &sh57, rt.RuleMemo | rt.RuleRec, 2, 2, 0},
-	{"constOne", &sh346, rt.RuleRec, 0, 3, 0},
+	{"constOne", &sh345, rt.RuleRec, 0, 3, 0},
 	{"constGroup", &sh358, rt.RuleRec, 0, 2, 0},
 	{"constSpec", &sh358, rt.RuleMemo | rt.RuleRec, 3, 6, 0},
 	{"typeSp", &sh3, rt.RuleRec, 0, 7, 0},
 	{"identList", &sh57, rt.RuleMemo, 4, 8, 0},
 	{"valuesSp", &sh57, rt.RuleMemo | rt.RuleRec, 5, 9, 0},
 	{"varDecl", &sh57, rt.RuleMemo | rt.RuleRec, 6, 2, 0},
-	{"varOne", &sh346, rt.RuleRec, 0, 3, 0},
+	{"varOne", &sh345, rt.RuleRec, 0, 3, 0},
 	{"varGroup", &sh358, rt.RuleRec, 0, 2, 0},
 	{"varSpec", &sh536, rt.RuleMemo | rt.RuleRec, 7, 0, 0},
 	{"varSpecTyped", &sh358, rt.RuleRec, 0, 6, 0},
 	{"varSpecUntyped", &sh358, rt.RuleRec, 0, 10, 0},
 	{"typeDecl", &sh57, rt.RuleMemo | rt.RuleRec, 8, 2, 0},
-	{"typeOne", &sh346, rt.RuleRec, 0, 3, 0},
+	{"typeOne", &sh345, rt.RuleRec, 0, 3, 0},
 	{"typeGroup", &sh358, rt.RuleRec, 0, 2, 0},
 	{"typeSpec", &sh536, rt.RuleMemo | rt.RuleRec, 9, 0, 0},
 	{"typeSpecGeneric", &sh356, rt.RuleRec, 0, 11, 0},
@@ -1382,7 +1382,7 @@ var rulesSpec = [...]ruleSpec{
 	{"aliasEq", &sh3, rt.RuleMemo, 10, 14, 0},
 	{"genericStart", &sh536, rt.RuleRec, 0, 0, 0},
 	{"generalStart", &sh47, rt.RuleMemo, 11, 0, 0},
-	{"genericParams", &sh346, rt.RuleRec, 0, 15, 0},
+	{"genericParams", &sh345, rt.RuleRec, 0, 15, 0},
 	{"splitParams", &sh354, rt.RuleRec, 0, 16, 0},
 	{"splitType", &sh57, rt.RuleRec, 0, 17, 0},
 	{"splitHead", &sh536, rt.RuleRec, 0, 0, 0},
@@ -1401,26 +1401,26 @@ var rulesSpec = [...]ruleSpec{
 	{"params", &sh358, rt.RuleMemo | rt.RuleRec, 17, 23, 0},
 	{"paramList", &sh536, rt.RuleRec, 0, 0, 0},
 	{"namedParams", &sh358, rt.RuleRec, 0, 8, 0},
-	{"paramGroup", &sh346, rt.RuleMemo | rt.RuleRec, 18, 24, 0},
+	{"paramGroup", &sh345, rt.RuleMemo | rt.RuleRec, 18, 24, 0},
 	{"variadicGroup", &sh57, rt.RuleRec, 0, 12, 0},
 	{"namedGroup", &sh57, rt.RuleMemo | rt.RuleRec, 19, 25, 0},
-	{"namedParamType", &sh346, rt.RuleRec, 0, 7, 0},
+	{"namedParamType", &sh345, rt.RuleRec, 0, 7, 0},
 	{"variadicType", &sh57, rt.RuleMemo | rt.RuleRec, 20, 7, 0},
 	{"unnamedParams", &sh358, rt.RuleRec, 0, 8, 0},
-	{"unnamedParam", &sh346, rt.RuleMemo | rt.RuleRec, 21, 7, 0},
-	{"unnamedType", &sh346, rt.RuleMemo | rt.RuleRec, 22, 7, 0},
+	{"unnamedParam", &sh345, rt.RuleMemo | rt.RuleRec, 21, 7, 0},
+	{"unnamedType", &sh345, rt.RuleMemo | rt.RuleRec, 22, 7, 0},
 	{"resultsSp", &sh3, rt.RuleMemo | rt.RuleRec, 23, 21, 0},
 	{"results", &sh536, rt.RuleRec, 0, 0, 0},
-	{"resultType", &sh346, rt.RuleRec, 0, 7, 0},
+	{"resultType", &sh345, rt.RuleRec, 0, 7, 0},
 	{"resultParams", &sh358, rt.RuleRec, 0, 23, 0},
 	{"resultList", &sh536, rt.RuleRec, 0, 0, 0},
 	{"namedResults", &sh358, rt.RuleRec, 0, 8, 0},
 	{"unnamedResults", &sh358, rt.RuleRec, 0, 8, 0},
-	{"unnamedResult", &sh346, rt.RuleMemo | rt.RuleRec, 24, 7, 0},
+	{"unnamedResult", &sh345, rt.RuleMemo | rt.RuleRec, 24, 7, 0},
 	{"typeParams", &sh368, rt.RuleMemo | rt.RuleRec, 25, 8, 0},
 	{"typeParam", &sh57, rt.RuleMemo | rt.RuleRec, 26, 26, 0},
 	{"constraint", &sh57, rt.RuleRec, 0, 8, 0},
-	{"constraintFirst", &sh346, rt.RuleRec, 0, 7, 0},
+	{"constraintFirst", &sh345, rt.RuleRec, 0, 7, 0},
 	{"embeddedTerm", &sh536, rt.RuleMemo | rt.RuleRec, 27, 0, 0},
 	{"tildeTerm", &sh57, rt.RuleMemo | rt.RuleRec, 28, 7, 0},
 	{"arrayFieldType", &sh356, rt.RuleMemo | rt.RuleRec, 29, 12, 0},
@@ -1432,14 +1432,14 @@ var rulesSpec = [...]ruleSpec{
 	{"typeStart", &sh536, rt.RuleMemo, 34, 0, 0},
 	{"parenType", &sh358, rt.RuleRec, 0, 7, 0},
 	{"pointerType", &sh57, rt.RuleRec, 0, 7, 0},
-	{"typeName", &sh346, rt.RuleMemo | rt.RuleRec, 35, 7, 0},
+	{"typeName", &sh345, rt.RuleMemo | rt.RuleRec, 35, 7, 0},
 	{"qualifiedInstance", &sh536, rt.RuleMemo | rt.RuleRec, 36, 0, 0},
 	{"typeInstance", &sh368, rt.RuleRec, 0, 30, 0},
 	{"typeInstanceList", &sh354, rt.RuleRec, 0, 29, 0},
-	{"qualifiedIdent", &sh346, rt.RuleMemo, 37, 7, 0},
+	{"qualifiedIdent", &sh345, rt.RuleMemo, 37, 7, 0},
 	{"selectorIdent", &sh358, 0, 0, 31, 0},
 	{"arrayType", &sh356, rt.RuleMemo | rt.RuleRec, 38, 12, 0},
-	{"arrayLen", &sh346, rt.RuleRec, 0, 27, 0},
+	{"arrayLen", &sh345, rt.RuleRec, 0, 27, 0},
 	{"ellipsisLen", &sh344, 0, 0, 0, 0},
 	{"mapType", &sh368, rt.RuleMemo | rt.RuleRec, 39, 32, 0},
 	{"chanType", &sh536, rt.RuleMemo | rt.RuleRec, 40, 0, 0},
@@ -1480,18 +1480,18 @@ var rulesSpec = [...]ruleSpec{
 	{"lastClauseStmt", &sh3, rt.RuleRec, 0, 3, 0},
 	{"lastClauseTerminated", &sh3, rt.RuleRec, 0, 3, 0},
 	{"clauseEnd", &sh536, 0, 0, 0, 0},
-	{"plainStmt", &sh346, rt.RuleMemo | rt.RuleRec, 50, 3, 0},
-	{"declStmt", &sh346, rt.RuleRec, 0, 41, 0},
+	{"plainStmt", &sh345, rt.RuleMemo | rt.RuleRec, 50, 3, 0},
+	{"declStmt", &sh345, rt.RuleRec, 0, 41, 0},
 	{"simpleStmt", &sh536, rt.RuleRec, 0, 0, 0},
 	{"assignStmt", &sh358, rt.RuleRec, 0, 42, 0},
 	{"sendStmt", &sh358, rt.RuleMemo | rt.RuleRec, 51, 43, 0},
 	{"incDecStmt", &sh57, rt.RuleRec, 0, 30, 0},
-	{"exprStmt", &sh346, rt.RuleMemo | rt.RuleRec, 52, 27, 0},
+	{"exprStmt", &sh345, rt.RuleMemo | rt.RuleRec, 52, 27, 0},
 	{"hsimpleStmt", &sh536, rt.RuleMemo | rt.RuleRec, 53, 0, 0},
 	{"hassignStmt", &sh358, rt.RuleRec, 0, 42, 0},
 	{"hsendStmt", &sh358, rt.RuleRec, 0, 43, 0},
 	{"hincDecStmt", &sh57, rt.RuleRec, 0, 30, 0},
-	{"hexprStmt", &sh346, rt.RuleRec, 0, 27, 0},
+	{"hexprStmt", &sh345, rt.RuleRec, 0, 27, 0},
 	{"goStmt", &sh57, rt.RuleRec, 0, 44, 0},
 	{"deferStmt", &sh57, rt.RuleRec, 0, 44, 0},
 	{"goCall", &sh536, rt.RuleMemo | rt.RuleRec, 54, 0, 0},
@@ -1515,7 +1515,7 @@ var rulesSpec = [...]ruleSpec{
 	{"typeSwitchStmt", &sh356, rt.RuleRec, 0, 50, 0},
 	{"typeSwitchGuard", &sh536, rt.RuleRec, 0, 0, 0},
 	{"guardAssign", &sh358, rt.RuleRec, 0, 51, 0},
-	{"guardExpr", &sh346, rt.RuleRec, 0, 27, 0},
+	{"guardExpr", &sh345, rt.RuleRec, 0, 27, 0},
 	{"guardAssert", &sh368, rt.RuleMemo | rt.RuleRec, 59, 27, 0},
 	{"caseBlock", &sh358, rt.RuleMemo | rt.RuleRec, 60, 52, 0},
 	{"caseClause", &sh536, rt.RuleRec, 0, 0, 0},
@@ -1534,19 +1534,19 @@ var rulesSpec = [...]ruleSpec{
 	{"forClause", &sh368, rt.RuleRec, 0, 56, 0},
 	{"forRange", &sh368, rt.RuleRec, 0, 57, 0},
 	{"rangeValue", &sh57, rt.RuleRec, 0, 58, 0},
-	{"expr", &sh346, rt.RuleMemo | rt.RuleRec, 61, 27, 0},
+	{"expr", &sh345, rt.RuleMemo | rt.RuleRec, 61, 27, 0},
 	{"exprList", &sh57, rt.RuleMemo | rt.RuleRec, 62, 8, 0},
 	{"orExpr", &sh57, rt.RuleRec, 0, 59, 0},
 	{"andExpr", &sh57, rt.RuleMemo | rt.RuleRec, 63, 59, 0},
 	{"cmpExpr", &sh57, rt.RuleMemo | rt.RuleRec, 64, 59, 0},
 	{"addExpr", &sh57, rt.RuleMemo | rt.RuleRec, 65, 59, 0},
 	{"mulExpr", &sh57, rt.RuleMemo | rt.RuleRec, 66, 59, 0},
-	{"unaryExpr", &sh346, rt.RuleMemo | rt.RuleRec, 67, 18, 0},
+	{"unaryExpr", &sh345, rt.RuleMemo | rt.RuleRec, 67, 18, 0},
 	{"recvChanType", &sh3, rt.RuleMemo | rt.RuleRec, 68, 7, 0},
 	{"recvExpr", &sh57, rt.RuleRec, 0, 27, 0},
 	{"unaryOpExpr", &sh57, rt.RuleRec, 0, 60, 0},
 	{"starExpr", &sh57, rt.RuleRec, 0, 27, 0},
-	{"primaryExpr", &sh346, rt.RuleRec, 0, 61, 0},
+	{"primaryExpr", &sh345, rt.RuleRec, 0, 61, 0},
 	{"operatorsExpr", nil, rt.RuleRec, 0, 0, 0},
 	{"primaryOperand", &sh57, rt.RuleMemo | rt.RuleRec, 69, 61, 0},
 	{"operandGuard", &sh335, 0, 0, 0, 0},
@@ -1559,21 +1559,21 @@ var rulesSpec = [...]ruleSpec{
 	{"element", &sh536, rt.RuleMemo | rt.RuleRec, 74, 0, 0},
 	{"keyValue", &sh358, rt.RuleRec, 0, 32, 0},
 	{"elementValue", &sh536, rt.RuleMemo | rt.RuleRec, 75, 0, 0},
-	{"elidedLit", &sh346, rt.RuleRec, 0, 58, 0},
+	{"elidedLit", &sh345, rt.RuleRec, 0, 58, 0},
 	{"goPrimary", nil, rt.RuleMemo | rt.RuleRec, 76, 0, 0},
 	{"goEnd", &sh536, rt.RuleMemo, 77, 0, 0},
-	{"hexpr", &sh346, rt.RuleMemo | rt.RuleRec, 78, 27, 0},
+	{"hexpr", &sh345, rt.RuleMemo | rt.RuleRec, 78, 27, 0},
 	{"hexprList", &sh57, rt.RuleMemo | rt.RuleRec, 79, 8, 0},
 	{"horExpr", &sh57, rt.RuleRec, 0, 59, 0},
 	{"handExpr", &sh57, rt.RuleMemo | rt.RuleRec, 80, 59, 0},
 	{"hcmpExpr", &sh57, rt.RuleMemo | rt.RuleRec, 81, 59, 0},
 	{"haddExpr", &sh57, rt.RuleMemo | rt.RuleRec, 82, 59, 0},
 	{"hmulExpr", &sh57, rt.RuleMemo | rt.RuleRec, 83, 59, 0},
-	{"hunaryExpr", &sh346, rt.RuleMemo | rt.RuleRec, 84, 18, 0},
+	{"hunaryExpr", &sh345, rt.RuleMemo | rt.RuleRec, 84, 18, 0},
 	{"hrecvExpr", &sh57, rt.RuleRec, 0, 27, 0},
 	{"hunaryOpExpr", &sh57, rt.RuleRec, 0, 60, 0},
 	{"hstarExpr", &sh57, rt.RuleRec, 0, 27, 0},
-	{"hprimaryExpr", &sh346, rt.RuleRec, 0, 61, 0},
+	{"hprimaryExpr", &sh345, rt.RuleRec, 0, 61, 0},
 	{"hoperatorsExpr", nil, rt.RuleRec, 0, 0, 0},
 	{"hoperand", &sh57, rt.RuleMemo | rt.RuleRec, 85, 61, 0},
 	{"compositeLitH", &sh57, rt.RuleRec, 0, 63, 0},
@@ -24474,7 +24474,7 @@ func s310(p *rt.TParser) (any, bool) {
 			x71 = p.Pos
 			if p.Pos+3 <= len(p.Src) && p.Src[p.Pos:p.Pos+3] == "�" {
 				p.Pos += 3
-			} else if _, ok = p.Parser.MatchLiteralReplacement(lit345, "�", 104, false); !ok {
+			} else if _, ok = p.Parser.MatchLiteralReplacement(lit346, "�", 104, false); !ok {
 				goto L69
 			}
 			v72 = p.NewMatchOrdinary(x71, p.Pos, p.LiteralText(x71, "�"), false)
@@ -24916,7 +24916,7 @@ func s310(p *rt.TParser) (any, bool) {
 			x152 = p.Pos
 			if p.Pos+3 <= len(p.Src) && p.Src[p.Pos:p.Pos+3] == "�" {
 				p.Pos += 3
-			} else if _, ok = p.Parser.MatchLiteralReplacement(lit345, "�", 104, false); !ok {
+			} else if _, ok = p.Parser.MatchLiteralReplacement(lit346, "�", 104, false); !ok {
 				goto L150
 			}
 			v153 = p.NewMatchOrdinary(x152, p.Pos, p.LiteralText(x152, "�"), false)
@@ -25500,7 +25500,7 @@ func s310(p *rt.TParser) (any, bool) {
 			x215 = p.Pos
 			if p.Pos+3 <= len(p.Src) && p.Src[p.Pos:p.Pos+3] == "�" {
 				p.Pos += 3
-			} else if _, ok = p.Parser.MatchLiteralReplacement(lit345, "�", 104, false); !ok {
+			} else if _, ok = p.Parser.MatchLiteralReplacement(lit346, "�", 104, false); !ok {
 				goto L213
 			}
 			v216 = p.NewMatchOrdinary(x215, p.Pos, p.LiteralText(x215, "�"), false)
@@ -25929,7 +25929,7 @@ func s310(p *rt.TParser) (any, bool) {
 			x263 = p.Pos
 			if p.Pos+3 <= len(p.Src) && p.Src[p.Pos:p.Pos+3] == "�" {
 				p.Pos += 3
-			} else if _, ok = p.Parser.MatchLiteralReplacement(lit345, "�", 104, false); !ok {
+			} else if _, ok = p.Parser.MatchLiteralReplacement(lit346, "�", 104, false); !ok {
 				goto L261
 			}
 			v264 = p.NewMatchOrdinary(x263, p.Pos, p.LiteralText(x263, "�"), false)
@@ -26336,7 +26336,7 @@ func s310(p *rt.TParser) (any, bool) {
 			x304 = p.Pos
 			if p.Pos+3 <= len(p.Src) && p.Src[p.Pos:p.Pos+3] == "�" {
 				p.Pos += 3
-			} else if _, ok = p.Parser.MatchLiteralReplacement(lit345, "�", 104, false); !ok {
+			} else if _, ok = p.Parser.MatchLiteralReplacement(lit346, "�", 104, false); !ok {
 				goto L302
 			}
 			v305 = p.NewMatchOrdinary(x304, p.Pos, p.LiteralText(x304, "�"), false)
@@ -26510,7 +26510,7 @@ func s310(p *rt.TParser) (any, bool) {
 			x342 = p.Pos
 			if p.Pos+3 <= len(p.Src) && p.Src[p.Pos:p.Pos+3] == "�" {
 				p.Pos += 3
-			} else if _, ok = p.Parser.MatchLiteralReplacement(lit345, "�", 104, false); !ok {
+			} else if _, ok = p.Parser.MatchLiteralReplacement(lit346, "�", 104, false); !ok {
 				goto L340
 			}
 			v343 = p.NewMatchOrdinary(x342, p.Pos, p.LiteralText(x342, "�"), false)
@@ -26877,7 +26877,7 @@ func s310(p *rt.TParser) (any, bool) {
 			x398 = p.Pos
 			if p.Pos+3 <= len(p.Src) && p.Src[p.Pos:p.Pos+3] == "�" {
 				p.Pos += 3
-			} else if _, ok = p.Parser.MatchLiteralReplacement(lit345, "�", 104, false); !ok {
+			} else if _, ok = p.Parser.MatchLiteralReplacement(lit346, "�", 104, false); !ok {
 				goto L396
 			}
 			v399 = p.NewMatchOrdinary(x398, p.Pos, p.LiteralText(x398, "�"), false)
@@ -27443,7 +27443,7 @@ func s310(p *rt.TParser) (any, bool) {
 			x456 = p.Pos
 			if p.Pos+3 <= len(p.Src) && p.Src[p.Pos:p.Pos+3] == "�" {
 				p.Pos += 3
-			} else if _, ok = p.Parser.MatchLiteralReplacement(lit345, "�", 104, false); !ok {
+			} else if _, ok = p.Parser.MatchLiteralReplacement(lit346, "�", 104, false); !ok {
 				goto L454
 			}
 			v457 = p.NewMatchOrdinary(x456, p.Pos, p.LiteralText(x456, "�"), false)
@@ -27823,7 +27823,7 @@ func s310(p *rt.TParser) (any, bool) {
 			x491 = p.Pos
 			if p.Pos+3 <= len(p.Src) && p.Src[p.Pos:p.Pos+3] == "�" {
 				p.Pos += 3
-			} else if _, ok = p.Parser.MatchLiteralReplacement(lit345, "�", 104, false); !ok {
+			} else if _, ok = p.Parser.MatchLiteralReplacement(lit346, "�", 104, false); !ok {
 				goto L489
 			}
 			v492 = p.NewMatchOrdinary(x491, p.Pos, p.LiteralText(x491, "�"), false)
@@ -28220,7 +28220,7 @@ func s310(p *rt.TParser) (any, bool) {
 			x528 = p.Pos
 			if p.Pos+3 <= len(p.Src) && p.Src[p.Pos:p.Pos+3] == "�" {
 				p.Pos += 3
-			} else if _, ok = p.Parser.MatchLiteralReplacement(lit345, "�", 104, false); !ok {
+			} else if _, ok = p.Parser.MatchLiteralReplacement(lit346, "�", 104, false); !ok {
 				goto L526
 			}
 			v529 = p.NewMatchOrdinary(x528, p.Pos, p.LiteralText(x528, "�"), false)
@@ -28532,7 +28532,7 @@ func s312(p *rt.TParser) (any, bool) {
 			x48 = p.Pos
 			if p.Pos+3 <= len(p.Src) && p.Src[p.Pos:p.Pos+3] == "�" {
 				p.Pos += 3
-			} else if _, ok = p.Parser.MatchLiteralReplacement(lit345, "�", 104, false); !ok {
+			} else if _, ok = p.Parser.MatchLiteralReplacement(lit346, "�", 104, false); !ok {
 				goto L46
 			}
 			v49 = p.NewMatchOrdinary(x48, p.Pos, p.LiteralText(x48, "�"), false)
@@ -28783,7 +28783,7 @@ func s312(p *rt.TParser) (any, bool) {
 			x94 = p.Pos
 			if p.Pos+3 <= len(p.Src) && p.Src[p.Pos:p.Pos+3] == "�" {
 				p.Pos += 3
-			} else if _, ok = p.Parser.MatchLiteralReplacement(lit345, "�", 104, false); !ok {
+			} else if _, ok = p.Parser.MatchLiteralReplacement(lit346, "�", 104, false); !ok {
 				goto L92
 			}
 			v95 = p.NewMatchOrdinary(x94, p.Pos, p.LiteralText(x94, "�"), false)
@@ -29150,7 +29150,7 @@ func s312(p *rt.TParser) (any, bool) {
 			x150 = p.Pos
 			if p.Pos+3 <= len(p.Src) && p.Src[p.Pos:p.Pos+3] == "�" {
 				p.Pos += 3
-			} else if _, ok = p.Parser.MatchLiteralReplacement(lit345, "�", 104, false); !ok {
+			} else if _, ok = p.Parser.MatchLiteralReplacement(lit346, "�", 104, false); !ok {
 				goto L148
 			}
 			v151 = p.NewMatchOrdinary(x150, p.Pos, p.LiteralText(x150, "�"), false)
@@ -29716,7 +29716,7 @@ func s312(p *rt.TParser) (any, bool) {
 			x208 = p.Pos
 			if p.Pos+3 <= len(p.Src) && p.Src[p.Pos:p.Pos+3] == "�" {
 				p.Pos += 3
-			} else if _, ok = p.Parser.MatchLiteralReplacement(lit345, "�", 104, false); !ok {
+			} else if _, ok = p.Parser.MatchLiteralReplacement(lit346, "�", 104, false); !ok {
 				goto L206
 			}
 			v209 = p.NewMatchOrdinary(x208, p.Pos, p.LiteralText(x208, "�"), false)
@@ -30096,7 +30096,7 @@ func s312(p *rt.TParser) (any, bool) {
 			x243 = p.Pos
 			if p.Pos+3 <= len(p.Src) && p.Src[p.Pos:p.Pos+3] == "�" {
 				p.Pos += 3
-			} else if _, ok = p.Parser.MatchLiteralReplacement(lit345, "�", 104, false); !ok {
+			} else if _, ok = p.Parser.MatchLiteralReplacement(lit346, "�", 104, false); !ok {
 				goto L241
 			}
 			v244 = p.NewMatchOrdinary(x243, p.Pos, p.LiteralText(x243, "�"), false)
@@ -30493,7 +30493,7 @@ func s312(p *rt.TParser) (any, bool) {
 			x280 = p.Pos
 			if p.Pos+3 <= len(p.Src) && p.Src[p.Pos:p.Pos+3] == "�" {
 				p.Pos += 3
-			} else if _, ok = p.Parser.MatchLiteralReplacement(lit345, "�", 104, false); !ok {
+			} else if _, ok = p.Parser.MatchLiteralReplacement(lit346, "�", 104, false); !ok {
 				goto L278
 			}
 			v281 = p.NewMatchOrdinary(x280, p.Pos, p.LiteralText(x280, "�"), false)
@@ -34622,7 +34622,7 @@ func i374(p *rt.TParser) (any, bool) {
 	x3 = p.Pos
 	if p.Pos+3 <= len(p.Src) && p.Src[p.Pos:p.Pos+3] == "�" {
 		p.Pos += 3
-	} else if _, ok = p.Parser.MatchLiteralReplacement(lit345, "�", 104, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralReplacement(lit346, "�", 104, false); !ok {
 		goto fail
 	}
 	v4 = p.NewMatchOrdinary(x3, p.Pos, p.LiteralText(x3, "�"), false)
@@ -37049,4 +37049,4 @@ fail:
 
 const _ = types.SXIRSchema_e4e3943e976070af
 
-const _ = rt.Protocol117
+const _ = rt.Protocol123
