@@ -20372,11 +20372,9 @@ fail:
 }
 
 func operatorsParseTypedOfTyped175(p *rt.TParser, r *rt.TRule, min int) (any, bool) {
-	outer := p.TCarry
-	p.TCarry = rt.TOperatorsRuleCarry{}
 	{
 		v, ok := operatorsLevelTypedOfTyped175(p, r, min)
-		p.TCarry = outer
+		p.TSettled, p.CutFailed = rt.TOperatorsRuleAttempt{}, false
 		return v, ok
 	}
 }
@@ -20392,81 +20390,56 @@ func operatorsLevelTypedOfTyped175(p *rt.TParser, r *rt.TRule, min int) (any, bo
 }
 
 func operatorsExprTypedOfTyped175(p *rt.TParser, r *rt.TRule, min int) (any, bool) {
-	var newest int
-	guard := -1
-	if p.AfterEmpty {
-		guard = p.Pos
-	}
-	p.AfterEmpty = false
 	lhs, lstart, ok := operatorsNudTypedOfTyped175(p, r)
 	if !ok {
 		return nil, false
 	}
 	lastNone := -1
 	bound := p.NudBound
+	took := bound != 1073741824
 	for {
-		m0 := p.Mark()
-		start := m0.Pos
-		a, took := p.TakeCarry(newest)
+		start := p.Pos
+		trail := len(p.Trail)
 		if !took {
 			skipTriviaOfTyped175(p, r)
-			a = longestLedOfTyped175(p, r)
-			p.KeepCarry(m0, a, newest)
+			aop, astart, aend, aframe, av := longestLedOfTyped175(p, r)
+			p.TSettled.Op, p.TSettled.Start, p.TSettled.End, p.TSettled.Frame, p.TSettled.V = aop, astart, aend, aframe, av
 		}
-		if a.Op == nil {
-			failed := p.CutFailed
-			p.Reset(m0)
-			if failed {
-				return nil, false
-			}
+		if p.TSettled.Op == nil {
+			p.Pos = start
 			break
 		}
-		op := a.Op
+		op := p.TSettled.Op
 		level := op.Level
 		if level <= min || level > bound || (op.Assoc == "none") && level == lastNone {
-			p.Reset(m0)
+			p.Pos = start
 			break
 		}
-		if start == guard && a.End == start {
-			p.Reset(m0)
-			break
-		}
-		p.Pos = a.End
-		p.Env = a.Env
-		if !a.Errs.None() {
-			p.RecAdd(a.Errs)
-		}
+		astart := p.TSettled.Start
+		aend := p.TSettled.End
+		aframe := p.TSettled.Frame
+		av := p.TSettled.V
+		p.Pos = aend
 		if op.Kind == "postfix" {
+			a := rt.TOperatorsRuleAttempt{Op: op, Frame: aframe, V: av, Start: astart, End: aend}
 			lhs, lstart = p.OperatorsRuleBuild(r, &a, lhs, lstart, nil)
 			lastNone = -1
 			bound = 1073741824
-			if p.Pos == start {
-				break
-			}
+			took = false
 			continue
 		}
 		rmin := level
 		if op.Assoc == "right" {
 			rmin--
 		}
-		if p.TCarry.FailOp == op && p.TCarry.FailMin == rmin {
-			p.Reset(m0)
-			break
-		}
-		p.AfterEmpty = p.Pos == start
-		saved := p.TCarry
 		rhs, rok := operatorsLevelTypedOfTyped175(p, r, rmin)
 		if !rok {
-			p.TCarry = saved
-			p.TCarry.FailOp, p.TCarry.FailMin = op, rmin
-		}
-		if !rok {
-			if a.Cut {
-				return nil, false
-			}
-			p.Reset(m0)
+			p.TSettled, p.CutFailed = rt.TOperatorsRuleAttempt{}, false
+			p.Pos = start
+			p.UndoCaptures(trail)
 			break
 		}
+		a := rt.TOperatorsRuleAttempt{Op: op, Frame: aframe, V: av, Start: astart, End: aend}
 		lhs, lstart = p.OperatorsRuleBuild(r, &a, lhs, lstart, rhs)
 		lastNone = -1
 		if op.Assoc == "none" {
@@ -20477,284 +20450,228 @@ func operatorsExprTypedOfTyped175(p *rt.TParser, r *rt.TRule, min int) (any, boo
 			rbound--
 		}
 		bound = rbound
-		if p.Pos == start {
-			break
-		}
+		took = true
 	}
 	return lhs, true
 }
 
 func operatorsNudTypedOfTyped175(p *rt.TParser, r *rt.TRule) (any, int, bool) {
 	skipTriviaOfTyped175(p, r)
-	m0 := p.Mark()
-	start := m0.Pos
-	a := longestPrefixOfTyped175(p, r)
-	if a.Op != nil {
-		p.Pos = a.End
-		p.Env = a.Env
-		if !a.Errs.None() {
-			p.RecAdd(a.Errs)
-		}
-		rhs, rok := operatorsLevelTypedOfTyped175(p, r, a.Op.Level)
+	start := p.Pos
+	trail := len(p.Trail)
+	aop, astart, aend, aframe, av := longestPrefixOfTyped175(p, r)
+	if aend >= 0 {
+		p.Pos = aend
+		rhs, rok := operatorsLevelTypedOfTyped175(p, r, aop.Level)
 		if rok {
-			p.NudBound = a.Op.Level
+			p.NudBound = aop.Level
+			a := rt.TOperatorsRuleAttempt{Op: aop, Frame: aframe, V: av, Start: astart, End: aend}
 			x, xstart := p.OperatorsRuleBuild(r, &a, nil, 0, rhs)
 			return x, xstart, true
 		}
-		if a.Cut {
-			return nil, 0, false
-		}
-		p.Reset(m0)
-		p.BacktrackCarry(m0.Pos)
-	} else if p.CutFailed {
-		return nil, 0, false
+		p.Pos = start
+		p.UndoCaptures(trail)
 	}
 	{
 		o := r.OperatorsRule.Operands[0]
-		prevFrame := p.Frame
-		prevCut := p.Cut
-		f := p.NewFrame(0)
-		p.Frame = f
-		p.Cut = false
 		v, ok := e658(p)
-		cut := p.Cut
-		p.Frame = prevFrame
-		p.Cut = prevCut
 		if ok {
 			p.NudBound = 1073741824
-			return p.LineResult(r, o, f, v, start), start, true
+			return p.LineResult(r, o, p.NewFrame(0), v, start), start, true
 		}
-		p.Reset(m0)
-		if cut {
-			return nil, 0, false
-		}
+		p.Pos = start
 	}
 	{
 		o := r.OperatorsRule.Operands[1]
-		prevFrame := p.Frame
-		prevCut := p.Cut
-		f := p.NewFrame(0)
-		p.Frame = f
-		p.Cut = false
 		v, ok := e659(p)
-		cut := p.Cut
-		p.Frame = prevFrame
-		p.Cut = prevCut
 		if ok {
 			p.NudBound = 1073741824
-			return p.LineResult(r, o, f, v, start), start, true
+			return p.LineResult(r, o, p.NewFrame(0), v, start), start, true
 		}
-		p.Reset(m0)
-		if cut {
-			return nil, 0, false
-		}
+		p.Pos = start
 	}
 	return nil, 0, false
 }
 
-func longestLedOfTyped175(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
-	var best rt.TOperatorsRuleAttempt
-	var cutFailed bool
-	m0 := p.Mark()
-	start := m0.Pos
+func longestLedOfTyped175(p *rt.TParser, r *rt.TRule) (*rt.TOperatorsRuleOp, int, int, *rt.TCaptureFrame, any) {
+	var aop *rt.TOperatorsRuleOp
+	var aframe *rt.TCaptureFrame
+	var av any
+	start := p.Pos
+	trail := len(p.Trail)
+	aend := -1
 	{
 		op := r.OperatorsRule.Led[0]
 		prevFrame := p.Frame
-		prevCut := p.Cut
 		f := p.NewFrame(1)
 		p.Frame = f
-		p.Cut = false
 		v, ok := e660(p)
-		cut := p.Cut
 		p.Frame = prevFrame
-		p.Cut = prevCut
 		matched := ok
-		if matched && ((best.Op == nil) || p.Pos > best.End) {
-			best = rt.TOperatorsRuleAttempt{Op: op, Frame: f, V: v, Start: start, End: p.Pos, Env: p.Env, Cut: cut, Errs: p.RecSince(m0.Recovered)}
-		}
-		if !matched && cut {
-			cutFailed = true
+		if matched && p.Pos > aend {
+			aop = op
+			aend = p.Pos
+			aframe = f
+			av = v
 		}
 		p.SaveFrame(f)
-		p.Reset(m0)
+		p.Pos = start
+		p.UndoCaptures(trail)
 		copy(f.Vals, p.Saved)
 	}
 	{
 		op := r.OperatorsRule.Led[1]
 		prevFrame := p.Frame
-		prevCut := p.Cut
 		f := p.NewFrame(1)
 		p.Frame = f
-		p.Cut = false
 		v, ok := e661(p)
-		cut := p.Cut
 		p.Frame = prevFrame
-		p.Cut = prevCut
 		matched := ok
-		if matched && ((best.Op == nil) || p.Pos > best.End) {
-			best = rt.TOperatorsRuleAttempt{Op: op, Frame: f, V: v, Start: start, End: p.Pos, Env: p.Env, Cut: cut, Errs: p.RecSince(m0.Recovered)}
-		}
-		if !matched && cut {
-			cutFailed = true
+		if matched && p.Pos > aend {
+			aop = op
+			aend = p.Pos
+			aframe = f
+			av = v
 		}
 		p.SaveFrame(f)
-		p.Reset(m0)
+		p.Pos = start
+		p.UndoCaptures(trail)
 		copy(f.Vals, p.Saved)
 	}
 	{
 		op := r.OperatorsRule.Led[2]
 		prevFrame := p.Frame
-		prevCut := p.Cut
 		f := p.NewFrame(1)
 		p.Frame = f
-		p.Cut = false
 		v, ok := e662(p)
-		cut := p.Cut
 		p.Frame = prevFrame
-		p.Cut = prevCut
 		matched := ok
-		if matched && ((best.Op == nil) || p.Pos > best.End) {
-			best = rt.TOperatorsRuleAttempt{Op: op, Frame: f, V: v, Start: start, End: p.Pos, Env: p.Env, Cut: cut, Errs: p.RecSince(m0.Recovered)}
-		}
-		if !matched && cut {
-			cutFailed = true
+		if matched && p.Pos > aend {
+			aop = op
+			aend = p.Pos
+			aframe = f
+			av = v
 		}
 		p.SaveFrame(f)
-		p.Reset(m0)
+		p.Pos = start
+		p.UndoCaptures(trail)
 		copy(f.Vals, p.Saved)
 	}
 	{
 		op := r.OperatorsRule.Led[3]
 		prevFrame := p.Frame
-		prevCut := p.Cut
 		f := p.NewFrame(1)
 		p.Frame = f
-		p.Cut = false
 		v, ok := e663(p)
-		cut := p.Cut
 		p.Frame = prevFrame
-		p.Cut = prevCut
 		matched := ok
-		if matched && ((best.Op == nil) || p.Pos > best.End) {
-			best = rt.TOperatorsRuleAttempt{Op: op, Frame: f, V: v, Start: start, End: p.Pos, Env: p.Env, Cut: cut, Errs: p.RecSince(m0.Recovered)}
-		}
-		if !matched && cut {
-			cutFailed = true
+		if matched && p.Pos > aend {
+			aop = op
+			aend = p.Pos
+			aframe = f
+			av = v
 		}
 		p.SaveFrame(f)
-		p.Reset(m0)
+		p.Pos = start
+		p.UndoCaptures(trail)
 		copy(f.Vals, p.Saved)
 	}
 	{
 		op := r.OperatorsRule.Led[4]
 		prevFrame := p.Frame
-		prevCut := p.Cut
 		f := p.NewFrame(1)
 		p.Frame = f
-		p.Cut = false
 		v, ok := e664(p)
-		cut := p.Cut
 		p.Frame = prevFrame
-		p.Cut = prevCut
 		matched := ok
-		if matched && ((best.Op == nil) || p.Pos > best.End) {
-			best = rt.TOperatorsRuleAttempt{Op: op, Frame: f, V: v, Start: start, End: p.Pos, Env: p.Env, Cut: cut, Errs: p.RecSince(m0.Recovered)}
-		}
-		if !matched && cut {
-			cutFailed = true
+		if matched && p.Pos > aend {
+			aop = op
+			aend = p.Pos
+			aframe = f
+			av = v
 		}
 		p.SaveFrame(f)
-		p.Reset(m0)
+		p.Pos = start
+		p.UndoCaptures(trail)
 		copy(f.Vals, p.Saved)
 	}
 	{
 		op := r.OperatorsRule.Led[5]
 		prevFrame := p.Frame
-		prevCut := p.Cut
 		f := p.NewFrame(1)
 		p.Frame = f
-		p.Cut = false
 		v, ok := e665(p)
-		cut := p.Cut
 		p.Frame = prevFrame
-		p.Cut = prevCut
 		matched := ok
-		if matched && ((best.Op == nil) || p.Pos > best.End) {
-			best = rt.TOperatorsRuleAttempt{Op: op, Frame: f, V: v, Start: start, End: p.Pos, Env: p.Env, Cut: cut, Errs: p.RecSince(m0.Recovered)}
-		}
-		if !matched && cut {
-			cutFailed = true
+		if matched && p.Pos > aend {
+			aop = op
+			aend = p.Pos
+			aframe = f
+			av = v
 		}
 		p.SaveFrame(f)
-		p.Reset(m0)
+		p.Pos = start
+		p.UndoCaptures(trail)
 		copy(f.Vals, p.Saved)
 	}
 	{
 		op := r.OperatorsRule.Led[6]
 		prevFrame := p.Frame
-		prevCut := p.Cut
 		f := p.NewFrame(1)
 		p.Frame = f
-		p.Cut = false
 		v, ok := e667(p)
-		cut := p.Cut
 		p.Frame = prevFrame
-		p.Cut = prevCut
 		matched := ok
-		if matched && ((best.Op == nil) || p.Pos > best.End) {
-			best = rt.TOperatorsRuleAttempt{Op: op, Frame: f, V: v, Start: start, End: p.Pos, Env: p.Env, Cut: cut, Errs: p.RecSince(m0.Recovered)}
-		}
-		if !matched && cut {
-			cutFailed = true
+		if matched && p.Pos > aend {
+			aop = op
+			aend = p.Pos
+			aframe = f
+			av = v
 		}
 		p.SaveFrame(f)
-		p.Reset(m0)
+		p.Pos = start
+		p.UndoCaptures(trail)
 		copy(f.Vals, p.Saved)
 	}
-	p.CutFailed = cutFailed
-	return best
+	return aop, start, aend, aframe, av
 }
 
-func longestPrefixOfTyped175(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
-	var best rt.TOperatorsRuleAttempt
-	var cutFailed bool
-	m0 := p.Mark()
-	start := m0.Pos
+func longestPrefixOfTyped175(p *rt.TParser, r *rt.TRule) (*rt.TOperatorsRuleOp, int, int, *rt.TCaptureFrame, any) {
+	var aop *rt.TOperatorsRuleOp
+	var aframe *rt.TCaptureFrame
+	var av any
+	start := p.Pos
+	trail := len(p.Trail)
+	aend := -1
 	{
 		op := r.OperatorsRule.Prefix[0]
 		prevFrame := p.Frame
-		prevCut := p.Cut
 		f := p.NewFrame(1)
 		p.Frame = f
-		p.Cut = false
 		v, ok := e666(p)
-		cut := p.Cut
 		p.Frame = prevFrame
-		p.Cut = prevCut
 		matched := ok && !(p.Pos == start)
-		if matched && ((best.Op == nil) || p.Pos > best.End) {
-			best = rt.TOperatorsRuleAttempt{Op: op, Frame: f, V: v, Start: start, End: p.Pos, Env: p.Env, Cut: cut, Errs: p.RecSince(m0.Recovered)}
-		}
-		if !matched && cut {
-			cutFailed = true
+		if matched && p.Pos > aend {
+			aop = op
+			aend = p.Pos
+			aframe = f
+			av = v
 		}
 		p.SaveFrame(f)
-		p.Reset(m0)
+		p.Pos = start
+		p.UndoCaptures(trail)
 		copy(f.Vals, p.Saved)
 	}
-	p.CutFailed = cutFailed
-	return best
+	return aop, start, aend, aframe, av
 }
 
 func skipTriviaOfTyped175(p *rt.TParser, r *rt.TRule) {
-	m := p.Mark()
+	start := p.Pos
 	p.Silent = p.Silent + 1
 	_, ok := e657(p)
 	p.Silent = p.Silent - 1
 	if !ok {
-		p.Reset(m)
-	} else {
-		p.CutRecovered(m.Recovered)
+		p.Pos = start
 	}
 }
 
@@ -21732,11 +21649,9 @@ fail:
 }
 
 func operatorsParseTypedOfTyped187(p *rt.TParser, r *rt.TRule, min int) (any, bool) {
-	outer := p.TCarry
-	p.TCarry = rt.TOperatorsRuleCarry{}
 	{
 		v, ok := operatorsLevelTypedOfTyped187(p, r, min)
-		p.TCarry = outer
+		p.TSettled, p.CutFailed = rt.TOperatorsRuleAttempt{}, false
 		return v, ok
 	}
 }
@@ -21752,81 +21667,56 @@ func operatorsLevelTypedOfTyped187(p *rt.TParser, r *rt.TRule, min int) (any, bo
 }
 
 func operatorsExprTypedOfTyped187(p *rt.TParser, r *rt.TRule, min int) (any, bool) {
-	var newest int
-	guard := -1
-	if p.AfterEmpty {
-		guard = p.Pos
-	}
-	p.AfterEmpty = false
 	lhs, lstart, ok := operatorsNudTypedOfTyped187(p, r)
 	if !ok {
 		return nil, false
 	}
 	lastNone := -1
 	bound := p.NudBound
+	took := bound != 1073741824
 	for {
-		m0 := p.Mark()
-		start := m0.Pos
-		a, took := p.TakeCarry(newest)
+		start := p.Pos
+		trail := len(p.Trail)
 		if !took {
 			skipTriviaOfTyped187(p, r)
-			a = longestLedOfTyped187(p, r)
-			p.KeepCarry(m0, a, newest)
+			aop, astart, aend, aframe, av := longestLedOfTyped187(p, r)
+			p.TSettled.Op, p.TSettled.Start, p.TSettled.End, p.TSettled.Frame, p.TSettled.V = aop, astart, aend, aframe, av
 		}
-		if a.Op == nil {
-			failed := p.CutFailed
-			p.Reset(m0)
-			if failed {
-				return nil, false
-			}
+		if p.TSettled.Op == nil {
+			p.Pos = start
 			break
 		}
-		op := a.Op
+		op := p.TSettled.Op
 		level := op.Level
 		if level <= min || level > bound || (op.Assoc == "none") && level == lastNone {
-			p.Reset(m0)
+			p.Pos = start
 			break
 		}
-		if start == guard && a.End == start {
-			p.Reset(m0)
-			break
-		}
-		p.Pos = a.End
-		p.Env = a.Env
-		if !a.Errs.None() {
-			p.RecAdd(a.Errs)
-		}
+		astart := p.TSettled.Start
+		aend := p.TSettled.End
+		aframe := p.TSettled.Frame
+		av := p.TSettled.V
+		p.Pos = aend
 		if op.Kind == "postfix" {
+			a := rt.TOperatorsRuleAttempt{Op: op, Frame: aframe, V: av, Start: astart, End: aend}
 			lhs, lstart = p.OperatorsRuleBuild(r, &a, lhs, lstart, nil)
 			lastNone = -1
 			bound = 1073741824
-			if p.Pos == start {
-				break
-			}
+			took = false
 			continue
 		}
 		rmin := level
 		if op.Assoc == "right" {
 			rmin--
 		}
-		if p.TCarry.FailOp == op && p.TCarry.FailMin == rmin {
-			p.Reset(m0)
-			break
-		}
-		p.AfterEmpty = p.Pos == start
-		saved := p.TCarry
 		rhs, rok := operatorsLevelTypedOfTyped187(p, r, rmin)
 		if !rok {
-			p.TCarry = saved
-			p.TCarry.FailOp, p.TCarry.FailMin = op, rmin
-		}
-		if !rok {
-			if a.Cut {
-				return nil, false
-			}
-			p.Reset(m0)
+			p.TSettled, p.CutFailed = rt.TOperatorsRuleAttempt{}, false
+			p.Pos = start
+			p.UndoCaptures(trail)
 			break
 		}
+		a := rt.TOperatorsRuleAttempt{Op: op, Frame: aframe, V: av, Start: astart, End: aend}
 		lhs, lstart = p.OperatorsRuleBuild(r, &a, lhs, lstart, rhs)
 		lastNone = -1
 		if op.Assoc == "none" {
@@ -21837,90 +21727,54 @@ func operatorsExprTypedOfTyped187(p *rt.TParser, r *rt.TRule, min int) (any, boo
 			rbound--
 		}
 		bound = rbound
-		if p.Pos == start {
-			break
-		}
+		took = true
 	}
 	return lhs, true
 }
 
 func operatorsNudTypedOfTyped187(p *rt.TParser, r *rt.TRule) (any, int, bool) {
 	skipTriviaOfTyped187(p, r)
-	m0 := p.Mark()
-	start := m0.Pos
-	a := longestPrefixOfTyped187(p, r)
-	if a.Op != nil {
-		p.Pos = a.End
-		p.Env = a.Env
-		if !a.Errs.None() {
-			p.RecAdd(a.Errs)
-		}
-		rhs, rok := operatorsLevelTypedOfTyped187(p, r, a.Op.Level)
-		if rok {
-			p.NudBound = a.Op.Level
-			x, xstart := p.OperatorsRuleBuild(r, &a, nil, 0, rhs)
-			return x, xstart, true
-		}
-		if a.Cut {
-			return nil, 0, false
-		}
-		p.Reset(m0)
-		p.BacktrackCarry(m0.Pos)
-	} else if p.CutFailed {
-		return nil, 0, false
-	}
+	start := p.Pos
 	{
 		o := r.OperatorsRule.Operands[0]
-		prevFrame := p.Frame
-		prevCut := p.Cut
-		f := p.NewFrame(0)
-		p.Frame = f
-		p.Cut = false
 		v, ok := e668(p)
-		cut := p.Cut
-		p.Frame = prevFrame
-		p.Cut = prevCut
 		if ok {
 			p.NudBound = 1073741824
-			return p.LineResult(r, o, f, v, start), start, true
+			return p.LineResult(r, o, p.NewFrame(0), v, start), start, true
 		}
-		p.Reset(m0)
-		if cut {
-			return nil, 0, false
-		}
+		p.Pos = start
 	}
 	return nil, 0, false
 }
 
-func longestLedOfTyped187(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
-	var best rt.TOperatorsRuleAttempt
-	var cutFailed bool
+func longestLedOfTyped187(p *rt.TParser, r *rt.TRule) (*rt.TOperatorsRuleOp, int, int, *rt.TCaptureFrame, any) {
+	var aop *rt.TOperatorsRuleOp
+	var aframe *rt.TCaptureFrame
+	var av any
 	var k int
 	var row uint64
-	m0 := p.Mark()
-	start := m0.Pos
+	start := p.Pos
+	trail := len(p.Trail)
+	aend := -1
 	{
 		op := r.OperatorsRule.Led[0]
 		row = p.OperatorsRuleRow(r.OperatorsRule.LedTable)
 		if row&0x1 != 0 {
 			prevFrame := p.Frame
-			prevCut := p.Cut
 			f := p.NewFrame(1)
 			p.Frame = f
-			p.Cut = false
 			v, ok := e669(p)
-			cut := p.Cut
 			p.Frame = prevFrame
-			p.Cut = prevCut
 			matched := ok && !(p.Pos == start)
-			if matched && ((best.Op == nil) || p.Pos > best.End) {
-				best = rt.TOperatorsRuleAttempt{Op: op, Frame: f, V: v, Start: start, End: p.Pos, Env: p.Env, Cut: cut, Errs: p.RecSince(m0.Recovered)}
-			}
-			if !matched && cut {
-				cutFailed = true
+			if matched && p.Pos > aend {
+				aop = op
+				aend = p.Pos
+				aframe = f
+				av = v
 			}
 			p.SaveFrame(f)
-			p.Reset(m0)
+			p.Pos = start
+			p.UndoCaptures(trail)
 			copy(f.Vals, p.Saved)
 		} else {
 			for k = 0; k < len(op.Skip); k++ {
@@ -21931,91 +21785,70 @@ func longestLedOfTyped187(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
 	{
 		op := r.OperatorsRule.Led[1]
 		prevFrame := p.Frame
-		prevCut := p.Cut
 		f := p.NewFrame(1)
 		p.Frame = f
-		p.Cut = false
 		v, ok := e670(p)
-		cut := p.Cut
 		p.Frame = prevFrame
-		p.Cut = prevCut
 		matched := ok && !(p.Pos == start)
-		if matched && ((best.Op == nil) || p.Pos > best.End) {
-			best = rt.TOperatorsRuleAttempt{Op: op, Frame: f, V: v, Start: start, End: p.Pos, Env: p.Env, Cut: cut, Errs: p.RecSince(m0.Recovered)}
-		}
-		if !matched && cut {
-			cutFailed = true
+		if matched && p.Pos > aend {
+			aop = op
+			aend = p.Pos
+			aframe = f
+			av = v
 		}
 		p.SaveFrame(f)
-		p.Reset(m0)
+		p.Pos = start
+		p.UndoCaptures(trail)
 		copy(f.Vals, p.Saved)
 	}
 	{
 		op := r.OperatorsRule.Led[2]
 		prevFrame := p.Frame
-		prevCut := p.Cut
 		f := p.NewFrame(1)
 		p.Frame = f
-		p.Cut = false
 		v, ok := e671(p)
-		cut := p.Cut
 		p.Frame = prevFrame
-		p.Cut = prevCut
 		matched := ok && !(p.Pos == start)
-		if matched && ((best.Op == nil) || p.Pos > best.End) {
-			best = rt.TOperatorsRuleAttempt{Op: op, Frame: f, V: v, Start: start, End: p.Pos, Env: p.Env, Cut: cut, Errs: p.RecSince(m0.Recovered)}
-		}
-		if !matched && cut {
-			cutFailed = true
+		if matched && p.Pos > aend {
+			aop = op
+			aend = p.Pos
+			aframe = f
+			av = v
 		}
 		p.SaveFrame(f)
-		p.Reset(m0)
+		p.Pos = start
+		p.UndoCaptures(trail)
 		copy(f.Vals, p.Saved)
 	}
 	{
 		op := r.OperatorsRule.Led[3]
 		prevFrame := p.Frame
-		prevCut := p.Cut
 		f := p.NewFrame(1)
 		p.Frame = f
-		p.Cut = false
 		v, ok := e672(p)
-		cut := p.Cut
 		p.Frame = prevFrame
-		p.Cut = prevCut
 		matched := ok && !(p.Pos == start)
-		if matched && ((best.Op == nil) || p.Pos > best.End) {
-			best = rt.TOperatorsRuleAttempt{Op: op, Frame: f, V: v, Start: start, End: p.Pos, Env: p.Env, Cut: cut, Errs: p.RecSince(m0.Recovered)}
-		}
-		if !matched && cut {
-			cutFailed = true
+		if matched && p.Pos > aend {
+			aop = op
+			aend = p.Pos
+			aframe = f
+			av = v
 		}
 		p.SaveFrame(f)
-		p.Reset(m0)
+		p.Pos = start
+		p.UndoCaptures(trail)
 		copy(f.Vals, p.Saved)
 	}
-	p.CutFailed = cutFailed
-	return best
-}
-
-func longestPrefixOfTyped187(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
-	var best rt.TOperatorsRuleAttempt
-	var cutFailed bool
-	m0 := p.Mark()
-	_ = m0.Pos
-	p.CutFailed = cutFailed
-	return best
+	return aop, start, aend, aframe, av
 }
 
 func skipTriviaOfTyped187(p *rt.TParser, r *rt.TRule) {
-	m := p.Mark()
+	start := p.Pos
 	p.Silent = p.Silent + 1
 	_, ok := e657(p)
 	p.Silent = p.Silent - 1
 	if !ok {
-		p.Reset(m)
-	} else {
-		p.CutRecovered(m.Recovered)
+		p.Pos = start
 	}
 }
 
@@ -28054,11 +27887,9 @@ fail:
 }
 
 func operatorsParseTypedOfTyped239(p *rt.TParser, r *rt.TRule, min int) (any, bool) {
-	outer := p.TCarry
-	p.TCarry = rt.TOperatorsRuleCarry{}
 	{
 		v, ok := operatorsLevelTypedOfTyped239(p, r, min)
-		p.TCarry = outer
+		p.TSettled, p.CutFailed = rt.TOperatorsRuleAttempt{}, false
 		return v, ok
 	}
 }
@@ -28074,81 +27905,56 @@ func operatorsLevelTypedOfTyped239(p *rt.TParser, r *rt.TRule, min int) (any, bo
 }
 
 func operatorsExprTypedOfTyped239(p *rt.TParser, r *rt.TRule, min int) (any, bool) {
-	var newest int
-	guard := -1
-	if p.AfterEmpty {
-		guard = p.Pos
-	}
-	p.AfterEmpty = false
 	lhs, lstart, ok := operatorsNudTypedOfTyped239(p, r)
 	if !ok {
 		return nil, false
 	}
 	lastNone := -1
 	bound := p.NudBound
+	took := bound != 1073741824
 	for {
-		m0 := p.Mark()
-		start := m0.Pos
-		a, took := p.TakeCarry(newest)
+		start := p.Pos
+		trail := len(p.Trail)
 		if !took {
 			skipTriviaOfTyped239(p, r)
-			a = longestLedOfTyped239(p, r)
-			p.KeepCarry(m0, a, newest)
+			aop, astart, aend, aframe, av := longestLedOfTyped239(p, r)
+			p.TSettled.Op, p.TSettled.Start, p.TSettled.End, p.TSettled.Frame, p.TSettled.V = aop, astart, aend, aframe, av
 		}
-		if a.Op == nil {
-			failed := p.CutFailed
-			p.Reset(m0)
-			if failed {
-				return nil, false
-			}
+		if p.TSettled.Op == nil {
+			p.Pos = start
 			break
 		}
-		op := a.Op
+		op := p.TSettled.Op
 		level := op.Level
 		if level <= min || level > bound || (op.Assoc == "none") && level == lastNone {
-			p.Reset(m0)
+			p.Pos = start
 			break
 		}
-		if start == guard && a.End == start {
-			p.Reset(m0)
-			break
-		}
-		p.Pos = a.End
-		p.Env = a.Env
-		if !a.Errs.None() {
-			p.RecAdd(a.Errs)
-		}
+		astart := p.TSettled.Start
+		aend := p.TSettled.End
+		aframe := p.TSettled.Frame
+		av := p.TSettled.V
+		p.Pos = aend
 		if op.Kind == "postfix" {
+			a := rt.TOperatorsRuleAttempt{Op: op, Frame: aframe, V: av, Start: astart, End: aend}
 			lhs, lstart = p.OperatorsRuleBuild(r, &a, lhs, lstart, nil)
 			lastNone = -1
 			bound = 1073741824
-			if p.Pos == start {
-				break
-			}
+			took = false
 			continue
 		}
 		rmin := level
 		if op.Assoc == "right" {
 			rmin--
 		}
-		if p.TCarry.FailOp == op && p.TCarry.FailMin == rmin {
-			p.Reset(m0)
-			break
-		}
-		p.AfterEmpty = p.Pos == start
-		saved := p.TCarry
 		rhs, rok := operatorsLevelTypedOfTyped239(p, r, rmin)
 		if !rok {
-			p.TCarry = saved
-			p.TCarry.FailOp, p.TCarry.FailMin = op, rmin
-		}
-		if !rok {
-			if a.Cut {
-				return nil, false
-			}
-			p.Reset(m0)
+			p.TSettled, p.CutFailed = rt.TOperatorsRuleAttempt{}, false
+			p.Pos = start
+			p.UndoCaptures(trail)
 			break
 		}
+		a := rt.TOperatorsRuleAttempt{Op: op, Frame: aframe, V: av, Start: astart, End: aend}
 		lhs, lstart = p.OperatorsRuleBuild(r, &a, lhs, lstart, rhs)
 		lastNone = -1
 		if op.Assoc == "none" {
@@ -28159,90 +27965,60 @@ func operatorsExprTypedOfTyped239(p *rt.TParser, r *rt.TRule, min int) (any, boo
 			rbound--
 		}
 		bound = rbound
-		if p.Pos == start {
-			break
-		}
+		took = true
 	}
 	return lhs, true
 }
 
 func operatorsNudTypedOfTyped239(p *rt.TParser, r *rt.TRule) (any, int, bool) {
 	skipTriviaOfTyped239(p, r)
-	m0 := p.Mark()
-	start := m0.Pos
-	a := longestPrefixOfTyped239(p, r)
-	if a.Op != nil {
-		p.Pos = a.End
-		p.Env = a.Env
-		if !a.Errs.None() {
-			p.RecAdd(a.Errs)
-		}
-		rhs, rok := operatorsLevelTypedOfTyped239(p, r, a.Op.Level)
-		if rok {
-			p.NudBound = a.Op.Level
-			x, xstart := p.OperatorsRuleBuild(r, &a, nil, 0, rhs)
-			return x, xstart, true
-		}
-		if a.Cut {
-			return nil, 0, false
-		}
-		p.Reset(m0)
-		p.BacktrackCarry(m0.Pos)
-	} else if p.CutFailed {
-		return nil, 0, false
-	}
+	start := p.Pos
+	trail := len(p.Trail)
 	{
 		o := r.OperatorsRule.Operands[0]
 		prevFrame := p.Frame
-		prevCut := p.Cut
 		f := p.NewFrame(1)
 		p.Frame = f
-		p.Cut = false
 		v, ok := e673(p)
-		cut := p.Cut
 		p.Frame = prevFrame
-		p.Cut = prevCut
 		if ok {
 			p.NudBound = 1073741824
 			return p.LineResult(r, o, f, v, start), start, true
 		}
-		p.Reset(m0)
-		if cut {
-			return nil, 0, false
-		}
+		p.Pos = start
+		p.UndoCaptures(trail)
 	}
 	return nil, 0, false
 }
 
-func longestLedOfTyped239(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
-	var best rt.TOperatorsRuleAttempt
-	var cutFailed bool
+func longestLedOfTyped239(p *rt.TParser, r *rt.TRule) (*rt.TOperatorsRuleOp, int, int, *rt.TCaptureFrame, any) {
+	var aop *rt.TOperatorsRuleOp
+	var aframe *rt.TCaptureFrame
+	var av any
 	var k int
 	var row uint64
-	m0 := p.Mark()
-	start := m0.Pos
+	start := p.Pos
+	trail := len(p.Trail)
+	aend := -1
 	{
 		op := r.OperatorsRule.Led[0]
 		row = p.OperatorsRuleRow(r.OperatorsRule.LedTable)
 		if row&0x1 != 0 {
 			prevFrame := p.Frame
-			prevCut := p.Cut
 			f := p.NewFrame(1)
 			p.Frame = f
-			p.Cut = false
 			v, ok := e674(p)
-			cut := p.Cut
 			p.Frame = prevFrame
-			p.Cut = prevCut
 			matched := ok && !(p.Pos == start)
-			if matched && ((best.Op == nil) || p.Pos > best.End) {
-				best = rt.TOperatorsRuleAttempt{Op: op, Frame: f, V: v, Start: start, End: p.Pos, Env: p.Env, Cut: cut, Errs: p.RecSince(m0.Recovered)}
-			}
-			if !matched && cut {
-				cutFailed = true
+			if matched && p.Pos > aend {
+				aop = op
+				aend = p.Pos
+				aframe = f
+				av = v
 			}
 			p.SaveFrame(f)
-			p.Reset(m0)
+			p.Pos = start
+			p.UndoCaptures(trail)
 			copy(f.Vals, p.Saved)
 		} else {
 			for k = 0; k < len(op.Skip); k++ {
@@ -28253,91 +28029,70 @@ func longestLedOfTyped239(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
 	{
 		op := r.OperatorsRule.Led[1]
 		prevFrame := p.Frame
-		prevCut := p.Cut
 		f := p.NewFrame(1)
 		p.Frame = f
-		p.Cut = false
 		v, ok := e675(p)
-		cut := p.Cut
 		p.Frame = prevFrame
-		p.Cut = prevCut
 		matched := ok && !(p.Pos == start)
-		if matched && ((best.Op == nil) || p.Pos > best.End) {
-			best = rt.TOperatorsRuleAttempt{Op: op, Frame: f, V: v, Start: start, End: p.Pos, Env: p.Env, Cut: cut, Errs: p.RecSince(m0.Recovered)}
-		}
-		if !matched && cut {
-			cutFailed = true
+		if matched && p.Pos > aend {
+			aop = op
+			aend = p.Pos
+			aframe = f
+			av = v
 		}
 		p.SaveFrame(f)
-		p.Reset(m0)
+		p.Pos = start
+		p.UndoCaptures(trail)
 		copy(f.Vals, p.Saved)
 	}
 	{
 		op := r.OperatorsRule.Led[2]
 		prevFrame := p.Frame
-		prevCut := p.Cut
 		f := p.NewFrame(1)
 		p.Frame = f
-		p.Cut = false
 		v, ok := e676(p)
-		cut := p.Cut
 		p.Frame = prevFrame
-		p.Cut = prevCut
 		matched := ok && !(p.Pos == start)
-		if matched && ((best.Op == nil) || p.Pos > best.End) {
-			best = rt.TOperatorsRuleAttempt{Op: op, Frame: f, V: v, Start: start, End: p.Pos, Env: p.Env, Cut: cut, Errs: p.RecSince(m0.Recovered)}
-		}
-		if !matched && cut {
-			cutFailed = true
+		if matched && p.Pos > aend {
+			aop = op
+			aend = p.Pos
+			aframe = f
+			av = v
 		}
 		p.SaveFrame(f)
-		p.Reset(m0)
+		p.Pos = start
+		p.UndoCaptures(trail)
 		copy(f.Vals, p.Saved)
 	}
 	{
 		op := r.OperatorsRule.Led[3]
 		prevFrame := p.Frame
-		prevCut := p.Cut
 		f := p.NewFrame(1)
 		p.Frame = f
-		p.Cut = false
 		v, ok := e677(p)
-		cut := p.Cut
 		p.Frame = prevFrame
-		p.Cut = prevCut
 		matched := ok && !(p.Pos == start)
-		if matched && ((best.Op == nil) || p.Pos > best.End) {
-			best = rt.TOperatorsRuleAttempt{Op: op, Frame: f, V: v, Start: start, End: p.Pos, Env: p.Env, Cut: cut, Errs: p.RecSince(m0.Recovered)}
-		}
-		if !matched && cut {
-			cutFailed = true
+		if matched && p.Pos > aend {
+			aop = op
+			aend = p.Pos
+			aframe = f
+			av = v
 		}
 		p.SaveFrame(f)
-		p.Reset(m0)
+		p.Pos = start
+		p.UndoCaptures(trail)
 		copy(f.Vals, p.Saved)
 	}
-	p.CutFailed = cutFailed
-	return best
-}
-
-func longestPrefixOfTyped239(p *rt.TParser, r *rt.TRule) rt.TOperatorsRuleAttempt {
-	var best rt.TOperatorsRuleAttempt
-	var cutFailed bool
-	m0 := p.Mark()
-	_ = m0.Pos
-	p.CutFailed = cutFailed
-	return best
+	return aop, start, aend, aframe, av
 }
 
 func skipTriviaOfTyped239(p *rt.TParser, r *rt.TRule) {
-	m := p.Mark()
+	start := p.Pos
 	p.Silent = p.Silent + 1
 	_, ok := e657(p)
 	p.Silent = p.Silent - 1
 	if !ok {
-		p.Reset(m)
-	} else {
-		p.CutRecovered(m.Recovered)
+		p.Pos = start
 	}
 }
 
@@ -39428,4 +39183,4 @@ fail:
 
 const _ = types.SXIRSchema_3b929e076e1bb2bd
 
-const _ = rt.Protocol123
+const _ = rt.Protocol124
