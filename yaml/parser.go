@@ -560,76 +560,75 @@ func ParseRuleValue(name, input string, opts ...sxirruntime.ParseOption) (any, e
 	}
 }
 
-var sh2 = rt.Shaper{Elems: false, K: 1, Mode: 1, Tuple: false, Shared: false, Own: false}
-var sh4 = rt.Shaper{Elems: true, K: 1, Mode: 2, Tuple: true, Shared: false, Own: false}
-var scope3 = []string{"d"}
-var lit6 = []rune("---")
-var lit8 = []rune("...")
-var lit17 = []rune("%")
-var lit20 = []rune("YAML")
-var lit22 = []rune(".")
-var lit25 = []rune("TAG")
-var lit28 = []rune("!")
-var lit31 = []rune("#")
-var scope30 = []string{"p"}
-var lit36 = []rune("!<")
-var lit37 = []rune(">")
-var lit39 = []rune("&")
-var lit41 = []rune("*")
-var lit54 = []rune(" ")
-var lit55 = []rune("-")
-var scope57 = []string{"e"}
-var scope62 = []string{"e"}
-var scope64 = []string{"e"}
-var scope66 = []string{"e"}
-var lit70 = []rune("?")
-var lit72 = []rune(":")
-var lit79 = []rune("|")
-var lit80 = []rune("1")
-var lit81 = []rune("2")
-var lit82 = []rune("3")
-var lit83 = []rune("4")
-var lit84 = []rune("5")
-var lit85 = []rune("6")
-var lit86 = []rune("7")
-var lit87 = []rune("8")
-var lit88 = []rune("9")
-var scope89 = []string{"e"}
-var sh90 = rt.Shaper{Elems: true, K: 0, Mode: 0, Tuple: true, Shared: false, Own: false}
-var scope91 = []string{"e"}
-var sh92 = rt.Shaper{Elems: true, K: 6, Mode: 2, Tuple: true, Shared: false, Own: false}
-var scope93 = []string{"f", "c1", "s", "c2"}
-var sh96 = rt.Shaper{Elems: true, K: 2, Mode: 2, Tuple: true, Shared: false, Own: false}
-var sh97 = rt.Shaper{Elems: false, K: 0, Mode: 0, Tuple: true, Shared: false, Own: false}
-var sh98 = rt.Shaper{Elems: true, K: 3, Mode: 2, Tuple: true, Shared: false, Own: false}
-var lit109 = []rune("[")
-var lit110 = []rune("]")
-var lit113 = []rune(",")
-var scope112 = []string{"e"}
-var lit116 = []rune("{")
-var lit117 = []rune("}")
-var scope119 = []string{"e"}
-var sh144 = rt.Shaper{Elems: false, K: 0, Mode: 0, Tuple: true, Shared: false, Own: true}
-var lit148 = []rune("\r\n")
-var lit149 = []rune("\r")
-var lit150 = []rune("\n")
-var lit154 = []rune("\ufeff")
-var lit158 = []rune("!!")
-var lit171 = []rune("\"")
-var lit174 = []rune("'")
-var lit176 = []rune("''")
-var lit182 = []rune("\\")
-var lit183 = []rune("x")
-var lit184 = []rune("u")
-var lit185 = []rune("U")
-var sh191 = rt.Shaper{Elems: false, K: 1, Mode: 1, Tuple: false, Shared: false, Own: true}
-var sh192 = rt.Shaper{Elems: true, K: 2, Mode: 2, Tuple: true, Shared: false, Own: true}
-var sh193 = rt.Shaper{Elems: true, K: 4, Mode: 2, Tuple: true, Shared: false, Own: false}
-var sh194 = rt.Shaper{Elems: true, K: 5, Mode: 2, Tuple: true, Shared: false, Own: false}
-var sh195 = rt.Shaper{Elems: false, K: 1, Mode: 1, Tuple: true, Shared: false, Own: false}
-var sh196 = rt.Shaper{Elems: true, K: 1, Mode: 2, Tuple: true, Shared: false, Own: true}
-var sh197 = rt.Shaper{Elems: true, K: 4, Mode: 2, Tuple: true, Shared: false, Own: true}
-var sh198 = rt.Shaper{Elems: true, K: 3, Mode: 2, Tuple: true, Shared: false, Own: true}
+var sh3 = rt.Shaper{Elems: true, K: 1, Mode: 2, Tuple: true, Shared: false, Own: false}
+var scope2 = []string{"d"}
+var lit5 = []rune("---")
+var lit7 = []rune("...")
+var lit16 = []rune("%")
+var lit19 = []rune("YAML")
+var lit21 = []rune(".")
+var lit24 = []rune("TAG")
+var lit27 = []rune("!")
+var lit30 = []rune("#")
+var scope29 = []string{"p"}
+var lit35 = []rune("!<")
+var lit36 = []rune(">")
+var lit38 = []rune("&")
+var lit40 = []rune("*")
+var lit53 = []rune(" ")
+var lit54 = []rune("-")
+var scope56 = []string{"e"}
+var scope61 = []string{"e"}
+var scope63 = []string{"e"}
+var scope65 = []string{"e"}
+var lit69 = []rune("?")
+var lit71 = []rune(":")
+var lit78 = []rune("|")
+var lit79 = []rune("1")
+var lit80 = []rune("2")
+var lit81 = []rune("3")
+var lit82 = []rune("4")
+var lit83 = []rune("5")
+var lit84 = []rune("6")
+var lit85 = []rune("7")
+var lit86 = []rune("8")
+var lit87 = []rune("9")
+var scope88 = []string{"e"}
+var sh89 = rt.Shaper{Elems: true, K: 0, Mode: 0, Tuple: true, Shared: false, Own: false}
+var scope90 = []string{"e"}
+var sh91 = rt.Shaper{Elems: true, K: 6, Mode: 2, Tuple: true, Shared: false, Own: false}
+var scope92 = []string{"f", "c1", "s", "c2"}
+var sh95 = rt.Shaper{Elems: false, K: 0, Mode: 0, Tuple: true, Shared: false, Own: false}
+var sh96 = rt.Shaper{Elems: true, K: 3, Mode: 2, Tuple: true, Shared: false, Own: false}
+var lit107 = []rune("[")
+var lit108 = []rune("]")
+var lit111 = []rune(",")
+var scope110 = []string{"e"}
+var lit114 = []rune("{")
+var lit115 = []rune("}")
+var scope117 = []string{"e"}
+var sh142 = rt.Shaper{Elems: false, K: 0, Mode: 0, Tuple: true, Shared: false, Own: true}
+var sh144 = rt.Shaper{Elems: true, K: 2, Mode: 2, Tuple: true, Shared: false, Own: false}
+var lit147 = []rune("\r\n")
+var lit148 = []rune("\r")
+var lit149 = []rune("\n")
+var lit153 = []rune("\ufeff")
+var lit157 = []rune("!!")
+var lit170 = []rune("\"")
+var lit173 = []rune("'")
+var lit175 = []rune("''")
+var lit181 = []rune("\\")
+var lit182 = []rune("x")
+var lit183 = []rune("u")
+var lit184 = []rune("U")
+var sh190 = rt.Shaper{Elems: false, K: 1, Mode: 1, Tuple: false, Shared: false, Own: true}
+var sh191 = rt.Shaper{Elems: true, K: 2, Mode: 2, Tuple: true, Shared: false, Own: true}
+var sh192 = rt.Shaper{Elems: true, K: 4, Mode: 2, Tuple: true, Shared: false, Own: false}
+var sh193 = rt.Shaper{Elems: true, K: 5, Mode: 2, Tuple: true, Shared: false, Own: false}
+var sh194 = rt.Shaper{Elems: false, K: 1, Mode: 1, Tuple: true, Shared: false, Own: false}
+var sh195 = rt.Shaper{Elems: true, K: 1, Mode: 2, Tuple: true, Shared: false, Own: true}
+var sh196 = rt.Shaper{Elems: true, K: 4, Mode: 2, Tuple: true, Shared: false, Own: true}
+var sh197 = rt.Shaper{Elems: true, K: 3, Mode: 2, Tuple: true, Shared: false, Own: true}
 
 type ruleSpec struct {
 	Name  string
@@ -649,192 +648,192 @@ type ruleExtra struct {
 }
 
 var rulesSpec = [...]ruleSpec{
-	{"main", &sh191, 0, 0, 0, 1},
-	{"l_yaml_stream", &sh96, 0, 0, 2, 1},
-	{"l_document_prefix", &sh191, rt.RuleMemo, 1, 0, 0},
-	{"l_document_suffix", &sh192, rt.RuleMemo, 2, 0, 0},
-	{"c_directives_end", &sh191, 0, 0, 0, 0},
-	{"c_document_end", &sh191, 0, 0, 0, 0},
-	{"c_forbidden", &sh192, 0, 0, 0, 0},
-	{"l_any_document", &sh191, rt.RuleMemo, 3, 0, 1},
-	{"l_directive_document", &sh193, 0, 0, 3, 1},
-	{"l_explicit_document", &sh98, rt.RuleMemo, 4, 4, 1},
-	{"explicit_root", &sh191, rt.RuleMemo, 5, 0, 1},
-	{"l_bare_document", &sh96, 0, 0, 5, 1},
-	{"bare_root", &sh4, rt.RuleMemo, 6, 6, 1},
-	{"document_end", &sh97, rt.RuleMemo, 7, 7, 0},
-	{"l_directive", &sh98, 0, 0, 8, 0},
-	{"ns_yaml_directive", &sh98, 0, 0, 9, 0},
-	{"yaml_name", &sh191, 0, 0, 0, 0},
-	{"ns_yaml_version", &sh191, 0, 0, 0, 0},
-	{"ns_tag_directive", &sh194, 0, 0, 10, 0},
-	{"tag_name", &sh191, 0, 0, 0, 0},
-	{"tag_handle", &sh191, 0, 0, 0, 0},
-	{"ns_tag_prefix", &sh191, 0, 0, 0, 0},
-	{"ns_reserved_directive", &sh96, 0, 0, 11, 0},
-	{"ns_directive_name", &sh191, 0, 0, 0, 0},
-	{"ns_directive_parameter", &sh191, 0, 0, 0, 0},
-	{"c_ns_properties", &sh195, rt.RuleMemo, 8, 12, 1},
-	{"c_ns_tag_property", &sh191, rt.RuleMemo, 9, 0, 0},
-	{"c_tag_handle", &sh191, 0, 0, 0, 0},
-	{"c_ns_anchor_property", &sh191, rt.RuleMemo, 10, 0, 0},
-	{"c_ns_alias_node", &sh191, 0, 0, 0, 0},
-	{"ns_anchor_char", &sh191, 0, 0, 0, 0},
-	{"ns_uri_char", &sh191, rt.RuleMemo, 11, 0, 0},
-	{"ns_tag_char", &sh191, rt.RuleMemo, 12, 0, 0},
-	{"ns_hex_digit", &sh191, 0, 0, 0, 0},
-	{"s_l_block_node", &sh195, rt.RuleMemo | rt.RuleRec, 13, 13, 1},
-	{"s_l_flow_in_block", &sh98, rt.RuleMemo, 14, 13, 1},
-	{"flow_out_node", &sh4, 0, 0, 13, 1},
-	{"plain_out_node", &sh195, 0, 0, 14, 15},
-	{"s_l_block_collection", &sh191, rt.RuleMemo | rt.RuleRec, 15, 0, 1},
-	{"block_sequence_node", &sh96, rt.RuleRec, 0, 16, 1},
-	{"block_mapping_node", &sh96, rt.RuleRec, 0, 17, 1},
-	{"block_collection_start", &sh195, 0, 0, 18, 1},
-	{"block_sequence_start", &sh195, 0, 0, 18, 1},
-	{"block_collection_properties", &sh96, rt.RuleMemo, 16, 18, 1},
-	{"block_collection_property", &sh96, rt.RuleMemo, 17, 12, 15},
-	{"seq_space", &sh4, rt.RuleRec, 0, 19, 1},
-	{"l_block_sequence", &sh4, rt.RuleRec, 0, 20, 1},
-	{"c_l_block_seq_entry", &sh96, rt.RuleMemo | rt.RuleRec, 18, 13, 1},
-	{"s_l_block_indented", &sh191, rt.RuleMemo | rt.RuleRec, 19, 0, 1},
-	{"compact_collection", &sh96, rt.RuleRec, 0, 21, 1},
-	{"ns_l_compact_sequence", &sh96, rt.RuleRec, 0, 2, 1},
-	{"l_block_mapping", &sh4, rt.RuleRec, 0, 20, 1},
-	{"ns_l_compact_mapping", &sh96, rt.RuleRec, 0, 2, 1},
-	{"ns_l_block_map_entry", &sh191, rt.RuleMemo | rt.RuleRec, 20, 0, 1},
-	{"c_l_block_map_explicit_entry", &sh96, rt.RuleRec, 0, 22, 1},
-	{"c_l_block_map_explicit_key", &sh96, rt.RuleRec, 0, 13, 1},
-	{"l_block_map_explicit_value", &sh98, rt.RuleRec, 0, 13, 1},
-	{"ns_l_block_map_implicit_entry", &sh96, rt.RuleRec, 0, 22, 1},
-	{"ns_s_block_map_implicit_key", &sh96, 0, 0, 23, 1},
-	{"plain_key_node", &sh195, 0, 0, 14, 0},
-	{"c_l_block_map_implicit_value", &sh96, rt.RuleRec, 0, 13, 1},
-	{"block_out_node", &sh195, rt.RuleRec, 0, 13, 1},
-	{"s_l_block_scalar", &sh193, rt.RuleMemo, 21, 24, 1},
-	{"s_separate_n1", &sh196, 0, 0, 0, 15},
-	{"block_scalar_properties", &sh96, 0, 0, 18, 1},
-	{"l_block_content", &sh192, 0, 0, 0, 15},
-	{"l_nb_literal_text", &sh197, rt.RuleMemo, 22, 25, 15},
-	{"l_empty_block", &sh192, rt.RuleMemo, 23, 25, 15},
-	{"l_trail_comments", &sh197, 0, 0, 25, 15},
-	{"ns_flow_node", &sh195, rt.RuleMemo | rt.RuleRec, 24, 13, 1},
-	{"ns_flow_yaml_node", &sh191, rt.RuleMemo, 25, 0, 1},
-	{"c_flow_json_node", &sh191, rt.RuleMemo | rt.RuleRec, 26, 0, 1},
-	{"properties_node", &sh4, 0, 0, 18, 1},
-	{"properties_separate", &sh96, rt.RuleMemo, 27, 18, 1},
-	{"e_node", &sh97, 0, 0, 0, 0},
-	{"e_node_comments", &sh96, rt.RuleMemo, 28, 13, 0},
-	{"c_flow_sequence", &sh194, rt.RuleRec, 0, 26, 1},
-	{"ns_s_flow_seq_entries", &sh96, rt.RuleRec, 0, 2, 1},
-	{"ns_flow_seq_entry", &sh191, rt.RuleMemo | rt.RuleRec, 29, 0, 1},
-	{"c_flow_mapping", &sh194, rt.RuleRec, 0, 26, 1},
-	{"ns_s_flow_map_entries", &sh96, rt.RuleRec, 0, 2, 1},
-	{"ns_flow_map_entry", &sh191, rt.RuleMemo | rt.RuleRec, 30, 0, 1},
-	{"flow_map_explicit", &sh98, rt.RuleMemo | rt.RuleRec, 31, 27, 1},
-	{"ns_flow_map_explicit_entry", &sh191, rt.RuleRec, 0, 0, 1},
-	{"empty_pair", &sh96, 0, 0, 22, 0},
-	{"ns_flow_map_implicit_entry", &sh191, rt.RuleMemo | rt.RuleRec, 32, 0, 1},
-	{"ns_flow_map_yaml_key_entry", &sh96, rt.RuleRec, 0, 22, 1},
-	{"separate_value", &sh96, rt.RuleRec, 0, 13, 1},
-	{"c_ns_flow_map_empty_key_entry", &sh96, rt.RuleMemo | rt.RuleRec, 33, 22, 1},
-	{"c_ns_flow_map_separate_value", &sh96, rt.RuleMemo | rt.RuleRec, 34, 13, 1},
-	{"separated_flow_node", &sh96, rt.RuleRec, 0, 13, 1},
-	{"c_ns_flow_map_json_key_entry", &sh96, rt.RuleRec, 0, 22, 1},
-	{"adjacent_value", &sh96, rt.RuleRec, 0, 13, 1},
-	{"c_ns_flow_map_adjacent_value", &sh96, rt.RuleMemo | rt.RuleRec, 35, 13, 1},
-	{"optionally_separated_flow_node", &sh96, rt.RuleRec, 0, 13, 1},
-	{"ns_flow_pair", &sh195, rt.RuleRec, 0, 27, 1},
-	{"ns_flow_pair_entry", &sh191, rt.RuleRec, 0, 0, 1},
-	{"ns_flow_pair_yaml_key_entry", &sh96, rt.RuleRec, 0, 22, 1},
-	{"flow_pair_yaml_key", &sh96, 0, 0, 23, 1},
-	{"c_ns_flow_pair_json_key_entry", &sh96, rt.RuleRec, 0, 22, 1},
-	{"flow_pair_json_key", &sh96, rt.RuleRec, 0, 23, 1},
-	{"plain_node", &sh96, 0, 0, 28, 1},
-	{"ns_plain", &sh191, 0, 0, 0, 1},
-	{"ns_plain_safe", &sh191, 0, 0, 0, 29},
-	{"ns_plain_safe_in", &sh191, 0, 0, 0, 0},
-	{"ns_plain_one_out", &sh192, rt.RuleMemo, 36, 0, 0},
-	{"nb_ns_plain_in_line_out", &sh191, rt.RuleMemo, 37, 0, 0},
-	{"ns_plain_multi_out", &sh192, rt.RuleMemo, 38, 0, 15},
-	{"ns_plain_one_in", &sh192, rt.RuleMemo, 39, 0, 0},
-	{"nb_ns_plain_in_line_in", &sh191, rt.RuleMemo, 40, 0, 0},
-	{"ns_plain_multi_in", &sh192, 0, 0, 0, 15},
-	{"c_double_quoted", &sh96, 0, 0, 28, 1},
-	{"double_quoted", &sh198, 0, 0, 0, 1},
-	{"nb_double_one_line", &sh191, 0, 0, 0, 0},
-	{"c_ns_esc_char", &sh192, rt.RuleMemo, 41, 0, 0},
-	{"nb_double_multi_line", &sh198, 0, 0, 0, 15},
-	{"nb_ns_double_in_line", &sh191, rt.RuleMemo, 42, 0, 0},
-	{"ns_double_char", &sh191, rt.RuleMemo, 43, 0, 0},
-	{"s_double_break", &sh191, 0, 0, 0, 15},
-	{"c_single_quoted", &sh96, 0, 0, 28, 1},
-	{"single_quoted", &sh198, 0, 0, 0, 1},
-	{"nb_single_one_line", &sh191, 0, 0, 0, 0},
-	{"nb_single_multi_line", &sh198, 0, 0, 0, 15},
-	{"nb_ns_single_in_line", &sh191, rt.RuleMemo, 44, 0, 0},
-	{"ns_single_char", &sh191, 0, 0, 0, 0},
-	{"s_flow_folded", &sh197, rt.RuleMemo, 45, 0, 15},
-	{"l_empty_flow", &sh198, rt.RuleMemo, 46, 25, 15},
-	{"s_flow_line_prefix", &sh192, 0, 0, 25, 15},
-	{"s_separate", &sh191, rt.RuleMemo, 47, 0, 1},
-	{"s_separate_lines", &sh191, rt.RuleMemo, 48, 0, 15},
-	{"s_separate_in_line", &sh191, 0, 0, 0, 0},
-	{"s_l_comments", &sh191, rt.RuleMemo, 49, 0, 0},
-	{"s_b_comment", &sh192, rt.RuleMemo, 50, 0, 0},
-	{"l_comment", &sh198, rt.RuleMemo, 51, 0, 0},
-	{"c_nb_comment_text", &sh192, 0, 0, 0, 0},
-	{"b_comment", &sh191, 0, 0, 0, 0},
-	{"s_indent", &sh196, 0, 0, 19, 15},
-	{"b_break", &sh191, 0, 0, 0, 0},
-	{"ns_char", &sh191, 0, 0, 0, 0},
-	{"nb_char", &sh191, 0, 0, 0, 0},
-	{"l_document_prefix", &sh191, rt.RuleMemo | rt.RuleNovalue, 52, 0, 0},
-	{"l_document_suffix", &sh192, rt.RuleMemo | rt.RuleNovalue, 53, 0, 0},
-	{"s_l_comments", &sh191, rt.RuleMemo | rt.RuleNovalue, 54, 0, 0},
-	{"s_separate_in_line", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"c_tag_handle", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"ns_uri_char", &sh191, rt.RuleMemo | rt.RuleNovalue, 55, 0, 0},
-	{"ns_tag_char", &sh191, rt.RuleMemo | rt.RuleNovalue, 56, 0, 0},
-	{"ns_char", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"s_separate", &sh191, rt.RuleMemo | rt.RuleNovalue, 57, 0, 1},
-	{"ns_anchor_char", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"s_separate_lines", &sh191, rt.RuleMemo | rt.RuleNovalue, 58, 0, 15},
-	{"b_break", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"ns_plain_multi_out", &sh192, rt.RuleMemo | rt.RuleNovalue, 59, 0, 15},
-	{"s_indent", &sh196, rt.RuleNovalue, 0, 19, 15},
-	{"ns_plain_one_out", &sh192, rt.RuleMemo | rt.RuleNovalue, 60, 0, 0},
-	{"s_separate_n1", &sh196, rt.RuleNovalue, 0, 0, 15},
-	{"s_b_comment", &sh192, rt.RuleMemo | rt.RuleNovalue, 61, 0, 0},
-	{"l_trail_comments", &sh197, rt.RuleNovalue, 0, 25, 15},
-	{"c_forbidden", &sh192, rt.RuleNovalue, 0, 0, 0},
-	{"ns_plain_safe", &sh191, rt.RuleNovalue, 0, 0, 29},
-	{"ns_plain", &sh191, rt.RuleNovalue, 0, 0, 1},
-	{"ns_plain_safe_in", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"double_quoted", &sh198, rt.RuleNovalue, 0, 0, 1},
-	{"ns_double_char", &sh191, rt.RuleMemo | rt.RuleNovalue, 62, 0, 0},
-	{"single_quoted", &sh198, rt.RuleNovalue, 0, 0, 1},
-	{"ns_single_char", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"l_comment", &sh198, rt.RuleMemo | rt.RuleNovalue, 63, 0, 0},
-	{"c_document_end", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"ns_hex_digit", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"s_flow_line_prefix", &sh192, rt.RuleNovalue, 0, 25, 15},
-	{"s_flow_folded", &sh197, rt.RuleMemo | rt.RuleNovalue, 64, 0, 15},
-	{"nb_ns_plain_in_line_out", &sh191, rt.RuleMemo | rt.RuleNovalue, 65, 0, 0},
-	{"c_nb_comment_text", &sh192, rt.RuleNovalue, 0, 0, 0},
-	{"b_comment", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"ns_plain_multi_in", &sh192, rt.RuleNovalue, 0, 0, 15},
-	{"ns_plain_one_in", &sh192, rt.RuleMemo | rt.RuleNovalue, 66, 0, 0},
-	{"nb_double_multi_line", &sh198, rt.RuleNovalue, 0, 0, 15},
-	{"nb_double_one_line", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"c_ns_esc_char", &sh192, rt.RuleMemo | rt.RuleNovalue, 67, 0, 0},
-	{"nb_single_multi_line", &sh198, rt.RuleNovalue, 0, 0, 15},
-	{"nb_single_one_line", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"l_empty_flow", &sh198, rt.RuleMemo | rt.RuleNovalue, 68, 25, 15},
-	{"nb_ns_plain_in_line_in", &sh191, rt.RuleMemo | rt.RuleNovalue, 69, 0, 0},
-	{"nb_ns_double_in_line", &sh191, rt.RuleMemo | rt.RuleNovalue, 70, 0, 0},
-	{"s_double_break", &sh191, rt.RuleNovalue, 0, 0, 15},
-	{"nb_ns_single_in_line", &sh191, rt.RuleMemo | rt.RuleNovalue, 71, 0, 0},
+	{"main", &sh190, 0, 0, 0, 1},
+	{"l_yaml_stream", &sh144, 0, 0, 2, 1},
+	{"l_document_prefix", &sh190, rt.RuleMemo, 1, 0, 0},
+	{"l_document_suffix", &sh191, rt.RuleMemo, 2, 0, 0},
+	{"c_directives_end", &sh190, 0, 0, 0, 0},
+	{"c_document_end", &sh190, 0, 0, 0, 0},
+	{"c_forbidden", &sh191, 0, 0, 0, 0},
+	{"l_any_document", &sh190, rt.RuleMemo, 3, 0, 1},
+	{"l_directive_document", &sh192, 0, 0, 3, 1},
+	{"l_explicit_document", &sh96, rt.RuleMemo, 4, 4, 1},
+	{"explicit_root", &sh190, rt.RuleMemo, 5, 0, 1},
+	{"l_bare_document", &sh144, 0, 0, 5, 1},
+	{"bare_root", &sh3, rt.RuleMemo, 6, 6, 1},
+	{"document_end", &sh95, rt.RuleMemo, 7, 7, 0},
+	{"l_directive", &sh96, 0, 0, 8, 0},
+	{"ns_yaml_directive", &sh96, 0, 0, 9, 0},
+	{"yaml_name", &sh190, 0, 0, 0, 0},
+	{"ns_yaml_version", &sh190, 0, 0, 0, 0},
+	{"ns_tag_directive", &sh193, 0, 0, 10, 0},
+	{"tag_name", &sh190, 0, 0, 0, 0},
+	{"tag_handle", &sh190, 0, 0, 0, 0},
+	{"ns_tag_prefix", &sh190, 0, 0, 0, 0},
+	{"ns_reserved_directive", &sh144, 0, 0, 11, 0},
+	{"ns_directive_name", &sh190, 0, 0, 0, 0},
+	{"ns_directive_parameter", &sh190, 0, 0, 0, 0},
+	{"c_ns_properties", &sh194, rt.RuleMemo, 8, 12, 1},
+	{"c_ns_tag_property", &sh190, rt.RuleMemo, 9, 0, 0},
+	{"c_tag_handle", &sh190, 0, 0, 0, 0},
+	{"c_ns_anchor_property", &sh190, rt.RuleMemo, 10, 0, 0},
+	{"c_ns_alias_node", &sh190, 0, 0, 0, 0},
+	{"ns_anchor_char", &sh190, 0, 0, 0, 0},
+	{"ns_uri_char", &sh190, rt.RuleMemo, 11, 0, 0},
+	{"ns_tag_char", &sh190, rt.RuleMemo, 12, 0, 0},
+	{"ns_hex_digit", &sh190, 0, 0, 0, 0},
+	{"s_l_block_node", &sh194, rt.RuleMemo | rt.RuleRec, 13, 13, 1},
+	{"s_l_flow_in_block", &sh96, rt.RuleMemo, 14, 13, 1},
+	{"flow_out_node", &sh3, 0, 0, 13, 1},
+	{"plain_out_node", &sh194, 0, 0, 14, 15},
+	{"s_l_block_collection", &sh190, rt.RuleMemo | rt.RuleRec, 15, 0, 1},
+	{"block_sequence_node", &sh144, rt.RuleRec, 0, 16, 1},
+	{"block_mapping_node", &sh144, rt.RuleRec, 0, 17, 1},
+	{"block_collection_start", &sh194, 0, 0, 18, 1},
+	{"block_sequence_start", &sh194, 0, 0, 18, 1},
+	{"block_collection_properties", &sh144, rt.RuleMemo, 16, 18, 1},
+	{"block_collection_property", &sh144, rt.RuleMemo, 17, 12, 15},
+	{"seq_space", &sh3, rt.RuleRec, 0, 19, 1},
+	{"l_block_sequence", &sh3, rt.RuleRec, 0, 20, 1},
+	{"c_l_block_seq_entry", &sh144, rt.RuleMemo | rt.RuleRec, 18, 13, 1},
+	{"s_l_block_indented", &sh190, rt.RuleMemo | rt.RuleRec, 19, 0, 1},
+	{"compact_collection", &sh144, rt.RuleRec, 0, 21, 1},
+	{"ns_l_compact_sequence", &sh144, rt.RuleRec, 0, 2, 1},
+	{"l_block_mapping", &sh3, rt.RuleRec, 0, 20, 1},
+	{"ns_l_compact_mapping", &sh144, rt.RuleRec, 0, 2, 1},
+	{"ns_l_block_map_entry", &sh190, rt.RuleMemo | rt.RuleRec, 20, 0, 1},
+	{"c_l_block_map_explicit_entry", &sh144, rt.RuleRec, 0, 22, 1},
+	{"c_l_block_map_explicit_key", &sh144, rt.RuleRec, 0, 13, 1},
+	{"l_block_map_explicit_value", &sh96, rt.RuleRec, 0, 13, 1},
+	{"ns_l_block_map_implicit_entry", &sh144, rt.RuleRec, 0, 22, 1},
+	{"ns_s_block_map_implicit_key", &sh144, 0, 0, 23, 1},
+	{"plain_key_node", &sh194, 0, 0, 14, 0},
+	{"c_l_block_map_implicit_value", &sh144, rt.RuleRec, 0, 13, 1},
+	{"block_out_node", &sh194, rt.RuleRec, 0, 13, 1},
+	{"s_l_block_scalar", &sh192, rt.RuleMemo, 21, 24, 1},
+	{"s_separate_n1", &sh195, 0, 0, 0, 15},
+	{"block_scalar_properties", &sh144, 0, 0, 18, 1},
+	{"l_block_content", &sh191, 0, 0, 0, 15},
+	{"l_nb_literal_text", &sh196, rt.RuleMemo, 22, 25, 15},
+	{"l_empty_block", &sh191, rt.RuleMemo, 23, 25, 15},
+	{"l_trail_comments", &sh196, 0, 0, 25, 15},
+	{"ns_flow_node", &sh194, rt.RuleMemo | rt.RuleRec, 24, 13, 1},
+	{"ns_flow_yaml_node", &sh190, rt.RuleMemo, 25, 0, 1},
+	{"c_flow_json_node", &sh190, rt.RuleMemo | rt.RuleRec, 26, 0, 1},
+	{"properties_node", &sh3, 0, 0, 18, 1},
+	{"properties_separate", &sh144, rt.RuleMemo, 27, 18, 1},
+	{"e_node", &sh95, 0, 0, 0, 0},
+	{"e_node_comments", &sh144, rt.RuleMemo, 28, 13, 0},
+	{"c_flow_sequence", &sh193, rt.RuleRec, 0, 26, 1},
+	{"ns_s_flow_seq_entries", &sh144, rt.RuleRec, 0, 2, 1},
+	{"ns_flow_seq_entry", &sh190, rt.RuleMemo | rt.RuleRec, 29, 0, 1},
+	{"c_flow_mapping", &sh193, rt.RuleRec, 0, 26, 1},
+	{"ns_s_flow_map_entries", &sh144, rt.RuleRec, 0, 2, 1},
+	{"ns_flow_map_entry", &sh190, rt.RuleMemo | rt.RuleRec, 30, 0, 1},
+	{"flow_map_explicit", &sh96, rt.RuleMemo | rt.RuleRec, 31, 27, 1},
+	{"ns_flow_map_explicit_entry", &sh190, rt.RuleRec, 0, 0, 1},
+	{"empty_pair", &sh144, 0, 0, 22, 0},
+	{"ns_flow_map_implicit_entry", &sh190, rt.RuleMemo | rt.RuleRec, 32, 0, 1},
+	{"ns_flow_map_yaml_key_entry", &sh144, rt.RuleRec, 0, 22, 1},
+	{"separate_value", &sh144, rt.RuleRec, 0, 13, 1},
+	{"c_ns_flow_map_empty_key_entry", &sh144, rt.RuleMemo | rt.RuleRec, 33, 22, 1},
+	{"c_ns_flow_map_separate_value", &sh144, rt.RuleMemo | rt.RuleRec, 34, 13, 1},
+	{"separated_flow_node", &sh144, rt.RuleRec, 0, 13, 1},
+	{"c_ns_flow_map_json_key_entry", &sh144, rt.RuleRec, 0, 22, 1},
+	{"adjacent_value", &sh144, rt.RuleRec, 0, 13, 1},
+	{"c_ns_flow_map_adjacent_value", &sh144, rt.RuleMemo | rt.RuleRec, 35, 13, 1},
+	{"optionally_separated_flow_node", &sh144, rt.RuleRec, 0, 13, 1},
+	{"ns_flow_pair", &sh194, rt.RuleRec, 0, 27, 1},
+	{"ns_flow_pair_entry", &sh190, rt.RuleRec, 0, 0, 1},
+	{"ns_flow_pair_yaml_key_entry", &sh144, rt.RuleRec, 0, 22, 1},
+	{"flow_pair_yaml_key", &sh144, 0, 0, 23, 1},
+	{"c_ns_flow_pair_json_key_entry", &sh144, rt.RuleRec, 0, 22, 1},
+	{"flow_pair_json_key", &sh144, rt.RuleRec, 0, 23, 1},
+	{"plain_node", &sh144, 0, 0, 28, 1},
+	{"ns_plain", &sh190, 0, 0, 0, 1},
+	{"ns_plain_safe", &sh190, 0, 0, 0, 29},
+	{"ns_plain_safe_in", &sh190, 0, 0, 0, 0},
+	{"ns_plain_one_out", &sh191, rt.RuleMemo, 36, 0, 0},
+	{"nb_ns_plain_in_line_out", &sh190, rt.RuleMemo, 37, 0, 0},
+	{"ns_plain_multi_out", &sh191, rt.RuleMemo, 38, 0, 15},
+	{"ns_plain_one_in", &sh191, rt.RuleMemo, 39, 0, 0},
+	{"nb_ns_plain_in_line_in", &sh190, rt.RuleMemo, 40, 0, 0},
+	{"ns_plain_multi_in", &sh191, 0, 0, 0, 15},
+	{"c_double_quoted", &sh144, 0, 0, 28, 1},
+	{"double_quoted", &sh197, 0, 0, 0, 1},
+	{"nb_double_one_line", &sh190, 0, 0, 0, 0},
+	{"c_ns_esc_char", &sh191, rt.RuleMemo, 41, 0, 0},
+	{"nb_double_multi_line", &sh197, 0, 0, 0, 15},
+	{"nb_ns_double_in_line", &sh190, rt.RuleMemo, 42, 0, 0},
+	{"ns_double_char", &sh190, rt.RuleMemo, 43, 0, 0},
+	{"s_double_break", &sh190, 0, 0, 0, 15},
+	{"c_single_quoted", &sh144, 0, 0, 28, 1},
+	{"single_quoted", &sh197, 0, 0, 0, 1},
+	{"nb_single_one_line", &sh190, 0, 0, 0, 0},
+	{"nb_single_multi_line", &sh197, 0, 0, 0, 15},
+	{"nb_ns_single_in_line", &sh190, rt.RuleMemo, 44, 0, 0},
+	{"ns_single_char", &sh190, 0, 0, 0, 0},
+	{"s_flow_folded", &sh196, rt.RuleMemo, 45, 0, 15},
+	{"l_empty_flow", &sh197, rt.RuleMemo, 46, 25, 15},
+	{"s_flow_line_prefix", &sh191, 0, 0, 25, 15},
+	{"s_separate", &sh190, rt.RuleMemo, 47, 0, 1},
+	{"s_separate_lines", &sh190, rt.RuleMemo, 48, 0, 15},
+	{"s_separate_in_line", &sh190, 0, 0, 0, 0},
+	{"s_l_comments", &sh190, rt.RuleMemo, 49, 0, 0},
+	{"s_b_comment", &sh191, rt.RuleMemo, 50, 0, 0},
+	{"l_comment", &sh197, rt.RuleMemo, 51, 0, 0},
+	{"c_nb_comment_text", &sh191, 0, 0, 0, 0},
+	{"b_comment", &sh190, 0, 0, 0, 0},
+	{"s_indent", &sh195, 0, 0, 19, 15},
+	{"b_break", &sh190, 0, 0, 0, 0},
+	{"ns_char", &sh190, 0, 0, 0, 0},
+	{"nb_char", &sh190, 0, 0, 0, 0},
+	{"l_document_prefix", &sh190, rt.RuleMemo | rt.RuleNovalue, 52, 0, 0},
+	{"l_document_suffix", &sh191, rt.RuleMemo | rt.RuleNovalue, 53, 0, 0},
+	{"s_l_comments", &sh190, rt.RuleMemo | rt.RuleNovalue, 54, 0, 0},
+	{"s_separate_in_line", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"c_tag_handle", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"ns_uri_char", &sh190, rt.RuleMemo | rt.RuleNovalue, 55, 0, 0},
+	{"ns_tag_char", &sh190, rt.RuleMemo | rt.RuleNovalue, 56, 0, 0},
+	{"ns_char", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"s_separate", &sh190, rt.RuleMemo | rt.RuleNovalue, 57, 0, 1},
+	{"ns_anchor_char", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"s_separate_lines", &sh190, rt.RuleMemo | rt.RuleNovalue, 58, 0, 15},
+	{"b_break", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"ns_plain_multi_out", &sh191, rt.RuleMemo | rt.RuleNovalue, 59, 0, 15},
+	{"s_indent", &sh195, rt.RuleNovalue, 0, 19, 15},
+	{"ns_plain_one_out", &sh191, rt.RuleMemo | rt.RuleNovalue, 60, 0, 0},
+	{"s_separate_n1", &sh195, rt.RuleNovalue, 0, 0, 15},
+	{"s_b_comment", &sh191, rt.RuleMemo | rt.RuleNovalue, 61, 0, 0},
+	{"l_trail_comments", &sh196, rt.RuleNovalue, 0, 25, 15},
+	{"c_forbidden", &sh191, rt.RuleNovalue, 0, 0, 0},
+	{"ns_plain_safe", &sh190, rt.RuleNovalue, 0, 0, 29},
+	{"ns_plain", &sh190, rt.RuleNovalue, 0, 0, 1},
+	{"ns_plain_safe_in", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"double_quoted", &sh197, rt.RuleNovalue, 0, 0, 1},
+	{"ns_double_char", &sh190, rt.RuleMemo | rt.RuleNovalue, 62, 0, 0},
+	{"single_quoted", &sh197, rt.RuleNovalue, 0, 0, 1},
+	{"ns_single_char", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"l_comment", &sh197, rt.RuleMemo | rt.RuleNovalue, 63, 0, 0},
+	{"c_document_end", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"ns_hex_digit", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"s_flow_line_prefix", &sh191, rt.RuleNovalue, 0, 25, 15},
+	{"s_flow_folded", &sh196, rt.RuleMemo | rt.RuleNovalue, 64, 0, 15},
+	{"nb_ns_plain_in_line_out", &sh190, rt.RuleMemo | rt.RuleNovalue, 65, 0, 0},
+	{"c_nb_comment_text", &sh191, rt.RuleNovalue, 0, 0, 0},
+	{"b_comment", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"ns_plain_multi_in", &sh191, rt.RuleNovalue, 0, 0, 15},
+	{"ns_plain_one_in", &sh191, rt.RuleMemo | rt.RuleNovalue, 66, 0, 0},
+	{"nb_double_multi_line", &sh197, rt.RuleNovalue, 0, 0, 15},
+	{"nb_double_one_line", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"c_ns_esc_char", &sh191, rt.RuleMemo | rt.RuleNovalue, 67, 0, 0},
+	{"nb_single_multi_line", &sh197, rt.RuleNovalue, 0, 0, 15},
+	{"nb_single_one_line", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"l_empty_flow", &sh197, rt.RuleMemo | rt.RuleNovalue, 68, 25, 15},
+	{"nb_ns_plain_in_line_in", &sh190, rt.RuleMemo | rt.RuleNovalue, 69, 0, 0},
+	{"nb_ns_double_in_line", &sh190, rt.RuleMemo | rt.RuleNovalue, 70, 0, 0},
+	{"s_double_break", &sh190, rt.RuleNovalue, 0, 0, 15},
+	{"nb_ns_single_in_line", &sh190, rt.RuleMemo | rt.RuleNovalue, 71, 0, 0},
 }
 
 var rulesStrs = [...][]string{
@@ -886,24 +885,24 @@ var rulesExtras = [...]ruleExtra{
 	{29, "", "Alias", "", 0},
 }
 
-var structKind199 = rt.StructKind("Stream", "Documents")
-var structKind200 = rt.StructKind("Document", "Directives", "Start", "Root", "End")
-var structKind201 = rt.StructKind("Document", "Directives", "Root", "End")
-var structKind202 = rt.StructKind("Directive", "Name", "Params")
-var structKind203 = rt.StructKind("Properties", "Tag", "Anchor")
-var structKind204 = rt.StructKind("Scalar", "Props", "Text")
-var structKind205 = rt.StructKind("Sequence", "Props", "Items")
-var structKind206 = rt.StructKind("Mapping", "Props", "Pairs")
-var structKind207 = rt.StructKind("Sequence", "Items")
-var structKind208 = rt.StructKind("Mapping", "Pairs")
-var structKind209 = rt.StructKind("Pair", "Key", "Value")
-var structKind210 = rt.StructKind("Scalar", "Props", "Style", "Indent", "Text")
-var structKind211 = rt.StructKind("Scalar", "Props")
-var structKind212 = rt.StructKind("Scalar")
-var structKind213 = rt.StructKind("Sequence", "Props", "Flow", "Items")
-var structKind214 = rt.StructKind("Mapping", "Props", "Flow", "Pairs")
-var structKind215 = rt.StructKind("Mapping", "Flow", "Pairs")
-var structKind216 = rt.StructKind("Scalar", "Props", "Style", "Text")
+var structKind198 = rt.StructKind("Stream", "Documents")
+var structKind199 = rt.StructKind("Document", "Directives", "Start", "Root", "End")
+var structKind200 = rt.StructKind("Document", "Directives", "Root", "End")
+var structKind201 = rt.StructKind("Directive", "Name", "Params")
+var structKind202 = rt.StructKind("Properties", "Tag", "Anchor")
+var structKind203 = rt.StructKind("Scalar", "Props", "Text")
+var structKind204 = rt.StructKind("Sequence", "Props", "Items")
+var structKind205 = rt.StructKind("Mapping", "Props", "Pairs")
+var structKind206 = rt.StructKind("Sequence", "Items")
+var structKind207 = rt.StructKind("Mapping", "Pairs")
+var structKind208 = rt.StructKind("Pair", "Key", "Value")
+var structKind209 = rt.StructKind("Scalar", "Props", "Style", "Indent", "Text")
+var structKind210 = rt.StructKind("Scalar", "Props")
+var structKind211 = rt.StructKind("Scalar")
+var structKind212 = rt.StructKind("Sequence", "Props", "Flow", "Items")
+var structKind213 = rt.StructKind("Mapping", "Props", "Flow", "Pairs")
+var structKind214 = rt.StructKind("Mapping", "Flow", "Pairs")
+var structKind215 = rt.StructKind("Scalar", "Props", "Style", "Text")
 
 var sxirStructs = [][]string{
 	{"Directive", "Name", "-", "Params", "l"},
@@ -924,154 +923,154 @@ var sxirNodeTypeNames = [][2]string{
 	{"Word", "Word"},
 }
 
-var scope237 = []string{}
-var scope242 = []string{}
+var scope236 = []string{}
+var scope241 = []string{}
+var scope248 = []string{"e"}
 var scope249 = []string{"e"}
-var scope250 = []string{"e"}
-var sh293 = rt.Shaper{Elems: true, K: 5, Mode: 2, Tuple: true, Shared: false, Own: true}
-var sh294 = rt.Shaper{Elems: false, K: 1, Mode: 1, Tuple: true, Shared: false, Own: true}
+var sh292 = rt.Shaper{Elems: true, K: 5, Mode: 2, Tuple: true, Shared: false, Own: true}
+var sh293 = rt.Shaper{Elems: false, K: 1, Mode: 1, Tuple: true, Shared: false, Own: true}
 
 var recRulesSpec = [...]ruleSpec{
-	{"main", &sh191, rt.RuleNovalue, 0, 0, 1},
-	{"l_yaml_stream", &sh192, rt.RuleNovalue, 0, 0, 1},
-	{"l_document_prefix", &sh191, rt.RuleMemo | rt.RuleNovalue, 1, 0, 0},
-	{"l_document_suffix", &sh192, rt.RuleMemo | rt.RuleNovalue, 2, 0, 0},
-	{"c_directives_end", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"c_document_end", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"c_forbidden", &sh192, rt.RuleNovalue, 0, 0, 0},
-	{"l_any_document", &sh191, rt.RuleMemo | rt.RuleNovalue, 3, 0, 1},
-	{"l_directive_document", &sh197, rt.RuleNovalue, 0, 0, 1},
-	{"l_explicit_document", &sh198, rt.RuleMemo | rt.RuleNovalue, 4, 0, 1},
-	{"explicit_root", &sh191, rt.RuleMemo | rt.RuleNovalue, 5, 0, 1},
-	{"l_bare_document", &sh192, rt.RuleNovalue, 0, 0, 1},
-	{"bare_root", &sh196, rt.RuleMemo | rt.RuleNovalue, 6, 0, 1},
-	{"document_end", &sh144, rt.RuleMemo | rt.RuleNovalue, 7, 0, 0},
-	{"l_directive", &sh198, rt.RuleNovalue, 0, 0, 0},
-	{"ns_yaml_directive", &sh198, rt.RuleNovalue, 0, 0, 0},
-	{"yaml_name", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"ns_yaml_version", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"ns_tag_directive", &sh293, rt.RuleNovalue, 0, 0, 0},
-	{"tag_name", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"tag_handle", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"ns_tag_prefix", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"ns_reserved_directive", &sh192, rt.RuleNovalue, 0, 0, 0},
-	{"ns_directive_name", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"ns_directive_parameter", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"c_ns_properties", &sh294, rt.RuleMemo | rt.RuleNovalue, 8, 0, 1},
-	{"c_ns_tag_property", &sh191, rt.RuleMemo | rt.RuleNovalue, 9, 0, 0},
-	{"c_tag_handle", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"c_ns_anchor_property", &sh191, rt.RuleMemo | rt.RuleNovalue, 10, 0, 0},
-	{"c_ns_alias_node", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"ns_anchor_char", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"ns_uri_char", &sh191, rt.RuleMemo | rt.RuleNovalue, 11, 0, 0},
-	{"ns_tag_char", &sh191, rt.RuleMemo | rt.RuleNovalue, 12, 0, 0},
-	{"ns_hex_digit", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"s_l_block_node", &sh294, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 13, 0, 1},
-	{"s_l_flow_in_block", &sh198, rt.RuleMemo | rt.RuleNovalue, 14, 0, 1},
-	{"flow_out_node", &sh196, rt.RuleNovalue, 0, 0, 1},
-	{"plain_out_node", &sh294, rt.RuleNovalue, 0, 0, 2},
-	{"s_l_block_collection", &sh191, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 15, 0, 1},
-	{"block_sequence_node", &sh192, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"block_mapping_node", &sh192, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"block_collection_start", &sh294, rt.RuleNovalue, 0, 0, 1},
-	{"block_sequence_start", &sh294, rt.RuleNovalue, 0, 0, 1},
-	{"block_collection_properties", &sh192, rt.RuleMemo | rt.RuleNovalue, 16, 0, 1},
-	{"block_collection_property", &sh192, rt.RuleMemo | rt.RuleNovalue, 17, 0, 2},
-	{"seq_space", &sh196, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"l_block_sequence", &sh196, rt.RuleNovalue | rt.RuleRec, 0, 3, 1},
-	{"c_l_block_seq_entry", &sh192, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 18, 0, 1},
-	{"s_l_block_indented", &sh191, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 19, 0, 1},
-	{"compact_collection", &sh192, rt.RuleNovalue | rt.RuleRec, 0, 3, 1},
-	{"ns_l_compact_sequence", &sh192, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"l_block_mapping", &sh196, rt.RuleNovalue | rt.RuleRec, 0, 3, 1},
-	{"ns_l_compact_mapping", &sh192, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"ns_l_block_map_entry", &sh191, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 20, 0, 1},
-	{"c_l_block_map_explicit_entry", &sh192, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"c_l_block_map_explicit_key", &sh192, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"l_block_map_explicit_value", &sh198, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"ns_l_block_map_implicit_entry", &sh192, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"ns_s_block_map_implicit_key", &sh192, rt.RuleNovalue, 0, 0, 1},
-	{"plain_key_node", &sh294, rt.RuleNovalue, 0, 0, 0},
-	{"c_l_block_map_implicit_value", &sh192, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"block_out_node", &sh294, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"s_l_block_scalar", &sh197, rt.RuleMemo | rt.RuleNovalue, 21, 4, 1},
-	{"s_separate_n1", &sh196, rt.RuleNovalue, 0, 0, 2},
-	{"block_scalar_properties", &sh192, rt.RuleNovalue, 0, 0, 1},
-	{"l_block_content", &sh192, rt.RuleNovalue, 0, 0, 2},
-	{"l_nb_literal_text", &sh197, rt.RuleMemo | rt.RuleNovalue, 22, 5, 2},
-	{"l_empty_block", &sh192, rt.RuleMemo | rt.RuleNovalue, 23, 5, 2},
-	{"l_trail_comments", &sh197, rt.RuleNovalue, 0, 5, 2},
-	{"ns_flow_node", &sh294, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 24, 0, 1},
-	{"ns_flow_yaml_node", &sh191, rt.RuleMemo | rt.RuleNovalue, 25, 0, 1},
-	{"c_flow_json_node", &sh191, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 26, 0, 1},
-	{"properties_node", &sh196, rt.RuleNovalue, 0, 0, 1},
-	{"properties_separate", &sh192, rt.RuleMemo | rt.RuleNovalue, 27, 0, 1},
-	{"e_node", &sh144, rt.RuleNovalue, 0, 0, 0},
-	{"e_node_comments", &sh192, rt.RuleMemo | rt.RuleNovalue, 28, 0, 0},
-	{"c_flow_sequence", &sh293, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"ns_s_flow_seq_entries", &sh192, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"ns_flow_seq_entry", &sh191, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 29, 0, 1},
-	{"c_flow_mapping", &sh293, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"ns_s_flow_map_entries", &sh192, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"ns_flow_map_entry", &sh191, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 30, 0, 1},
-	{"flow_map_explicit", &sh198, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 31, 0, 1},
-	{"ns_flow_map_explicit_entry", &sh191, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"empty_pair", &sh192, rt.RuleNovalue, 0, 0, 0},
-	{"ns_flow_map_implicit_entry", &sh191, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 32, 0, 1},
-	{"ns_flow_map_yaml_key_entry", &sh192, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"separate_value", &sh192, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"c_ns_flow_map_empty_key_entry", &sh192, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 33, 0, 1},
-	{"c_ns_flow_map_separate_value", &sh192, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 34, 0, 1},
-	{"separated_flow_node", &sh192, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"c_ns_flow_map_json_key_entry", &sh192, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"adjacent_value", &sh192, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"c_ns_flow_map_adjacent_value", &sh192, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 35, 0, 1},
-	{"optionally_separated_flow_node", &sh192, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"ns_flow_pair", &sh294, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"ns_flow_pair_entry", &sh191, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"ns_flow_pair_yaml_key_entry", &sh192, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"flow_pair_yaml_key", &sh192, rt.RuleNovalue, 0, 0, 1},
-	{"c_ns_flow_pair_json_key_entry", &sh192, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"flow_pair_json_key", &sh192, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
-	{"plain_node", &sh192, rt.RuleNovalue, 0, 0, 1},
-	{"ns_plain", &sh191, rt.RuleNovalue, 0, 0, 1},
-	{"ns_plain_safe", &sh191, rt.RuleNovalue, 0, 0, 6},
-	{"ns_plain_safe_in", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"ns_plain_one_out", &sh192, rt.RuleMemo | rt.RuleNovalue, 36, 0, 0},
-	{"nb_ns_plain_in_line_out", &sh191, rt.RuleMemo | rt.RuleNovalue, 37, 0, 0},
-	{"ns_plain_multi_out", &sh192, rt.RuleMemo | rt.RuleNovalue, 38, 0, 2},
-	{"ns_plain_one_in", &sh192, rt.RuleMemo | rt.RuleNovalue, 39, 0, 0},
-	{"nb_ns_plain_in_line_in", &sh191, rt.RuleMemo | rt.RuleNovalue, 40, 0, 0},
-	{"ns_plain_multi_in", &sh192, rt.RuleNovalue, 0, 0, 2},
-	{"c_double_quoted", &sh192, rt.RuleNovalue, 0, 0, 1},
-	{"double_quoted", &sh198, rt.RuleNovalue, 0, 0, 1},
-	{"nb_double_one_line", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"c_ns_esc_char", &sh192, rt.RuleMemo | rt.RuleNovalue, 41, 0, 0},
-	{"nb_double_multi_line", &sh198, rt.RuleNovalue, 0, 0, 2},
-	{"nb_ns_double_in_line", &sh191, rt.RuleMemo | rt.RuleNovalue, 42, 0, 0},
-	{"ns_double_char", &sh191, rt.RuleMemo | rt.RuleNovalue, 43, 0, 0},
-	{"s_double_break", &sh191, rt.RuleNovalue, 0, 0, 2},
-	{"c_single_quoted", &sh192, rt.RuleNovalue, 0, 0, 1},
-	{"single_quoted", &sh198, rt.RuleNovalue, 0, 0, 1},
-	{"nb_single_one_line", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"nb_single_multi_line", &sh198, rt.RuleNovalue, 0, 0, 2},
-	{"nb_ns_single_in_line", &sh191, rt.RuleMemo | rt.RuleNovalue, 44, 0, 0},
-	{"ns_single_char", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"s_flow_folded", &sh197, rt.RuleMemo | rt.RuleNovalue, 45, 0, 2},
-	{"l_empty_flow", &sh198, rt.RuleMemo | rt.RuleNovalue, 46, 5, 2},
-	{"s_flow_line_prefix", &sh192, rt.RuleNovalue, 0, 5, 2},
-	{"s_separate", &sh191, rt.RuleMemo | rt.RuleNovalue, 47, 0, 1},
-	{"s_separate_lines", &sh191, rt.RuleMemo | rt.RuleNovalue, 48, 0, 2},
-	{"s_separate_in_line", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"s_l_comments", &sh191, rt.RuleMemo | rt.RuleNovalue, 49, 0, 0},
-	{"s_b_comment", &sh192, rt.RuleMemo | rt.RuleNovalue, 50, 0, 0},
-	{"l_comment", &sh198, rt.RuleMemo | rt.RuleNovalue, 51, 0, 0},
-	{"c_nb_comment_text", &sh192, rt.RuleNovalue, 0, 0, 0},
-	{"b_comment", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"s_indent", &sh196, rt.RuleNovalue, 0, 3, 2},
-	{"b_break", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"ns_char", &sh191, rt.RuleNovalue, 0, 0, 0},
-	{"nb_char", &sh191, rt.RuleNovalue, 0, 0, 0},
+	{"main", &sh190, rt.RuleNovalue, 0, 0, 1},
+	{"l_yaml_stream", &sh191, rt.RuleNovalue, 0, 0, 1},
+	{"l_document_prefix", &sh190, rt.RuleMemo | rt.RuleNovalue, 1, 0, 0},
+	{"l_document_suffix", &sh191, rt.RuleMemo | rt.RuleNovalue, 2, 0, 0},
+	{"c_directives_end", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"c_document_end", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"c_forbidden", &sh191, rt.RuleNovalue, 0, 0, 0},
+	{"l_any_document", &sh190, rt.RuleMemo | rt.RuleNovalue, 3, 0, 1},
+	{"l_directive_document", &sh196, rt.RuleNovalue, 0, 0, 1},
+	{"l_explicit_document", &sh197, rt.RuleMemo | rt.RuleNovalue, 4, 0, 1},
+	{"explicit_root", &sh190, rt.RuleMemo | rt.RuleNovalue, 5, 0, 1},
+	{"l_bare_document", &sh191, rt.RuleNovalue, 0, 0, 1},
+	{"bare_root", &sh195, rt.RuleMemo | rt.RuleNovalue, 6, 0, 1},
+	{"document_end", &sh142, rt.RuleMemo | rt.RuleNovalue, 7, 0, 0},
+	{"l_directive", &sh197, rt.RuleNovalue, 0, 0, 0},
+	{"ns_yaml_directive", &sh197, rt.RuleNovalue, 0, 0, 0},
+	{"yaml_name", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"ns_yaml_version", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"ns_tag_directive", &sh292, rt.RuleNovalue, 0, 0, 0},
+	{"tag_name", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"tag_handle", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"ns_tag_prefix", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"ns_reserved_directive", &sh191, rt.RuleNovalue, 0, 0, 0},
+	{"ns_directive_name", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"ns_directive_parameter", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"c_ns_properties", &sh293, rt.RuleMemo | rt.RuleNovalue, 8, 0, 1},
+	{"c_ns_tag_property", &sh190, rt.RuleMemo | rt.RuleNovalue, 9, 0, 0},
+	{"c_tag_handle", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"c_ns_anchor_property", &sh190, rt.RuleMemo | rt.RuleNovalue, 10, 0, 0},
+	{"c_ns_alias_node", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"ns_anchor_char", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"ns_uri_char", &sh190, rt.RuleMemo | rt.RuleNovalue, 11, 0, 0},
+	{"ns_tag_char", &sh190, rt.RuleMemo | rt.RuleNovalue, 12, 0, 0},
+	{"ns_hex_digit", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"s_l_block_node", &sh293, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 13, 0, 1},
+	{"s_l_flow_in_block", &sh197, rt.RuleMemo | rt.RuleNovalue, 14, 0, 1},
+	{"flow_out_node", &sh195, rt.RuleNovalue, 0, 0, 1},
+	{"plain_out_node", &sh293, rt.RuleNovalue, 0, 0, 2},
+	{"s_l_block_collection", &sh190, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 15, 0, 1},
+	{"block_sequence_node", &sh191, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"block_mapping_node", &sh191, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"block_collection_start", &sh293, rt.RuleNovalue, 0, 0, 1},
+	{"block_sequence_start", &sh293, rt.RuleNovalue, 0, 0, 1},
+	{"block_collection_properties", &sh191, rt.RuleMemo | rt.RuleNovalue, 16, 0, 1},
+	{"block_collection_property", &sh191, rt.RuleMemo | rt.RuleNovalue, 17, 0, 2},
+	{"seq_space", &sh195, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"l_block_sequence", &sh195, rt.RuleNovalue | rt.RuleRec, 0, 3, 1},
+	{"c_l_block_seq_entry", &sh191, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 18, 0, 1},
+	{"s_l_block_indented", &sh190, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 19, 0, 1},
+	{"compact_collection", &sh191, rt.RuleNovalue | rt.RuleRec, 0, 3, 1},
+	{"ns_l_compact_sequence", &sh191, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"l_block_mapping", &sh195, rt.RuleNovalue | rt.RuleRec, 0, 3, 1},
+	{"ns_l_compact_mapping", &sh191, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"ns_l_block_map_entry", &sh190, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 20, 0, 1},
+	{"c_l_block_map_explicit_entry", &sh191, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"c_l_block_map_explicit_key", &sh191, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"l_block_map_explicit_value", &sh197, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"ns_l_block_map_implicit_entry", &sh191, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"ns_s_block_map_implicit_key", &sh191, rt.RuleNovalue, 0, 0, 1},
+	{"plain_key_node", &sh293, rt.RuleNovalue, 0, 0, 0},
+	{"c_l_block_map_implicit_value", &sh191, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"block_out_node", &sh293, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"s_l_block_scalar", &sh196, rt.RuleMemo | rt.RuleNovalue, 21, 4, 1},
+	{"s_separate_n1", &sh195, rt.RuleNovalue, 0, 0, 2},
+	{"block_scalar_properties", &sh191, rt.RuleNovalue, 0, 0, 1},
+	{"l_block_content", &sh191, rt.RuleNovalue, 0, 0, 2},
+	{"l_nb_literal_text", &sh196, rt.RuleMemo | rt.RuleNovalue, 22, 5, 2},
+	{"l_empty_block", &sh191, rt.RuleMemo | rt.RuleNovalue, 23, 5, 2},
+	{"l_trail_comments", &sh196, rt.RuleNovalue, 0, 5, 2},
+	{"ns_flow_node", &sh293, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 24, 0, 1},
+	{"ns_flow_yaml_node", &sh190, rt.RuleMemo | rt.RuleNovalue, 25, 0, 1},
+	{"c_flow_json_node", &sh190, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 26, 0, 1},
+	{"properties_node", &sh195, rt.RuleNovalue, 0, 0, 1},
+	{"properties_separate", &sh191, rt.RuleMemo | rt.RuleNovalue, 27, 0, 1},
+	{"e_node", &sh142, rt.RuleNovalue, 0, 0, 0},
+	{"e_node_comments", &sh191, rt.RuleMemo | rt.RuleNovalue, 28, 0, 0},
+	{"c_flow_sequence", &sh292, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"ns_s_flow_seq_entries", &sh191, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"ns_flow_seq_entry", &sh190, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 29, 0, 1},
+	{"c_flow_mapping", &sh292, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"ns_s_flow_map_entries", &sh191, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"ns_flow_map_entry", &sh190, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 30, 0, 1},
+	{"flow_map_explicit", &sh197, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 31, 0, 1},
+	{"ns_flow_map_explicit_entry", &sh190, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"empty_pair", &sh191, rt.RuleNovalue, 0, 0, 0},
+	{"ns_flow_map_implicit_entry", &sh190, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 32, 0, 1},
+	{"ns_flow_map_yaml_key_entry", &sh191, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"separate_value", &sh191, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"c_ns_flow_map_empty_key_entry", &sh191, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 33, 0, 1},
+	{"c_ns_flow_map_separate_value", &sh191, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 34, 0, 1},
+	{"separated_flow_node", &sh191, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"c_ns_flow_map_json_key_entry", &sh191, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"adjacent_value", &sh191, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"c_ns_flow_map_adjacent_value", &sh191, rt.RuleMemo | rt.RuleNovalue | rt.RuleRec, 35, 0, 1},
+	{"optionally_separated_flow_node", &sh191, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"ns_flow_pair", &sh293, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"ns_flow_pair_entry", &sh190, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"ns_flow_pair_yaml_key_entry", &sh191, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"flow_pair_yaml_key", &sh191, rt.RuleNovalue, 0, 0, 1},
+	{"c_ns_flow_pair_json_key_entry", &sh191, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"flow_pair_json_key", &sh191, rt.RuleNovalue | rt.RuleRec, 0, 0, 1},
+	{"plain_node", &sh191, rt.RuleNovalue, 0, 0, 1},
+	{"ns_plain", &sh190, rt.RuleNovalue, 0, 0, 1},
+	{"ns_plain_safe", &sh190, rt.RuleNovalue, 0, 0, 6},
+	{"ns_plain_safe_in", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"ns_plain_one_out", &sh191, rt.RuleMemo | rt.RuleNovalue, 36, 0, 0},
+	{"nb_ns_plain_in_line_out", &sh190, rt.RuleMemo | rt.RuleNovalue, 37, 0, 0},
+	{"ns_plain_multi_out", &sh191, rt.RuleMemo | rt.RuleNovalue, 38, 0, 2},
+	{"ns_plain_one_in", &sh191, rt.RuleMemo | rt.RuleNovalue, 39, 0, 0},
+	{"nb_ns_plain_in_line_in", &sh190, rt.RuleMemo | rt.RuleNovalue, 40, 0, 0},
+	{"ns_plain_multi_in", &sh191, rt.RuleNovalue, 0, 0, 2},
+	{"c_double_quoted", &sh191, rt.RuleNovalue, 0, 0, 1},
+	{"double_quoted", &sh197, rt.RuleNovalue, 0, 0, 1},
+	{"nb_double_one_line", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"c_ns_esc_char", &sh191, rt.RuleMemo | rt.RuleNovalue, 41, 0, 0},
+	{"nb_double_multi_line", &sh197, rt.RuleNovalue, 0, 0, 2},
+	{"nb_ns_double_in_line", &sh190, rt.RuleMemo | rt.RuleNovalue, 42, 0, 0},
+	{"ns_double_char", &sh190, rt.RuleMemo | rt.RuleNovalue, 43, 0, 0},
+	{"s_double_break", &sh190, rt.RuleNovalue, 0, 0, 2},
+	{"c_single_quoted", &sh191, rt.RuleNovalue, 0, 0, 1},
+	{"single_quoted", &sh197, rt.RuleNovalue, 0, 0, 1},
+	{"nb_single_one_line", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"nb_single_multi_line", &sh197, rt.RuleNovalue, 0, 0, 2},
+	{"nb_ns_single_in_line", &sh190, rt.RuleMemo | rt.RuleNovalue, 44, 0, 0},
+	{"ns_single_char", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"s_flow_folded", &sh196, rt.RuleMemo | rt.RuleNovalue, 45, 0, 2},
+	{"l_empty_flow", &sh197, rt.RuleMemo | rt.RuleNovalue, 46, 5, 2},
+	{"s_flow_line_prefix", &sh191, rt.RuleNovalue, 0, 5, 2},
+	{"s_separate", &sh190, rt.RuleMemo | rt.RuleNovalue, 47, 0, 1},
+	{"s_separate_lines", &sh190, rt.RuleMemo | rt.RuleNovalue, 48, 0, 2},
+	{"s_separate_in_line", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"s_l_comments", &sh190, rt.RuleMemo | rt.RuleNovalue, 49, 0, 0},
+	{"s_b_comment", &sh191, rt.RuleMemo | rt.RuleNovalue, 50, 0, 0},
+	{"l_comment", &sh197, rt.RuleMemo | rt.RuleNovalue, 51, 0, 0},
+	{"c_nb_comment_text", &sh191, rt.RuleNovalue, 0, 0, 0},
+	{"b_comment", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"s_indent", &sh195, rt.RuleNovalue, 0, 3, 2},
+	{"b_break", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"ns_char", &sh190, rt.RuleNovalue, 0, 0, 0},
+	{"nb_char", &sh190, rt.RuleNovalue, 0, 0, 0},
 }
 
 var recRulesStrs = [...][]string{
@@ -1132,19 +1131,19 @@ var sxirRecGrammarRunKeys = []struct {
 	{54, []int{0}, nil},
 }
 
-var scope295 = []string{"d"}
+var scope294 = []string{"d"}
+var scope295 = []string{"e"}
 var scope296 = []string{"e"}
-var scope297 = []string{"e"}
-var scope298 = []string{"f", "c1", "s", "c2"}
+var scope297 = []string{"f", "c1", "s", "c2"}
+var scope298 = []string{"sp"}
 var scope299 = []string{"sp"}
-var scope300 = []string{"sp"}
-var scope301 = []string{"e"}
+var scope300 = []string{"e"}
 
 func init() {
 	rules = rt.NewRules(rulesSpec[:], rulesStrs[:], rulesExtras[:])
 	sxirGrammar.SetRules(rules, 71)
 	rules[0].Body = e1
-	rules[1].Body = e5
+	rules[1].Body = e4
 	rules[1].Action = func(c *rt.ActCtx) (any, any) {
 		tm1 := len(c.P.KidStack)
 		ti2, tf2 := c.P.ActionItems("map", c.Cap(1))
@@ -1181,15 +1180,15 @@ func init() {
 		tk15 := c.P.Kids(tm12)
 		tn16 := c.P.ActionHullLogical(c, false, tk15)
 		tf17 := any(tn16)
-		tn18 := c.ActionStruct(structKind199, 1)
+		tn18 := c.ActionStruct(structKind198, 1)
 		tfirst19 := true
 		c.ActionSetField(tn18, "Documents", tf17)
 		tfirst19 = c.P.ActionCover(tn18, tf17, tfirst19)
 		c.P.ActionMade(c, tn18, tfirst19)
 		return any(tn18), nil
 	}
-	rules[7].Body = e10
-	rules[8].Body = e11
+	rules[7].Body = e9
+	rules[8].Body = e10
 	rules[8].Action = func(c *rt.ActCtx) (any, any) {
 		tv1, tf1 := c.P.ActionMember(c, rt.MemberValue, c.Cap(0), "Value", "Value")
 		if tf1 != nil {
@@ -1198,7 +1197,7 @@ func init() {
 		tf2 := c.Cap(1)
 		tf3 := c.Cap(2)
 		tf4 := c.Cap(3)
-		tn5 := c.ActionStruct(structKind200, 4)
+		tn5 := c.ActionStruct(structKind199, 4)
 		tfirst6 := true
 		c.ActionSetField(tn5, "Directives", tv1)
 		tfirst6 = c.P.ActionCover(tn5, tv1, tfirst6)
@@ -1211,7 +1210,7 @@ func init() {
 		c.P.ActionMade(c, tn5, tfirst6)
 		return any(tn5), nil
 	}
-	rules[9].Body = e12
+	rules[9].Body = e11
 	rules[9].Action = func(c *rt.ActCtx) (any, any) {
 		tm1 := len(c.P.KidStack)
 		tk2 := c.P.Kids(tm1)
@@ -1220,7 +1219,7 @@ func init() {
 		tf5 := c.Cap(0)
 		tf6 := c.Cap(1)
 		tf7 := c.Cap(2)
-		tn8 := c.ActionStruct(structKind200, 4)
+		tn8 := c.ActionStruct(structKind199, 4)
 		tfirst9 := true
 		c.ActionSetField(tn8, "Directives", tf4)
 		tfirst9 = c.P.ActionCover(tn8, tf4, tfirst9)
@@ -1233,8 +1232,8 @@ func init() {
 		c.P.ActionMade(c, tn8, tfirst9)
 		return any(tn8), nil
 	}
-	rules[10].Body = e13
-	rules[11].Body = e14
+	rules[10].Body = e12
+	rules[11].Body = e13
 	rules[11].Action = func(c *rt.ActCtx) (any, any) {
 		tm1 := len(c.P.KidStack)
 		tk2 := c.P.Kids(tm1)
@@ -1242,7 +1241,7 @@ func init() {
 		tf4 := any(tn3)
 		tf5 := c.Cap(0)
 		tf6 := c.Cap(1)
-		tn7 := c.ActionStruct(structKind201, 3)
+		tn7 := c.ActionStruct(structKind200, 3)
 		tfirst8 := true
 		c.ActionSetField(tn7, "Directives", tf4)
 		tfirst8 = c.P.ActionCover(tn7, tf4, tfirst8)
@@ -1253,19 +1252,19 @@ func init() {
 		c.P.ActionMade(c, tn7, tfirst8)
 		return any(tn7), nil
 	}
-	rules[12].Body = e15
+	rules[12].Body = e14
 	rules[12].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[13].Body = e16
+	rules[13].Body = e15
 	rules[13].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[14].Body = e18
+	rules[14].Body = e17
 	rules[14].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[15].Body = e19
+	rules[15].Body = e18
 	rules[15].Action = func(c *rt.ActCtx) (any, any) {
 		tf1 := c.Cap(0)
 		tm2 := len(c.P.KidStack)
@@ -1276,7 +1275,7 @@ func init() {
 		tk4 := c.P.Kids(tm2)
 		tn5 := c.P.ActionHullLogical(c, false, tk4)
 		tf6 := any(tn5)
-		tn7 := c.ActionStruct(structKind202, 2)
+		tn7 := c.ActionStruct(structKind201, 2)
 		tfirst8 := true
 		c.ActionSetField(tn7, "Name", tf1)
 		tfirst8 = c.P.ActionCover(tn7, tf1, tfirst8)
@@ -1285,7 +1284,7 @@ func init() {
 		c.P.ActionMade(c, tn7, tfirst8)
 		return any(tn7), nil
 	}
-	rules[18].Body = e24
+	rules[18].Body = e23
 	rules[18].Action = func(c *rt.ActCtx) (any, any) {
 		tf1 := c.Cap(0)
 		tm2 := len(c.P.KidStack)
@@ -1300,7 +1299,7 @@ func init() {
 		tk5 := c.P.Kids(tm2)
 		tn6 := c.P.ActionHullLogical(c, false, tk5)
 		tf7 := any(tn6)
-		tn8 := c.ActionStruct(structKind202, 2)
+		tn8 := c.ActionStruct(structKind201, 2)
 		tfirst9 := true
 		c.ActionSetField(tn8, "Name", tf1)
 		tfirst9 = c.P.ActionCover(tn8, tf1, tfirst9)
@@ -1309,7 +1308,7 @@ func init() {
 		c.P.ActionMade(c, tn8, tfirst9)
 		return any(tn8), nil
 	}
-	rules[22].Body = e32
+	rules[22].Body = e31
 	rules[22].Action = func(c *rt.ActCtx) (any, any) {
 		tf1 := c.Cap(0)
 		ti2, tf2 := c.P.ActionItems("map", c.Cap(1))
@@ -1317,7 +1316,7 @@ func init() {
 			return nil, tf2
 		}
 		tv3 := any(c.NewListLogical(ti2))
-		tn4 := c.ActionStruct(structKind202, 2)
+		tn4 := c.ActionStruct(structKind201, 2)
 		tfirst5 := true
 		c.ActionSetField(tn4, "Name", tf1)
 		tfirst5 = c.P.ActionCover(tn4, tf1, tfirst5)
@@ -1326,11 +1325,11 @@ func init() {
 		c.P.ActionMade(c, tn4, tfirst5)
 		return any(tn4), nil
 	}
-	rules[25].Body = e35
+	rules[25].Body = e34
 	rules[25].Action = func(c *rt.ActCtx) (any, any) {
 		tf1 := c.Cap(0)
 		tf2 := c.Cap(1)
-		tn3 := c.ActionStruct(structKind203, 2)
+		tn3 := c.ActionStruct(structKind202, 2)
 		tfirst4 := true
 		c.ActionSetField(tn3, "Tag", tf1)
 		tfirst4 = c.P.ActionCover(tn3, tf1, tfirst4)
@@ -1339,28 +1338,28 @@ func init() {
 		c.P.ActionMade(c, tn3, tfirst4)
 		return any(tn3), nil
 	}
-	rules[26].Body = e38
-	rules[28].Body = e40
-	rules[34].Body = e43
+	rules[26].Body = e37
+	rules[28].Body = e39
+	rules[34].Body = e42
 	rules[34].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[35].Body = e44
+	rules[35].Body = e43
 	rules[35].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[36].Body = e45
+	rules[36].Body = e44
 	rules[36].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[37].Body = e46
+	rules[37].Body = e45
 	rules[37].Action = func(c *rt.ActCtx) (any, any) {
 		ts1, tf1 := c.P.ActionText(c.Cap(0))
 		if tf1 != nil {
 			return nil, tf1
 		}
 		tf2 := any(ts1)
-		tn3 := c.ActionStruct(structKind204, 2)
+		tn3 := c.ActionStruct(structKind203, 2)
 		tfirst4 := true
 		c.ActionSetField(tn3, "Props", any(nil))
 		tfirst4 = c.P.ActionCover(tn3, any(nil), tfirst4)
@@ -1369,12 +1368,12 @@ func init() {
 		c.P.ActionMade(c, tn3, tfirst4)
 		return any(tn3), nil
 	}
-	rules[38].Body = e47
-	rules[39].Body = e48
+	rules[38].Body = e46
+	rules[39].Body = e47
 	rules[39].Action = func(c *rt.ActCtx) (any, any) {
 		tf1 := c.Cap(0)
 		tf2 := c.Cap(1)
-		tn3 := c.ActionStruct(structKind205, 2)
+		tn3 := c.ActionStruct(structKind204, 2)
 		tfirst4 := true
 		c.ActionSetField(tn3, "Props", tf1)
 		tfirst4 = c.P.ActionCover(tn3, tf1, tfirst4)
@@ -1383,11 +1382,11 @@ func init() {
 		c.P.ActionMade(c, tn3, tfirst4)
 		return any(tn3), nil
 	}
-	rules[40].Body = e49
+	rules[40].Body = e48
 	rules[40].Action = func(c *rt.ActCtx) (any, any) {
 		tf1 := c.Cap(0)
 		tf2 := c.Cap(1)
-		tn3 := c.ActionStruct(structKind206, 2)
+		tn3 := c.ActionStruct(structKind205, 2)
 		tfirst4 := true
 		c.ActionSetField(tn3, "Props", tf1)
 		tfirst4 = c.P.ActionCover(tn3, tf1, tfirst4)
@@ -1396,23 +1395,23 @@ func init() {
 		c.P.ActionMade(c, tn3, tfirst4)
 		return any(tn3), nil
 	}
-	rules[41].Body = e50
+	rules[41].Body = e49
 	rules[41].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[42].Body = e51
+	rules[42].Body = e50
 	rules[42].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[43].Body = e52
+	rules[43].Body = e51
 	rules[43].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[44].Body = e53
+	rules[44].Body = e52
 	rules[44].Action = func(c *rt.ActCtx) (any, any) {
 		tf1 := c.Cap(0)
 		tf2 := c.Cap(1)
-		tn3 := c.ActionStruct(structKind203, 2)
+		tn3 := c.ActionStruct(structKind202, 2)
 		tfirst4 := true
 		c.ActionSetField(tn3, "Tag", tf1)
 		tfirst4 = c.P.ActionCover(tn3, tf1, tfirst4)
@@ -1421,11 +1420,11 @@ func init() {
 		c.P.ActionMade(c, tn3, tfirst4)
 		return any(tn3), nil
 	}
-	rules[45].Body = e56
+	rules[45].Body = e55
 	rules[45].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[46].Body = e58
+	rules[46].Body = e57
 	rules[46].Action = func(c *rt.ActCtx) (any, any) {
 		tm1 := len(c.P.KidStack)
 		ti2, tf2 := c.P.ActionItems("map", c.Cap(1))
@@ -1452,16 +1451,16 @@ func init() {
 		tn11 := c.P.ActionHullLogical(c, false, tk10)
 		return any(tn11), nil
 	}
-	rules[47].Body = e59
+	rules[47].Body = e58
 	rules[47].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[48].Body = e60
-	rules[49].Body = e61
+	rules[48].Body = e59
+	rules[49].Body = e60
 	rules[49].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(1), nil
 	}
-	rules[50].Body = e63
+	rules[50].Body = e62
 	rules[50].Action = func(c *rt.ActCtx) (any, any) {
 		tm1 := len(c.P.KidStack)
 		c.P.UnitsSized(1)
@@ -1493,14 +1492,14 @@ func init() {
 		tk11 := c.P.Kids(tm1)
 		tn12 := c.P.ActionHullLogical(c, false, tk11)
 		tf13 := any(tn12)
-		tn14 := c.ActionStruct(structKind207, 1)
+		tn14 := c.ActionStruct(structKind206, 1)
 		tfirst15 := true
 		c.ActionSetField(tn14, "Items", tf13)
 		tfirst15 = c.P.ActionCover(tn14, tf13, tfirst15)
 		c.P.ActionMade(c, tn14, tfirst15)
 		return any(tn14), nil
 	}
-	rules[51].Body = e65
+	rules[51].Body = e64
 	rules[51].Action = func(c *rt.ActCtx) (any, any) {
 		ti1, tf1 := c.P.ActionItems("map", c.Cap(1))
 		if tf1 != nil {
@@ -1509,7 +1508,7 @@ func init() {
 		tv2 := any(c.NewListLogical(ti1))
 		return tv2, nil
 	}
-	rules[52].Body = e67
+	rules[52].Body = e66
 	rules[52].Action = func(c *rt.ActCtx) (any, any) {
 		tm1 := len(c.P.KidStack)
 		c.P.UnitsSized(1)
@@ -1525,19 +1524,19 @@ func init() {
 		tk4 := c.P.Kids(tm1)
 		tn5 := c.P.ActionHullLogical(c, false, tk4)
 		tf6 := any(tn5)
-		tn7 := c.ActionStruct(structKind208, 1)
+		tn7 := c.ActionStruct(structKind207, 1)
 		tfirst8 := true
 		c.ActionSetField(tn7, "Pairs", tf6)
 		tfirst8 = c.P.ActionCover(tn7, tf6, tfirst8)
 		c.P.ActionMade(c, tn7, tfirst8)
 		return any(tn7), nil
 	}
-	rules[53].Body = e68
-	rules[54].Body = e69
+	rules[53].Body = e67
+	rules[54].Body = e68
 	rules[54].Action = func(c *rt.ActCtx) (any, any) {
 		tf1 := c.Cap(0)
 		tf2 := c.Cap(1)
-		tn3 := c.ActionStruct(structKind209, 2)
+		tn3 := c.ActionStruct(structKind208, 2)
 		tfirst4 := true
 		c.ActionSetField(tn3, "Key", tf1)
 		tfirst4 = c.P.ActionCover(tn3, tf1, tfirst4)
@@ -1546,19 +1545,19 @@ func init() {
 		c.P.ActionMade(c, tn3, tfirst4)
 		return any(tn3), nil
 	}
-	rules[55].Body = e71
+	rules[55].Body = e70
 	rules[55].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[56].Body = e73
+	rules[56].Body = e72
 	rules[56].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[57].Body = e74
+	rules[57].Body = e73
 	rules[57].Action = func(c *rt.ActCtx) (any, any) {
 		tf1 := c.Cap(0)
 		tf2 := c.Cap(1)
-		tn3 := c.ActionStruct(structKind209, 2)
+		tn3 := c.ActionStruct(structKind208, 2)
 		tfirst4 := true
 		c.ActionSetField(tn3, "Key", tf1)
 		tfirst4 = c.P.ActionCover(tn3, tf1, tfirst4)
@@ -1567,18 +1566,18 @@ func init() {
 		c.P.ActionMade(c, tn3, tfirst4)
 		return any(tn3), nil
 	}
-	rules[58].Body = e75
+	rules[58].Body = e74
 	rules[58].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[59].Body = e76
+	rules[59].Body = e75
 	rules[59].Action = func(c *rt.ActCtx) (any, any) {
 		ts1, tf1 := c.P.ActionText(c.Cap(0))
 		if tf1 != nil {
 			return nil, tf1
 		}
 		tf2 := any(ts1)
-		tn3 := c.ActionStruct(structKind204, 2)
+		tn3 := c.ActionStruct(structKind203, 2)
 		tfirst4 := true
 		c.ActionSetField(tn3, "Props", any(nil))
 		tfirst4 = c.P.ActionCover(tn3, any(nil), tfirst4)
@@ -1587,15 +1586,15 @@ func init() {
 		c.P.ActionMade(c, tn3, tfirst4)
 		return any(tn3), nil
 	}
-	rules[60].Body = e77
+	rules[60].Body = e76
 	rules[60].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[61].Body = e78
+	rules[61].Body = e77
 	rules[61].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[62].Body = e94
+	rules[62].Body = e93
 	rules[62].Action = func(c *rt.ActCtx) (any, any) {
 		tf1 := c.Cap(0)
 		tv2, tf2 := c.P.ActionLength(c.Cap(2))
@@ -1612,7 +1611,7 @@ func init() {
 			return nil, tf5
 		}
 		tf6 := any(ts5)
-		tn7 := c.ActionStruct(structKind210, 4)
+		tn7 := c.ActionStruct(structKind209, 4)
 		tfirst8 := true
 		c.ActionSetField(tn7, "Props", tf1)
 		tfirst8 = c.P.ActionCover(tn7, tf1, tfirst8)
@@ -1625,43 +1624,43 @@ func init() {
 		c.P.ActionMade(c, tn7, tfirst8)
 		return any(tn7), nil
 	}
-	rules[64].Body = e95
+	rules[64].Body = e94
 	rules[64].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[66].Body = e100
-	rules[67].Body = e101
-	rules[69].Body = e102
+	rules[66].Body = e98
+	rules[67].Body = e99
+	rules[69].Body = e100
 	rules[69].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[70].Body = e103
-	rules[71].Body = e104
-	rules[72].Body = e105
+	rules[70].Body = e101
+	rules[71].Body = e102
+	rules[72].Body = e103
 	rules[72].Action = func(c *rt.ActCtx) (any, any) {
 		tf1 := c.Cap(0)
-		tn2 := c.ActionStruct(structKind211, 1)
+		tn2 := c.ActionStruct(structKind210, 1)
 		tfirst3 := true
 		c.ActionSetField(tn2, "Props", tf1)
 		tfirst3 = c.P.ActionCover(tn2, tf1, tfirst3)
 		c.P.ActionMade(c, tn2, tfirst3)
 		return any(tn2), nil
 	}
-	rules[73].Body = e106
+	rules[73].Body = e104
 	rules[73].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
 	rules[74].Action = func(c *rt.ActCtx) (any, any) {
-		tn1 := c.ActionStruct(structKind212, 0)
+		tn1 := c.ActionStruct(structKind211, 0)
 		tfirst2 := true
 		c.P.ActionMade(c, tn1, tfirst2)
 		return any(tn1), nil
 	}
-	rules[75].Body = e108
+	rules[75].Body = e106
 	rules[75].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[76].Body = e111
+	rules[76].Body = e109
 	rules[76].Action = func(c *rt.ActCtx) (any, any) {
 		tf1 := c.Cap(0)
 		tm2 := len(c.P.KidStack)
@@ -1672,7 +1671,7 @@ func init() {
 		tk4 := c.P.Kids(tm2)
 		tn5 := c.P.ActionHullLogical(c, false, tk4)
 		tf6 := any(tn5)
-		tn7 := c.ActionStruct(structKind213, 3)
+		tn7 := c.ActionStruct(structKind212, 3)
 		tfirst8 := true
 		c.ActionSetField(tn7, "Props", tf1)
 		tfirst8 = c.P.ActionCover(tn7, tf1, tfirst8)
@@ -1683,7 +1682,7 @@ func init() {
 		c.P.ActionMade(c, tn7, tfirst8)
 		return any(tn7), nil
 	}
-	rules[77].Body = e114
+	rules[77].Body = e112
 	rules[77].Action = func(c *rt.ActCtx) (any, any) {
 		tm1 := len(c.P.KidStack)
 		c.P.UnitsSized(1)
@@ -1716,8 +1715,8 @@ func init() {
 		tn12 := c.P.ActionHullLogical(c, false, tk11)
 		return any(tn12), nil
 	}
-	rules[78].Body = e115
-	rules[79].Body = e118
+	rules[78].Body = e113
+	rules[79].Body = e116
 	rules[79].Action = func(c *rt.ActCtx) (any, any) {
 		tf1 := c.Cap(0)
 		tm2 := len(c.P.KidStack)
@@ -1728,7 +1727,7 @@ func init() {
 		tk4 := c.P.Kids(tm2)
 		tn5 := c.P.ActionHullLogical(c, false, tk4)
 		tf6 := any(tn5)
-		tn7 := c.ActionStruct(structKind214, 3)
+		tn7 := c.ActionStruct(structKind213, 3)
 		tfirst8 := true
 		c.ActionSetField(tn7, "Props", tf1)
 		tfirst8 = c.P.ActionCover(tn7, tf1, tfirst8)
@@ -1739,7 +1738,7 @@ func init() {
 		c.P.ActionMade(c, tn7, tfirst8)
 		return any(tn7), nil
 	}
-	rules[80].Body = e120
+	rules[80].Body = e118
 	rules[80].Action = func(c *rt.ActCtx) (any, any) {
 		tm1 := len(c.P.KidStack)
 		c.P.UnitsSized(1)
@@ -1756,16 +1755,16 @@ func init() {
 		tn5 := c.P.ActionHullLogical(c, false, tk4)
 		return any(tn5), nil
 	}
-	rules[81].Body = e121
-	rules[82].Body = e122
+	rules[81].Body = e119
+	rules[82].Body = e120
 	rules[82].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[84].Body = e124
+	rules[84].Body = e122
 	rules[84].Action = func(c *rt.ActCtx) (any, any) {
 		tf1 := c.Cap(0)
 		tf2 := c.Cap(1)
-		tn3 := c.ActionStruct(structKind209, 2)
+		tn3 := c.ActionStruct(structKind208, 2)
 		tfirst4 := true
 		c.ActionSetField(tn3, "Key", tf1)
 		tfirst4 = c.P.ActionCover(tn3, tf1, tfirst4)
@@ -1774,12 +1773,12 @@ func init() {
 		c.P.ActionMade(c, tn3, tfirst4)
 		return any(tn3), nil
 	}
-	rules[85].Body = e125
-	rules[86].Body = e126
+	rules[85].Body = e123
+	rules[86].Body = e124
 	rules[86].Action = func(c *rt.ActCtx) (any, any) {
 		tf1 := c.Cap(0)
 		tf2 := c.Cap(1)
-		tn3 := c.ActionStruct(structKind209, 2)
+		tn3 := c.ActionStruct(structKind208, 2)
 		tfirst4 := true
 		c.ActionSetField(tn3, "Key", tf1)
 		tfirst4 = c.P.ActionCover(tn3, tf1, tfirst4)
@@ -1788,15 +1787,15 @@ func init() {
 		c.P.ActionMade(c, tn3, tfirst4)
 		return any(tn3), nil
 	}
-	rules[87].Body = e127
+	rules[87].Body = e125
 	rules[87].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[88].Body = e128
+	rules[88].Body = e126
 	rules[88].Action = func(c *rt.ActCtx) (any, any) {
 		tf1 := c.Cap(0)
 		tf2 := c.Cap(1)
-		tn3 := c.ActionStruct(structKind209, 2)
+		tn3 := c.ActionStruct(structKind208, 2)
 		tfirst4 := true
 		c.ActionSetField(tn3, "Key", tf1)
 		tfirst4 = c.P.ActionCover(tn3, tf1, tfirst4)
@@ -1805,19 +1804,19 @@ func init() {
 		c.P.ActionMade(c, tn3, tfirst4)
 		return any(tn3), nil
 	}
-	rules[89].Body = e129
+	rules[89].Body = e127
 	rules[89].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[90].Body = e130
+	rules[90].Body = e128
 	rules[90].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[91].Body = e131
+	rules[91].Body = e129
 	rules[91].Action = func(c *rt.ActCtx) (any, any) {
 		tf1 := c.Cap(0)
 		tf2 := c.Cap(1)
-		tn3 := c.ActionStruct(structKind209, 2)
+		tn3 := c.ActionStruct(structKind208, 2)
 		tfirst4 := true
 		c.ActionSetField(tn3, "Key", tf1)
 		tfirst4 = c.P.ActionCover(tn3, tf1, tfirst4)
@@ -1826,19 +1825,19 @@ func init() {
 		c.P.ActionMade(c, tn3, tfirst4)
 		return any(tn3), nil
 	}
-	rules[92].Body = e132
+	rules[92].Body = e130
 	rules[92].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[93].Body = e133
+	rules[93].Body = e131
 	rules[93].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[94].Body = e134
+	rules[94].Body = e132
 	rules[94].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[95].Body = e135
+	rules[95].Body = e133
 	rules[95].Action = func(c *rt.ActCtx) (any, any) {
 		tm1 := len(c.P.KidStack)
 		tf2 := c.P.ActionPush(c, "list", c.Cap(0))
@@ -1848,7 +1847,7 @@ func init() {
 		tk3 := c.P.Kids(tm1)
 		tn4 := c.P.ActionHullLogical(c, false, tk3)
 		tf5 := any(tn4)
-		tn6 := c.ActionStruct(structKind215, 2)
+		tn6 := c.ActionStruct(structKind214, 2)
 		tfirst7 := true
 		c.ActionSetField(tn6, "Flow", any(true))
 		tfirst7 = c.P.ActionCover(tn6, any(true), tfirst7)
@@ -1857,11 +1856,11 @@ func init() {
 		c.P.ActionMade(c, tn6, tfirst7)
 		return any(tn6), nil
 	}
-	rules[97].Body = e137
+	rules[97].Body = e135
 	rules[97].Action = func(c *rt.ActCtx) (any, any) {
 		tf1 := c.Cap(0)
 		tf2 := c.Cap(1)
-		tn3 := c.ActionStruct(structKind209, 2)
+		tn3 := c.ActionStruct(structKind208, 2)
 		tfirst4 := true
 		c.ActionSetField(tn3, "Key", tf1)
 		tfirst4 = c.P.ActionCover(tn3, tf1, tfirst4)
@@ -1870,15 +1869,15 @@ func init() {
 		c.P.ActionMade(c, tn3, tfirst4)
 		return any(tn3), nil
 	}
-	rules[98].Body = e138
+	rules[98].Body = e136
 	rules[98].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[99].Body = e139
+	rules[99].Body = e137
 	rules[99].Action = func(c *rt.ActCtx) (any, any) {
 		tf1 := c.Cap(0)
 		tf2 := c.Cap(1)
-		tn3 := c.ActionStruct(structKind209, 2)
+		tn3 := c.ActionStruct(structKind208, 2)
 		tfirst4 := true
 		c.ActionSetField(tn3, "Key", tf1)
 		tfirst4 = c.P.ActionCover(tn3, tf1, tfirst4)
@@ -1887,11 +1886,11 @@ func init() {
 		c.P.ActionMade(c, tn3, tfirst4)
 		return any(tn3), nil
 	}
-	rules[100].Body = e140
+	rules[100].Body = e138
 	rules[100].Action = func(c *rt.ActCtx) (any, any) {
 		return c.Cap(0), nil
 	}
-	rules[101].Body = e141
+	rules[101].Body = e139
 	rules[101].Action = func(c *rt.ActCtx) (any, any) {
 		tf1 := c.Cap(0)
 		ts2, tf2 := c.P.ActionText(c.Cap(1))
@@ -1899,7 +1898,7 @@ func init() {
 			return nil, tf2
 		}
 		tf3 := any(ts2)
-		tn4 := c.ActionStruct(structKind204, 2)
+		tn4 := c.ActionStruct(structKind203, 2)
 		tfirst5 := true
 		c.ActionSetField(tn4, "Props", tf1)
 		tfirst5 = c.P.ActionCover(tn4, tf1, tfirst5)
@@ -1908,7 +1907,7 @@ func init() {
 		c.P.ActionMade(c, tn4, tfirst5)
 		return any(tn4), nil
 	}
-	rules[111].Body = e142
+	rules[111].Body = e140
 	rules[111].Action = func(c *rt.ActCtx) (any, any) {
 		tf1 := c.Cap(0)
 		ts2, tf2 := c.P.ActionText(c.Cap(1))
@@ -1916,7 +1915,7 @@ func init() {
 			return nil, tf2
 		}
 		tf3 := any(ts2)
-		tn4 := c.ActionStruct(structKind216, 3)
+		tn4 := c.ActionStruct(structKind215, 3)
 		tfirst5 := true
 		c.ActionSetField(tn4, "Props", tf1)
 		tfirst5 = c.P.ActionCover(tn4, tf1, tfirst5)
@@ -1927,7 +1926,7 @@ func init() {
 		c.P.ActionMade(c, tn4, tfirst5)
 		return any(tn4), nil
 	}
-	rules[119].Body = e143
+	rules[119].Body = e141
 	rules[119].Action = func(c *rt.ActCtx) (any, any) {
 		tf1 := c.Cap(0)
 		ts2, tf2 := c.P.ActionText(c.Cap(1))
@@ -1935,7 +1934,7 @@ func init() {
 			return nil, tf2
 		}
 		tf3 := any(ts2)
-		tn4 := c.ActionStruct(structKind216, 3)
+		tn4 := c.ActionStruct(structKind215, 3)
 		tfirst5 := true
 		c.ActionSetField(tn4, "Props", tf1)
 		tfirst5 = c.P.ActionCover(tn4, tf1, tfirst5)
@@ -1946,30 +1945,30 @@ func init() {
 		c.P.ActionMade(c, tn4, tfirst5)
 		return any(tn4), nil
 	}
-	rules[132].Body = e146
-	rules[140].Body = e155
-	rules[141].Body = e156
-	rules[142].Body = e157
-	rules[145].Body = e159
-	rules[146].Body = e160
-	rules[148].Body = e161
-	rules[150].Body = e162
-	rules[152].Body = e163
-	rules[153].Body = e164
-	rules[154].Body = e165
-	rules[156].Body = e167
-	rules[157].Body = e168
-	rules[163].Body = e173
-	rules[166].Body = e177
-	rules[169].Body = e178
-	rules[170].Body = e179
-	rules[171].Body = e180
-	rules[175].Body = e181
-	rules[178].Body = e186
-	rules[181].Body = e187
-	rules[182].Body = e188
-	rules[183].Body = e189
-	rules[185].Body = e190
+	rules[132].Body = e145
+	rules[140].Body = e154
+	rules[141].Body = e155
+	rules[142].Body = e156
+	rules[145].Body = e158
+	rules[146].Body = e159
+	rules[148].Body = e160
+	rules[150].Body = e161
+	rules[152].Body = e162
+	rules[153].Body = e163
+	rules[154].Body = e164
+	rules[156].Body = e166
+	rules[157].Body = e167
+	rules[163].Body = e172
+	rules[166].Body = e176
+	rules[169].Body = e177
+	rules[170].Body = e178
+	rules[171].Body = e179
+	rules[175].Body = e180
+	rules[178].Body = e185
+	rules[181].Body = e186
+	rules[182].Body = e187
+	rules[183].Body = e188
+	rules[185].Body = e189
 	for _, s := range sxirStructs {
 		sxirGrammar.DeclareStruct(s[0], s[1:]...)
 		sxirGrammar.TypeKinds[s[0]] = rt.KindOf(s[0], "")
@@ -1979,64 +1978,64 @@ func init() {
 	}
 	recRules = rt.NewRules(recRulesSpec[:], recRulesStrs[:], recRulesExtras[:])
 	sxirRecGrammar.SetRules(recRules, 51)
-	recRules[0].Body = e217
-	recRules[2].Body = e218
-	recRules[3].Body = e219
-	recRules[7].Body = e220
-	recRules[9].Body = e221
-	recRules[10].Body = e222
-	recRules[12].Body = e223
-	recRules[13].Body = e224
-	recRules[25].Body = e225
-	recRules[26].Body = e226
-	recRules[28].Body = e227
-	recRules[31].Body = e228
-	recRules[32].Body = e229
-	recRules[34].Body = e230
-	recRules[35].Body = e231
-	recRules[38].Body = e233
-	recRules[43].Body = e234
-	recRules[44].Body = e235
-	recRules[46].Body = e238
-	recRules[47].Body = e239
-	recRules[48].Body = e240
-	recRules[49].Body = e241
-	recRules[51].Body = e243
-	recRules[53].Body = e244
-	recRules[62].Body = e251
-	recRules[66].Body = e254
-	recRules[67].Body = e255
-	recRules[68].Body = e256
-	recRules[69].Body = e257
-	recRules[70].Body = e258
-	recRules[71].Body = e259
-	recRules[73].Body = e260
-	recRules[75].Body = e261
-	recRules[78].Body = e263
-	recRules[81].Body = e265
-	recRules[82].Body = e266
-	recRules[85].Body = e267
-	recRules[88].Body = e268
-	recRules[89].Body = e269
-	recRules[93].Body = e270
-	recRules[105].Body = e275
-	recRules[106].Body = e276
-	recRules[107].Body = e277
-	recRules[108].Body = e278
-	recRules[109].Body = e279
-	recRules[114].Body = e281
-	recRules[116].Body = e282
-	recRules[117].Body = e283
-	recRules[123].Body = e285
-	recRules[125].Body = e286
-	recRules[126].Body = e287
-	recRules[127].Body = e178
-	recRules[128].Body = e288
-	recRules[129].Body = e289
-	recRules[131].Body = e290
-	recRules[132].Body = e291
-	recRules[133].Body = e292
-	recRules[136].Body = e164
+	recRules[0].Body = e216
+	recRules[2].Body = e217
+	recRules[3].Body = e218
+	recRules[7].Body = e219
+	recRules[9].Body = e220
+	recRules[10].Body = e221
+	recRules[12].Body = e222
+	recRules[13].Body = e223
+	recRules[25].Body = e224
+	recRules[26].Body = e225
+	recRules[28].Body = e226
+	recRules[31].Body = e227
+	recRules[32].Body = e228
+	recRules[34].Body = e229
+	recRules[35].Body = e230
+	recRules[38].Body = e232
+	recRules[43].Body = e233
+	recRules[44].Body = e234
+	recRules[46].Body = e237
+	recRules[47].Body = e238
+	recRules[48].Body = e239
+	recRules[49].Body = e240
+	recRules[51].Body = e242
+	recRules[53].Body = e243
+	recRules[62].Body = e250
+	recRules[66].Body = e253
+	recRules[67].Body = e254
+	recRules[68].Body = e255
+	recRules[69].Body = e256
+	recRules[70].Body = e257
+	recRules[71].Body = e258
+	recRules[73].Body = e259
+	recRules[75].Body = e260
+	recRules[78].Body = e262
+	recRules[81].Body = e264
+	recRules[82].Body = e265
+	recRules[85].Body = e266
+	recRules[88].Body = e267
+	recRules[89].Body = e268
+	recRules[93].Body = e269
+	recRules[105].Body = e274
+	recRules[106].Body = e275
+	recRules[107].Body = e276
+	recRules[108].Body = e277
+	recRules[109].Body = e278
+	recRules[114].Body = e280
+	recRules[116].Body = e281
+	recRules[117].Body = e282
+	recRules[123].Body = e284
+	recRules[125].Body = e285
+	recRules[126].Body = e286
+	recRules[127].Body = e177
+	recRules[128].Body = e287
+	recRules[129].Body = e288
+	recRules[131].Body = e289
+	recRules[132].Body = e290
+	recRules[133].Body = e291
+	recRules[136].Body = e163
 	sxirGrammar.Starts = []string{"main"}
 	sxirGrammar.DefaultStart = "main"
 	sxirGrammar.SetVars([]string{"n", "c"}, []any{0, ""})
@@ -2063,7 +2062,7 @@ fail:
 	return nil, false
 }
 
-func e5(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e4(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x5, x6, x8, x15, x16, x26, x29, x30, x34, x35, x39, x48, x51 int
 	var x2, x9, x20, x22, x31, x36, x41, x53, x63, x65 rt.Mark
 	var ok, x28, x33, x38, x50 bool
@@ -2095,7 +2094,7 @@ func e5(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		if v11, ok = p.Call(rules[7], 0); !ok {
 			goto L10
 		}
-		v12 = p.ScopeValue(sh2, v11, x9.Pos)
+		v12 = v11
 		p.KidStack = append(p.KidStack, v12)
 		if p.Pos == x9.Pos {
 			break
@@ -2114,7 +2113,7 @@ func e5(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		}
 		x20 = p.Mark()
 		x18 = p.Frame
-		x17 = p.NewFrame(len(scope3))
+		x17 = p.NewFrame(len(scope2))
 		p.Frame = x17
 		x22 = p.Mark()
 		x26 = p.Pos
@@ -2244,7 +2243,7 @@ func e5(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		p.SetCapture(0, v44)
 		x27 = append(x27, v44)
 		v45 = p.NewBranchOrdinary(rt.SeqKind, p.At(x26), p.At(p.Pos), x27, 0)
-		v46, _ = p.ShapeSingle(sh4, v45, x22.Pos)
+		v46, _ = p.ShapeSingle(sh3, v45, x22.Pos)
 		v23 = v46
 		goto L24
 	L25:
@@ -2291,16 +2290,16 @@ func e5(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		p.SetCapture(0, v56)
 		x49 = append(x49, v56)
 		v57 = p.NewBranchOrdinary(rt.SeqKind, p.At(x48), p.At(p.Pos), x49, 0)
-		v58, _ = p.ShapeSingle(sh4, v57, x22.Pos)
+		v58, _ = p.ShapeSingle(sh3, v57, x22.Pos)
 		v23 = v58
 		goto L24
 	L47:
 		p.Reset(x22)
 		goto L21
 	L24:
-		v59 = p.ScopeValue(sh4, v23, x20.Pos)
+		v59 = v23
 		p.Frame = x18
-		v60 = p.AttachCaptures(v59, scope3, x17, x20.Pos, p.Pos, false)
+		v60 = p.AttachCaptures(v59, scope2, x17, x20.Pos, p.Pos, false)
 		p.KidStack = append(p.KidStack, v60)
 		if p.Pos == x20.Pos {
 			break
@@ -2356,7 +2355,7 @@ fail:
 	return nil, false
 }
 
-func e7(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e6(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 int
 	var ok bool
 	var v2 *rt.StoredNode
@@ -2367,7 +2366,7 @@ func e7(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 7)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit6, "---", 7, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit5, "---", 7, false); !ok {
 		goto fail
 	}
 	v2 = p.NewTerminalOrdinary(p.At(x1), p.At(p.Pos), p.Text(x1, p.Pos), rt.FlagTerminal|rt.FlagOwn)
@@ -2376,7 +2375,7 @@ fail:
 	return nil, false
 }
 
-func e9(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e8(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 int
 	var ok bool
 	var v2 *rt.StoredNode
@@ -2387,7 +2386,7 @@ func e9(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 5)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit8, "...", 5, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit7, "...", 5, false); !ok {
 		goto fail
 	}
 	v2 = p.NewTerminalOrdinary(p.At(x1), p.At(p.Pos), p.Text(x1, p.Pos), rt.FlagTerminal|rt.FlagOwn)
@@ -2396,7 +2395,7 @@ fail:
 	return nil, false
 }
 
-func e10(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e9(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var v2, v5, v8, v10 *rt.StoredNode
 	var ok bool
@@ -2435,7 +2434,7 @@ fail:
 	return nil, false
 }
 
-func e11(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e10(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x2, x3, x5 int
 	var x4, ok bool
 	var x6, x16 rt.Mark
@@ -2462,7 +2461,7 @@ func e11(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		if v8, ok = p.Call(rules[14], 0); !ok {
 			goto L7
 		}
-		v9 = p.ScopeValue(sh2, v8, x6.Pos)
+		v9 = v8
 		x5++
 		if x4 {
 			p.SkipValue(v9)
@@ -2518,7 +2517,7 @@ fail:
 	return nil, false
 }
 
-func e12(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e11(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var v2, v4, v7, v10 *rt.StoredNode
 	var x6 rt.Mark
@@ -2546,7 +2545,7 @@ fail:
 	return nil, false
 }
 
-func e13(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e12(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var v2, v5, v7 *rt.StoredNode
 	var ok bool
@@ -2572,7 +2571,7 @@ fail:
 	return nil, false
 }
 
-func e14(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e13(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var v2, v5, v8 *rt.StoredNode
 	var x4 rt.Mark
@@ -2596,7 +2595,7 @@ fail:
 	return nil, false
 }
 
-func e15(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e14(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var v2 *rt.StoredNode
 	if !p.Bind(0, func(c *rt.ActCtx) (any, any) {
@@ -2622,7 +2621,7 @@ fail:
 	return nil, false
 }
 
-func e16(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e15(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 int
 	var ok bool
 	var v5 *rt.StoredNode
@@ -2645,7 +2644,7 @@ fail:
 	return nil, false
 }
 
-func e18(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e17(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var x2 rt.Mark
 	var v3, v7, v10, v12 *rt.StoredNode
@@ -2655,7 +2654,7 @@ func e18(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 9)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit17, "%", 9, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit16, "%", 9, false); !ok {
 		goto fail
 	}
 	x2 = p.Mark()
@@ -2703,7 +2702,7 @@ fail:
 	return nil, false
 }
 
-func e19(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e18(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var v2, v4 *rt.StoredNode
 	if v2, ok = r16(p); !ok {
@@ -2722,7 +2721,7 @@ fail:
 	return nil, false
 }
 
-func e21(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e20(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 int
 	var ok bool
 	var v2 *rt.StoredNode
@@ -2733,7 +2732,7 @@ func e21(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 10)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit20, "YAML", 10, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit19, "YAML", 10, false); !ok {
 		goto fail
 	}
 	v2 = p.NewTerminalOrdinary(p.At(x1), p.At(p.Pos), p.Text(x1, p.Pos), rt.FlagTerminal|rt.FlagOwn)
@@ -2742,7 +2741,7 @@ fail:
 	return nil, false
 }
 
-func e23(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e22(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, size, x2, x3, x4, x5 int
 	var ch rune
 	var ok bool
@@ -2782,7 +2781,7 @@ func e23(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 13)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit22, ".", 13, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit21, ".", 13, false); !ok {
 		goto fail
 	}
 	x4 = p.Pos
@@ -2819,7 +2818,7 @@ fail:
 	return nil, false
 }
 
-func e24(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e23(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var v2, v4, v6 *rt.StoredNode
 	if v2, ok = r19(p); !ok {
@@ -2845,7 +2844,7 @@ fail:
 	return nil, false
 }
 
-func e26(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e25(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 int
 	var ok bool
 	var v2 *rt.StoredNode
@@ -2856,7 +2855,7 @@ func e26(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 11)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit25, "TAG", 11, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit24, "TAG", 11, false); !ok {
 		goto fail
 	}
 	v2 = p.NewTerminalOrdinary(p.At(x1), p.At(p.Pos), p.Text(x1, p.Pos), rt.FlagTerminal|rt.FlagOwn)
@@ -2865,7 +2864,7 @@ fail:
 	return nil, false
 }
 
-func e27(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e26(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 int
 	var ok bool
 	var v2 *rt.StoredNode
@@ -2879,7 +2878,7 @@ fail:
 	return nil, false
 }
 
-func e29(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e28(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x7, x13 int
 	var x2, x9, x15 rt.Mark
 	var ok, x6, x12 bool
@@ -2896,7 +2895,7 @@ func e29(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 14)
 		goto L5
-	} else if _, ok = p.MatchLiteralLogical(lit28, "!", 14, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit27, "!", 14, false); !ok {
 		goto L5
 	}
 	x7 = p.Pos
@@ -2985,7 +2984,7 @@ fail:
 	return nil, false
 }
 
-func e32(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e31(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x3, x7, x11, x20, x22 rt.Mark
 	var ok bool
 	var x15, x16 int
@@ -3005,7 +3004,7 @@ func e32(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 10)
 		goto L6
-	} else if _, ok = p.MatchLiteralLogical(lit20, "YAML", 10, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit19, "YAML", 10, false); !ok {
 		goto L6
 	}
 	x7 = p.Mark()
@@ -3036,7 +3035,7 @@ L5:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 11)
 		goto L10
-	} else if _, ok = p.MatchLiteralLogical(lit25, "TAG", 11, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit24, "TAG", 11, false); !ok {
 		goto L10
 	}
 	x11 = p.Mark()
@@ -3072,7 +3071,7 @@ L2:
 	}
 	p.SetCapture(0, v14)
 	x15, x16 = p.Pos, len(p.KidStack)
-	x17 = p.NewFrame(len(scope30))
+	x17 = p.NewFrame(len(scope29))
 	for {
 		if p.Units > p.UnitsCheck {
 			p.PollUnits()
@@ -3093,7 +3092,7 @@ L2:
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 15)
 			goto L23
-		} else if _, ok = p.MatchLiteralLogical(lit31, "#", 15, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit30, "#", 15, false); !ok {
 			goto L23
 		}
 		p.LookEnd(true)
@@ -3126,7 +3125,7 @@ fail:
 	return nil, false
 }
 
-func e33(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e32(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x3, x4 int
 	var x2, ok bool
 	var x5 rt.Mark
@@ -3182,7 +3181,7 @@ fail:
 	return nil, false
 }
 
-func e34(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e33(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x3, x4 int
 	var x2, ok bool
 	var x5 rt.Mark
@@ -3238,7 +3237,7 @@ fail:
 	return nil, false
 }
 
-func e35(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e34(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x6, x15 rt.Mark
 	var ok bool
 	var v5, v10, v14, v19 *rt.StoredNode
@@ -3294,7 +3293,7 @@ fail:
 	return nil, false
 }
 
-func e38(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e37(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x7, x8, x13, x14 int
 	var x2, x9, x15 rt.Mark
 	var ok, x6, x12 bool
@@ -3311,7 +3310,7 @@ func e38(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 17)
 		goto L5
-	} else if _, ok = p.MatchLiteralLogical(lit36, "!<", 17, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit35, "!<", 17, false); !ok {
 		goto L5
 	}
 	x7 = p.Pos
@@ -3364,7 +3363,7 @@ func e38(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 18)
 		goto L5
-	} else if _, ok = p.MatchLiteralLogical(lit37, ">", 18, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit36, ">", 18, false); !ok {
 		goto L5
 	}
 	goto L3
@@ -3431,7 +3430,7 @@ L11:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 14)
 		goto L18
-	} else if _, ok = p.MatchLiteralLogical(lit28, "!", 14, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit27, "!", 14, false); !ok {
 		goto L18
 	}
 	goto L3
@@ -3446,7 +3445,7 @@ fail:
 	return nil, false
 }
 
-func e40(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e39(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x3, x4 int
 	var ok, x2 bool
 	var x5 rt.Mark
@@ -3458,7 +3457,7 @@ func e40(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 16)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit39, "&", 16, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit38, "&", 16, false); !ok {
 		goto fail
 	}
 	x3 = p.Pos
@@ -3511,7 +3510,7 @@ fail:
 	return nil, false
 }
 
-func e42(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e41(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x3, x4 int
 	var ok, x2 bool
 	var x5 rt.Mark
@@ -3523,7 +3522,7 @@ func e42(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 21)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit41, "*", 21, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit40, "*", 21, false); !ok {
 		goto fail
 	}
 	x3 = p.Pos
@@ -3576,7 +3575,7 @@ fail:
 	return nil, false
 }
 
-func e43(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e42(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x8, x21, x25, x33 rt.Mark
 	var x4, size, x18, x45 int
 	var ch, x27 rune
@@ -3758,7 +3757,7 @@ fail:
 	return nil, false
 }
 
-func e44(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e43(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x5, x7, x11, x18 rt.Mark
 	var ch rune
 	var size, x4, x21 int
@@ -3938,7 +3937,7 @@ fail:
 	return nil, false
 }
 
-func e45(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e44(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var v2 *rt.StoredNode
 	if !p.Bind(1, func(c *rt.ActCtx) (any, any) {
@@ -3955,7 +3954,7 @@ fail:
 	return nil, false
 }
 
-func e46(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e45(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x2 int
 	var ok bool
 	var v3 *rt.StoredNode
@@ -3970,7 +3969,7 @@ fail:
 	return nil, false
 }
 
-func e47(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e46(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var v2, v5, v7 *rt.StoredNode
 	var ok bool
@@ -3996,7 +3995,7 @@ fail:
 	return nil, false
 }
 
-func e48(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e47(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var v2, v4 *rt.StoredNode
 	if v2, ok = p.Call(rules[42], 0); !ok {
@@ -4012,7 +4011,7 @@ fail:
 	return nil, false
 }
 
-func e49(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e48(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var v2, v4 *rt.StoredNode
 	if v2, ok = p.Call(rules[41], 0); !ok {
@@ -4028,7 +4027,7 @@ fail:
 	return nil, false
 }
 
-func e50(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e49(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var ok bool
 	var x4, size int
@@ -4114,7 +4113,7 @@ fail:
 	return nil, false
 }
 
-func e51(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e50(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var ok bool
 	var x4, size int
@@ -4200,7 +4199,7 @@ fail:
 	return nil, false
 }
 
-func e52(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e51(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var v2 *rt.StoredNode
 	if !p.Bind(0, func(c *rt.ActCtx) (any, any) {
@@ -4225,7 +4224,7 @@ fail:
 	return nil, false
 }
 
-func e53(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e52(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var x1 rt.Mark
 	var v5, v9 *rt.StoredNode
@@ -4270,7 +4269,7 @@ fail:
 	return nil, false
 }
 
-func e56(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e55(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x5 int
 	var x4, ok bool
 	var x7, x9, x11 rt.Mark
@@ -4300,7 +4299,7 @@ func e56(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L8
-		} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L8
 		}
 		if p.Pos == x7.Pos {
@@ -4324,7 +4323,7 @@ func e56(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 32)
 		goto L2
-	} else if _, ok = p.MatchLiteralLogical(lit55, "-", 32, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit54, "-", 32, false); !ok {
 		goto L2
 	}
 	x9 = p.Mark()
@@ -4399,7 +4398,7 @@ fail:
 	return nil, false
 }
 
-func e58(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e57(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x5, x7, x13, x14, x18, x21 int
 	var x6, ok, x17 bool
 	var x9, x19 rt.Mark
@@ -4431,7 +4430,7 @@ func e58(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L10
-		} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L10
 		}
 		if p.Pos == x9.Pos {
@@ -4496,7 +4495,7 @@ func e58(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		}
 		x19 = p.Mark()
 		x16 = p.Frame
-		x15 = p.NewFrame(len(scope57))
+		x15 = p.NewFrame(len(scope56))
 		p.Frame = x15
 		x21 = p.Pos
 		x22 = p.Nodes(1)[:0]
@@ -4509,9 +4508,9 @@ func e58(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		p.SetCapture(0, v24)
 		x22 = append(x22, v24)
 		v25 = p.NewBranchOrdinary(rt.SeqKind, p.At(x21), p.At(p.Pos), x22, 0)
-		v26 = p.ScopeValue(sh4, v25, x19.Pos)
+		v26 = v25
 		p.Frame = x16
-		v27 = p.AttachCaptures(v26, scope57, x15, x19.Pos, p.Pos, false)
+		v27 = p.AttachCaptures(v26, scope56, x15, x19.Pos, p.Pos, false)
 		x18++
 		if x17 {
 			p.SkipValue(v27)
@@ -4549,7 +4548,7 @@ fail:
 	return nil, false
 }
 
-func e59(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e58(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var x1 rt.Mark
 	var v4 *rt.StoredNode
@@ -4559,7 +4558,7 @@ func e59(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 32)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit55, "-", 32, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit54, "-", 32, false); !ok {
 		goto fail
 	}
 	x1 = p.Mark()
@@ -4590,7 +4589,7 @@ fail:
 	return nil, false
 }
 
-func e60(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e59(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var v2, v5, v7, v9 *rt.StoredNode
 	var ok bool
@@ -4623,7 +4622,7 @@ fail:
 	return nil, false
 }
 
-func e61(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e60(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x2, x4 int
 	var x3, ok bool
 	var x6, x10 rt.Mark
@@ -4651,7 +4650,7 @@ func e61(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L7
-		} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L7
 		}
 		if p.Pos == x6.Pos {
@@ -4718,7 +4717,7 @@ fail:
 	return nil, false
 }
 
-func e63(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e62(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x4, x5, x12 int
 	var ok, x8 bool
 	var v2, v15, v16, v17, v18, v19 *rt.StoredNode
@@ -4746,7 +4745,7 @@ func e63(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		}
 		x10 = p.Mark()
 		x7 = p.Frame
-		x6 = p.NewFrame(len(scope62))
+		x6 = p.NewFrame(len(scope61))
 		p.Frame = x6
 		x12 = p.Pos
 		x13 = p.Nodes(1)[:0]
@@ -4759,9 +4758,9 @@ func e63(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		p.SetCapture(0, v15)
 		x13 = append(x13, v15)
 		v16 = p.NewBranchOrdinary(rt.SeqKind, p.At(x12), p.At(p.Pos), x13, 0)
-		v17 = p.ScopeValue(sh4, v16, x10.Pos)
+		v17 = v16
 		p.Frame = x7
-		v18 = p.AttachCaptures(v17, scope62, x6, x10.Pos, p.Pos, false)
+		v18 = p.AttachCaptures(v17, scope61, x6, x10.Pos, p.Pos, false)
 		if x8 {
 			p.SkipValue(v18)
 		} else {
@@ -4790,7 +4789,7 @@ fail:
 	return nil, false
 }
 
-func e65(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e64(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x5, x7, x12, x13, x16 int
 	var x6, ok bool
 	var x9, x17 rt.Mark
@@ -4821,7 +4820,7 @@ func e65(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L10
-		} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L10
 		}
 		if p.Pos == x9.Pos {
@@ -4867,7 +4866,7 @@ func e65(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		goto fail
 	}
 	x12, x13 = p.Pos, len(p.KidStack)
-	x14 = p.NewFrame(len(scope64))
+	x14 = p.NewFrame(len(scope63))
 	x16 = 0
 	for {
 		if p.Units > p.UnitsCheck {
@@ -4907,7 +4906,7 @@ fail:
 	return nil, false
 }
 
-func e67(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e66(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x3, x4 int
 	var ok bool
 	var v2, v11, v12 *rt.StoredNode
@@ -4918,7 +4917,7 @@ func e67(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	}
 	p.SetCapture(0, v2)
 	x3, x4 = p.Pos, len(p.KidStack)
-	x5 = p.NewFrame(len(scope66))
+	x5 = p.NewFrame(len(scope65))
 	for {
 		if p.Units > p.UnitsCheck {
 			p.PollUnits()
@@ -4952,7 +4951,7 @@ fail:
 	return nil, false
 }
 
-func e68(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e67(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var v2, v6, v8 *rt.StoredNode
 	var ok bool
@@ -4984,7 +4983,7 @@ fail:
 	return nil, false
 }
 
-func e69(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e68(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var v2, v5, v8, v10 *rt.StoredNode
 	var x4 rt.Mark
@@ -5015,7 +5014,7 @@ fail:
 	return nil, false
 }
 
-func e71(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e70(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var x1 rt.Mark
 	var v4 *rt.StoredNode
@@ -5025,7 +5024,7 @@ func e71(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 33)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit70, "?", 33, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit69, "?", 33, false); !ok {
 		goto fail
 	}
 	x1 = p.Mark()
@@ -5056,7 +5055,7 @@ fail:
 	return nil, false
 }
 
-func e73(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e72(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var x1 rt.Mark
 	var v4 *rt.StoredNode
@@ -5069,7 +5068,7 @@ func e73(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 34)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 		goto fail
 	}
 	x1 = p.Mark()
@@ -5100,7 +5099,7 @@ fail:
 	return nil, false
 }
 
-func e74(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e73(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x2 rt.Mark
 	var v3, v6, v8, v10 *rt.StoredNode
 	var ok bool
@@ -5131,7 +5130,7 @@ fail:
 	return nil, false
 }
 
-func e75(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e74(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x7, x18 rt.Mark
 	var x10, size int
 	var ok bool
@@ -5209,7 +5208,7 @@ fail:
 	return nil, false
 }
 
-func e76(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e75(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x2 int
 	var ok bool
 	var v3 *rt.StoredNode
@@ -5224,7 +5223,7 @@ fail:
 	return nil, false
 }
 
-func e77(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e76(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var x2 rt.Mark
 	var v3, v6, v8 *rt.StoredNode
@@ -5234,7 +5233,7 @@ func e77(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 34)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 		goto fail
 	}
 	x2 = p.Mark()
@@ -5260,7 +5259,7 @@ fail:
 	return nil, false
 }
 
-func e78(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e77(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var x4, size, x7 int
 	var ch rune
@@ -5338,7 +5337,7 @@ fail:
 	return nil, false
 }
 
-func e94(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e93(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok, x119, x124, x131, x149, x156, x162, x179, x188 bool
 	var x7, x12, x20, x25, size, x32, x40, x42, x48, x50, x56, x58, x64, x66, x72, x74, x80, x82, x88, x90, x96, x98, x104, x106, x111, x113, x116, x120, x125, x130, x132, x142, x144, x150, x155, x157, x163, x172, x174, x180, x187, x189, x210 int
 	var x2, x14, x28, x34, x122, x127, x134, x138, x152, x159, x165, x167, x182, x184, x191, x194, x198, x206, x219 rt.Mark
@@ -5380,7 +5379,7 @@ L5:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 37)
 		goto L19
-	} else if _, ok = p.MatchLiteralLogical(lit79, "|", 37, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit78, "|", 37, false); !ok {
 		goto L19
 	}
 	v21 = p.NewTerminalOrdinary(p.At(x20), p.At(p.Pos), "|", rt.FlagTerminal)
@@ -5401,7 +5400,7 @@ L18:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 18)
 		goto L23
-	} else if _, ok = p.MatchLiteralLogical(lit37, ">", 18, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit36, ">", 18, false); !ok {
 		goto L23
 	}
 	v26 = p.NewTerminalOrdinary(p.At(x25), p.At(p.Pos), ">", rt.FlagTerminal)
@@ -5454,7 +5453,7 @@ L31:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 39)
 		goto L39
-	} else if _, ok = p.MatchLiteralLogical(lit80, "1", 39, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit79, "1", 39, false); !ok {
 		goto L39
 	}
 	v43 = p.NewTerminalOrdinary(p.At(x42), p.At(p.Pos), "1", rt.FlagTerminal)
@@ -5470,7 +5469,7 @@ L31:
 		goto L39
 	}
 	v44 = p.NewBranchOrdinary(rt.SeqKind, p.At(x40), p.At(p.Pos), x41, 0)
-	v45, _ = p.ShapeSingle(sh4, v44, x34.Pos)
+	v45, _ = p.ShapeSingle(sh3, v44, x34.Pos)
 	v36 = v45
 	goto L37
 L39:
@@ -5490,7 +5489,7 @@ L38:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 40)
 		goto L47
-	} else if _, ok = p.MatchLiteralLogical(lit81, "2", 40, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit80, "2", 40, false); !ok {
 		goto L47
 	}
 	v51 = p.NewTerminalOrdinary(p.At(x50), p.At(p.Pos), "2", rt.FlagTerminal)
@@ -5506,7 +5505,7 @@ L38:
 		goto L47
 	}
 	v52 = p.NewBranchOrdinary(rt.SeqKind, p.At(x48), p.At(p.Pos), x49, 0)
-	v53, _ = p.ShapeSingle(sh4, v52, x34.Pos)
+	v53, _ = p.ShapeSingle(sh3, v52, x34.Pos)
 	v36 = v53
 	goto L37
 L47:
@@ -5526,7 +5525,7 @@ L46:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 41)
 		goto L55
-	} else if _, ok = p.MatchLiteralLogical(lit82, "3", 41, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit81, "3", 41, false); !ok {
 		goto L55
 	}
 	v59 = p.NewTerminalOrdinary(p.At(x58), p.At(p.Pos), "3", rt.FlagTerminal)
@@ -5542,7 +5541,7 @@ L46:
 		goto L55
 	}
 	v60 = p.NewBranchOrdinary(rt.SeqKind, p.At(x56), p.At(p.Pos), x57, 0)
-	v61, _ = p.ShapeSingle(sh4, v60, x34.Pos)
+	v61, _ = p.ShapeSingle(sh3, v60, x34.Pos)
 	v36 = v61
 	goto L37
 L55:
@@ -5562,7 +5561,7 @@ L54:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 42)
 		goto L63
-	} else if _, ok = p.MatchLiteralLogical(lit83, "4", 42, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit82, "4", 42, false); !ok {
 		goto L63
 	}
 	v67 = p.NewTerminalOrdinary(p.At(x66), p.At(p.Pos), "4", rt.FlagTerminal)
@@ -5578,7 +5577,7 @@ L54:
 		goto L63
 	}
 	v68 = p.NewBranchOrdinary(rt.SeqKind, p.At(x64), p.At(p.Pos), x65, 0)
-	v69, _ = p.ShapeSingle(sh4, v68, x34.Pos)
+	v69, _ = p.ShapeSingle(sh3, v68, x34.Pos)
 	v36 = v69
 	goto L37
 L63:
@@ -5598,7 +5597,7 @@ L62:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 43)
 		goto L71
-	} else if _, ok = p.MatchLiteralLogical(lit84, "5", 43, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit83, "5", 43, false); !ok {
 		goto L71
 	}
 	v75 = p.NewTerminalOrdinary(p.At(x74), p.At(p.Pos), "5", rt.FlagTerminal)
@@ -5614,7 +5613,7 @@ L62:
 		goto L71
 	}
 	v76 = p.NewBranchOrdinary(rt.SeqKind, p.At(x72), p.At(p.Pos), x73, 0)
-	v77, _ = p.ShapeSingle(sh4, v76, x34.Pos)
+	v77, _ = p.ShapeSingle(sh3, v76, x34.Pos)
 	v36 = v77
 	goto L37
 L71:
@@ -5634,7 +5633,7 @@ L70:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 44)
 		goto L79
-	} else if _, ok = p.MatchLiteralLogical(lit85, "6", 44, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit84, "6", 44, false); !ok {
 		goto L79
 	}
 	v83 = p.NewTerminalOrdinary(p.At(x82), p.At(p.Pos), "6", rt.FlagTerminal)
@@ -5650,7 +5649,7 @@ L70:
 		goto L79
 	}
 	v84 = p.NewBranchOrdinary(rt.SeqKind, p.At(x80), p.At(p.Pos), x81, 0)
-	v85, _ = p.ShapeSingle(sh4, v84, x34.Pos)
+	v85, _ = p.ShapeSingle(sh3, v84, x34.Pos)
 	v36 = v85
 	goto L37
 L79:
@@ -5670,7 +5669,7 @@ L78:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 45)
 		goto L87
-	} else if _, ok = p.MatchLiteralLogical(lit86, "7", 45, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit85, "7", 45, false); !ok {
 		goto L87
 	}
 	v91 = p.NewTerminalOrdinary(p.At(x90), p.At(p.Pos), "7", rt.FlagTerminal)
@@ -5686,7 +5685,7 @@ L78:
 		goto L87
 	}
 	v92 = p.NewBranchOrdinary(rt.SeqKind, p.At(x88), p.At(p.Pos), x89, 0)
-	v93, _ = p.ShapeSingle(sh4, v92, x34.Pos)
+	v93, _ = p.ShapeSingle(sh3, v92, x34.Pos)
 	v36 = v93
 	goto L37
 L87:
@@ -5706,7 +5705,7 @@ L86:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 46)
 		goto L95
-	} else if _, ok = p.MatchLiteralLogical(lit87, "8", 46, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit86, "8", 46, false); !ok {
 		goto L95
 	}
 	v99 = p.NewTerminalOrdinary(p.At(x98), p.At(p.Pos), "8", rt.FlagTerminal)
@@ -5722,7 +5721,7 @@ L86:
 		goto L95
 	}
 	v100 = p.NewBranchOrdinary(rt.SeqKind, p.At(x96), p.At(p.Pos), x97, 0)
-	v101, _ = p.ShapeSingle(sh4, v100, x34.Pos)
+	v101, _ = p.ShapeSingle(sh3, v100, x34.Pos)
 	v36 = v101
 	goto L37
 L95:
@@ -5742,7 +5741,7 @@ L94:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 47)
 		goto L103
-	} else if _, ok = p.MatchLiteralLogical(lit88, "9", 47, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit87, "9", 47, false); !ok {
 		goto L103
 	}
 	v107 = p.NewTerminalOrdinary(p.At(x106), p.At(p.Pos), "9", rt.FlagTerminal)
@@ -5758,7 +5757,7 @@ L94:
 		goto L103
 	}
 	v108 = p.NewBranchOrdinary(rt.SeqKind, p.At(x104), p.At(p.Pos), x105, 0)
-	v109, _ = p.ShapeSingle(sh4, v108, x34.Pos)
+	v109, _ = p.ShapeSingle(sh3, v108, x34.Pos)
 	v36 = v109
 	goto L37
 L103:
@@ -5813,7 +5812,7 @@ L102:
 			} else if p.UntrackedInPlace {
 				p.Expect(p.Pos, 31)
 				goto L128
-			} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+			} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 				goto L128
 			}
 			if p.Pos == x127.Pos {
@@ -5872,7 +5871,7 @@ L102:
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L135
-		} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L135
 		}
 		if p.Pos == x134.Pos {
@@ -5951,7 +5950,7 @@ L115:
 		}
 		x152 = p.Mark()
 		x148 = p.Frame
-		x147 = p.NewFrame(len(scope89))
+		x147 = p.NewFrame(len(scope88))
 		p.Frame = x147
 		x155 = p.Pos
 		x157 = p.Pos
@@ -5976,7 +5975,7 @@ L115:
 			} else if p.UntrackedInPlace {
 				p.Expect(p.Pos, 31)
 				goto L160
-			} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+			} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 				goto L160
 			}
 			if p.Pos == x159.Pos {
@@ -6052,7 +6051,7 @@ L115:
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L166
-		} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L166
 		}
 		if p.Pos == x165.Pos {
@@ -6093,7 +6092,7 @@ L145:
 	goto L141
 L146:
 	v169 = p.NewBranchOrdinary(rt.SeqKind, p.At(x142), p.At(p.Pos), x143, 0)
-	_, _ = p.ShapeSingle(sh90, v169, x138.Pos)
+	_, _ = p.ShapeSingle(sh89, v169, x138.Pos)
 	goto L140
 L141:
 	p.Reset(x138)
@@ -6145,7 +6144,7 @@ L141:
 		}
 		x182 = p.Mark()
 		x178 = p.Frame
-		x177 = p.NewFrame(len(scope91))
+		x177 = p.NewFrame(len(scope90))
 		p.Frame = x177
 		x184 = p.Mark()
 		p.Silent++
@@ -6185,7 +6184,7 @@ L141:
 			} else if p.UntrackedInPlace {
 				p.Expect(p.Pos, 31)
 				goto L192
-			} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+			} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 				goto L192
 			}
 			if p.Pos == x191.Pos {
@@ -6275,14 +6274,14 @@ L175:
 	goto L171
 L176:
 	v201 = p.NewBranchOrdinary(rt.SeqKind, p.At(x172), p.At(p.Pos), x173, 0)
-	_, _ = p.ShapeSingle(sh90, v201, x138.Pos)
+	_, _ = p.ShapeSingle(sh89, v201, x138.Pos)
 	goto L140
 L171:
 	p.Reset(x138)
 	goto L110
 L140:
 	v203 = p.NewBranchOrdinary(rt.SeqKind, p.At(x111), p.At(p.Pos), x112, 0)
-	v204, _ = p.ShapeSingle(sh90, v203, x34.Pos)
+	v204, _ = p.ShapeSingle(sh89, v203, x34.Pos)
 	v36 = v204
 	goto L37
 L110:
@@ -6344,16 +6343,16 @@ L209:
 	}
 	x13 = append(x13, v213)
 	v214 = p.NewBranchOrdinary(rt.SeqKind, p.At(x12), p.At(p.Pos), x13, 0)
-	v215 = p.ShapeCapture(sh92, v214, x7)
+	v215 = p.ShapeCapture(sh91, v214, x7)
 	x218 = p.Frame
-	x217 = p.NewFrame(len(scope93))
+	x217 = p.NewFrame(len(scope92))
 	p.Frame = x217
 	p.SetCapture(0, k8)
 	p.SetCapture(1, k9)
 	p.SetCapture(2, k10)
 	p.SetCapture(3, k11)
 	p.Frame = x218
-	v216 = p.AttachCaptures(v215, scope93, x217, x7, p.Pos, false)
+	v216 = p.AttachCaptures(v215, scope92, x217, x7, p.Pos, false)
 	p.SetCapture(1, v216)
 	x219 = p.Mark()
 	if _, ok = p.Call(rules[157], 0); !ok {
@@ -6368,7 +6367,7 @@ fail:
 	return nil, false
 }
 
-func e95(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e94(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var v2 *rt.StoredNode
 	if !p.Bind(0, func(c *rt.ActCtx) (any, any) {
@@ -6393,7 +6392,7 @@ fail:
 	return nil, false
 }
 
-func e99(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e97(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x7, x10, x11, x16, x32, x33 int
 	var x2, x8, x17 []*rt.StoredNode
 	var x3, x14, x23, x36 rt.Mark
@@ -6435,7 +6434,7 @@ func e99(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		}
 		x17 = append(x17, v19)
 		v20 = p.NewBranchOrdinary(rt.SeqKind, p.At(x16), p.At(p.Pos), x17, 0)
-		v21 = p.ScopeValue(sh96, v20, x14.Pos)
+		v21 = v20
 		if x12 {
 			p.SkipValue(v21)
 		} else {
@@ -6470,7 +6469,7 @@ L26:
 		p.Expect(p.Pos, rt.IdEndInput)
 		goto L28
 	}
-	v29, _ = p.ShapeSingle(sh97, nil, x23.Pos)
+	v29, _ = p.ShapeSingle(sh95, nil, x23.Pos)
 	v24 = v29
 	goto L25
 L28:
@@ -6479,7 +6478,7 @@ L28:
 L25:
 	x8 = append(x8, v24)
 	v30 = p.NewBranchOrdinary(rt.SeqKind, p.At(x7), p.At(p.Pos), x8, 0)
-	v31, _ = p.ShapeSingle(sh98, v30, x3.Pos)
+	v31, _ = p.ShapeSingle(sh96, v30, x3.Pos)
 	v4 = v31
 	goto L6
 L5:
@@ -6506,7 +6505,7 @@ L6:
 		if v38, ok = p.Call(rules[67], 0); !ok {
 			goto L37
 		}
-		v39 = p.ScopeValue(sh2, v38, x36.Pos)
+		v39 = v38
 		if x34 {
 			p.SkipValue(v39)
 		} else {
@@ -6533,7 +6532,7 @@ L6:
 	return v41, true
 }
 
-func e100(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e98(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x3, x4, x15, x17, x28, x33, x34 int
 	var x2, x29 []*rt.StoredNode
 	var x5, ok, x16, x35 bool
@@ -6560,7 +6559,7 @@ func e100(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		if v9, ok = p.Call(rules[67], 0); !ok {
 			goto L8
 		}
-		v10 = p.ScopeValue(sh2, v9, x7.Pos)
+		v10 = v9
 		if x5 {
 			p.SkipValue(v10)
 		} else {
@@ -6620,7 +6619,7 @@ L13:
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L20
-		} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L20
 		}
 		if p.Pos == x19.Pos {
@@ -6656,7 +6655,7 @@ L13:
 	}) {
 		goto L25
 	}
-	v26, _ = p.ShapeSingle(sh97, nil, x22.Pos)
+	v26, _ = p.ShapeSingle(sh95, nil, x22.Pos)
 	v23 = v26
 	goto L24
 L25:
@@ -6682,7 +6681,7 @@ L25:
 	}
 	x29 = append(x29, v30)
 	v31 = p.NewBranchOrdinary(rt.SeqKind, p.At(x28), p.At(p.Pos), x29, 0)
-	v32, _ = p.ShapeSingle(sh4, v31, x22.Pos)
+	v32, _ = p.ShapeSingle(sh3, v31, x22.Pos)
 	v23 = v32
 	goto L24
 L27:
@@ -6709,7 +6708,7 @@ L24:
 		if v39, ok = r139(p); !ok {
 			goto L38
 		}
-		v40 = p.ScopeValue(sh2, v39, x37.Pos)
+		v40 = v39
 		if x35 {
 			p.SkipValue(v40)
 		} else {
@@ -6738,7 +6737,7 @@ fail:
 	return nil, false
 }
 
-func e101(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e99(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x6, x8 int
 	var x2 []*rt.StoredNode
 	var x3, x10, x13 rt.Mark
@@ -6784,7 +6783,7 @@ L4:
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L11
-		} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L11
 		}
 		if p.Pos == x10.Pos {
@@ -6831,7 +6830,7 @@ L16:
 		p.Expect(p.Pos, rt.IdEndInput)
 		goto L18
 	}
-	v19, _ = p.ShapeSingle(sh97, nil, x13.Pos)
+	v19, _ = p.ShapeSingle(sh95, nil, x13.Pos)
 	v14 = v19
 	goto L15
 L18:
@@ -6845,7 +6844,7 @@ fail:
 	return nil, false
 }
 
-func e102(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e100(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var x4, size int
 	var ch rune
@@ -6897,7 +6896,7 @@ fail:
 	return nil, false
 }
 
-func e103(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e101(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var v2, v6, v8, v10 *rt.StoredNode
 	var ok bool
@@ -6936,7 +6935,7 @@ fail:
 	return nil, false
 }
 
-func e104(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e102(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var v2, v5, v7, v9, v11 *rt.StoredNode
 	var ok bool
@@ -6976,7 +6975,7 @@ fail:
 	return nil, false
 }
 
-func e105(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e103(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, size int
 	var ch rune
 	var ok bool
@@ -7014,7 +7013,7 @@ fail:
 	return nil, false
 }
 
-func e106(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e104(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var v2 *rt.StoredNode
 	if v2, ok = p.Call(rules[25], 0); !ok {
@@ -7029,11 +7028,11 @@ fail:
 	return nil, false
 }
 
-func e107(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e105(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	return nil, true
 }
 
-func e108(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e106(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var v2 *rt.StoredNode
 	if v2, ok = r74(p); !ok {
@@ -7048,7 +7047,7 @@ fail:
 	return nil, false
 }
 
-func e111(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e109(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x9, x12, x18 rt.Mark
 	var x4, size int
 	var ch rune
@@ -7093,7 +7092,7 @@ L3:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 49)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit109, "[", 49, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit107, "[", 49, false); !ok {
 		goto fail
 	}
 	x9 = p.Mark()
@@ -7180,7 +7179,7 @@ L21:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 50)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit110, "]", 50, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit108, "]", 50, false); !ok {
 		goto fail
 	}
 	return nil, true
@@ -7188,7 +7187,7 @@ fail:
 	return nil, false
 }
 
-func e114(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e112(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x7, x8, x15 int
 	var ok, x11 bool
 	var v2, v21, v25, v26, v27, v28 *rt.StoredNode
@@ -7224,7 +7223,7 @@ L5:
 		}
 		x13 = p.Mark()
 		x10 = p.Frame
-		x9 = p.NewFrame(len(scope112))
+		x9 = p.NewFrame(len(scope110))
 		p.Frame = x9
 		x15 = p.Pos
 		x16 = p.Nodes(1)[:0]
@@ -7234,7 +7233,7 @@ L5:
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 51)
 			goto L14
-		} else if _, ok = p.MatchLiteralLogical(lit113, ",", 51, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit111, ",", 51, false); !ok {
 			goto L14
 		}
 		x17 = p.Mark()
@@ -7259,9 +7258,9 @@ L5:
 		p.Reset(x22)
 	L24:
 		v25 = p.NewBranchOrdinary(rt.SeqKind, p.At(x15), p.At(p.Pos), x16, 0)
-		v26 = p.ScopeValue(sh4, v25, x13.Pos)
+		v26 = v25
 		p.Frame = x10
-		v27 = p.AttachCaptures(v26, scope112, x9, x13.Pos, p.Pos, false)
+		v27 = p.AttachCaptures(v26, scope110, x9, x13.Pos, p.Pos, false)
 		if x11 {
 			p.SkipValue(v27)
 		} else {
@@ -7292,7 +7291,7 @@ L5:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 51)
 		goto L30
-	} else if _, ok = p.MatchLiteralLogical(lit113, ",", 51, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit111, ",", 51, false); !ok {
 		goto L30
 	}
 	x32 = p.Mark()
@@ -7312,7 +7311,7 @@ fail:
 	return nil, false
 }
 
-func e115(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e113(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var v2, v5, v7 *rt.StoredNode
 	var ok bool
@@ -7338,7 +7337,7 @@ fail:
 	return nil, false
 }
 
-func e118(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e116(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x9, x12, x18 rt.Mark
 	var x4, size int
 	var ch rune
@@ -7383,7 +7382,7 @@ L3:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 52)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit116, "{", 52, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit114, "{", 52, false); !ok {
 		goto fail
 	}
 	x9 = p.Mark()
@@ -7470,7 +7469,7 @@ L21:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 53)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit117, "}", 53, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit115, "}", 53, false); !ok {
 		goto fail
 	}
 	return nil, true
@@ -7478,7 +7477,7 @@ fail:
 	return nil, false
 }
 
-func e120(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e118(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x6, x7 int
 	var ok bool
 	var v2, v17, v21 *rt.StoredNode
@@ -7497,7 +7496,7 @@ L4:
 	p.Reset(x3)
 L5:
 	x6, x7 = p.Pos, len(p.KidStack)
-	x8 = p.NewFrame(len(scope119))
+	x8 = p.NewFrame(len(scope117))
 	for {
 		if p.Units > p.UnitsCheck {
 			p.PollUnits()
@@ -7512,7 +7511,7 @@ L5:
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 51)
 			goto L12
-		} else if _, ok = p.MatchLiteralLogical(lit113, ",", 51, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit111, ",", 51, false); !ok {
 			goto L12
 		}
 		x13 = p.Mark()
@@ -7555,7 +7554,7 @@ L5:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 51)
 		goto L23
-	} else if _, ok = p.MatchLiteralLogical(lit113, ",", 51, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit111, ",", 51, false); !ok {
 		goto L23
 	}
 	x25 = p.Mark()
@@ -7575,7 +7574,7 @@ fail:
 	return nil, false
 }
 
-func e121(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e119(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var v2, v6, v8 *rt.StoredNode
 	var ok bool
@@ -7607,7 +7606,7 @@ fail:
 	return nil, false
 }
 
-func e122(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e120(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var v2 *rt.StoredNode
 	if uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] == 63 {
@@ -7616,7 +7615,7 @@ func e122(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 33)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit70, "?", 33, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit69, "?", 33, false); !ok {
 		goto fail
 	}
 	if _, ok = p.Call(rules[148], 0); !ok {
@@ -7631,7 +7630,7 @@ fail:
 	return nil, false
 }
 
-func e123(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e121(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var v2, v5, v7 *rt.StoredNode
 	var ok bool
@@ -7657,7 +7656,7 @@ fail:
 	return nil, false
 }
 
-func e124(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e122(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var v2, v4 *rt.StoredNode
 	if v2, ok = r74(p); !ok {
@@ -7673,7 +7672,7 @@ fail:
 	return nil, false
 }
 
-func e125(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e123(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var v2, v5, v7, v9 *rt.StoredNode
 	var ok bool
@@ -7706,7 +7705,7 @@ fail:
 	return nil, false
 }
 
-func e126(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e124(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var v2, v5, v8, v10 *rt.StoredNode
 	var x4 rt.Mark
@@ -7737,7 +7736,7 @@ fail:
 	return nil, false
 }
 
-func e127(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e125(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var ok bool
 	var v5 *rt.StoredNode
@@ -7758,7 +7757,7 @@ fail:
 	return nil, false
 }
 
-func e128(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e126(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var v2, v4 *rt.StoredNode
 	if v2, ok = r74(p); !ok {
@@ -7774,7 +7773,7 @@ fail:
 	return nil, false
 }
 
-func e129(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e127(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var x1, x4 rt.Mark
 	var v5, v8, v10 *rt.StoredNode
@@ -7784,7 +7783,7 @@ func e129(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 34)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 		goto fail
 	}
 	x1 = p.Mark()
@@ -7824,7 +7823,7 @@ fail:
 	return nil, false
 }
 
-func e130(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e128(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var v2 *rt.StoredNode
 	if _, ok = p.Call(rules[148], 0); !ok {
@@ -7839,7 +7838,7 @@ fail:
 	return nil, false
 }
 
-func e131(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e129(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, size int
 	var ch rune
 	var ok bool
@@ -7896,7 +7895,7 @@ fail:
 	return nil, false
 }
 
-func e132(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e130(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var ok bool
 	var v5 *rt.StoredNode
@@ -7917,7 +7916,7 @@ fail:
 	return nil, false
 }
 
-func e133(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e131(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var x2 rt.Mark
 	var v3, v6, v8 *rt.StoredNode
@@ -7927,7 +7926,7 @@ func e133(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 34)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 		goto fail
 	}
 	x2 = p.Mark()
@@ -7953,7 +7952,7 @@ fail:
 	return nil, false
 }
 
-func e134(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e132(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var ok bool
 	var v5 *rt.StoredNode
@@ -7974,7 +7973,7 @@ fail:
 	return nil, false
 }
 
-func e135(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e133(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x2 rt.Mark
 	var v3, v7, v9 *rt.StoredNode
 	var ok bool
@@ -8007,7 +8006,7 @@ fail:
 	return nil, false
 }
 
-func e136(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e134(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var v2, v5, v7, v9 *rt.StoredNode
 	var ok bool
@@ -8040,7 +8039,7 @@ fail:
 	return nil, false
 }
 
-func e137(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e135(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var v2, v4 *rt.StoredNode
 	if v2, ok = p.Call(rules[98], 0); !ok {
@@ -8056,7 +8055,7 @@ fail:
 	return nil, false
 }
 
-func e138(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e136(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x7 rt.Mark
 	var ok bool
 	var v6 *rt.StoredNode
@@ -8101,7 +8100,7 @@ fail:
 	return nil, false
 }
 
-func e139(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e137(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var v2, v4 *rt.StoredNode
 	if v2, ok = p.Call(rules[100], 0); !ok {
@@ -8117,7 +8116,7 @@ fail:
 	return nil, false
 }
 
-func e140(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e138(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, size int
 	var ch rune
 	var ok bool
@@ -8188,7 +8187,7 @@ fail:
 	return nil, false
 }
 
-func e141(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e139(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var x4, size, x10 int
 	var ch rune
@@ -8238,7 +8237,7 @@ fail:
 	return nil, false
 }
 
-func e142(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e140(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var x4, size, x10 int
 	var ch rune
@@ -8288,7 +8287,7 @@ fail:
 	return nil, false
 }
 
-func e143(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e141(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var x4, size, x10 int
 	var ch rune
@@ -8338,7 +8337,7 @@ fail:
 	return nil, false
 }
 
-func e145(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e143(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x8 rt.Mark
 	var v2, v11, v12, v13, v15 *rt.StoredNode
 	var x5, x6, x7, size, x10 int
@@ -8364,7 +8363,7 @@ func e145(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		p.Pos += size
 		p.Units += uint64(1 + (size-1)&p.WideMask)
 		v11 = p.NewTerminalOrdinary(p.At(x10), p.At(p.Pos), p.Text(x10, p.Pos), rt.FlagTerminal)
-		v12 = p.ScopeValue(sh2, v11, x8.Pos)
+		v12 = v11
 		p.KidStack = append(p.KidStack, v12)
 		x6++
 		if x6 == 16 {
@@ -8388,7 +8387,7 @@ L4:
 		p.Expect(p.Pos, rt.IdBeginLine)
 		goto L14
 	}
-	v15, _ = p.ShapeSingle(sh144, nil, x1.Pos)
+	v15, _ = p.ShapeSingle(sh142, nil, x1.Pos)
 	v2 = v15
 	goto L3
 L14:
@@ -8400,7 +8399,7 @@ fail:
 	return nil, false
 }
 
-func e146(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e145(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x7 int
 	var x2, x8 []*rt.StoredNode
 	var x3, x10 rt.Mark
@@ -8427,7 +8426,7 @@ L12:
 L13:
 	x8 = append(x8, v11)
 	v15 = p.NewBranchOrdinary(rt.SeqKind, p.At(x7), p.At(p.Pos), x8, 0)
-	v16, _ = p.ShapeSingle(sh96, v15, x3.Pos)
+	v16, _ = p.ShapeSingle(sh144, v15, x3.Pos)
 	v4 = v16
 	goto L6
 L5:
@@ -8445,7 +8444,7 @@ fail:
 	return nil, false
 }
 
-func e147(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e146(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x3, x5, x6, x7, size, x10 int
 	var x2 []*rt.StoredNode
 	var ok bool
@@ -8461,7 +8460,7 @@ func e147(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 15)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit31, "#", 15, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit30, "#", 15, false); !ok {
 		goto fail
 	}
 	v4 = p.NewTerminalOrdinary(p.At(x3), p.At(p.Pos), "#", rt.FlagTerminal)
@@ -8485,7 +8484,7 @@ func e147(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		p.Pos += size
 		p.Units += uint64(1 + (size-1)&p.WideMask)
 		v11 = p.NewTerminalOrdinary(p.At(x10), p.At(p.Pos), p.Text(x10, p.Pos), rt.FlagTerminal)
-		v12 = p.ScopeValue(sh2, v11, x8.Pos)
+		v12 = v11
 		p.KidStack = append(p.KidStack, v12)
 		x6++
 		if x6 == 16 {
@@ -8504,7 +8503,7 @@ fail:
 	return nil, false
 }
 
-func e151(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e150(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var v2, v7, v11, v15, v17 *rt.StoredNode
 	var x6, x10, x14 int
@@ -8521,7 +8520,7 @@ func e151(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 73)
 		goto L5
-	} else if _, ok = p.MatchLiteralLogical(lit148, "\r\n", 73, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit147, "\r\n", 73, false); !ok {
 		goto L5
 	}
 	v7 = p.NewTerminalOrdinary(p.At(x6), p.At(p.Pos), "\r\n", rt.FlagTerminal|rt.FlagOwn)
@@ -8541,7 +8540,7 @@ L4:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 74)
 		goto L9
-	} else if _, ok = p.MatchLiteralLogical(lit149, "\r", 74, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit148, "\r", 74, false); !ok {
 		goto L9
 	}
 	v11 = p.NewTerminalOrdinary(p.At(x10), p.At(p.Pos), "\r", rt.FlagTerminal|rt.FlagOwn)
@@ -8561,7 +8560,7 @@ L8:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 75)
 		goto L13
-	} else if _, ok = p.MatchLiteralLogical(lit150, "\n", 75, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit149, "\n", 75, false); !ok {
 		goto L13
 	}
 	v15 = p.NewTerminalOrdinary(p.At(x14), p.At(p.Pos), "\n", rt.FlagTerminal|rt.FlagOwn)
@@ -8574,7 +8573,7 @@ L12:
 		p.Expect(p.Pos, rt.IdEndInput)
 		goto L16
 	}
-	v17, _ = p.ShapeSingle(sh144, nil, x1.Pos)
+	v17, _ = p.ShapeSingle(sh142, nil, x1.Pos)
 	v2 = v17
 	goto L3
 L16:
@@ -8586,7 +8585,7 @@ fail:
 	return nil, false
 }
 
-func e152(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e151(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var v2, v7, v11, v15 *rt.StoredNode
 	var x6, x10, x14 int
@@ -8603,7 +8602,7 @@ func e152(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 73)
 		goto L5
-	} else if _, ok = p.MatchLiteralLogical(lit148, "\r\n", 73, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit147, "\r\n", 73, false); !ok {
 		goto L5
 	}
 	v7 = p.NewTerminalOrdinary(p.At(x6), p.At(p.Pos), "\r\n", rt.FlagTerminal|rt.FlagOwn)
@@ -8623,7 +8622,7 @@ L4:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 74)
 		goto L9
-	} else if _, ok = p.MatchLiteralLogical(lit149, "\r", 74, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit148, "\r", 74, false); !ok {
 		goto L9
 	}
 	v11 = p.NewTerminalOrdinary(p.At(x10), p.At(p.Pos), "\r", rt.FlagTerminal|rt.FlagOwn)
@@ -8643,7 +8642,7 @@ L8:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 75)
 		goto L13
-	} else if _, ok = p.MatchLiteralLogical(lit150, "\n", 75, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit149, "\n", 75, false); !ok {
 		goto L13
 	}
 	v15 = p.NewTerminalOrdinary(p.At(x14), p.At(p.Pos), "\n", rt.FlagTerminal|rt.FlagOwn)
@@ -8659,7 +8658,7 @@ fail:
 	return nil, false
 }
 
-func e153(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e152(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ch rune
 	var size, x1 int
 	var ok bool
@@ -8682,7 +8681,7 @@ fail:
 	return nil, false
 }
 
-func e155(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e154(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x8, x14 rt.Mark
 	var ok, x5, x11 bool
 	var x6, x12, x13 int
@@ -8697,7 +8696,7 @@ func e155(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 6)
 		goto L4
-	} else if _, ok = p.MatchLiteralLogical(lit154, "\ufeff", 6, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit153, "\ufeff", 6, false); !ok {
 		goto L4
 	}
 	x6 = p.Pos
@@ -8792,7 +8791,7 @@ fail:
 	return nil, false
 }
 
-func e156(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e155(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	if _, ok = r167(p); !ok {
 		goto fail
@@ -8805,7 +8804,7 @@ fail:
 	return nil, false
 }
 
-func e157(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e156(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x8, x15 rt.Mark
 	var ch rune
 	var size, x4, x13 int
@@ -8933,7 +8932,7 @@ fail:
 	return nil, false
 }
 
-func e159(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e158(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var x9 int
 	var ok, x6 bool
@@ -8949,7 +8948,7 @@ func e159(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 9)
 		goto L4
-	} else if _, ok = p.MatchLiteralLogical(lit17, "%", 9, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit16, "%", 9, false); !ok {
 		goto L4
 	}
 	if _, ok = r168(p); !ok {
@@ -8982,7 +8981,7 @@ fail:
 	return nil, false
 }
 
-func e160(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e159(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var x9 int
 	var ok, x6 bool
@@ -8998,7 +8997,7 @@ func e160(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 9)
 		goto L4
-	} else if _, ok = p.MatchLiteralLogical(lit17, "%", 9, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit16, "%", 9, false); !ok {
 		goto L4
 	}
 	if _, ok = r168(p); !ok {
@@ -9031,7 +9030,7 @@ fail:
 	return nil, false
 }
 
-func e161(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e160(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var ok bool
 	x1 = p.Mark()
@@ -9108,7 +9107,7 @@ fail:
 	return nil, false
 }
 
-func e162(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e161(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x5, x7 rt.Mark
 	var ch rune
 	var size, x4 int
@@ -9197,7 +9196,7 @@ fail:
 	return nil, false
 }
 
-func e163(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e162(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok, x1, x11 bool
 	var x2, x19, x16 int
 	var x4, x6, x8 rt.Mark
@@ -9262,7 +9261,7 @@ func e163(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 34)
 			goto L15
-		} else if _, ok = p.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 			goto L15
 		}
 		x16 = p.Pos
@@ -9310,7 +9309,7 @@ fail:
 	return nil, false
 }
 
-func e164(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e163(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x2, x4 int
 	var x3, ok bool
 	var x6 rt.Mark
@@ -9338,7 +9337,7 @@ func e164(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L7
-		} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L7
 		}
 		if p.Pos == x6.Pos {
@@ -9377,7 +9376,7 @@ fail:
 	return nil, false
 }
 
-func e165(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e164(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x3 rt.Mark
 	var ok, x6 bool
 	var x14, x11 int
@@ -9446,7 +9445,7 @@ fail:
 	return nil, false
 }
 
-func e166(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e165(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	if !p.Bind(0, func(c *rt.ActCtx) (any, any) {
 		tv1 := c.Var(0)
@@ -9466,7 +9465,7 @@ fail:
 	return nil, false
 }
 
-func e167(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e166(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x4 rt.Mark
 	var ok bool
 	x1 = p.Mark()
@@ -9493,7 +9492,7 @@ fail:
 	return nil, false
 }
 
-func e168(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e167(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x2, x4, x10 int
 	var x3, ok, x9 bool
 	var x6, x12 rt.Mark
@@ -9521,7 +9520,7 @@ func e168(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L7
-		} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L7
 		}
 		if p.Pos == x6.Pos {
@@ -9600,7 +9599,7 @@ fail:
 	return nil, false
 }
 
-func e169(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e168(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var ok bool
 	x1 = p.Mark()
@@ -9677,7 +9676,7 @@ fail:
 	return nil, false
 }
 
-func e170(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e169(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var ok bool
 	x1 = p.Mark()
@@ -9752,7 +9751,7 @@ fail:
 	return nil, false
 }
 
-func e172(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e171(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var x1 rt.Mark
 	if uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] == 34 {
@@ -9761,7 +9760,7 @@ func e172(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 60)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit171, "\"", 60, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit170, "\"", 60, false); !ok {
 		goto fail
 	}
 	x1 = p.Mark()
@@ -9839,7 +9838,7 @@ L2:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 60)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit171, "\"", 60, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit170, "\"", 60, false); !ok {
 		goto fail
 	}
 	return nil, true
@@ -9847,7 +9846,7 @@ fail:
 	return nil, false
 }
 
-func e173(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e172(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var x9 int
 	var x3 rune
@@ -9885,7 +9884,7 @@ fail:
 	return nil, false
 }
 
-func e175(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e174(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var x1 rt.Mark
 	if uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] == 39 {
@@ -9894,7 +9893,7 @@ func e175(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 68)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit174, "'", 68, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit173, "'", 68, false); !ok {
 		goto fail
 	}
 	x1 = p.Mark()
@@ -9972,7 +9971,7 @@ L2:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 68)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit174, "'", 68, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit173, "'", 68, false); !ok {
 		goto fail
 	}
 	return nil, true
@@ -9980,7 +9979,7 @@ fail:
 	return nil, false
 }
 
-func e177(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e176(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x3 rt.Mark
 	var ok bool
 	x1 = p.Mark()
@@ -10017,7 +10016,7 @@ fail:
 	return nil, false
 }
 
-func e178(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e177(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x2, x4, size, x9, x10 int
 	var x3, ok bool
 	var x6 rt.Mark
@@ -10046,7 +10045,7 @@ func e178(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L7
-		} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L7
 		}
 		if p.Pos == x6.Pos {
@@ -10110,7 +10109,7 @@ fail:
 	return nil, false
 }
 
-func e179(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e178(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ch rune
 	var size, x2 int
 	var ok, x1 bool
@@ -10176,7 +10175,7 @@ fail:
 	return nil, false
 }
 
-func e180(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e179(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, ok, x20 bool
 	var x2, size, x9, x12, x16, x28, x25 int
 	var x4, x6, x17 rt.Mark
@@ -10232,7 +10231,7 @@ func e180(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 34)
 			goto L11
-		} else if _, ok = p.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 			goto L11
 		}
 		x12 = p.Pos
@@ -10300,7 +10299,7 @@ func e180(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 34)
 			goto L24
-		} else if _, ok = p.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 			goto L24
 		}
 		x25 = p.Pos
@@ -10348,7 +10347,7 @@ func e180(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	return nil, true
 }
 
-func e181(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e180(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x3 rt.Mark
 	var ok, x6 bool
 	var x14, x11 int
@@ -10417,7 +10416,7 @@ fail:
 	return nil, false
 }
 
-func e186(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e185(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok, x4 bool
 	var x1, x11, x17, x23 rt.Mark
 	var x25, x9, x10, x15, x16, x21, x22 int
@@ -10428,7 +10427,7 @@ func e186(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 62)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit182, "\\", 62, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit181, "\\", 62, false); !ok {
 		goto fail
 	}
 	x1 = p.Mark()
@@ -10455,7 +10454,7 @@ L5:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 64)
 		goto L8
-	} else if _, ok = p.MatchLiteralLogical(lit183, "x", 64, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit182, "x", 64, false); !ok {
 		goto L8
 	}
 	x9 = 0
@@ -10493,7 +10492,7 @@ L7:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 65)
 		goto L14
-	} else if _, ok = p.MatchLiteralLogical(lit184, "u", 65, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit183, "u", 65, false); !ok {
 		goto L14
 	}
 	x15 = 0
@@ -10531,7 +10530,7 @@ L13:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 66)
 		goto L20
-	} else if _, ok = p.MatchLiteralLogical(lit185, "U", 66, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit184, "U", 66, false); !ok {
 		goto L20
 	}
 	x21 = 0
@@ -10566,7 +10565,7 @@ fail:
 	return nil, false
 }
 
-func e187(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e186(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x2, x4, size int
 	var x3, ok bool
 	var x6, x9 rt.Mark
@@ -10595,7 +10594,7 @@ func e187(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L7
-		} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L7
 		}
 		if p.Pos == x6.Pos {
@@ -10676,7 +10675,7 @@ fail:
 	return nil, false
 }
 
-func e188(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e187(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, ok, x20 bool
 	var x2, size, x9, x12, x16, x28, x25 int
 	var x4, x6, x17 rt.Mark
@@ -10732,7 +10731,7 @@ func e188(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 34)
 			goto L11
-		} else if _, ok = p.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 			goto L11
 		}
 		x12 = p.Pos
@@ -10800,7 +10799,7 @@ func e188(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 34)
 			goto L24
-		} else if _, ok = p.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 			goto L24
 		}
 		x25 = p.Pos
@@ -10848,7 +10847,7 @@ func e188(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	return nil, true
 }
 
-func e189(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e188(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, ok bool
 	var x2, size, x9, x13, x14 int
 	var x4, x6 rt.Mark
@@ -10966,7 +10965,7 @@ func e189(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	return nil, true
 }
 
-func e190(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e189(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, ok bool
 	var x2, size, x9, x13, x14 int
 	var x4, x6 rt.Mark
@@ -11022,7 +11021,7 @@ func e190(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 70)
 			goto L11
-		} else if _, ok = p.MatchLiteralLogical(lit176, "''", 70, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit175, "''", 70, false); !ok {
 			goto L11
 		}
 		goto L7
@@ -11094,7 +11093,7 @@ func r4(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e7(p, 0)
+	v, ok := e6(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -11111,7 +11110,7 @@ func r5(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e9(p, 0)
+	v, ok := e8(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -11128,7 +11127,7 @@ func r16(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e21(p, 0)
+	v, ok := e20(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -11145,7 +11144,7 @@ func r17(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e23(p, 0)
+	v, ok := e22(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -11162,7 +11161,7 @@ func r19(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e26(p, 0)
+	v, ok := e25(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -11179,7 +11178,7 @@ func r20(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e27(p, 0)
+	v, ok := e26(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -11196,7 +11195,7 @@ func r21(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e29(p, 0)
+	v, ok := e28(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -11213,7 +11212,7 @@ func r23(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e33(p, 0)
+	v, ok := e32(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -11230,7 +11229,7 @@ func r24(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e34(p, 0)
+	v, ok := e33(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -11247,7 +11246,7 @@ func r29(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e42(p, 0)
+	v, ok := e41(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -11264,7 +11263,7 @@ func r65(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e99(p, 0)
+	v, ok := e97(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -11281,7 +11280,7 @@ func r74(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e107(p, 0)
+	v, ok := e105(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -11302,7 +11301,7 @@ func r83(p *rt.Parser) (*rt.StoredNode, bool) {
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
 	p.Enter()
-	v, ok := e123(p, 0)
+	v, ok := e121(p, 0)
 	p.Depth--
 	p.Cut = prevCut
 	p.DropTrail(trail)
@@ -11324,7 +11323,7 @@ func r96(p *rt.Parser) (*rt.StoredNode, bool) {
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
 	p.Enter()
-	v, ok := e136(p, 0)
+	v, ok := e134(p, 0)
 	p.Depth--
 	p.Cut = prevCut
 	p.DropTrail(trail)
@@ -11342,7 +11341,7 @@ func r130(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e145(p, 0)
+	v, ok := e143(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -11359,7 +11358,7 @@ func r134(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e147(p, 0)
+	v, ok := e146(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -11376,7 +11375,7 @@ func r135(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e151(p, 0)
+	v, ok := e150(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -11393,7 +11392,7 @@ func r137(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e152(p, 0)
+	v, ok := e151(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -11410,7 +11409,7 @@ func r139(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e153(p, 0)
+	v, ok := e152(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -11495,7 +11494,7 @@ func r144(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 14)
 		goto L4
-	} else if _, ok = p.MatchLiteralLogical(lit28, "!", 14, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit27, "!", 14, false); !ok {
 		goto L4
 	}
 	x5 = p.Pos
@@ -11532,7 +11531,7 @@ func r144(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 14)
 		goto L4
-	} else if _, ok = p.MatchLiteralLogical(lit28, "!", 14, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit27, "!", 14, false); !ok {
 		goto L4
 	}
 	goto L2
@@ -11549,7 +11548,7 @@ L3:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 20)
 		goto L8
-	} else if _, ok = p.MatchLiteralLogical(lit158, "!!", 20, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit157, "!!", 20, false); !ok {
 		goto L8
 	}
 	goto L2
@@ -11566,7 +11565,7 @@ L7:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 14)
 		goto L10
-	} else if _, ok = p.MatchLiteralLogical(lit28, "!", 14, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit27, "!", 14, false); !ok {
 		goto L10
 	}
 	goto L2
@@ -11649,7 +11648,7 @@ func r151(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 73)
 		goto L4
-	} else if _, ok = p.MatchLiteralLogical(lit148, "\r\n", 73, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit147, "\r\n", 73, false); !ok {
 		goto L4
 	}
 	goto L2
@@ -11666,7 +11665,7 @@ L3:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 74)
 		goto L6
-	} else if _, ok = p.MatchLiteralLogical(lit149, "\r", 74, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit148, "\r", 74, false); !ok {
 		goto L6
 	}
 	goto L2
@@ -11683,7 +11682,7 @@ L5:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 75)
 		goto L8
-	} else if _, ok = p.MatchLiteralLogical(lit150, "\n", 75, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit149, "\n", 75, false); !ok {
 		goto L8
 	}
 	goto L2
@@ -11704,7 +11703,7 @@ func r155(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e166(p, 0)
+	v, ok := e165(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -11738,7 +11737,7 @@ func r158(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 7)
 		goto L4
-	} else if _, ok = p.MatchLiteralLogical(lit6, "---", 7, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit5, "---", 7, false); !ok {
 		goto L4
 	}
 	goto L2
@@ -11755,7 +11754,7 @@ L3:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 5)
 		goto L6
-	} else if _, ok = p.MatchLiteralLogical(lit8, "...", 5, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit7, "...", 5, false); !ok {
 		goto L6
 	}
 	goto L2
@@ -11799,7 +11798,7 @@ func r159(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e169(p, 0)
+	v, ok := e168(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -11816,7 +11815,7 @@ func r160(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e170(p, 0)
+	v, ok := e169(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -11858,7 +11857,7 @@ func r162(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e172(p, 0)
+	v, ok := e171(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -11875,7 +11874,7 @@ func r164(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e175(p, 0)
+	v, ok := e174(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -11918,7 +11917,7 @@ L5:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 70)
 		goto L8
-	} else if _, ok = p.MatchLiteralLogical(lit176, "''", 70, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit175, "''", 70, false); !ok {
 		goto L8
 	}
 	goto L2
@@ -11946,7 +11945,7 @@ func r167(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 5)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit8, "...", 5, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit7, "...", 5, false); !ok {
 		goto fail
 	}
 	v = nil
@@ -11994,7 +11993,7 @@ func r172(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 15)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit31, "#", 15, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit30, "#", 15, false); !ok {
 		goto fail
 	}
 	x1 = p.Pos
@@ -12046,7 +12045,7 @@ func r173(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 73)
 		goto L4
-	} else if _, ok = p.MatchLiteralLogical(lit148, "\r\n", 73, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit147, "\r\n", 73, false); !ok {
 		goto L4
 	}
 	goto L2
@@ -12063,7 +12062,7 @@ L3:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 74)
 		goto L6
-	} else if _, ok = p.MatchLiteralLogical(lit149, "\r", 74, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit148, "\r", 74, false); !ok {
 		goto L6
 	}
 	goto L2
@@ -12080,7 +12079,7 @@ L5:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 75)
 		goto L8
-	} else if _, ok = p.MatchLiteralLogical(lit150, "\n", 75, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit149, "\n", 75, false); !ok {
 		goto L8
 	}
 	goto L2
@@ -12170,7 +12169,7 @@ func r174(p *rt.Parser) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 34)
 			goto L15
-		} else if _, ok = p.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 			goto L15
 		}
 		x16 = p.Pos
@@ -12282,7 +12281,7 @@ func r176(p *rt.Parser) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 60)
 			goto L13
-		} else if _, ok = p.MatchLiteralLogical(lit171, "\"", 60, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit170, "\"", 60, false); !ok {
 			goto L13
 		}
 		p.LookEnd(true)
@@ -12480,7 +12479,7 @@ func r179(p *rt.Parser) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 68)
 			goto L13
-		} else if _, ok = p.MatchLiteralLogical(lit174, "'", 68, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit173, "'", 68, false); !ok {
 			goto L13
 		}
 		p.LookEnd(true)
@@ -12600,7 +12599,7 @@ func r180(p *rt.Parser) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 70)
 			goto L12
-		} else if _, ok = p.MatchLiteralLogical(lit176, "''", 70, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit175, "''", 70, false); !ok {
 			goto L12
 		}
 		goto L7
@@ -12658,7 +12657,7 @@ func r184(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 62)
 		goto L3
-	} else if _, ok = p.MatchLiteralLogical(lit182, "\\", 62, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit181, "\\", 62, false); !ok {
 		goto L3
 	}
 	if _, ok = r151(p); !ok {
@@ -12719,7 +12718,7 @@ fail:
 	return nil, false
 }
 
-func e217(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e216(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var v *rt.StoredNode
 	var ok bool
 	if _, ok = q1(p); !ok {
@@ -12731,7 +12730,7 @@ fail:
 	return nil, false
 }
 
-func e218(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e217(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x8, x14 rt.Mark
 	var ok, x5, x11 bool
 	var x6, x12, x13 int
@@ -12746,7 +12745,7 @@ func e218(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 6)
 		goto L4
-	} else if _, ok = p.MatchLiteralLogical(lit154, "\ufeff", 6, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit153, "\ufeff", 6, false); !ok {
 		goto L4
 	}
 	x6 = p.Pos
@@ -12841,7 +12840,7 @@ fail:
 	return nil, false
 }
 
-func e219(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e218(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	if _, ok = q5(p); !ok {
 		goto fail
@@ -12854,7 +12853,7 @@ fail:
 	return nil, false
 }
 
-func e220(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e219(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var ok bool
 	x1 = p.Mark()
@@ -12889,7 +12888,7 @@ fail:
 	return nil, false
 }
 
-func e221(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e220(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var x1 rt.Mark
 	if _, ok = q4(p); !ok {
@@ -12911,7 +12910,7 @@ fail:
 	return nil, false
 }
 
-func e222(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e221(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var ok bool
 	x1 = p.Mark()
@@ -12934,7 +12933,7 @@ fail:
 	return nil, false
 }
 
-func e223(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e222(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	if !p.Bind(0, func(c *rt.ActCtx) (any, any) {
 		tv1, tf1 := c.P.ActionUnary(rt.OpNeg, any(1))
@@ -12958,7 +12957,7 @@ fail:
 	return nil, false
 }
 
-func e224(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e223(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 int
 	var ok bool
 	x1 = p.Pos
@@ -12979,7 +12978,7 @@ fail:
 	return nil, false
 }
 
-func e225(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e224(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x4, x9 rt.Mark
 	var ok bool
 	x1 = p.Mark()
@@ -13030,7 +13029,7 @@ fail:
 	return nil, false
 }
 
-func e226(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e225(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x8, x14 rt.Mark
 	var ok, x5, x11 bool
 	var x6, x7, x12, x13 int
@@ -13045,7 +13044,7 @@ func e226(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 17)
 		goto L4
-	} else if _, ok = p.MatchLiteralLogical(lit36, "!<", 17, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit35, "!<", 17, false); !ok {
 		goto L4
 	}
 	x6 = p.Pos
@@ -13098,7 +13097,7 @@ func e226(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 18)
 		goto L4
-	} else if _, ok = p.MatchLiteralLogical(lit37, ">", 18, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit36, ">", 18, false); !ok {
 		goto L4
 	}
 	goto L2
@@ -13165,7 +13164,7 @@ L10:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 14)
 		goto L17
-	} else if _, ok = p.MatchLiteralLogical(lit28, "!", 14, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit27, "!", 14, false); !ok {
 		goto L17
 	}
 	goto L2
@@ -13179,7 +13178,7 @@ fail:
 	return nil, false
 }
 
-func e227(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e226(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok, x1 bool
 	var x2, x3 int
 	var x4 rt.Mark
@@ -13189,7 +13188,7 @@ func e227(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 16)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit39, "&", 16, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit38, "&", 16, false); !ok {
 		goto fail
 	}
 	x2 = p.Pos
@@ -13241,7 +13240,7 @@ fail:
 	return nil, false
 }
 
-func e228(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e227(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var x9 int
 	var ok, x6 bool
@@ -13257,7 +13256,7 @@ func e228(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 9)
 		goto L4
-	} else if _, ok = p.MatchLiteralLogical(lit17, "%", 9, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit16, "%", 9, false); !ok {
 		goto L4
 	}
 	if _, ok = q33(p); !ok {
@@ -13290,7 +13289,7 @@ fail:
 	return nil, false
 }
 
-func e229(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e228(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var x9 int
 	var ok, x6 bool
@@ -13306,7 +13305,7 @@ func e229(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 9)
 		goto L4
-	} else if _, ok = p.MatchLiteralLogical(lit17, "%", 9, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit16, "%", 9, false); !ok {
 		goto L4
 	}
 	if _, ok = q33(p); !ok {
@@ -13339,7 +13338,7 @@ fail:
 	return nil, false
 }
 
-func e230(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e229(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x7, x16, x20, x27 rt.Mark
 	var x4, size, x13, x33 int
 	var ch, x22 rune
@@ -13511,7 +13510,7 @@ fail:
 	return nil, false
 }
 
-func e231(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e230(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x5, x7, x10, x14 rt.Mark
 	var ch rune
 	var size, x4, x17 int
@@ -13687,7 +13686,7 @@ fail:
 	return nil, false
 }
 
-func e232(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e231(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	if !p.Bind(1, func(c *rt.ActCtx) (any, any) {
 		return any("flow-out"), nil
@@ -13702,7 +13701,7 @@ fail:
 	return nil, false
 }
 
-func e233(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e232(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var ok bool
 	x1 = p.Mark()
@@ -13725,7 +13724,7 @@ fail:
 	return nil, false
 }
 
-func e234(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e233(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	if !p.Bind(0, func(c *rt.ActCtx) (any, any) {
 		tv1 := c.Var(0)
@@ -13748,7 +13747,7 @@ fail:
 	return nil, false
 }
 
-func e235(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e234(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var x1 rt.Mark
 	if !p.Bind(0, func(c *rt.ActCtx) (any, any) {
@@ -13790,7 +13789,7 @@ fail:
 	return nil, false
 }
 
-func e236(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e235(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x5 int
 	var x4, ok bool
 	var x7, x9, x11 rt.Mark
@@ -13819,7 +13818,7 @@ func e236(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L8
-		} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L8
 		}
 		if p.Pos == x7.Pos {
@@ -13843,7 +13842,7 @@ func e236(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 32)
 		goto L2
-	} else if _, ok = p.MatchLiteralLogical(lit55, "-", 32, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit54, "-", 32, false); !ok {
 		goto L2
 	}
 	x9 = p.Mark()
@@ -13917,7 +13916,7 @@ fail:
 	return nil, false
 }
 
-func e238(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e237(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x5, x7, x15, x16 int
 	var x6, ok, x14 bool
 	var x9, x17 rt.Mark
@@ -13948,7 +13947,7 @@ func e238(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L10
-		} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L10
 		}
 		if p.Pos == x9.Pos {
@@ -14013,7 +14012,7 @@ func e238(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		}
 		x17 = p.Mark()
 		x13 = p.Frame
-		x12 = p.NewFrame(len(scope237))
+		x12 = p.NewFrame(len(scope236))
 		p.Frame = x12
 		if _, ok = p.Call(recRules[136], 0); !ok {
 			goto L18
@@ -14050,7 +14049,7 @@ fail:
 	return nil, false
 }
 
-func e239(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e238(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var x1 rt.Mark
 	if uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] == 45 {
@@ -14059,7 +14058,7 @@ func e239(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 32)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit55, "-", 32, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit54, "-", 32, false); !ok {
 		goto fail
 	}
 	x1 = p.Mark()
@@ -14089,7 +14088,7 @@ fail:
 	return nil, false
 }
 
-func e240(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e239(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var ok bool
 	x1 = p.Mark()
@@ -14118,7 +14117,7 @@ fail:
 	return nil, false
 }
 
-func e241(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e240(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x2, x4 int
 	var x3, ok bool
 	var x6, x9 rt.Mark
@@ -14146,7 +14145,7 @@ func e241(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L7
-		} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L7
 		}
 		if p.Pos == x6.Pos {
@@ -14210,7 +14209,7 @@ fail:
 	return nil, false
 }
 
-func e243(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e242(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x5, x7, x15, x16 int
 	var x6, ok, x14 bool
 	var x9, x17 rt.Mark
@@ -14241,7 +14240,7 @@ func e243(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L10
-		} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L10
 		}
 		if p.Pos == x9.Pos {
@@ -14306,7 +14305,7 @@ func e243(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		}
 		x17 = p.Mark()
 		x13 = p.Frame
-		x12 = p.NewFrame(len(scope242))
+		x12 = p.NewFrame(len(scope241))
 		p.Frame = x12
 		if _, ok = p.Call(recRules[136], 0); !ok {
 			goto L18
@@ -14343,7 +14342,7 @@ fail:
 	return nil, false
 }
 
-func e244(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e243(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var ok bool
 	x1 = p.Mark()
@@ -14372,7 +14371,7 @@ fail:
 	return nil, false
 }
 
-func e245(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e244(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var x1 rt.Mark
 	if uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] == 63 {
@@ -14381,7 +14380,7 @@ func e245(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 33)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit70, "?", 33, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit69, "?", 33, false); !ok {
 		goto fail
 	}
 	x1 = p.Mark()
@@ -14411,7 +14410,7 @@ fail:
 	return nil, false
 }
 
-func e246(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e245(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var x1 rt.Mark
 	if _, ok = p.Call(recRules[136], 0); !ok {
@@ -14423,7 +14422,7 @@ func e246(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 34)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 		goto fail
 	}
 	x1 = p.Mark()
@@ -14453,7 +14452,7 @@ fail:
 	return nil, false
 }
 
-func e247(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e246(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x5, x12 rt.Mark
 	var ok bool
 	var x8, size int
@@ -14527,7 +14526,7 @@ fail:
 	return nil, false
 }
 
-func e248(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e247(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var x4, size, x7 int
 	var ch rune
@@ -14602,7 +14601,7 @@ fail:
 	return nil, false
 }
 
-func e251(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e250(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok, x41, x46, x53, x67, x74, x80, x93, x102 bool
 	var x1, x4, x11, x17, x44, x49, x56, x59, x70, x77, x83, x85, x96, x98, x105, x108, x112, x116, x122 rt.Mark
 	var size, x15, x38, x42, x47, x52, x54, x62, x68, x73, x75, x81, x88, x94, x101, x103, x120 int
@@ -14631,7 +14630,7 @@ L3:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 37)
 		goto L7
-	} else if _, ok = p.MatchLiteralLogical(lit79, "|", 37, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit78, "|", 37, false); !ok {
 		goto L7
 	}
 	goto L5
@@ -14648,7 +14647,7 @@ L6:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 18)
 		goto L9
-	} else if _, ok = p.MatchLiteralLogical(lit37, ">", 18, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit36, ">", 18, false); !ok {
 		goto L9
 	}
 	goto L5
@@ -14689,7 +14688,7 @@ L14:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 39)
 		goto L20
-	} else if _, ok = p.MatchLiteralLogical(lit80, "1", 39, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit79, "1", 39, false); !ok {
 		goto L20
 	}
 	if !p.Bind(0, func(c *rt.ActCtx) (any, any) {
@@ -14716,7 +14715,7 @@ L19:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 40)
 		goto L22
-	} else if _, ok = p.MatchLiteralLogical(lit81, "2", 40, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit80, "2", 40, false); !ok {
 		goto L22
 	}
 	if !p.Bind(0, func(c *rt.ActCtx) (any, any) {
@@ -14743,7 +14742,7 @@ L21:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 41)
 		goto L24
-	} else if _, ok = p.MatchLiteralLogical(lit82, "3", 41, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit81, "3", 41, false); !ok {
 		goto L24
 	}
 	if !p.Bind(0, func(c *rt.ActCtx) (any, any) {
@@ -14770,7 +14769,7 @@ L23:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 42)
 		goto L26
-	} else if _, ok = p.MatchLiteralLogical(lit83, "4", 42, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit82, "4", 42, false); !ok {
 		goto L26
 	}
 	if !p.Bind(0, func(c *rt.ActCtx) (any, any) {
@@ -14797,7 +14796,7 @@ L25:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 43)
 		goto L28
-	} else if _, ok = p.MatchLiteralLogical(lit84, "5", 43, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit83, "5", 43, false); !ok {
 		goto L28
 	}
 	if !p.Bind(0, func(c *rt.ActCtx) (any, any) {
@@ -14824,7 +14823,7 @@ L27:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 44)
 		goto L30
-	} else if _, ok = p.MatchLiteralLogical(lit85, "6", 44, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit84, "6", 44, false); !ok {
 		goto L30
 	}
 	if !p.Bind(0, func(c *rt.ActCtx) (any, any) {
@@ -14851,7 +14850,7 @@ L29:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 45)
 		goto L32
-	} else if _, ok = p.MatchLiteralLogical(lit86, "7", 45, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit85, "7", 45, false); !ok {
 		goto L32
 	}
 	if !p.Bind(0, func(c *rt.ActCtx) (any, any) {
@@ -14878,7 +14877,7 @@ L31:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 46)
 		goto L34
-	} else if _, ok = p.MatchLiteralLogical(lit87, "8", 46, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit86, "8", 46, false); !ok {
 		goto L34
 	}
 	if !p.Bind(0, func(c *rt.ActCtx) (any, any) {
@@ -14905,7 +14904,7 @@ L33:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 47)
 		goto L36
-	} else if _, ok = p.MatchLiteralLogical(lit88, "9", 47, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit87, "9", 47, false); !ok {
 		goto L36
 	}
 	if !p.Bind(0, func(c *rt.ActCtx) (any, any) {
@@ -14965,7 +14964,7 @@ L35:
 			} else if p.UntrackedInPlace {
 				p.Expect(p.Pos, 31)
 				goto L50
-			} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+			} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 				goto L50
 			}
 			if p.Pos == x49.Pos {
@@ -15024,7 +15023,7 @@ L35:
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L57
-		} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L57
 		}
 		if p.Pos == x56.Pos {
@@ -15098,7 +15097,7 @@ L40:
 		}
 		x70 = p.Mark()
 		x66 = p.Frame
-		x65 = p.NewFrame(len(scope249))
+		x65 = p.NewFrame(len(scope248))
 		p.Frame = x65
 		x73 = p.Pos
 		x75 = p.Pos
@@ -15123,7 +15122,7 @@ L40:
 			} else if p.UntrackedInPlace {
 				p.Expect(p.Pos, 31)
 				goto L78
-			} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+			} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 				goto L78
 			}
 			if p.Pos == x77.Pos {
@@ -15199,7 +15198,7 @@ L40:
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L84
-		} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L84
 		}
 		if p.Pos == x83.Pos {
@@ -15288,7 +15287,7 @@ L61:
 		}
 		x96 = p.Mark()
 		x92 = p.Frame
-		x91 = p.NewFrame(len(scope250))
+		x91 = p.NewFrame(len(scope249))
 		p.Frame = x91
 		x98 = p.Mark()
 		p.Silent++
@@ -15328,7 +15327,7 @@ L61:
 			} else if p.UntrackedInPlace {
 				p.Expect(p.Pos, 31)
 				goto L106
-			} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+			} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 				goto L106
 			}
 			if p.Pos == x105.Pos {
@@ -15488,7 +15487,7 @@ fail:
 	return nil, false
 }
 
-func e252(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e251(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	if !p.Bind(0, func(c *rt.ActCtx) (any, any) {
 		tv1 := c.Var(0)
@@ -15508,7 +15507,7 @@ fail:
 	return nil, false
 }
 
-func e253(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e252(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	if !p.Bind(0, func(c *rt.ActCtx) (any, any) {
 		tv1 := c.Var(0)
@@ -15531,7 +15530,7 @@ fail:
 	return nil, false
 }
 
-func e254(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e253(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, ok, x10, x20 bool
 	var x2, x9, x11, x21 int
 	var x4, x6, x13, x16, x23 rt.Mark
@@ -15607,7 +15606,7 @@ L7:
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L14
-		} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L14
 		}
 		if p.Pos == x13.Pos {
@@ -15706,7 +15705,7 @@ fail:
 	return nil, false
 }
 
-func e255(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e254(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x8, x11 rt.Mark
 	var x4, x6 int
 	var x5, ok bool
@@ -15749,7 +15748,7 @@ L2:
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L9
-		} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L9
 		}
 		if p.Pos == x8.Pos {
@@ -15804,7 +15803,7 @@ fail:
 	return nil, false
 }
 
-func e256(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e255(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x2, x4, x10 int
 	var x3, ok, x9 bool
 	var x6, x12 rt.Mark
@@ -15832,7 +15831,7 @@ func e256(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L7
-		} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L7
 		}
 		if p.Pos == x6.Pos {
@@ -15911,7 +15910,7 @@ fail:
 	return nil, false
 }
 
-func e257(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e256(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var x4, size int
 	var ch rune
@@ -15960,7 +15959,7 @@ fail:
 	return nil, false
 }
 
-func e258(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e257(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var ok bool
 	x1 = p.Mark()
@@ -15995,7 +15994,7 @@ fail:
 	return nil, false
 }
 
-func e259(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e258(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var ok bool
 	x1 = p.Mark()
@@ -16030,7 +16029,7 @@ fail:
 	return nil, false
 }
 
-func e260(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e259(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	if _, ok = p.Call(recRules[25], 0); !ok {
 		goto fail
@@ -16043,7 +16042,7 @@ fail:
 	return nil, false
 }
 
-func e261(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e260(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	if _, ok = q74(p); !ok {
 		goto fail
@@ -16056,7 +16055,7 @@ fail:
 	return nil, false
 }
 
-func e262(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e261(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x7, x10, x15 rt.Mark
 	var x4, size int
 	var ch rune
@@ -16099,7 +16098,7 @@ L3:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 49)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit109, "[", 49, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit107, "[", 49, false); !ok {
 		goto fail
 	}
 	x7 = p.Mark()
@@ -16183,7 +16182,7 @@ L17:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 50)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit110, "]", 50, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit108, "]", 50, false); !ok {
 		goto fail
 	}
 	return nil, true
@@ -16191,7 +16190,7 @@ fail:
 	return nil, false
 }
 
-func e263(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e262(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var ok bool
 	x1 = p.Mark()
@@ -16214,7 +16213,7 @@ fail:
 	return nil, false
 }
 
-func e264(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e263(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x7, x10, x15 rt.Mark
 	var x4, size int
 	var ch rune
@@ -16257,7 +16256,7 @@ L3:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 52)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit116, "{", 52, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit114, "{", 52, false); !ok {
 		goto fail
 	}
 	x7 = p.Mark()
@@ -16341,7 +16340,7 @@ L17:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 53)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit117, "}", 53, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit115, "}", 53, false); !ok {
 		goto fail
 	}
 	return nil, true
@@ -16349,7 +16348,7 @@ fail:
 	return nil, false
 }
 
-func e265(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e264(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var ok bool
 	x1 = p.Mark()
@@ -16378,7 +16377,7 @@ fail:
 	return nil, false
 }
 
-func e266(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e265(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	if uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] == 63 {
 		p.Pos++
@@ -16386,7 +16385,7 @@ func e266(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 33)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit70, "?", 33, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit69, "?", 33, false); !ok {
 		goto fail
 	}
 	if _, ok = p.Call(recRules[128], 0); !ok {
@@ -16400,7 +16399,7 @@ fail:
 	return nil, false
 }
 
-func e267(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e266(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var ok bool
 	x1 = p.Mark()
@@ -16429,7 +16428,7 @@ fail:
 	return nil, false
 }
 
-func e268(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e267(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	if _, ok = q74(p); !ok {
 		goto fail
@@ -16442,7 +16441,7 @@ fail:
 	return nil, false
 }
 
-func e269(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e268(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var x1, x3 rt.Mark
 	if uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] == 58 {
@@ -16451,7 +16450,7 @@ func e269(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 34)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 		goto fail
 	}
 	x1 = p.Mark()
@@ -16488,7 +16487,7 @@ fail:
 	return nil, false
 }
 
-func e270(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e269(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var x1 rt.Mark
 	if uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] == 58 {
@@ -16497,7 +16496,7 @@ func e270(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 34)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 		goto fail
 	}
 	x1 = p.Mark()
@@ -16520,7 +16519,7 @@ fail:
 	return nil, false
 }
 
-func e271(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e270(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x5 rt.Mark
 	var ok bool
 	x1 = p.Mark()
@@ -16563,7 +16562,7 @@ fail:
 	return nil, false
 }
 
-func e272(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e271(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, size int
 	var ch rune
 	var ok bool
@@ -16632,7 +16631,7 @@ fail:
 	return nil, false
 }
 
-func e273(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e272(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var ok bool
 	x1 = p.Mark()
@@ -16707,7 +16706,7 @@ fail:
 	return nil, false
 }
 
-func e274(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e273(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var ok bool
 	x1 = p.Mark()
@@ -16784,7 +16783,7 @@ fail:
 	return nil, false
 }
 
-func e275(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e274(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x3 rt.Mark
 	var ok, x6 bool
 	var x14, x11 int
@@ -16853,7 +16852,7 @@ fail:
 	return nil, false
 }
 
-func e276(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e275(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, ok, x20 bool
 	var x2, size, x9, x12, x16, x28, x25 int
 	var x4, x6, x17 rt.Mark
@@ -16909,7 +16908,7 @@ func e276(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 34)
 			goto L11
-		} else if _, ok = p.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 			goto L11
 		}
 		x12 = p.Pos
@@ -16977,7 +16976,7 @@ func e276(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 34)
 			goto L24
-		} else if _, ok = p.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 			goto L24
 		}
 		x25 = p.Pos
@@ -17025,7 +17024,7 @@ func e276(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	return nil, true
 }
 
-func e277(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e276(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok, x1, x11 bool
 	var x2, x19, x16 int
 	var x4, x6, x8 rt.Mark
@@ -17090,7 +17089,7 @@ func e277(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 34)
 			goto L15
-		} else if _, ok = p.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 			goto L15
 		}
 		x16 = p.Pos
@@ -17138,7 +17137,7 @@ fail:
 	return nil, false
 }
 
-func e278(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e277(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x3 rt.Mark
 	var ok, x6 bool
 	var x14, x11 int
@@ -17207,7 +17206,7 @@ fail:
 	return nil, false
 }
 
-func e279(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e278(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, ok, x20 bool
 	var x2, size, x9, x12, x16, x28, x25 int
 	var x4, x6, x17 rt.Mark
@@ -17263,7 +17262,7 @@ func e279(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 34)
 			goto L11
-		} else if _, ok = p.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 			goto L11
 		}
 		x12 = p.Pos
@@ -17331,7 +17330,7 @@ func e279(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 34)
 			goto L24
-		} else if _, ok = p.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 			goto L24
 		}
 		x25 = p.Pos
@@ -17379,7 +17378,7 @@ func e279(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	return nil, true
 }
 
-func e280(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e279(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var x1 rt.Mark
 	if uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] == 34 {
@@ -17388,7 +17387,7 @@ func e280(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 60)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit171, "\"", 60, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit170, "\"", 60, false); !ok {
 		goto fail
 	}
 	x1 = p.Mark()
@@ -17466,7 +17465,7 @@ L2:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 60)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit171, "\"", 60, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit170, "\"", 60, false); !ok {
 		goto fail
 	}
 	return nil, true
@@ -17474,7 +17473,7 @@ fail:
 	return nil, false
 }
 
-func e281(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e280(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok, x4 bool
 	var x1, x11, x17, x23 rt.Mark
 	var x25, x9, x10, x15, x16, x21, x22 int
@@ -17485,7 +17484,7 @@ func e281(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 62)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit182, "\\", 62, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit181, "\\", 62, false); !ok {
 		goto fail
 	}
 	x1 = p.Mark()
@@ -17512,7 +17511,7 @@ L5:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 64)
 		goto L8
-	} else if _, ok = p.MatchLiteralLogical(lit183, "x", 64, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit182, "x", 64, false); !ok {
 		goto L8
 	}
 	x9 = 0
@@ -17550,7 +17549,7 @@ L7:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 65)
 		goto L14
-	} else if _, ok = p.MatchLiteralLogical(lit184, "u", 65, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit183, "u", 65, false); !ok {
 		goto L14
 	}
 	x15 = 0
@@ -17588,7 +17587,7 @@ L13:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 66)
 		goto L20
-	} else if _, ok = p.MatchLiteralLogical(lit185, "U", 66, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit184, "U", 66, false); !ok {
 		goto L20
 	}
 	x21 = 0
@@ -17623,7 +17622,7 @@ fail:
 	return nil, false
 }
 
-func e282(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e281(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, ok bool
 	var x2, size, x9, x13, x14 int
 	var x4, x6 rt.Mark
@@ -17741,7 +17740,7 @@ func e282(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	return nil, true
 }
 
-func e283(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e282(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var x9 int
 	var x3 rune
@@ -17779,7 +17778,7 @@ fail:
 	return nil, false
 }
 
-func e284(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e283(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ok bool
 	var x1 rt.Mark
 	if uint(p.Pos) < uint(len(p.Src)) && p.Src[p.Pos] == 39 {
@@ -17788,7 +17787,7 @@ func e284(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 68)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit174, "'", 68, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit173, "'", 68, false); !ok {
 		goto fail
 	}
 	x1 = p.Mark()
@@ -17866,7 +17865,7 @@ L2:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 68)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit174, "'", 68, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit173, "'", 68, false); !ok {
 		goto fail
 	}
 	return nil, true
@@ -17874,7 +17873,7 @@ fail:
 	return nil, false
 }
 
-func e285(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e284(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, ok bool
 	var x2, size, x9, x13, x14 int
 	var x4, x6 rt.Mark
@@ -17930,7 +17929,7 @@ func e285(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 70)
 			goto L11
-		} else if _, ok = p.MatchLiteralLogical(lit176, "''", 70, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit175, "''", 70, false); !ok {
 			goto L11
 		}
 		goto L7
@@ -17997,7 +17996,7 @@ func e285(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	return nil, true
 }
 
-func e286(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e285(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var ch rune
 	var size, x2 int
 	var ok, x1 bool
@@ -18063,7 +18062,7 @@ fail:
 	return nil, false
 }
 
-func e287(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e286(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x2, x4, size int
 	var x3, ok bool
 	var x6, x9 rt.Mark
@@ -18092,7 +18091,7 @@ func e287(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L7
-		} else if _, ok = p.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L7
 		}
 		if p.Pos == x6.Pos {
@@ -18173,7 +18172,7 @@ fail:
 	return nil, false
 }
 
-func e288(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e287(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1 rt.Mark
 	var ok bool
 	x1 = p.Mark()
@@ -18250,7 +18249,7 @@ fail:
 	return nil, false
 }
 
-func e289(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e288(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x5, x7 rt.Mark
 	var ch rune
 	var size, x4 int
@@ -18339,7 +18338,7 @@ fail:
 	return nil, false
 }
 
-func e290(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e289(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x8, x15 rt.Mark
 	var ch rune
 	var size, x4, x13 int
@@ -18467,7 +18466,7 @@ fail:
 	return nil, false
 }
 
-func e291(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e290(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x4 rt.Mark
 	var ok bool
 	x1 = p.Mark()
@@ -18494,7 +18493,7 @@ fail:
 	return nil, false
 }
 
-func e292(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
+func e291(p *rt.Parser, _ int) (*rt.StoredNode, bool) {
 	var x1, x3 rt.Mark
 	var ok bool
 	x1 = p.Mark()
@@ -18807,7 +18806,7 @@ func q4(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 7)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit6, "---", 7, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit5, "---", 7, false); !ok {
 		goto fail
 	}
 	v = nil
@@ -18829,7 +18828,7 @@ func q5(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 5)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit8, "...", 5, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit7, "...", 5, false); !ok {
 		goto fail
 	}
 	v = nil
@@ -18861,7 +18860,7 @@ func q6(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 7)
 		goto L4
-	} else if _, ok = p.MatchLiteralLogical(lit6, "---", 7, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit5, "---", 7, false); !ok {
 		goto L4
 	}
 	goto L2
@@ -18878,7 +18877,7 @@ L3:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 5)
 		goto L6
-	} else if _, ok = p.MatchLiteralLogical(lit8, "...", 5, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit7, "...", 5, false); !ok {
 		goto L6
 	}
 	goto L2
@@ -19024,7 +19023,7 @@ func q14(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 9)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit17, "%", 9, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit16, "%", 9, false); !ok {
 		goto fail
 	}
 	x1 = p.Pos
@@ -19104,7 +19103,7 @@ func q16(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 10)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit20, "YAML", 10, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit19, "YAML", 10, false); !ok {
 		goto fail
 	}
 	v = nil
@@ -19155,7 +19154,7 @@ func q17(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 13)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit22, ".", 13, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit21, ".", 13, false); !ok {
 		goto fail
 	}
 	x3 = p.Pos
@@ -19233,7 +19232,7 @@ func q19(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 11)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit25, "TAG", 11, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit24, "TAG", 11, false); !ok {
 		goto fail
 	}
 	v = nil
@@ -19276,7 +19275,7 @@ func q21(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 14)
 		goto L4
-	} else if _, ok = p.MatchLiteralLogical(lit28, "!", 14, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit27, "!", 14, false); !ok {
 		goto L4
 	}
 	x6 = p.Pos
@@ -19386,7 +19385,7 @@ func q22(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 10)
 		goto L6
-	} else if _, ok = p.MatchLiteralLogical(lit20, "YAML", 10, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit19, "YAML", 10, false); !ok {
 		goto L6
 	}
 	x7 = p.Pos
@@ -19417,7 +19416,7 @@ L5:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 11)
 		goto L10
-	} else if _, ok = p.MatchLiteralLogical(lit25, "TAG", 11, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit24, "TAG", 11, false); !ok {
 		goto L10
 	}
 	x11 = p.Pos
@@ -19479,7 +19478,7 @@ L2:
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 15)
 			goto L19
-		} else if _, ok = p.MatchLiteralLogical(lit31, "#", 15, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit30, "#", 15, false); !ok {
 			goto L19
 		}
 		p.LookEnd(true)
@@ -19647,7 +19646,7 @@ func q27(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 14)
 		goto L4
-	} else if _, ok = p.MatchLiteralLogical(lit28, "!", 14, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit27, "!", 14, false); !ok {
 		goto L4
 	}
 	x5 = p.Pos
@@ -19684,7 +19683,7 @@ func q27(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 14)
 		goto L4
-	} else if _, ok = p.MatchLiteralLogical(lit28, "!", 14, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit27, "!", 14, false); !ok {
 		goto L4
 	}
 	goto L2
@@ -19701,7 +19700,7 @@ L3:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 20)
 		goto L8
-	} else if _, ok = p.MatchLiteralLogical(lit158, "!!", 20, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit157, "!!", 20, false); !ok {
 		goto L8
 	}
 	goto L2
@@ -19718,7 +19717,7 @@ L7:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 14)
 		goto L10
-	} else if _, ok = p.MatchLiteralLogical(lit28, "!", 14, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit27, "!", 14, false); !ok {
 		goto L10
 	}
 	goto L2
@@ -19746,7 +19745,7 @@ func q29(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 21)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit41, "*", 21, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit40, "*", 21, false); !ok {
 		goto fail
 	}
 	x2 = p.Pos
@@ -19855,7 +19854,7 @@ func q36(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e232(p, 0)
+	v, ok := e231(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -20116,7 +20115,7 @@ func q45(p *rt.Parser) (*rt.StoredNode, bool) {
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
 	p.Enter()
-	v, ok := e236(p, 0)
+	v, ok := e235(p, 0)
 	p.Depth--
 	p.Cut = prevCut
 	p.DropTrail(trail)
@@ -20293,7 +20292,7 @@ func q55(p *rt.Parser) (*rt.StoredNode, bool) {
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
 	p.Enter()
-	v, ok := e245(p, 0)
+	v, ok := e244(p, 0)
 	p.Depth--
 	p.Cut = prevCut
 	p.DropTrail(trail)
@@ -20315,7 +20314,7 @@ func q56(p *rt.Parser) (*rt.StoredNode, bool) {
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
 	p.Enter()
-	v, ok := e246(p, 0)
+	v, ok := e245(p, 0)
 	p.Depth--
 	p.Cut = prevCut
 	p.DropTrail(trail)
@@ -20370,7 +20369,7 @@ func q58(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e247(p, 0)
+	v, ok := e246(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -20414,7 +20413,7 @@ func q60(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 34)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 		goto fail
 	}
 	x1 = p.Pos
@@ -20450,7 +20449,7 @@ func q61(p *rt.Parser) (*rt.StoredNode, bool) {
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
 	p.Enter()
-	v, ok := e248(p, 0)
+	v, ok := e247(p, 0)
 	p.Depth--
 	p.Cut = prevCut
 	p.DropTrail(trail)
@@ -20468,7 +20467,7 @@ func q63(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e252(p, 0)
+	v, ok := e251(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -20485,7 +20484,7 @@ func q64(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e253(p, 0)
+	v, ok := e252(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -20658,7 +20657,7 @@ func q76(p *rt.Parser) (*rt.StoredNode, bool) {
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
 	p.Enter()
-	v, ok := e262(p, 0)
+	v, ok := e261(p, 0)
 	p.Depth--
 	p.Cut = prevCut
 	p.DropTrail(trail)
@@ -20714,7 +20713,7 @@ L3:
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 51)
 			goto L8
-		} else if _, ok = p.MatchLiteralLogical(lit113, ",", 51, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit111, ",", 51, false); !ok {
 			goto L8
 		}
 		x9 = p.Pos
@@ -20758,7 +20757,7 @@ L3:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 51)
 		goto L16
-	} else if _, ok = p.MatchLiteralLogical(lit113, ",", 51, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit111, ",", 51, false); !ok {
 		goto L16
 	}
 	x18 = p.Pos
@@ -20791,7 +20790,7 @@ func q79(p *rt.Parser) (*rt.StoredNode, bool) {
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
 	p.Enter()
-	v, ok := e264(p, 0)
+	v, ok := e263(p, 0)
 	p.Depth--
 	p.Cut = prevCut
 	p.DropTrail(trail)
@@ -20847,7 +20846,7 @@ L3:
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 51)
 			goto L8
-		} else if _, ok = p.MatchLiteralLogical(lit113, ",", 51, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit111, ",", 51, false); !ok {
 			goto L8
 		}
 		x9 = p.Pos
@@ -20891,7 +20890,7 @@ L3:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 51)
 		goto L16
-	} else if _, ok = p.MatchLiteralLogical(lit113, ",", 51, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit111, ",", 51, false); !ok {
 		goto L16
 	}
 	x18 = p.Pos
@@ -21292,7 +21291,7 @@ func q98(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e271(p, 0)
+	v, ok := e270(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -21338,7 +21337,7 @@ func q100(p *rt.Parser) (*rt.StoredNode, bool) {
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
 	p.Enter()
-	v, ok := e272(p, 0)
+	v, ok := e271(p, 0)
 	p.Depth--
 	p.Cut = prevCut
 	p.DropTrail(trail)
@@ -21405,7 +21404,7 @@ func q102(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e273(p, 0)
+	v, ok := e272(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -21422,7 +21421,7 @@ func q103(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e274(p, 0)
+	v, ok := e273(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -21526,7 +21525,7 @@ func q110(p *rt.Parser) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 34)
 			goto L15
-		} else if _, ok = p.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 			goto L15
 		}
 		x16 = p.Pos
@@ -21630,7 +21629,7 @@ func q112(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e280(p, 0)
+	v, ok := e279(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -21784,7 +21783,7 @@ func q115(p *rt.Parser) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 60)
 			goto L13
-		} else if _, ok = p.MatchLiteralLogical(lit171, "\"", 60, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit170, "\"", 60, false); !ok {
 			goto L13
 		}
 		p.LookEnd(true)
@@ -21870,7 +21869,7 @@ func q118(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 62)
 		goto L3
-	} else if _, ok = p.MatchLiteralLogical(lit182, "\\", 62, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit181, "\\", 62, false); !ok {
 		goto L3
 	}
 	if _, ok = q137(p); !ok {
@@ -21985,7 +21984,7 @@ func q120(p *rt.Parser) (*rt.StoredNode, bool) {
 	start, trail := p.Pos, len(p.Trail)
 	prevEnv, prevCut := p.Env, p.Cut
 	p.Cut = false
-	v, ok := e284(p, 0)
+	v, ok := e283(p, 0)
 	p.Cut = prevCut
 	p.DropTrail(trail)
 	if ok {
@@ -22061,7 +22060,7 @@ func q121(p *rt.Parser) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 70)
 			goto L12
-		} else if _, ok = p.MatchLiteralLogical(lit176, "''", 70, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit175, "''", 70, false); !ok {
 			goto L12
 		}
 		goto L7
@@ -22151,7 +22150,7 @@ func q122(p *rt.Parser) (*rt.StoredNode, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 68)
 			goto L13
-		} else if _, ok = p.MatchLiteralLogical(lit174, "'", 68, false); !ok {
+		} else if _, ok = p.MatchLiteralLogical(lit173, "'", 68, false); !ok {
 			goto L13
 		}
 		p.LookEnd(true)
@@ -22238,7 +22237,7 @@ L5:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 70)
 		goto L8
-	} else if _, ok = p.MatchLiteralLogical(lit176, "''", 70, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit175, "''", 70, false); !ok {
 		goto L8
 	}
 	goto L2
@@ -22322,7 +22321,7 @@ func q134(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 15)
 		goto fail
-	} else if _, ok = p.MatchLiteralLogical(lit31, "#", 15, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit30, "#", 15, false); !ok {
 		goto fail
 	}
 	x1 = p.Pos
@@ -22374,7 +22373,7 @@ func q135(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 73)
 		goto L4
-	} else if _, ok = p.MatchLiteralLogical(lit148, "\r\n", 73, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit147, "\r\n", 73, false); !ok {
 		goto L4
 	}
 	goto L2
@@ -22391,7 +22390,7 @@ L3:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 74)
 		goto L6
-	} else if _, ok = p.MatchLiteralLogical(lit149, "\r", 74, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit148, "\r", 74, false); !ok {
 		goto L6
 	}
 	goto L2
@@ -22408,7 +22407,7 @@ L5:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 75)
 		goto L8
-	} else if _, ok = p.MatchLiteralLogical(lit150, "\n", 75, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit149, "\n", 75, false); !ok {
 		goto L8
 	}
 	goto L2
@@ -22448,7 +22447,7 @@ func q137(p *rt.Parser) (*rt.StoredNode, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 73)
 		goto L4
-	} else if _, ok = p.MatchLiteralLogical(lit148, "\r\n", 73, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit147, "\r\n", 73, false); !ok {
 		goto L4
 	}
 	goto L2
@@ -22465,7 +22464,7 @@ L3:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 74)
 		goto L6
-	} else if _, ok = p.MatchLiteralLogical(lit149, "\r", 74, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit148, "\r", 74, false); !ok {
 		goto L6
 	}
 	goto L2
@@ -22482,7 +22481,7 @@ L5:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 75)
 		goto L8
-	} else if _, ok = p.MatchLiteralLogical(lit150, "\n", 75, false); !ok {
+	} else if _, ok = p.MatchLiteralLogical(lit149, "\n", 75, false); !ok {
 		goto L8
 	}
 	goto L2
@@ -22559,7 +22558,7 @@ func s0(p *rt.TParser) (any, bool) {
 	if v1, ok = u1(p); !ok {
 		goto fail
 	}
-	v = p.ScopeValue(sh191, v1, start)
+	v = v1
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -22612,7 +22611,7 @@ func i1(p *rt.TParser) (any, bool) {
 		if v12, ok = u7(p); !ok {
 			goto L11
 		}
-		v13 = p.ScopeValue(sh2, v12, x10)
+		v13 = v12
 		p.PushKid(v13)
 		if p.Pos == x10 {
 			break
@@ -22760,7 +22759,7 @@ func i1(p *rt.TParser) (any, bool) {
 		k21 = v46
 		x29 = append(x29, v46)
 		v47 = p.NewNodeOrdinary("tuple", x28, p.Pos, x29, false)
-		v48, _ = p.ShapeSingle(sh4, v47, x23)
+		v48, _ = p.ShapeSingle(sh3, v47, x23)
 		v25 = v48
 		goto L26
 	L27:
@@ -22808,7 +22807,7 @@ func i1(p *rt.TParser) (any, bool) {
 		k21 = v58
 		x51 = append(x51, v58)
 		v59 = p.NewNodeOrdinary("tuple", x50, p.Pos, x51, false)
-		v60, _ = p.ShapeSingle(sh4, v59, x23)
+		v60, _ = p.ShapeSingle(sh3, v59, x23)
 		v25 = v60
 		goto L26
 	L49:
@@ -22816,8 +22815,8 @@ func i1(p *rt.TParser) (any, bool) {
 		k21 = x24
 		goto L22
 	L26:
-		v61 = p.ScopeValue(sh4, v25, x20)
-		v62 = p.AttachCaptures(v61, scope295, []any{k21}, x20, p.Pos, false)
+		v61 = v25
+		v62 = p.AttachCaptures(v61, scope294, []any{k21}, x20, p.Pos, false)
 		p.PushKid(v62)
 		if p.Pos == x20 {
 			break
@@ -22929,12 +22928,12 @@ func s4(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 7)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit6, "---", 7, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit5, "---", 7, false); !ok {
 		goto fail
 	}
 	v2 = p.NewMatchOrdinary(x1, p.Pos, p.Text(x1, p.Pos), true)
 	bv = rt.TFreshNode(v2)
-	v = p.ScopeValue(sh191, v2, start)
+	v = v2
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -22958,12 +22957,12 @@ func s5(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 5)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit8, "...", 5, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit7, "...", 5, false); !ok {
 		goto fail
 	}
 	v2 = p.NewMatchOrdinary(x1, p.Pos, p.Text(x1, p.Pos), true)
 	bv = rt.TFreshNode(v2)
-	v = p.ScopeValue(sh191, v2, start)
+	v = v2
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -23019,7 +23018,7 @@ L9:
 	p.Pos = x1
 	goto fail
 L3:
-	v = p.ScopeValue(sh191, v2, start)
+	v = v2
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -23068,7 +23067,7 @@ func i8(p *rt.TParser) (any, bool) {
 		if v9, ok = u14(p); !ok {
 			goto L8
 		}
-		v10 = p.ScopeValue(sh2, v9, x7)
+		v10 = v9
 		x6++
 		if x5 {
 			p.SkipValue(v10)
@@ -23229,7 +23228,7 @@ L6:
 	p.Pos = x1
 	goto fail
 L3:
-	v = p.ScopeValue(sh191, v2, start)
+	v = v2
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -23420,7 +23419,7 @@ func i14(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 9)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit17, "%", 9, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit16, "%", 9, false); !ok {
 		goto fail
 	}
 	x3 = p.Pos
@@ -23541,12 +23540,12 @@ func s16(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 10)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit20, "YAML", 10, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit19, "YAML", 10, false); !ok {
 		goto fail
 	}
 	v2 = p.NewMatchOrdinary(x1, p.Pos, p.Text(x1, p.Pos), true)
 	bv = rt.TFreshNode(v2)
-	v = p.ScopeValue(sh191, v2, start)
+	v = v2
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -23599,7 +23598,7 @@ func s17(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 13)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit22, ".", 13, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit21, ".", 13, false); !ok {
 		goto fail
 	}
 	x4 = p.Pos
@@ -23632,7 +23631,7 @@ func s17(p *rt.TParser) (any, bool) {
 	}
 	v6 = p.NewMatchOrdinary(x1, p.Pos, p.Text(x1, p.Pos), true)
 	bv = rt.TFreshNode(v6)
-	v = p.ScopeValue(sh191, v6, start)
+	v = v6
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -23717,12 +23716,12 @@ func s19(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 11)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit25, "TAG", 11, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit24, "TAG", 11, false); !ok {
 		goto fail
 	}
 	v2 = p.NewMatchOrdinary(x1, p.Pos, p.Text(x1, p.Pos), true)
 	bv = rt.TFreshNode(v2)
-	v = p.ScopeValue(sh191, v2, start)
+	v = v2
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -23745,7 +23744,7 @@ func s20(p *rt.TParser) (any, bool) {
 	}
 	v2 = p.NewMatchOrdinary(x1, p.Pos, p.Text(x1, p.Pos), true)
 	bv = rt.TFreshNode(v2)
-	v = p.ScopeValue(sh191, v2, start)
+	v = v2
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -23774,7 +23773,7 @@ func s21(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 14)
 		goto L5
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit28, "!", 14, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit27, "!", 14, false); !ok {
 		goto L5
 	}
 	x7 = p.Pos
@@ -23859,7 +23858,7 @@ L11:
 L3:
 	v17 = p.NewMatchOrdinary(x1, p.Pos, p.Text(x1, p.Pos), true)
 	bv = rt.TFreshNode(v17)
-	v = p.ScopeValue(sh191, v17, start)
+	v = v17
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -23901,7 +23900,7 @@ func i22(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 10)
 		goto L6
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit20, "YAML", 10, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit19, "YAML", 10, false); !ok {
 		goto L6
 	}
 	x7 = p.Pos
@@ -23932,7 +23931,7 @@ L5:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 11)
 		goto L10
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit25, "TAG", 11, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit24, "TAG", 11, false); !ok {
 		goto L10
 	}
 	x11 = p.Pos
@@ -23986,7 +23985,7 @@ L2:
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 15)
 			goto L24
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit31, "#", 15, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit30, "#", 15, false); !ok {
 			goto L24
 		}
 		p.LookEnd(true)
@@ -24085,7 +24084,7 @@ func s23(p *rt.TParser) (any, bool) {
 	}
 	v7 = p.NewMatchOrdinary(x1, p.Pos, p.Text(x1, p.Pos), true)
 	bv = rt.TFreshNode(v7)
-	v = p.ScopeValue(sh191, v7, start)
+	v = v7
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -24149,7 +24148,7 @@ func s24(p *rt.TParser) (any, bool) {
 	}
 	v7 = p.NewMatchOrdinary(x1, p.Pos, p.Text(x1, p.Pos), true)
 	bv = rt.TFreshNode(v7)
-	v = p.ScopeValue(sh191, v7, start)
+	v = v7
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -24279,7 +24278,7 @@ func inv26(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 17)
 		goto L5
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit36, "!<", 17, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit35, "!<", 17, false); !ok {
 		goto L5
 	}
 	x7 = p.Pos
@@ -24332,7 +24331,7 @@ func inv26(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 18)
 		goto L5
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit37, ">", 18, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit36, ">", 18, false); !ok {
 		goto L5
 	}
 	goto L3
@@ -24399,7 +24398,7 @@ L11:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 14)
 		goto L18
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit28, "!", 14, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit27, "!", 14, false); !ok {
 		goto L18
 	}
 	goto L3
@@ -24410,7 +24409,7 @@ L17:
 L3:
 	v19 = p.NewMatchOrdinary(x1, p.Pos, p.Text(x1, p.Pos), true)
 	bv = rt.TFreshNode(v19)
-	v = p.ScopeValue(sh191, v19, start)
+	v = v19
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -24442,7 +24441,7 @@ func inv28(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 16)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit39, "&", 16, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit38, "&", 16, false); !ok {
 		goto fail
 	}
 	x3 = p.Pos
@@ -24491,7 +24490,7 @@ func inv28(p *rt.TParser) (any, bool) {
 	}
 	v7 = p.NewMatchOrdinary(x1, p.Pos, p.Text(x1, p.Pos), true)
 	bv = rt.TFreshNode(v7)
-	v = p.ScopeValue(sh191, v7, start)
+	v = v7
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -24515,7 +24514,7 @@ func s29(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 21)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit41, "*", 21, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit40, "*", 21, false); !ok {
 		goto fail
 	}
 	x3 = p.Pos
@@ -24564,7 +24563,7 @@ func s29(p *rt.TParser) (any, bool) {
 	}
 	v7 = p.NewMatchOrdinary(x1, p.Pos, p.Text(x1, p.Pos), true)
 	bv = rt.TFreshNode(v7)
-	v = p.ScopeValue(sh191, v7, start)
+	v = v7
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -25126,7 +25125,7 @@ L6:
 	p.Pos = x1
 	goto fail
 L3:
-	v = p.ScopeValue(sh191, v2, start)
+	v = v2
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -25643,7 +25642,7 @@ func i45(p *rt.TParser) (any, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L8
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L8
 		}
 		if p.Pos == x7 {
@@ -25667,7 +25666,7 @@ func i45(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 32)
 		goto L2
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit55, "-", 32, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit54, "-", 32, false); !ok {
 		goto L2
 	}
 	x9 = p.Pos
@@ -25808,7 +25807,7 @@ func i46(p *rt.TParser) (any, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L11
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L11
 		}
 		if p.Pos == x10 {
@@ -25884,8 +25883,8 @@ func i46(p *rt.TParser) (any, bool) {
 		k20 = v25
 		x23 = append(x23, v25)
 		v26 = p.NewNodeOrdinary("tuple", x22, p.Pos, x23, false)
-		v27 = p.ScopeValue(sh4, v26, x19)
-		v28 = p.AttachCaptures(v27, scope296, []any{k20}, x19, p.Pos, false)
+		v27 = v26
+		v28 = p.AttachCaptures(v27, scope295, []any{k20}, x19, p.Pos, false)
 		x18++
 		if x17 {
 			p.SkipValue(v28)
@@ -25992,7 +25991,7 @@ func i47(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 32)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit55, "-", 32, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit54, "-", 32, false); !ok {
 		goto fail
 	}
 	x1 = p.Pos
@@ -26080,7 +26079,7 @@ L8:
 	p.Pos = x1
 	goto fail
 L3:
-	v = p.ScopeValue(sh191, v2, start)
+	v = v2
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -26138,7 +26137,7 @@ func i49(p *rt.TParser) (any, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L8
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L8
 		}
 		if p.Pos == x7 {
@@ -26273,8 +26272,8 @@ func i50(p *rt.TParser) (any, bool) {
 		k11 = v16
 		x14 = append(x14, v16)
 		v17 = p.NewNodeOrdinary("tuple", x13, p.Pos, x14, false)
-		v18 = p.ScopeValue(sh4, v17, x10)
-		v19 = p.AttachCaptures(v18, scope297, []any{k11}, x10, p.Pos, false)
+		v18 = v17
+		v19 = p.AttachCaptures(v18, scope296, []any{k11}, x10, p.Pos, false)
 		if x8 {
 			p.SkipValue(v19)
 		} else {
@@ -26391,7 +26390,7 @@ func i51(p *rt.TParser) (any, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L11
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L11
 		}
 		if p.Pos == x10 {
@@ -26612,7 +26611,7 @@ L7:
 	p.Pos = x1
 	goto fail
 L3:
-	v = p.ScopeValue(sh191, v2, start)
+	v = v2
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -26713,7 +26712,7 @@ func i55(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 33)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit70, "?", 33, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit69, "?", 33, false); !ok {
 		goto fail
 	}
 	x1 = p.Pos
@@ -26790,7 +26789,7 @@ func i56(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 34)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 		goto fail
 	}
 	x1 = p.Pos
@@ -27077,7 +27076,7 @@ func i60(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 34)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 		goto fail
 	}
 	x3 = p.Pos
@@ -27291,7 +27290,7 @@ L6:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 37)
 		goto L23
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit79, "|", 37, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit78, "|", 37, false); !ok {
 		goto L23
 	}
 	v25 = p.NewMatchOrdinary(x24, p.Pos, "|", false)
@@ -27313,7 +27312,7 @@ L22:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 18)
 		goto L27
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit37, ">", 18, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit36, ">", 18, false); !ok {
 		goto L27
 	}
 	v30 = p.NewMatchOrdinary(x29, p.Pos, ">", false)
@@ -27369,7 +27368,7 @@ L36:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 39)
 		goto L47
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit80, "1", 39, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit79, "1", 39, false); !ok {
 		goto L47
 	}
 	v51 = p.NewMatchOrdinary(x50, p.Pos, "1", false)
@@ -27385,7 +27384,7 @@ L36:
 		goto L47
 	}
 	v52 = p.NewNodeOrdinary("tuple", x48, p.Pos, x49, false)
-	v53, _ = p.ShapeSingle(sh4, v52, x39)
+	v53, _ = p.ShapeSingle(sh3, v52, x39)
 	v44 = v53
 	goto L45
 L47:
@@ -27407,7 +27406,7 @@ L46:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 40)
 		goto L55
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit81, "2", 40, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit80, "2", 40, false); !ok {
 		goto L55
 	}
 	v59 = p.NewMatchOrdinary(x58, p.Pos, "2", false)
@@ -27423,7 +27422,7 @@ L46:
 		goto L55
 	}
 	v60 = p.NewNodeOrdinary("tuple", x56, p.Pos, x57, false)
-	v61, _ = p.ShapeSingle(sh4, v60, x39)
+	v61, _ = p.ShapeSingle(sh3, v60, x39)
 	v44 = v61
 	goto L45
 L55:
@@ -27445,7 +27444,7 @@ L54:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 41)
 		goto L63
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit82, "3", 41, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit81, "3", 41, false); !ok {
 		goto L63
 	}
 	v67 = p.NewMatchOrdinary(x66, p.Pos, "3", false)
@@ -27461,7 +27460,7 @@ L54:
 		goto L63
 	}
 	v68 = p.NewNodeOrdinary("tuple", x64, p.Pos, x65, false)
-	v69, _ = p.ShapeSingle(sh4, v68, x39)
+	v69, _ = p.ShapeSingle(sh3, v68, x39)
 	v44 = v69
 	goto L45
 L63:
@@ -27483,7 +27482,7 @@ L62:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 42)
 		goto L71
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit83, "4", 42, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit82, "4", 42, false); !ok {
 		goto L71
 	}
 	v75 = p.NewMatchOrdinary(x74, p.Pos, "4", false)
@@ -27499,7 +27498,7 @@ L62:
 		goto L71
 	}
 	v76 = p.NewNodeOrdinary("tuple", x72, p.Pos, x73, false)
-	v77, _ = p.ShapeSingle(sh4, v76, x39)
+	v77, _ = p.ShapeSingle(sh3, v76, x39)
 	v44 = v77
 	goto L45
 L71:
@@ -27521,7 +27520,7 @@ L70:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 43)
 		goto L79
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit84, "5", 43, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit83, "5", 43, false); !ok {
 		goto L79
 	}
 	v83 = p.NewMatchOrdinary(x82, p.Pos, "5", false)
@@ -27537,7 +27536,7 @@ L70:
 		goto L79
 	}
 	v84 = p.NewNodeOrdinary("tuple", x80, p.Pos, x81, false)
-	v85, _ = p.ShapeSingle(sh4, v84, x39)
+	v85, _ = p.ShapeSingle(sh3, v84, x39)
 	v44 = v85
 	goto L45
 L79:
@@ -27559,7 +27558,7 @@ L78:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 44)
 		goto L87
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit85, "6", 44, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit84, "6", 44, false); !ok {
 		goto L87
 	}
 	v91 = p.NewMatchOrdinary(x90, p.Pos, "6", false)
@@ -27575,7 +27574,7 @@ L78:
 		goto L87
 	}
 	v92 = p.NewNodeOrdinary("tuple", x88, p.Pos, x89, false)
-	v93, _ = p.ShapeSingle(sh4, v92, x39)
+	v93, _ = p.ShapeSingle(sh3, v92, x39)
 	v44 = v93
 	goto L45
 L87:
@@ -27597,7 +27596,7 @@ L86:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 45)
 		goto L95
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit86, "7", 45, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit85, "7", 45, false); !ok {
 		goto L95
 	}
 	v99 = p.NewMatchOrdinary(x98, p.Pos, "7", false)
@@ -27613,7 +27612,7 @@ L86:
 		goto L95
 	}
 	v100 = p.NewNodeOrdinary("tuple", x96, p.Pos, x97, false)
-	v101, _ = p.ShapeSingle(sh4, v100, x39)
+	v101, _ = p.ShapeSingle(sh3, v100, x39)
 	v44 = v101
 	goto L45
 L95:
@@ -27635,7 +27634,7 @@ L94:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 46)
 		goto L103
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit87, "8", 46, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit86, "8", 46, false); !ok {
 		goto L103
 	}
 	v107 = p.NewMatchOrdinary(x106, p.Pos, "8", false)
@@ -27651,7 +27650,7 @@ L94:
 		goto L103
 	}
 	v108 = p.NewNodeOrdinary("tuple", x104, p.Pos, x105, false)
-	v109, _ = p.ShapeSingle(sh4, v108, x39)
+	v109, _ = p.ShapeSingle(sh3, v108, x39)
 	v44 = v109
 	goto L45
 L103:
@@ -27673,7 +27672,7 @@ L102:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 47)
 		goto L111
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit88, "9", 47, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit87, "9", 47, false); !ok {
 		goto L111
 	}
 	v115 = p.NewMatchOrdinary(x114, p.Pos, "9", false)
@@ -27689,7 +27688,7 @@ L102:
 		goto L111
 	}
 	v116 = p.NewNodeOrdinary("tuple", x112, p.Pos, x113, false)
-	v117, _ = p.ShapeSingle(sh4, v116, x39)
+	v117, _ = p.ShapeSingle(sh3, v116, x39)
 	v44 = v117
 	goto L45
 L111:
@@ -27746,7 +27745,7 @@ L110:
 			} else if p.UntrackedInPlace {
 				p.Expect(p.Pos, 31)
 				goto L136
-			} else if _, ok = p.Parser.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+			} else if _, ok = p.Parser.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 				goto L136
 			}
 			if p.Pos == x135 {
@@ -27805,7 +27804,7 @@ L110:
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L143
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L143
 		}
 		if p.Pos == x142 {
@@ -27908,7 +27907,7 @@ L123:
 			} else if p.UntrackedInPlace {
 				p.Expect(p.Pos, 31)
 				goto L168
-			} else if _, ok = p.Parser.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+			} else if _, ok = p.Parser.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 				goto L168
 			}
 			if p.Pos == x167 {
@@ -27982,7 +27981,7 @@ L123:
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L174
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L174
 		}
 		if p.Pos == x173 {
@@ -28023,7 +28022,7 @@ L154:
 	goto L150
 L155:
 	v177 = p.NewNodeOrdinary("tuple", x151, p.Pos, x152, false)
-	_, _ = p.ShapeSingle(sh90, v177, x146)
+	_, _ = p.ShapeSingle(sh89, v177, x146)
 	goto L149
 L150:
 	p.Pos = x146
@@ -28115,7 +28114,7 @@ L150:
 			} else if p.UntrackedInPlace {
 				p.Expect(p.Pos, 31)
 				goto L200
-			} else if _, ok = p.Parser.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+			} else if _, ok = p.Parser.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 				goto L200
 			}
 			if p.Pos == x199 {
@@ -28206,7 +28205,7 @@ L183:
 	goto L179
 L184:
 	v210 = p.NewNodeOrdinary("tuple", x180, p.Pos, x181, false)
-	_, _ = p.ShapeSingle(sh90, v210, x146)
+	_, _ = p.ShapeSingle(sh89, v210, x146)
 	goto L149
 L179:
 	p.Pos = x146
@@ -28214,7 +28213,7 @@ L179:
 	goto L118
 L149:
 	v212 = p.NewNodeOrdinary("tuple", x119, p.Pos, x120, false)
-	v213, _ = p.ShapeSingle(sh90, v212, x39)
+	v213, _ = p.ShapeSingle(sh89, v212, x39)
 	v44 = v213
 	goto L45
 L118:
@@ -28278,8 +28277,8 @@ L219:
 	}
 	x15 = append(x15, v223)
 	v224 = p.NewNodeOrdinary("tuple", x14, p.Pos, x15, false)
-	v225 = p.ShapeCapture(sh92, v224, x9)
-	v226 = p.AttachCaptures(v225, scope298, []any{k10, k11, k12, k13}, x9, p.Pos, false)
+	v225 = p.ShapeCapture(sh91, v224, x9)
+	v226 = p.AttachCaptures(v225, scope297, []any{k10, k11, k12, k13}, x9, p.Pos, false)
 	k8 = v226
 	x227 = p.Pos
 	if _, ok = u157(p); !ok {
@@ -28374,11 +28373,10 @@ fail:
 
 func s65(p *rt.TParser) (any, bool) {
 	p.Units++
-	var start, x1, x3, x7, x10, x11, x14, x16, x23, x32, x33, x36 int
 	var v, v4, v9, v18, v19, v20, v21, v22, v24, v27, v29, v30, v31, v38, v39, v40, v41 any
+	var x1, x3, x7, x10, x11, x14, x16, x23, x32, x33, x36 int
 	var x2, x8, x17 []any
 	var ok, x12, x34 bool
-	start = p.Pos
 	x1 = p.Pos
 	x2 = p.NewVals(2)[:0]
 	x3 = p.Pos
@@ -28415,7 +28413,7 @@ func s65(p *rt.TParser) (any, bool) {
 		}
 		x17 = append(x17, v19)
 		v20 = p.NewNodeOrdinary("tuple", x16, p.Pos, x17, false)
-		v21 = p.ScopeValue(sh96, v20, x14)
+		v21 = v20
 		if x12 {
 			p.SkipValue(v21)
 		} else {
@@ -28450,7 +28448,7 @@ L26:
 		p.Expect(p.Pos, rt.IdEndInput)
 		goto L28
 	}
-	v29, _ = p.ShapeSingle(sh97, nil, x23)
+	v29, _ = p.ShapeSingle(sh95, nil, x23)
 	v24 = v29
 	goto L25
 L28:
@@ -28459,7 +28457,7 @@ L28:
 L25:
 	x8 = append(x8, v24)
 	v30 = p.NewNodeOrdinary("tuple", x7, p.Pos, x8, false)
-	v31, _ = p.ShapeSingle(sh98, v30, x3)
+	v31, _ = p.ShapeSingle(sh96, v30, x3)
 	v4 = v31
 	goto L6
 L5:
@@ -28486,7 +28484,7 @@ L6:
 		if v38, ok = u67(p); !ok {
 			goto L37
 		}
-		v39 = p.ScopeValue(sh2, v38, x36)
+		v39 = v38
 		if x34 {
 			p.SkipValue(v39)
 		} else {
@@ -28510,7 +28508,7 @@ L6:
 	}
 	x2 = append(x2, v40)
 	v41 = p.NewNodeOrdinary("tuple", x1, p.Pos, x2, true)
-	v = p.ScopeValue(sh192, v41, start)
+	v = v41
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -28559,7 +28557,7 @@ func i66(p *rt.TParser) (any, bool) {
 		if v9, ok = u67(p); !ok {
 			goto L8
 		}
-		v10 = p.ScopeValue(sh2, v9, x7)
+		v10 = v9
 		if x5 {
 			p.SkipValue(v10)
 		} else {
@@ -28619,7 +28617,7 @@ L13:
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L21
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L21
 		}
 		if p.Pos == x20 {
@@ -28655,7 +28653,7 @@ L13:
 	}) {
 		goto L26
 	}
-	v27, _ = p.ShapeSingle(sh97, nil, x23)
+	v27, _ = p.ShapeSingle(sh95, nil, x23)
 	v24 = v27
 	goto L25
 L26:
@@ -28681,7 +28679,7 @@ L26:
 	}
 	x30 = append(x30, v31)
 	v32 = p.NewNodeOrdinary("tuple", x29, p.Pos, x30, false)
-	v33, _ = p.ShapeSingle(sh4, v32, x23)
+	v33, _ = p.ShapeSingle(sh3, v32, x23)
 	v24 = v33
 	goto L25
 L28:
@@ -28708,7 +28706,7 @@ L25:
 		if v40, ok = s139(p); !ok {
 			goto L39
 		}
-		v41 = p.ScopeValue(sh2, v40, x38)
+		v41 = v40
 		if x36 {
 			p.SkipValue(v41)
 		} else {
@@ -28732,8 +28730,8 @@ L25:
 	}
 	x2 = append(x2, v42)
 	v43 = p.NewNodeOrdinary("tuple", x1, p.Pos, x2, true)
-	v = p.ScopeValue(sh197, v43, start)
-	v = p.AttachCaptures(v, scope299, []any{k14}, start, p.Pos, true)
+	v = v43
+	v = p.AttachCaptures(v, scope298, []any{k14}, start, p.Pos, true)
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -28803,7 +28801,7 @@ L4:
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L12
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L12
 		}
 		if p.Pos == x11 {
@@ -28850,7 +28848,7 @@ L17:
 		p.Expect(p.Pos, rt.IdEndInput)
 		goto L19
 	}
-	v20, _ = p.ShapeSingle(sh97, nil, x14)
+	v20, _ = p.ShapeSingle(sh95, nil, x14)
 	v15 = v20
 	goto L16
 L19:
@@ -28859,8 +28857,8 @@ L19:
 L16:
 	x2 = append(x2, v15)
 	v21 = p.NewNodeOrdinary("tuple", x1, p.Pos, x2, true)
-	v = p.ScopeValue(sh192, v21, start)
-	v = p.AttachCaptures(v, scope300, []any{k5}, start, p.Pos, true)
+	v = v21
+	v = p.AttachCaptures(v, scope299, []any{k5}, start, p.Pos, true)
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -29001,7 +28999,7 @@ L9:
 	p.Pos = x1
 	goto fail
 L3:
-	v = p.ScopeValue(sh191, v2, start)
+	v = v2
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -29061,7 +29059,7 @@ L10:
 	p.Pos = x1
 	goto fail
 L3:
-	v = p.ScopeValue(sh191, v2, start)
+	v = v2
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -29303,7 +29301,7 @@ L5:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 49)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit109, "[", 49, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit107, "[", 49, false); !ok {
 		goto fail
 	}
 	x11 = p.Pos
@@ -29394,7 +29392,7 @@ L25:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 50)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit110, "]", 50, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit108, "]", 50, false); !ok {
 		goto fail
 	}
 	c = p.UseCtx(rt.TActCtx{P: p, Start: start, End: p.Pos, Cbase: len(p.Created)})
@@ -29482,7 +29480,7 @@ L6:
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 51)
 			goto L15
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit113, ",", 51, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit111, ",", 51, false); !ok {
 			goto L15
 		}
 		x18 = p.Pos
@@ -29507,8 +29505,8 @@ L6:
 		p.Pos = x23
 	L25:
 		v26 = p.NewNodeOrdinary("tuple", x16, p.Pos, x17, false)
-		v27 = p.ScopeValue(sh4, v26, x13)
-		v28 = p.AttachCaptures(v27, scope301, []any{k14}, x13, p.Pos, false)
+		v27 = v26
+		v28 = p.AttachCaptures(v27, scope300, []any{k14}, x13, p.Pos, false)
 		if x11 {
 			p.SkipValue(v28)
 		} else {
@@ -29538,7 +29536,7 @@ L6:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 51)
 		goto L31
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit113, ",", 51, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit111, ",", 51, false); !ok {
 		goto L31
 	}
 	x33 = p.Pos
@@ -29635,7 +29633,7 @@ L6:
 	p.Pos = x1
 	goto fail
 L3:
-	v = p.ScopeValue(sh191, v2, start)
+	v = v2
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -29712,7 +29710,7 @@ L5:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 52)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit116, "{", 52, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit114, "{", 52, false); !ok {
 		goto fail
 	}
 	x11 = p.Pos
@@ -29803,7 +29801,7 @@ L25:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 53)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit117, "}", 53, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit115, "}", 53, false); !ok {
 		goto fail
 	}
 	c = p.UseCtx(rt.TActCtx{P: p, Start: start, End: p.Pos, Cbase: len(p.Created)})
@@ -29878,7 +29876,7 @@ L6:
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 51)
 			goto L13
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit113, ",", 51, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit111, ",", 51, false); !ok {
 			goto L13
 		}
 		x14 = p.Pos
@@ -29919,7 +29917,7 @@ L6:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 51)
 		goto L24
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit113, ",", 51, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit111, ",", 51, false); !ok {
 		goto L24
 	}
 	x26 = p.Pos
@@ -30006,7 +30004,7 @@ L7:
 	p.Pos = x1
 	goto fail
 L3:
-	v = p.ScopeValue(sh191, v2, start)
+	v = v2
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -30049,7 +30047,7 @@ func i82(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 33)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit70, "?", 33, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit69, "?", 33, false); !ok {
 		goto fail
 	}
 	if _, ok = u148(p); !ok {
@@ -30103,7 +30101,7 @@ L6:
 	p.Pos = x1
 	goto fail
 L3:
-	v = p.ScopeValue(sh191, v2, start)
+	v = v2
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -30198,7 +30196,7 @@ L8:
 	p.Pos = x1
 	goto fail
 L3:
-	v = p.ScopeValue(sh191, v2, start)
+	v = v2
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -30401,7 +30399,7 @@ func i89(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 34)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 		goto fail
 	}
 	x1 = p.Pos
@@ -30664,7 +30662,7 @@ func i93(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 34)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 		goto fail
 	}
 	x3 = p.Pos
@@ -30855,7 +30853,7 @@ L8:
 	p.Pos = x1
 	goto fail
 L3:
-	v = p.ScopeValue(sh191, v2, start)
+	v = v2
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -31401,7 +31399,7 @@ func s130(p *rt.TParser) (any, bool) {
 		p.Pos += size
 		p.Units += uint64(1 + (size-1)&p.WideMask)
 		v11 = p.NewMatchOrdinary(x10, p.Pos, p.Text(x10, p.Pos), false)
-		v12 = p.ScopeValue(sh2, v11, x8)
+		v12 = v11
 		p.PushKid(v12)
 		x6++
 		if x6 == 16 {
@@ -31425,14 +31423,14 @@ L4:
 		p.Expect(p.Pos, rt.IdBeginLine)
 		goto L14
 	}
-	v15, _ = p.ShapeSingle(sh144, nil, x1)
+	v15, _ = p.ShapeSingle(sh142, nil, x1)
 	v2 = v15
 	goto L3
 L14:
 	p.Pos = x1
 	goto fail
 L3:
-	v = p.ScopeValue(sh191, v2, start)
+	v = v2
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -31478,7 +31476,7 @@ L12:
 L13:
 	x8 = append(x8, v11)
 	v15 = p.NewNodeOrdinary("tuple", x7, p.Pos, x8, false)
-	v16, _ = p.ShapeSingle(sh96, v15, x3)
+	v16, _ = p.ShapeSingle(sh144, v15, x3)
 	v4 = v16
 	goto L6
 L5:
@@ -31491,7 +31489,7 @@ L6:
 	}
 	x2 = append(x2, v17)
 	v18 = p.NewNodeOrdinary("tuple", x1, p.Pos, x2, true)
-	v = p.ScopeValue(sh192, v18, start)
+	v = v18
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -31518,7 +31516,7 @@ func s134(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 15)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit31, "#", 15, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit30, "#", 15, false); !ok {
 		goto fail
 	}
 	v4 = p.NewMatchOrdinary(x3, p.Pos, "#", false)
@@ -31542,7 +31540,7 @@ func s134(p *rt.TParser) (any, bool) {
 		p.Pos += size
 		p.Units += uint64(1 + (size-1)&p.WideMask)
 		v11 = p.NewMatchOrdinary(x10, p.Pos, p.Text(x10, p.Pos), false)
-		v12 = p.ScopeValue(sh2, v11, x8)
+		v12 = v11
 		p.PushKid(v12)
 		x6++
 		if x6 == 16 {
@@ -31556,7 +31554,7 @@ func s134(p *rt.TParser) (any, bool) {
 	v13 = p.NewNodeOrdinary("list", x5, p.Pos, p.ScanKids(72, x5, x7, x6), false)
 	x2 = append(x2, v13)
 	v14 = p.NewNodeOrdinary("tuple", x1, p.Pos, x2, true)
-	v = p.ScopeValue(sh192, v14, start)
+	v = v14
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -31584,7 +31582,7 @@ func s135(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 73)
 		goto L5
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit148, "\r\n", 73, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit147, "\r\n", 73, false); !ok {
 		goto L5
 	}
 	v7 = p.NewMatchOrdinary(x6, p.Pos, "\r\n", true)
@@ -31604,7 +31602,7 @@ L4:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 74)
 		goto L9
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit149, "\r", 74, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit148, "\r", 74, false); !ok {
 		goto L9
 	}
 	v11 = p.NewMatchOrdinary(x10, p.Pos, "\r", true)
@@ -31624,7 +31622,7 @@ L8:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 75)
 		goto L13
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit150, "\n", 75, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit149, "\n", 75, false); !ok {
 		goto L13
 	}
 	v15 = p.NewMatchOrdinary(x14, p.Pos, "\n", true)
@@ -31637,14 +31635,14 @@ L12:
 		p.Expect(p.Pos, rt.IdEndInput)
 		goto L16
 	}
-	v17, _ = p.ShapeSingle(sh144, nil, x1)
+	v17, _ = p.ShapeSingle(sh142, nil, x1)
 	v2 = v17
 	goto L3
 L16:
 	p.Pos = x1
 	goto fail
 L3:
-	v = p.ScopeValue(sh191, v2, start)
+	v = v2
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -31672,7 +31670,7 @@ func s137(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 73)
 		goto L5
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit148, "\r\n", 73, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit147, "\r\n", 73, false); !ok {
 		goto L5
 	}
 	v7 = p.NewMatchOrdinary(x6, p.Pos, "\r\n", true)
@@ -31692,7 +31690,7 @@ L4:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 74)
 		goto L9
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit149, "\r", 74, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit148, "\r", 74, false); !ok {
 		goto L9
 	}
 	v11 = p.NewMatchOrdinary(x10, p.Pos, "\r", true)
@@ -31712,7 +31710,7 @@ L8:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 75)
 		goto L13
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit150, "\n", 75, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit149, "\n", 75, false); !ok {
 		goto L13
 	}
 	v15 = p.NewMatchOrdinary(x14, p.Pos, "\n", true)
@@ -31723,7 +31721,7 @@ L13:
 L12:
 	goto fail
 L3:
-	v = p.ScopeValue(sh191, v2, start)
+	v = v2
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -31753,7 +31751,7 @@ func s139(p *rt.TParser) (any, bool) {
 	p.Pos += size
 	p.Units += uint64(1 + (size-1)&p.WideMask)
 	v2 = p.NewMatchOrdinary(x1, p.Pos, p.Text(x1, p.Pos), true)
-	v = p.ScopeValue(sh191, v2, start)
+	v = v2
 	if n := rt.AsTval(v); n != nil {
 		n.TSetFresh(false)
 	}
@@ -31788,7 +31786,7 @@ func inv140(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 6)
 		goto L4
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit154, "\ufeff", 6, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit153, "\ufeff", 6, false); !ok {
 		goto L4
 	}
 	x6 = p.Pos
@@ -32125,7 +32123,7 @@ func s144(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 14)
 		goto L4
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit28, "!", 14, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit27, "!", 14, false); !ok {
 		goto L4
 	}
 	x5 = p.Pos
@@ -32162,7 +32160,7 @@ func s144(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 14)
 		goto L4
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit28, "!", 14, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit27, "!", 14, false); !ok {
 		goto L4
 	}
 	goto L2
@@ -32179,7 +32177,7 @@ L3:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 20)
 		goto L8
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit158, "!!", 20, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit157, "!!", 20, false); !ok {
 		goto L8
 	}
 	goto L2
@@ -32196,7 +32194,7 @@ L7:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 14)
 		goto L10
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit28, "!", 14, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit27, "!", 14, false); !ok {
 		goto L10
 	}
 	goto L2
@@ -32238,7 +32236,7 @@ func inv145(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 9)
 		goto L4
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit17, "%", 9, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit16, "%", 9, false); !ok {
 		goto L4
 	}
 	if _, ok = s168(p); !ok {
@@ -32299,7 +32297,7 @@ func inv146(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 9)
 		goto L4
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit17, "%", 9, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit16, "%", 9, false); !ok {
 		goto L4
 	}
 	if _, ok = s168(p); !ok {
@@ -32594,7 +32592,7 @@ func s151(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 73)
 		goto L4
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit148, "\r\n", 73, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit147, "\r\n", 73, false); !ok {
 		goto L4
 	}
 	goto L2
@@ -32611,7 +32609,7 @@ L3:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 74)
 		goto L6
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit149, "\r", 74, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit148, "\r", 74, false); !ok {
 		goto L6
 	}
 	goto L2
@@ -32628,7 +32626,7 @@ L5:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 75)
 		goto L8
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit150, "\n", 75, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit149, "\n", 75, false); !ok {
 		goto L8
 	}
 	goto L2
@@ -32720,7 +32718,7 @@ func inv152(p *rt.TParser) (any, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 34)
 			goto L15
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 			goto L15
 		}
 		x16 = p.Pos
@@ -32808,7 +32806,7 @@ func i153(p *rt.TParser) (any, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L8
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L8
 		}
 		if p.Pos == x7 {
@@ -33037,7 +33035,7 @@ func i157(p *rt.TParser) (any, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L8
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L8
 		}
 		if p.Pos == x7 {
@@ -33139,7 +33137,7 @@ func s158(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 7)
 		goto L4
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit6, "---", 7, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit5, "---", 7, false); !ok {
 		goto L4
 	}
 	goto L2
@@ -33156,7 +33154,7 @@ L3:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 5)
 		goto L6
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit8, "...", 5, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit7, "...", 5, false); !ok {
 		goto L6
 	}
 	goto L2
@@ -33394,7 +33392,7 @@ func s162(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 60)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit171, "\"", 60, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit170, "\"", 60, false); !ok {
 		goto fail
 	}
 	x1 = p.Pos
@@ -33472,7 +33470,7 @@ L2:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 60)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit171, "\"", 60, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit170, "\"", 60, false); !ok {
 		goto fail
 	}
 	v = nil
@@ -33544,7 +33542,7 @@ func s164(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 68)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit174, "'", 68, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit173, "'", 68, false); !ok {
 		goto fail
 	}
 	x1 = p.Pos
@@ -33622,7 +33620,7 @@ L2:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 68)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit174, "'", 68, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit173, "'", 68, false); !ok {
 		goto fail
 	}
 	v = nil
@@ -33663,7 +33661,7 @@ L5:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 70)
 		goto L8
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit176, "''", 70, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit175, "''", 70, false); !ok {
 		goto L8
 	}
 	goto L2
@@ -33741,7 +33739,7 @@ func s167(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 5)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit8, "...", 5, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit7, "...", 5, false); !ok {
 		goto fail
 	}
 	v = nil
@@ -33815,7 +33813,7 @@ func i169(p *rt.TParser) (any, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L8
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L8
 		}
 		if p.Pos == x7 {
@@ -34024,7 +34022,7 @@ func inv171(p *rt.TParser) (any, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 34)
 			goto L11
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 			goto L11
 		}
 		x12 = p.Pos
@@ -34092,7 +34090,7 @@ func inv171(p *rt.TParser) (any, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 34)
 			goto L24
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 			goto L24
 		}
 		x25 = p.Pos
@@ -34154,7 +34152,7 @@ func s172(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 15)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit31, "#", 15, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit30, "#", 15, false); !ok {
 		goto fail
 	}
 	x1 = p.Pos
@@ -34206,7 +34204,7 @@ func s173(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 73)
 		goto L4
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit148, "\r\n", 73, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit147, "\r\n", 73, false); !ok {
 		goto L4
 	}
 	goto L2
@@ -34223,7 +34221,7 @@ L3:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 74)
 		goto L6
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit149, "\r", 74, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit148, "\r", 74, false); !ok {
 		goto L6
 	}
 	goto L2
@@ -34240,7 +34238,7 @@ L5:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 75)
 		goto L8
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit150, "\n", 75, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit149, "\n", 75, false); !ok {
 		goto L8
 	}
 	goto L2
@@ -34330,7 +34328,7 @@ func s174(p *rt.TParser) (any, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 34)
 			goto L15
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 			goto L15
 		}
 		x16 = p.Pos
@@ -34523,7 +34521,7 @@ func s176(p *rt.TParser) (any, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 60)
 			goto L13
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit171, "\"", 60, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit170, "\"", 60, false); !ok {
 			goto L13
 		}
 		p.LookEnd(true)
@@ -34680,7 +34678,7 @@ func inv178(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 62)
 		goto fail
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit182, "\\", 62, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit181, "\\", 62, false); !ok {
 		goto fail
 	}
 	x1 = p.Pos
@@ -34707,7 +34705,7 @@ L5:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 64)
 		goto L8
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit183, "x", 64, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit182, "x", 64, false); !ok {
 		goto L8
 	}
 	x9 = 0
@@ -34745,7 +34743,7 @@ L7:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 65)
 		goto L14
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit184, "u", 65, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit183, "u", 65, false); !ok {
 		goto L14
 	}
 	x15 = 0
@@ -34783,7 +34781,7 @@ L13:
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 66)
 		goto L20
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit185, "U", 66, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit184, "U", 66, false); !ok {
 		goto L20
 	}
 	x21 = 0
@@ -34882,7 +34880,7 @@ func s179(p *rt.TParser) (any, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 68)
 			goto L13
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit174, "'", 68, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit173, "'", 68, false); !ok {
 			goto L13
 		}
 		p.LookEnd(true)
@@ -35002,7 +35000,7 @@ func s180(p *rt.TParser) (any, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 70)
 			goto L12
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit176, "''", 70, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit175, "''", 70, false); !ok {
 			goto L12
 		}
 		goto L7
@@ -35073,7 +35071,7 @@ func i181(p *rt.TParser) (any, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 31)
 			goto L8
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit54, " ", 31, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit53, " ", 31, false); !ok {
 			goto L8
 		}
 		if p.Pos == x7 {
@@ -35220,7 +35218,7 @@ func inv182(p *rt.TParser) (any, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 34)
 			goto L11
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 			goto L11
 		}
 		x12 = p.Pos
@@ -35288,7 +35286,7 @@ func inv182(p *rt.TParser) (any, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 34)
 			goto L24
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit72, ":", 34, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit71, ":", 34, false); !ok {
 			goto L24
 		}
 		x25 = p.Pos
@@ -35495,7 +35493,7 @@ func s184(p *rt.TParser) (any, bool) {
 	} else if p.UntrackedInPlace {
 		p.Expect(p.Pos, 62)
 		goto L3
-	} else if _, ok = p.Parser.MatchLiteralLogical(lit182, "\\", 62, false); !ok {
+	} else if _, ok = p.Parser.MatchLiteralLogical(lit181, "\\", 62, false); !ok {
 		goto L3
 	}
 	if _, ok = s151(p); !ok {
@@ -35621,7 +35619,7 @@ func inv185(p *rt.TParser) (any, bool) {
 		} else if p.UntrackedInPlace {
 			p.Expect(p.Pos, 70)
 			goto L11
-		} else if _, ok = p.Parser.MatchLiteralLogical(lit176, "''", 70, false); !ok {
+		} else if _, ok = p.Parser.MatchLiteralLogical(lit175, "''", 70, false); !ok {
 			goto L11
 		}
 		goto L7
