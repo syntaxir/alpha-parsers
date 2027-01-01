@@ -35802,4 +35802,4 @@ func inv185(p *rt.TParser) (any, bool) {
 
 const _ = types.SXIRSchema_e1ed23d5d297df82
 
-const _ = rt.Protocol124
+const _ = rt.Protocol127
