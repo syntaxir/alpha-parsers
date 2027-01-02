@@ -1282,12 +1282,13 @@ func init() {
 			return tv3, nil
 		}, Value: sh115}, Skip: []rt.ExpID{10}},
 			{Id: 1, Kind: "postfix", Assoc: "", Level: 1, Line: &rt.TOperatorsRuleLine{Scope: []string{"f", "as"}, M: e165, Action: func(c *rt.TActCtx) (any, any) {
-				tm1 := len(c.P.KidStack)
-				tf2 := c.P.ActionPushItems(c, "concat", c.Cap(1))
-				if tf2 != nil {
-					return nil, tf2
+				ti1, tf1 := c.P.ActionItems("concat", c.Cap(1))
+				if tf1 != nil {
+					return nil, tf1
 				}
-				tk3 := c.P.Kids(tm1)
+				tm2 := len(c.P.KidStack)
+				c.P.ActionPushAll(ti1)
+				tk3 := c.P.Kids(tm2)
 				tv4 := tmk_e4_Call(c, (c.Lhs), c.Cap(0), tk3)
 				return tv4, nil
 			}, Value: sh117}, Skip: []rt.ExpID{10}},
@@ -2087,7 +2088,7 @@ func i3(p *rt.TParser) (any, bool) {
 			tj3 := 0
 			for ; tj3 < len(ti1); tj3++ {
 				tp5 := ta2
-				tp6 := c.P.ActionItemAt(ti1, tj3, true)
+				tp6 := (ti1[len(ti1)-1-tj3])
 				tv7, tf7 := c.P.ActionMember(c, rt.MemberCapture, (tp6), "$o", "o")
 				if tf7 != nil {
 					c.ActionRaise(tf7)
@@ -2211,7 +2212,7 @@ func i4(p *rt.TParser) (any, bool) {
 			tj3 := 0
 			for ; tj3 < len(ti1); tj3++ {
 				tp5 := ta2
-				tp6 := c.P.ActionItemAt(ti1, tj3, true)
+				tp6 := (ti1[len(ti1)-1-tj3])
 				tv7, tf7 := c.P.ActionMember(c, rt.MemberCapture, (tp6), "$o", "o")
 				if tf7 != nil {
 					c.ActionRaise(tf7)
@@ -3585,12 +3586,13 @@ L9:
 	{
 		var tr6 *types.Call
 		{
-			tm1 := len(c.P.KidStack)
-			tf2 := c.P.ActionPushItems(c, "concat", k4)
-			if tf2 != nil {
-				c.ActionRaise(tf2)
+			ti1, tf1 := c.P.ActionItems("concat", k4)
+			if tf1 != nil {
+				c.ActionRaise(tf1)
 			}
-			tk3 := c.P.Kids(tm1)
+			tm2 := len(c.P.KidStack)
+			c.P.ActionPushAll(ti1)
+			tk3 := c.P.Kids(tm2)
 			tr6 = tnewc_s2_e4_Call(c, any(nil), t1, tk3)
 		}
 		v = tr6
@@ -3703,22 +3705,23 @@ func i13(p *rt.TParser) (any, bool) {
 			}
 			tj4 := 0
 			for ; tj4 < len(ti3); tj4++ {
-				tbs6, tbe6 := c.P.ActionEnter(c, ti3, tj4)
-				tp7 := c.P.ActionItemAt(ti3, tj4, false)
-				tv8, tf8 := c.P.ActionMember(c, rt.MemberCapture, (tp7), "$x", "x")
-				if tf8 != nil {
-					c.ActionRaise(tf8)
+				te6 := ti3[tj4]
+				tp7 := (te6)
+				tbs8, tbe8 := c.P.ActionEnter(c, te6)
+				tv9, tf9 := c.P.ActionMember(c, rt.MemberCapture, (tp7), "$x", "x")
+				if tf9 != nil {
+					c.ActionRaise(tf9)
 				}
-				tv9 := tv8
-				tf10 := c.P.ActionPush(c, "map", tv9)
-				if tf10 != nil {
-					c.ActionRaise(tf10)
+				tv10 := tv9
+				tf11 := c.P.ActionPush(c, "map", tv10)
+				if tf11 != nil {
+					c.ActionRaise(tf11)
 				}
-				c.ActionSetSpan(tbs6, tbe6)
+				c.ActionSetSpan(tbs8, tbe8)
 			}
-			tk11 := c.P.Kids(tm1)
-			tn12 := c.P.ActionHull(c, false, tk11)
-			tr7 = any(tn12)
+			tk12 := c.P.Kids(tm1)
+			tn13 := c.P.ActionHull(c, false, tk12)
+			tr7 = any(tn13)
 		}
 		v = tr7
 	}
@@ -3802,12 +3805,13 @@ L10:
 	{
 		var tr8 *types.ListLit
 		{
-			tm1 := len(c.P.KidStack)
-			tf2 := c.P.ActionPushItems(c, "concat", k1)
-			if tf2 != nil {
-				c.ActionRaise(tf2)
+			ti1, tf1 := c.P.ActionItems("concat", k1)
+			if tf1 != nil {
+				c.ActionRaise(tf1)
 			}
-			tk3 := c.P.Kids(tm1)
+			tm2 := len(c.P.KidStack)
+			c.P.ActionPushAll(ti1)
+			tk3 := c.P.Kids(tm2)
 			tr8 = tnewc_e1_ListLit(c, tk3)
 		}
 		v = tr8
@@ -3917,22 +3921,23 @@ func i15(p *rt.TParser) (any, bool) {
 			}
 			tj4 := 0
 			for ; tj4 < len(ti3); tj4++ {
-				tbs6, tbe6 := c.P.ActionEnter(c, ti3, tj4)
-				tp7 := c.P.ActionItemAt(ti3, tj4, false)
-				tv8, tf8 := c.P.ActionMember(c, rt.MemberCapture, (tp7), "$x", "x")
-				if tf8 != nil {
-					c.ActionRaise(tf8)
+				te6 := ti3[tj4]
+				tp7 := (te6)
+				tbs8, tbe8 := c.P.ActionEnter(c, te6)
+				tv9, tf9 := c.P.ActionMember(c, rt.MemberCapture, (tp7), "$x", "x")
+				if tf9 != nil {
+					c.ActionRaise(tf9)
 				}
-				tv9 := tv8
-				tf10 := c.P.ActionPush(c, "map", tv9)
-				if tf10 != nil {
-					c.ActionRaise(tf10)
+				tv10 := tv9
+				tf11 := c.P.ActionPush(c, "map", tv10)
+				if tf11 != nil {
+					c.ActionRaise(tf11)
 				}
-				c.ActionSetSpan(tbs6, tbe6)
+				c.ActionSetSpan(tbs8, tbe8)
 			}
-			tk11 := c.P.Kids(tm1)
-			tn12 := c.P.ActionHull(c, false, tk11)
-			tr9 = any(tn12)
+			tk12 := c.P.Kids(tm1)
+			tn13 := c.P.ActionHull(c, false, tk12)
+			tr9 = any(tn13)
 		}
 		v = tr9
 	}
@@ -8017,4 +8022,4 @@ fail:
 
 const _ = types.SXIRSchema_342ffe79c8e18498
 
-const _ = rt.Protocol127
+const _ = rt.Protocol135
